@@ -234,3 +234,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .formatted-choices .choice-whitespace{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.5}
 .formatted-choices .mcq-option:after{grid-column:3;justify-self:start}
 @media(max-width:600px){.formatted-choices .mcq-option{gap:8px;padding:10px;grid-template-columns:17px 1.25rem minmax(0,1fr)}.formatted-choices .python-code,.formatted-choices .choice-output{font-size:13px}}
+
+.guide-table-scroll{max-width:100%;overflow:auto;margin:16px 0}
+.guide-table{width:100%;min-width:620px;border-collapse:collapse;font-size:0.92rem;line-height:1.4;text-align:left}
+.guide-table :is(th,td){padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+.guide-table thead{background:var(--ui-f5f8f5)}
+.guide-table tbody th{white-space:nowrap}

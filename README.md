@@ -1,6 +1,12 @@
 # Practice review library
 
-## CHEM 107 · Exam 2 MCQ update (October 31)
+## CHEM 107 · Fall 2026 past exams
+
+The chemistry lecture bank contains 20 questions per exam, with [Exam 1 (Chapters 1–5)](https://bigunicorn999999.github.io/website-question-bank/?review=chem-1-5) and [Exam 2 (Chapters 6–8)](https://bigunicorn999999.github.io/website-question-bank/?review=chem-6-8). The supplied forms reorder the same questions, so the bank uses Exam 1 Form C and Exam 2 Form A as the reference order for source labels. Each card has a chapter tag and a final answer. The chapter guides focus on the tested topics, including a molecular shapes and polarity table in Chapter 7.
+
+Validate with `node scripts/validate-chemistry.cjs`.
+
+## Historical: CHEM 107 · Exam 2 MCQ update (October 31)
 
 Open [the new Exam 2 review](https://bigunicorn999999.github.io/website-question-bank/?review=chem-6-8&set=chem-exam2).
 

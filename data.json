@@ -66,6 +66,246 @@
   },
   "questions": [
     {
+      "id": "ENGR-E2-HARD-NEW-001",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 1 · Nested loops and while-else",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "total = 2\nfor n in range(1, 5):\n    while n < 3:\n        total += n\n        n += 1\n        if total % 3 == 0:\n            total += 2\n            break\n    else:\n        total *= n\n    total -= 1\nprint(total)"
+        }
+      ],
+      "text": "Nested loops and while-else\ntotal = 2\nfor n in range(1, 5):\n    while n < 3:\n        total += n\n        n += 1\n        if total % 3 == 0:\n            total += 2\n            break\n    else:\n        total *= n\n    total -= 1\nprint(total)",
+      "answer": {
+        "blocks": [
+          {
+            "code": "79"
+          },
+          "Exact output: '79\\n'",
+          "A break skips the while-else. If the while condition becomes false, or starts false, the else runs. The for loop supplies its next value independently."
+        ],
+        "text": "'79\\n' A break skips the while-else. If the while condition becomes false, or starts false, the else runs. The for loop supplies its next value independently."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-002",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 2 · List references and reassignment",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "def change(values):\n    values[0] += 4\n    values = values[1:]\n    values.append(9)\n    print(values)\n\nnumbers = [2, 5, 7]\nchange(numbers)\nprint(numbers)"
+        }
+      ],
+      "text": "List references and reassignment\ndef change(values):\n    values[0] += 4\n    values = values[1:]\n    values.append(9)\n    print(values)\n\nnumbers = [2, 5, 7]\nchange(numbers)\nprint(numbers)",
+      "answer": {
+        "blocks": [
+          {
+            "code": "[5, 7, 9]\n[6, 5, 7]"
+          },
+          "Exact output: '[5, 7, 9]\\n[6, 5, 7]\\n'",
+          "The item assignment changes the shared list. Slicing creates a new list; appending to that new list does not change the original."
+        ],
+        "text": "'[5, 7, 9]\\n[6, 5, 7]\\n' The item assignment changes the shared list. Slicing creates a new list; appending to that new list does not change the original."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-003",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 3 · Dictionary and index tracking",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "scores = [3, 7, 2, 9, 5, 4]\npositions = {}\nfor i in range(0, len(scores), 2):\n    if scores[i] + scores[i + 1] > 10:\n        positions[i] = i + 1\n    else:\n        positions[i] = i\ntotal = 0\nfor key in positions:\n    total += positions[key]\nprint(total, positions[2], sep=' | ')"
+        }
+      ],
+      "text": "Dictionary and index tracking\nscores = [3, 7, 2, 9, 5, 4]\npositions = {}\nfor i in range(0, len(scores), 2):\n    if scores[i] + scores[i + 1] > 10:\n        positions[i] = i + 1\n    else:\n        positions[i] = i\ntotal = 0\nfor key in positions:\n    total += positions[key]\nprint(total, positions[2], sep=' | ')",
+      "answer": {
+        "blocks": [
+          {
+            "code": "7 | 3"
+          },
+          "Exact output: '7 | 3\\n'",
+          "Each key is a list index from range(0, 6, 2). Dictionary iteration yields keys, so the total adds the stored values."
+        ],
+        "text": "'7 | 3\\n' Each key is a list index from range(0, 6, 2). Dictionary iteration yields keys, so the total adds the stored values."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-004",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 4 · Early return and tuple unpacking",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "def select(items, divisor):\n    first = []\n    second = []\n    for value in items:\n        if value < len(items):\n            first.append(items[value])\n        if value % divisor == 0:\n            first.append(value)\n        else:\n            second.append(value + 2)\n        return first, second\n\na, b = select([3, 8, 2, 6], 2)\nprint(b + a)"
+        }
+      ],
+      "text": "Early return and tuple unpacking\ndef select(items, divisor):\n    first = []\n    second = []\n    for value in items:\n        if value < len(items):\n            first.append(items[value])\n        if value % divisor == 0:\n            first.append(value)\n        else:\n            second.append(value + 2)\n        return first, second\n\na, b = select([3, 8, 2, 6], 2)\nprint(b + a)",
+      "answer": {
+        "blocks": [
+          {
+            "code": "[5, 6]"
+          },
+          "Exact output: '[5, 6]\\n'",
+          "The return is inside the loop, so only the first value is processed. The value can also be used as an index when it is within the list."
+        ],
+        "text": "'[5, 6]\\n' The return is inside the loop, so only the first value is processed. The value can also be used as an index when it is within the list."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-005",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 5 · Nested strings and formatting",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "record = 'MTRQA:2024/08/19'\nparts = record.split(':')\nparts[1] = parts[1].split('/')\nfor i in range(len(parts)):\n    if i == 0:\n        print(parts[i][-2:], end=' | ')\n    else:\n        print(parts[i][2], parts[i][1], parts[i][0], sep='-')"
+        }
+      ],
+      "text": "Nested strings and formatting\nrecord = 'MTRQA:2024/08/19'\nparts = record.split(':')\nparts[1] = parts[1].split('/')\nfor i in range(len(parts)):\n    if i == 0:\n        print(parts[i][-2:], end=' | ')\n    else:\n        print(parts[i][2], parts[i][1], parts[i][0], sep='-')",
+      "answer": {
+        "blocks": [
+          {
+            "code": "QA | 19-08-2024"
+          },
+          "Exact output: 'QA | 19-08-2024\\n'",
+          "The second split creates an inner list. The first print keeps output on the same line; sep controls the separators in the second print."
+        ],
+        "text": "'QA | 19-08-2024\\n' The second split creates an inner list. The first print keeps output on the same line; sep controls the separators in the second print."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-006",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 6 · Exceptions and numeric conversion",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "values = ['6', '2.5', 'bad', '4']\ntotal = 0\nfor value in values:\n    try:\n        total += int(value)\n    except ValueError:\n        try:\n            total += float(value)\n        except ValueError:\n            total += 1\nprint(total)"
+        }
+      ],
+      "text": "Exceptions and numeric conversion\nvalues = ['6', '2.5', 'bad', '4']\ntotal = 0\nfor value in values:\n    try:\n        total += int(value)\n    except ValueError:\n        try:\n            total += float(value)\n        except ValueError:\n            total += 1\nprint(total)",
+      "answer": {
+        "blocks": [
+          {
+            "code": "13.5"
+          },
+          "Exact output: '13.5\\n'",
+          "Strings like 2.5 cannot be passed directly to int, but float accepts them. A nonnumeric string causes both conversions to fail."
+        ],
+        "text": "'13.5\\n' Strings like 2.5 cannot be passed directly to int, but float accepts them. A nonnumeric string causes both conversions to fail."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-007",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 7 · Slicing and loop output",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "values = [11, 14, 17, 20, 23, 26, 29]\nfor i in range(1, 4):\n    print(values[i:-i], end=' | ')"
+        }
+      ],
+      "text": "Slicing and loop output\nvalues = [11, 14, 17, 20, 23, 26, 29]\nfor i in range(1, 4):\n    print(values[i:-i], end=' | ')",
+      "answer": {
+        "blocks": [
+          {
+            "code": "[14, 17, 20, 23, 26] | [17, 20, 23] | [20] | "
+          },
+          "Exact output: '[14, 17, 20, 23, 26] | [17, 20, 23] | [20] | '",
+          "The stop of a slice is excluded. A negative index counts backward, and end adds the same separator after every printed list, including the last."
+        ],
+        "text": "'[14, 17, 20, 23, 26] | [17, 20, 23] | [20] | ' The stop of a slice is excluded. A negative index counts backward, and end adds the same separator after every printed list, including the last."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
+      "id": "ENGR-E2-HARD-NEW-008",
+      "review": "engr-exam2",
+      "section": "trace",
+      "title": "New hard practice 8 · File writing and returned string",
+      "kind": "coding",
+      "difficulty": "hard",
+      "practiceSet": "engr-hard-new",
+      "body": [
+        "Write the exact output. Preserve line breaks and any trailing spaces.",
+        {
+          "code": "def save(word, count):\n    remaining = word\n    with open('result.txt', 'w') as file:\n        for i in range(count):\n            file.write(remaining[-1] + ':')\n            remaining = remaining[:-1]\n        file.write(remaining)\n    return remaining\n\nprint(save('planet', 3))\nwith open('result.txt') as file:\n    print(file.read())"
+        }
+      ],
+      "text": "File writing and returned string\ndef save(word, count):\n    remaining = word\n    with open('result.txt', 'w') as file:\n        for i in range(count):\n            file.write(remaining[-1] + ':')\n            remaining = remaining[:-1]\n        file.write(remaining)\n    return remaining\n\nprint(save('planet', 3))\nwith open('result.txt') as file:\n    print(file.read())",
+      "answer": {
+        "blocks": [
+          {
+            "code": "pla\nt:e:n:pla"
+          },
+          "Exact output: 'pla\\nt:e:n:pla\\n'",
+          "Each iteration writes the last character and removes it from remaining. The function returns what remains; the file contains both the reversed ending and that remaining prefix."
+        ],
+        "text": "'pla\\nt:e:n:pla\\n' Each iteration writes the last character and removes it from remaining. The function returns what remains; the file contains both the reversed ending and that remaining prefix."
+      },
+      "hints": [
+        "Trace the code one line at a time and track the values after each step.",
+        "Check the loop boundaries, indentation, and what each variable refers to."
+      ]
+    },
+    {
       "id": "CHEM117-1-P01",
       "review": "chem-117-lab",
       "section": "Lab 1",

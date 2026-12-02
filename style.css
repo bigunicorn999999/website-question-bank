@@ -240,3 +240,59 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .guide-table :is(th,td){padding:8px 10px;border:1px solid var(--line);vertical-align:top}
 .guide-table thead{background:var(--ui-f5f8f5)}
 .guide-table tbody th{white-space:nowrap}
+
+/* Usability fixes: dark-mode reference tab contrast, consistent reference drawers, and mobile layout. */
+:root[data-mode="dark"] #periodic-container .periodic-reference[open]>summary{background:var(--theme-accent);color:#11151c;border-color:var(--theme-accent)}
+.reference-panel{right:52px}
+@media(max-width:900px){
+ body.periodic-open:has(#periodic-container:not([hidden]) .periodic-reference[open]) main{margin-right:0;padding-right:clamp(12px,3vw,36px)}
+ #periodic-container:has(.periodic-reference[open]){position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;transform:none;width:100%;max-width:none;max-height:none;margin:12px 0}
+ #periodic-container:has(.periodic-reference[open]) .periodic-reference{width:auto;max-width:none}
+ #periodic-container:has(.periodic-reference[open]) .periodic-reference[open]{order:1;flex:0 0 100%;width:100%;min-width:0}
+ #periodic-container:has(.periodic-reference[open]) .periodic-reference>summary{writing-mode:horizontal-tb;width:auto;max-width:none;min-height:34px;padding:6px 10px}
+ #periodic-container .periodic-reference[open] .reference-panel{position:static;transform:none;width:min(100%,640px);max-height:70dvh;margin-top:6px}
+}
+@media(min-width:901px) and (max-width:1439px){
+ body.periodic-open:has(#periodic-container:not([hidden]) #periodic-reference[open]) main{margin-right:0;padding-right:clamp(12px,3vw,36px)}
+ #periodic-container:has(#periodic-reference[open]){position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;transform:none;width:100%;max-width:none;max-height:none;margin:12px 0}
+ #periodic-container:has(#periodic-reference[open]) .periodic-reference{width:auto;max-width:none}
+ #periodic-container:has(#periodic-reference[open]) #periodic-reference{order:1;flex:0 0 100%;width:100%;min-width:0}
+ #periodic-container:has(#periodic-reference[open]) .periodic-reference>summary{writing-mode:horizontal-tb;width:auto;max-width:none;min-height:34px;padding:6px 10px}
+ #periodic-reference[open] .reference-panel{position:static;transform:none;width:min(100%,640px);max-height:none;margin-top:6px}
+}
+@media(max-width:650px){
+ #sidebar{max-height:none;overflow:visible}
+ header{padding-right:0}
+ #settings-open{position:static;flex-shrink:0}
+ #periodic-container{position:static;transform:none;width:100%;max-width:none;max-height:none;flex-direction:row;flex-wrap:wrap;margin:12px 0;gap:8px}
+ #periodic-container .periodic-reference,#periodic-container .periodic-reference[open]{width:auto;max-width:none}
+ #periodic-container .periodic-reference[open]{flex:0 0 100%;width:100%}
+ #periodic-container .periodic-reference>summary{writing-mode:horizontal-tb;width:auto;max-width:none;min-height:34px;padding:6px 12px}
+ #periodic-reference .periodic-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #periodic-reference .periodic-table{min-width:540px}
+}
+
+/* Card action group (icon Copy + Guide button) and right-side Review Guide drawer. */
+.card-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.copy-problem{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--ui-cbd5ce);background:transparent;color:inherit;border-radius:7px;margin-left:0}
+.copy-problem.copied{border-color:var(--ui-4a8c59);color:var(--ui-4a8c59)}
+.open-guide{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ui-cbd5ce);background:transparent;color:inherit;border-radius:7px;padding:6px 10px;font-size:12px;line-height:1.2}
+.open-guide:hover{background:var(--ui-eaf1eb)}
+#guide-reference .reference-panel{width:min(460px,40vw);display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden}
+.guide-drawer-nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--ui-f8f9f5);flex-shrink:0}
+.guide-jump-btn{border:1px solid var(--line);background:var(--surface,white);color:var(--ink);border-radius:6px;padding:4px 8px;font-size:11px;line-height:1.3}
+.guide-jump-btn:hover{border-color:var(--ink)}
+.guide-drawer-scroll{overflow:auto;padding:14px 16px;font-size:14px;line-height:1.7;min-height:0;flex:1}
+.guide-drawer-card{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.guide-drawer-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.guide-drawer-card h3{margin:0 0 10px;font-size:16px;line-height:1.4}
+.guide-drawer-card .guide-section{margin-top:16px;padding-top:12px}
+.guide-drawer-card .guide-section h4{margin:0 0 8px;font-size:14px}
+.guide-drawer-scroll .guide-highlight{background:var(--ui-f0f6e7);border-radius:8px;padding:8px 10px;transition:background .3s}
+@media(min-width:901px){
+ body.periodic-open:has(#periodic-container:not([hidden]) #guide-reference[open]) main,
+ body.sidebar-collapsed.periodic-open:has(#periodic-container:not([hidden]) #guide-reference[open]) main{margin-right:calc(min(460px,40vw) + 64px);padding-right:20px}
+}
+:root[data-mode="dark"] .guide-drawer-nav{background:hsl(var(--theme-hue) 18% 15%)}
+:root[data-mode="dark"] .guide-drawer-scroll .guide-highlight{background:hsl(var(--theme-hue) 25% 22%)}
+:root[data-mode="dark"] .open-guide:hover{background:hsl(var(--theme-hue) 20% 20%)}

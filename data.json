@@ -33077,6 +33077,518 @@
         ]
       },
       "source": "Inspired by Professor’s final review Q50"
+    },
+    {
+      "id": "CHEM-F-N01",
+      "review": "chem-final",
+      "section": "CHEM-F-atoms",
+      "title": "Precision, accuracy, and error types",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "Trial Set A",
+        "Trial Set B",
+        "Trial Set C",
+        "Trial Set D"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final/precision-accuracy.svg",
+      "figureAlt": "Four dot-plot panels labeled Trial Set A through D showing replicate buret measurements compared to the true value of 25.00 mL.",
+      "body": [
+        "A student delivers \\(25.00\\text{ mL}\\) from a buret four times in each of four trial sets. Which trial set demonstrates high precision but low accuracy (a systematic error)?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Trial Set B",
+          "In Trial Set B, the four measurements (\\(24.18\\text{–}24.22\\text{ mL}\\)) are tightly clustered together (high precision), but all of them are consistently offset below the true value of \\(25.00\\text{ mL}\\) (low accuracy, characteristic of a systematic error)."
+        ],
+        "text": "B. Trial Set B. Tightly clustered measurements offset from the true value indicate high precision and low accuracy (systematic error)."
+      }
+    },
+    {
+      "id": "CHEM-F-N02",
+      "review": "chem-final",
+      "section": "CHEM-F-atoms",
+      "title": "Successive ionization energies",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(\\text{Mg}\\)",
+        "\\(\\text{Al}\\)",
+        "\\(\\text{Si}\\)",
+        "\\(\\text{P}\\)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "body": [
+        "A Period 3 element \\(X\\) has the following successive ionization energies (in \\(\\text{kJ/mol}\\)):",
+        {
+          "math": "\\text{IE}_1 = 578, \\quad \\text{IE}_2 = 1817, \\quad \\text{IE}_3 = 2745, \\quad \\text{IE}_4 = 11577, \\quad \\text{IE}_5 = 14842"
+        },
+        "What is the identity of element \\(X\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\text{Al}\\)",
+          "There is a massive jump between \\(\\text{IE}_3\\) (\\(2745\\text{ kJ/mol}\\)) and \\(\\text{IE}_4\\) (\\(11577\\text{ kJ/mol}\\)), showing that removing the fourth electron requires breaking into a noble-gas core. Thus \\(X\\) has 3 valence electrons, which in Period 3 is aluminum (\\(\\text{Al}\\))."
+        ],
+        "text": "B. Al. The large jump between IE3 and IE4 indicates 3 valence electrons, identifying Period 3 element Al."
+      }
+    },
+    {
+      "id": "CHEM-F-N03",
+      "review": "chem-final",
+      "section": "CHEM-F-reactions",
+      "title": "Chemical nomenclature",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(\\mathrm{Fe_2(SO_4)_3}\\): iron(III) sulfate",
+        "\\(\\mathrm{HClO_2}(aq)\\): chlorous acid",
+        "\\(\\mathrm{CuSO_4\\cdot 5H_2O}\\): copper(II) sulfate pentahydrate",
+        "\\(\\mathrm{N_2O_4}\\): nitrogen(IV) oxide"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "body": [
+        "Which chemical formula is paired with an incorrect systematic name?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(\\mathrm{N_2O_4}\\): nitrogen(IV) oxide",
+          "\\(\\mathrm{N_2O_4}\\) is a binary covalent compound, so Greek prefixes are used instead of Roman numerals: its correct name is dinitrogen tetroxide."
+        ],
+        "text": "D. N2O4: nitrogen(IV) oxide. As a binary covalent compound, N2O4 is named dinitrogen tetroxide."
+      }
+    },
+    {
+      "id": "CHEM-F-N04",
+      "review": "chem-final",
+      "section": "CHEM-F-reactions",
+      "title": "Combustion analysis empirical formula",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(\\mathrm{CH}\\)",
+        "\\(\\mathrm{CH_2}\\)",
+        "\\(\\mathrm{CH_3}\\)",
+        "\\(\\mathrm{C_2H_3}\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "body": [
+        "Complete combustion of \\(0.450\\text{ g}\\) of a pure hydrocarbon (\\(\\mathrm{C}_x\\mathrm{H}_y\\)) produces \\(1.320\\text{ g}\\) of \\(\\mathrm{CO_2}\\) (\\(M = 44.01\\text{ g/mol}\\)) and \\(0.810\\text{ g}\\) of \\(\\mathrm{H_2O}\\) (\\(M = 18.02\\text{ g/mol}\\)). What is the empirical formula of the hydrocarbon?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(\\mathrm{CH_3}\\)",
+          {
+            "math": "n_{\\mathrm{C}} = \\frac{1.320\\text{ g}}{44.01\\text{ g/mol}} = 0.0300\\text{ mol C}"
+          },
+          {
+            "math": "n_{\\mathrm{H}} = 2 \\times \\frac{0.810\\text{ g}}{18.02\\text{ g/mol}} = 0.0899\\text{ mol H}"
+          },
+          "Dividing both by \\(0.0300\\text{ mol}\\) gives \\(\\mathrm{C}_{1.00}\\mathrm{H}_{3.00}\\), so the empirical formula is \\(\\mathrm{CH_3}\\)."
+        ],
+        "text": "C. CH3. Moles of C = 0.0300 mol and moles of H = 0.0899 mol, giving a 1:3 ratio (CH3)."
+      }
+    },
+    {
+      "id": "CHEM-F-N05",
+      "review": "chem-final",
+      "section": "CHEM-F-gases",
+      "title": "Collecting gas over water",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(9.60 \\times 10^{-3}\\text{ mol}\\)",
+        "\\(9.91 \\times 10^{-3}\\text{ mol}\\)",
+        "\\(1.14 \\times 10^{-1}\\text{ mol}\\)",
+        "\\(9.60\\text{ mol}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "body": [
+        "Hydrogen gas is collected over water at \\(25.0^\\circ\\text{C}\\) in a \\(245\\text{ mL}\\) vessel at a total pressure of \\(752.0\\text{ torr}\\). Given that the vapor pressure of water at \\(25.0^\\circ\\text{C}\\) is \\(23.8\\text{ torr}\\), how many moles of dry \\(\\mathrm{H_2}(g)\\) were collected? (\\(R = 0.08206\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})\\))"
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(9.60 \\times 10^{-3}\\text{ mol}\\)",
+          {
+            "math": "P_{\\mathrm{H_2}} = P_{\\text{total}} - P_{\\mathrm{H_2O}} = 752.0 - 23.8 = 728.2\\text{ torr} = \\frac{728.2}{760}\\text{ atm} = 0.9582\\text{ atm}"
+          },
+          {
+            "math": "n = \\frac{PV}{RT} = \\frac{(0.9582\\text{ atm})(0.245\\text{ L})}{(0.08206\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K}))(298.15\\text{ K})} = 9.60 \\times 10^{-3}\\text{ mol}"
+          }
+        ],
+        "text": "A. 9.60e-3 mol. Subtracting water vapor pressure gives 728.2 torr (0.9582 atm), and PV/(RT) yields 9.60e-3 mol."
+      }
+    },
+    {
+      "id": "CHEM-F-N06",
+      "review": "chem-final",
+      "section": "CHEM-F-gases",
+      "title": "Real-gas deviation graph",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "The finite volume of \\(\\mathrm{CO_2}\\) molecules (\\(b\\) term) reduces the free volume.",
+        "Intermolecular attractive forces (\\(a\\) term) pull molecules inward, lowering the observed pressure.",
+        "The average kinetic energy of \\(\\mathrm{CO_2}\\) decreases as pressure rises at constant \\(T\\).",
+        "\\(\\mathrm{CO_2}\\) undergoes complete condensation to a solid at \\(150\\text{ atm}\\) and \\(300\\text{ K}\\)."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final/real-gas-deviation.svg",
+      "figureAlt": "Plot of PV/(nRT) versus pressure P (atm) at 300 K showing ideal gas at 1.0, H2 above 1.0, and CO2 dipping below 1.0 at Point X before rising above 1.0 at Point Y.",
+      "body": [
+        "In the plot of \\(PV/(nRT)\\) versus pressure at \\(300\\text{ K}\\), \\(\\mathrm{CO_2}\\) dips well below \\(1.0\\) at Point X (around \\(150\\text{ atm}\\)). What primarily causes this negative deviation from ideal behavior?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Intermolecular attractive forces (\\(a\\) term) pull molecules inward, lowering the observed pressure.",
+          "At moderate pressures (Point X), attractive forces between \\(\\mathrm{CO_2}\\) molecules reduce the force and frequency of wall collisions, making \\(PV/(nRT) < 1\\). At very high pressures (Point Y), finite molecular volume (\\(b\\) term) dominates and pushes \\(PV/(nRT) > 1\\)."
+        ],
+        "text": "B. Intermolecular attractive forces lower the observed pressure at moderate pressures, causing PV/(nRT) < 1."
+      }
+    },
+    {
+      "id": "CHEM-F-N07",
+      "review": "chem-final",
+      "section": "CHEM-F-bonding",
+      "title": "Photoelectric effect threshold",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "Electrons are ejected because the total energy delivered per second triples.",
+        "Electrons are ejected with three times the kinetic energy.",
+        "No electrons are ejected because each photon still has energy below \\(h\\nu_0\\).",
+        "Electrons are ejected only after the metal heats up to \\(3\\nu_0\\)."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "body": [
+        "Potassium metal has a threshold frequency of \\(\\nu_0 = 5.5 \\times 10^{14}\\text{ s}^{-1}\\). When light of frequency \\(\\nu = 4.2 \\times 10^{14}\\text{ s}^{-1}\\) strikes the metal, no electrons are ejected. What happens if the intensity of this \\(4.2 \\times 10^{14}\\text{ s}^{-1}\\) light is tripled?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. No electrons are ejected because each photon still has energy below \\(h\\nu_0\\).",
+          "In the photoelectric effect, ejection depends on whether a single photon has \\(E = h\\nu \\ge h\\nu_0\\). Increasing intensity only increases the number of photons per second, not the energy of each individual photon."
+        ],
+        "text": "C. No electrons are ejected because frequency is below the threshold; intensity only increases photon count, not energy per photon."
+      }
+    },
+    {
+      "id": "CHEM-F-N08",
+      "review": "chem-final",
+      "section": "CHEM-F-bonding",
+      "title": "Resonance and formal charge",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "Structure I: \\([\\ddot{\\mathrm{N}}=\\mathrm{C}=\\ddot{\\mathrm{O}}]^-\\)",
+        "Structure II: \\([:\\mathrm{N}\\equiv\\mathrm{C}-\\ddot{\\mathrm{O}}:]^-\\) (three lone pairs on \\(\\mathrm{O}\\))",
+        "Structure III: \\([:\\ddot{\\mathrm{N}}-\\mathrm{C}\\equiv\\mathrm{O}:]^-\\) (three lone pairs on \\(\\mathrm{N}\\))",
+        "All three structures contribute equally to the resonance hybrid."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "body": [
+        "Consider the three octet-satisfying Lewis resonance structures of the cyanate ion, \\(\\mathrm{NCO}^-\\). Which structure is the major (most stable) contributor based on formal charge?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Structure II: \\([:\\mathrm{N}\\equiv\\mathrm{C}-\\ddot{\\mathrm{O}}:]^-\\)",
+          "Formal charges are: Structure I (\\(\\mathrm{N}: -1, \\mathrm{C}: 0, \\mathrm{O}: 0\\)), Structure II (\\(\\mathrm{N}: 0, \\mathrm{C}: 0, \\mathrm{O}: -1\\)), and Structure III (\\(\\mathrm{N}: -2, \\mathrm{C}: 0, \\mathrm{O}: +1\\)). Structure II minimizes charge separation and places the \\(-1\\) formal charge on oxygen, the most electronegative atom."
+        ],
+        "text": "B. Structure II minimizes formal charges and places the -1 formal charge on the most electronegative atom (O)."
+      }
+    },
+    {
+      "id": "CHEM-F-N09",
+      "review": "chem-final",
+      "section": "CHEM-F-phases",
+      "title": "Clausius–Clapeyron linear plot",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "Liquid X has a smaller \\(\\Delta H_{\\text{vap}}\\) and a lower normal boiling point than Liquid Y.",
+        "Liquid X has a larger \\(\\Delta H_{\\text{vap}}\\) and a higher normal boiling point than Liquid Y.",
+        "Liquid Y has stronger intermolecular forces than Liquid X.",
+        "At any temperature, Liquid X has a higher vapor pressure than Liquid Y."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final/clausius-clapeyron.svg",
+      "figureAlt": "Linear Clausius-Clapeyron plot of ln(P/torr) versus 1/T showing Liquid X with a steeper negative slope below Liquid Y, and a dashed reference line at ln(760) = 6.63.",
+      "body": [
+        "The Clausius–Clapeyron plot shows \\(\\ln(P)\\) versus \\(1/T\\) for Liquid X and Liquid Y. Which statement correctly compares the two liquids?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Liquid X has a larger \\(\\Delta H_{\\text{vap}}\\) and a higher normal boiling point than Liquid Y.",
+          "Since \\(\\ln P = -\\frac{\\Delta H_{\\text{vap}}}{R}\\left(\\frac{1}{T}\\right) + C\\), a steeper negative slope means a larger \\(\\Delta H_{\\text{vap}}\\). At \\(\\ln(760) = 6.63\\), Liquid X intersects at a smaller \\(1/T\\) value, which corresponds to a higher normal boiling point \\(T_b\\)."
+        ],
+        "text": "B. Liquid X has a steeper negative slope (larger Delta H_vap) and reaches 760 torr at a smaller 1/T (higher boiling point)."
+      }
+    },
+    {
+      "id": "CHEM-F-N10",
+      "review": "chem-final",
+      "section": "CHEM-F-thermo",
+      "title": "First law and PV work",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(+116\\text{ J}\\)",
+        "\\(+724\\text{ J}\\)",
+        "\\(-116\\text{ J}\\)",
+        "\\(+417\\text{ J}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "body": [
+        "A gas in a piston-cylinder absorbs \\(420\\text{ J}\\) of heat while expanding from \\(2.00\\text{ L}\\) to \\(4.00\\text{ L}\\) against a constant external pressure of \\(1.50\\text{ atm}\\). What is \\(\\Delta E\\) for the gas? (\\(1\\text{ L}\\cdot\\text{atm} = 101.3\\text{ J}\\))"
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(+116\\text{ J}\\)",
+          {
+            "math": "w = -P_{\\text{ext}}\\Delta V = -(1.50\\text{ atm})(4.00 - 2.00\\text{ L}) = -3.00\\text{ L}\\cdot\\text{atm} \\times \\frac{101.3\\text{ J}}{1\\text{ L}\\cdot\\text{atm}} = -304\\text{ J}"
+          },
+          {
+            "math": "\\Delta E = q + w = +420\\text{ J} + (-304\\text{ J}) = +116\\text{ J}"
+          }
+        ],
+        "text": "A. +116 J. Expansion work w = -304 J and q = +420 J, so Delta E = +116 J."
+      }
+    },
+    {
+      "id": "CHEM-F-N11",
+      "review": "chem-final",
+      "section": "CHEM-F-thermo",
+      "title": "Bomb calorimetry",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(+3.11^\\circ\\text{C}\\)",
+        "\\(+6.22^\\circ\\text{C}\\)",
+        "\\(+7.59^\\circ\\text{C}\\)",
+        "\\(-6.22^\\circ\\text{C}\\)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "body": [
+        "When \\(1.20\\text{ g}\\) of benzoic acid (\\(M = 122.12\\text{ g/mol}\\), \\(\\Delta E_{\\text{comb}} = -3227\\text{ kJ/mol}\\)) is burned in a bomb calorimeter with heat capacity \\(C_{\\text{cal}} = 5.10\\text{ kJ}/^\\circ\\text{C}\\), what is the temperature change \\(\\Delta T\\) of the calorimeter?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(+6.22^\\circ\\text{C}\\)",
+          {
+            "math": "n = \\frac{1.20\\text{ g}}{122.12\\text{ g/mol}} = 0.009826\\text{ mol}"
+          },
+          {
+            "math": "q_{\\text{cal}} = -q_{\\text{rxn}} = -(0.009826\\text{ mol})(-3227\\text{ kJ/mol}) = +31.71\\text{ kJ}"
+          },
+          {
+            "math": "\\Delta T = \\frac{q_{\\text{cal}}}{C_{\\text{cal}}} = \\frac{31.71\\text{ kJ}}{5.10\\text{ kJ}/^\\circ\\text{C}} = +6.22^\\circ\\text{C}"
+          }
+        ],
+        "text": "B. +6.22 C. 0.009826 mol releases 31.71 kJ into the calorimeter, giving Delta T = 31.71 / 5.10 = +6.22 C."
+      }
+    },
+    {
+      "id": "CHEM-F-N12",
+      "review": "chem-final",
+      "section": "CHEM-F-thermo",
+      "title": "Gibbs free energy vs. temperature graph",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(\\Delta H^\\circ > 0,\\ \\Delta S^\\circ > 0\\); spontaneous for \\(T > 400\\text{ K}\\)",
+        "\\(\\Delta H^\\circ > 0,\\ \\Delta S^\\circ < 0\\); spontaneous for \\(T > 400\\text{ K}\\)",
+        "\\(\\Delta H^\\circ < 0,\\ \\Delta S^\\circ > 0\\); spontaneous for \\(T < 400\\text{ K}\\)",
+        "\\(\\Delta H^\\circ < 0,\\ \\Delta S^\\circ < 0\\); spontaneous for \\(T < 400\\text{ K}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "figure": "figures/chem-final/gibbs-crossover.svg",
+      "figureAlt": "Linear plot of standard Gibbs free energy Delta G degree versus temperature T from 100 K to 600 K, crossing 0 at 400 K with positive values below 400 K and negative values above 400 K.",
+      "body": [
+        "The graph shows \\(\\Delta G^\\circ\\) versus temperature \\(T\\) for a chemical reaction. Using \\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ\\), what are the signs of \\(\\Delta H^\\circ\\) and \\(\\Delta S^\\circ\\), and in which temperature region is the reaction spontaneous under standard conditions?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\Delta H^\\circ > 0,\\ \\Delta S^\\circ > 0\\); spontaneous for \\(T > 400\\text{ K}\\)",
+          "In \\(\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ\\), the slope is \\(-\\Delta S^\\circ\\). Because the line slopes downward, \\(\\Delta S^\\circ > 0\\). Extrapolating to \\(T = 0\\) gives a positive intercept (\\(\\Delta H^\\circ > 0\\)). The reaction is spontaneous where \\(\\Delta G^\\circ < 0\\), which is Region II (\\(T > 400\\text{ K}\\))."
+        ],
+        "text": "A. Delta H° > 0 and Delta S° > 0; negative slope means Delta S° > 0, and Delta G° < 0 occurs for T > 400 K."
+      }
+    },
+    {
+      "id": "CHEM-F-N13",
+      "review": "chem-final",
+      "section": "CHEM-F-kinetics",
+      "title": "Integrated rate law linear plots",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "Zero-order, \\(k = 0.045\\text{ M}\\cdot\\text{s}^{-1}\\)",
+        "First-order, \\(k = 0.045\\text{ s}^{-1}\\)",
+        "Second-order, \\(k = 0.045\\text{ M}^{-1}\\text{s}^{-1}\\)",
+        "Second-order, \\(k = 22.2\\text{ M}^{-1}\\text{s}^{-1}\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "figure": "figures/chem-final/integrated-rate-plots.svg",
+      "figureAlt": "Three side-by-side kinetic plots: [A] vs t (curved), ln[A] vs t (curved), and 1/[A] vs t (straight line with slope +0.045).",
+      "body": [
+        "Three kinetic plots are constructed for the decomposition \\(\\mathrm{A} \\to \\text{products}\\) at \\(298\\text{ K}\\). Based on the plots, what is the reaction order in \\(\\mathrm{A}\\) and the value (with units) of the rate constant \\(k\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Second-order, \\(k = 0.045\\text{ M}^{-1}\\text{s}^{-1}\\)",
+          "Only Plot 3 (\\(1/[\\mathrm{A}]\\) vs \\(t\\)) is linear, which is the signature of a second-order reaction: \\(\\frac{1}{[\\mathrm{A}]_t} = kt + \\frac{1}{[\\mathrm{A}]_0}\\). Thus the slope equals \\(k = 0.045\\text{ M}^{-1}\\text{s}^{-1}\\)."
+        ],
+        "text": "C. Second-order, k = 0.045 M^-1 s^-1, because 1/[A] vs t is linear with slope = +k."
+      }
+    },
+    {
+      "id": "CHEM-F-N14",
+      "review": "chem-final",
+      "section": "CHEM-F-kinetics",
+      "title": "Catalyzed reaction energy diagram",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "The catalyst makes \\(\\Delta H_{\\text{rxn}}\\) more negative by \\(40\\text{ kJ/mol}\\).",
+        "The catalyst lowers the overall activation energy from \\(95\\text{ kJ/mol}\\) to \\(55\\text{ kJ/mol}\\) via an intermediate at \\(55\\text{ kJ/mol}\\).",
+        "The second step (\\(\\text{TS}_2\\)) has a higher activation energy than the first step (\\(\\text{TS}_1\\)).",
+        "The species at \\(55\\text{ kJ/mol}\\) between \\(\\text{TS}_1\\) and \\(\\text{TS}_2\\) is an activated complex."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final/catalyzed-diagram.svg",
+      "figureAlt": "Reaction coordinate energy diagram showing reactants at 40 kJ/mol, products at 15 kJ/mol, uncatalyzed transition state at 135 kJ/mol, and catalyzed two-step curve with TS1 at 95 kJ/mol, intermediate at 55 kJ/mol, and TS2 at 80 kJ/mol.",
+      "body": [
+        "The diagram compares the uncatalyzed and catalyzed pathways for a reaction. Which statement is true?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. The catalyst lowers the overall activation energy from \\(95\\text{ kJ/mol}\\) to \\(55\\text{ kJ/mol}\\) via an intermediate at \\(55\\text{ kJ/mol}\\).",
+          "Uncatalyzed \\(E_a = 135 - 40 = 95\\text{ kJ/mol}\\); catalyzed overall \\(E_a = 95 - 40 = 55\\text{ kJ/mol}\\) (with step 2 having \\(E_{a,2} = 80 - 55 = 25\\text{ kJ/mol}\\)). The valley at \\(55\\text{ kJ/mol}\\) is a reaction intermediate, and \\(\\Delta H_{\\text{rxn}} = 15 - 40 = -25\\text{ kJ/mol}\\) is unchanged."
+        ],
+        "text": "B. The catalyst lowers overall Ea from 95 to 55 kJ/mol via an intermediate at 55 kJ/mol while leaving Delta H unchanged."
+      }
+    },
+    {
+      "id": "CHEM-F-N15",
+      "review": "chem-final",
+      "section": "CHEM-F-equilibrium",
+      "title": "Gibbs free energy vs. reaction progress",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(Q < K\\), \\(\\Delta G < 0\\), and the reaction proceeds spontaneously forward toward M.",
+        "\\(Q > K\\), \\(\\Delta G < 0\\), and the reaction proceeds spontaneously in reverse toward M.",
+        "\\(Q < K\\), \\(\\Delta G > 0\\), and the reaction is at equilibrium.",
+        "\\(Q = K\\), \\(\\Delta G = 0\\), and \\(\\Delta G^\\circ = 0\\)."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "figure": "figures/chem-final/gibbs-reaction-progress.svg",
+      "figureAlt": "Curve of Gibbs free energy G versus reaction progress from Pure Reactants (Q=0) to Pure Products (Q->infinity) with Point A on the left downward slope, Point M at the minimum, and Point B on the right upward slope.",
+      "body": [
+        "The curve shows total Gibbs free energy \\(G\\) versus reaction progress at constant \\(T\\) and \\(P\\), with equilibrium at the minimum (Point M). Which statement accurately describes the system at Point A?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(Q < K\\), \\(\\Delta G < 0\\), and the reaction proceeds spontaneously forward toward M.",
+          "At Point A, the mixture has more reactants than at equilibrium (\\(Q < K\\)). Since \\(\\Delta G = RT\\ln(Q/K)\\) is negative and the curve slopes downward toward M, the reaction proceeds spontaneously in the forward direction."
+        ],
+        "text": "A. At Point A, Q < K and Delta G < 0, so the reaction proceeds spontaneously forward toward the minimum at M."
+      }
+    },
+    {
+      "id": "CHEM-F-N16",
+      "review": "chem-final",
+      "section": "CHEM-F-equilibrium",
+      "title": "Manipulating equilibrium constants",
+      "kind": "mcq",
+      "source": "Lecture notes gap practice",
+      "practiceSet": "chem-final-notes",
+      "choiceVersion": "chem-final-notes-2026-12-04",
+      "choices": [
+        "\\(5.0 \\times 10^{-5}\\)",
+        "\\(2.5 \\times 10^{-9}\\)",
+        "\\(2.0 \\times 10^4\\)",
+        "\\(-2.0 \\times 10^8\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "body": [
+        "At \\(298\\text{ K}\\), the reaction \\(\\mathrm{N_2}(g) + 3\\mathrm{H_2}(g) \\rightleftharpoons 2\\mathrm{NH_3}(g)\\) has \\(K_c = 4.0 \\times 10^8\\). What is \\(K_c'\\) for the reaction below at \\(298\\text{ K}\\)?",
+        {
+          "math": "\\mathrm{NH_3}(g) \\rightleftharpoons \\frac{1}{2}\\mathrm{N_2}(g) + \\frac{3}{2}\\mathrm{H_2}(g)"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(5.0 \\times 10^{-5}\\)",
+          "Reversing the equation inverts \\(K_c\\), and multiplying all coefficients by \\(\\frac{1}{2}\\) raises it to the \\(\\frac{1}{2}\\) power:",
+          {
+            "math": "K_c' = \\left(\\frac{1}{K_c}\\right)^{1/2} = \\left(\\frac{1}{4.0 \\times 10^8}\\right)^{1/2} = \\frac{1}{2.0 \\times 10^4} = 5.0 \\times 10^{-5}"
+          }
+        ],
+        "text": "A. 5.0e-5. Reversing inverts Kc and halving coefficients takes the square root: (1 / 4.0e8)^(1/2) = 5.0e-5."
+      }
     }
   ],
   "guides": [

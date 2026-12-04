@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="640" height="350" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="330" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Gibbs Free Energy (G) vs Reaction Progress</text>
+  <line x1="80" y1="50" x2="80" y2="285" stroke="#334155" stroke-width="1.8"/>
+  <line x1="80" y1="285" x2="580" y2="285" stroke="#334155" stroke-width="1.8"/>
+  <text x="34" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a" transform="rotate(-90 34 168)">Free Energy, G</text>
+  <text x="112" y="306" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pure Reactants</text>
+  <text x="112" y="320" text-anchor="middle" font-size="10.5" fill="#64748b">(Q = 0)</text>
+  <text x="330" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Reaction Progress →</text>
+  <text x="548" y="306" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pure Products</text>
+  <text x="548" y="320" text-anchor="middle" font-size="10.5" fill="#64748b">(Q → ∞)</text>
+  <!-- Reactant & Product level lines for Delta G° < 0 -->
+  <line x1="80" y1="95" x2="250" y2="95" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="410" y1="155" x2="580" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- G curve: starts (100,95), drops smoothly to minimum at (395,245), rises to (560,155) -->
+  <path d="M 100 95 C 185 185, 295 245, 395 245 C 465 245, 520 205, 560 155" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- Points A, M, B -->
+  <circle cx="195" cy="175" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="178" y="196" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">Point A</text>
+  <circle cx="395" cy="245" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="395" y1="245" x2="395" y2="285" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="395" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Point M (min)</text>
+  <circle cx="515" cy="202" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="527" y="216" font-size="12" font-weight="700" fill="#6d28d9">Point B</text>
+  <!-- Delta G° arrow -->
+  <line x1="230" y1="97" x2="230" y2="153" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="226,148 234,148 230,155" fill="#475569"/>
+  <text x="240" y="130" font-size="11.5" font-weight="700" fill="#334155">ΔG° &lt; 0</text>
+</svg>

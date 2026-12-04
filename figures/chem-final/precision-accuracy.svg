@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="680" height="340" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Replicate Buret Volume Measurements (True Value = 25.00 mL)</text>
+  
+    <g>
+      <rect x="20" y="42" width="310" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="34" y="64" font-size="13" font-weight="700" fill="#0f172a">Trial Set A</text>
+      <line x1="200.4" y1="72" x2="200.4" y2="134" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="200.4" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">True: 25.00</text>
+      <line x1="44" y1="134" x2="306" y2="134" stroke="#475569" stroke-width="1.5"/>
+      <line x1="48.0" y1="134" x2="48.0" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="48.0" y="154" text-anchor="middle" font-size="10" fill="#475569">23.5</text><line x1="98.8" y1="134" x2="98.8" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="98.8" y="154" text-anchor="middle" font-size="10" fill="#475569">24.0</text><line x1="149.6" y1="134" x2="149.6" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="149.6" y="154" text-anchor="middle" font-size="10" fill="#475569">24.5</text><line x1="200.4" y1="134" x2="200.4" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="200.4" y="154" text-anchor="middle" font-size="10" fill="#475569">25.0</text><line x1="251.2" y1="134" x2="251.2" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="251.2" y="154" text-anchor="middle" font-size="10" fill="#475569">25.5</text><line x1="302.0" y1="134" x2="302.0" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="302.0" y="154" text-anchor="middle" font-size="10" fill="#475569">26.0</text>
+      <circle cx="198.4" cy="99" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="201.4" cy="109" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="199.4" cy="99" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="202.4" cy="109" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="175" y="168" text-anchor="middle" font-size="10" fill="#64748b">Measured Volume (mL)</text>
+    </g>
+    <g>
+      <rect x="350" y="42" width="310" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="364" y="64" font-size="13" font-weight="700" fill="#0f172a">Trial Set B</text>
+      <line x1="530.4" y1="72" x2="530.4" y2="134" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="530.4" y="66" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">True: 25.00</text>
+      <line x1="374" y1="134" x2="636" y2="134" stroke="#475569" stroke-width="1.5"/>
+      <line x1="378.0" y1="134" x2="378.0" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="378.0" y="154" text-anchor="middle" font-size="10" fill="#475569">23.5</text><line x1="428.8" y1="134" x2="428.8" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="428.8" y="154" text-anchor="middle" font-size="10" fill="#475569">24.0</text><line x1="479.6" y1="134" x2="479.6" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="479.6" y="154" text-anchor="middle" font-size="10" fill="#475569">24.5</text><line x1="530.4" y1="134" x2="530.4" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="530.4" y="154" text-anchor="middle" font-size="10" fill="#475569">25.0</text><line x1="581.2" y1="134" x2="581.2" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="581.2" y="154" text-anchor="middle" font-size="10" fill="#475569">25.5</text><line x1="632.0" y1="134" x2="632.0" y2="139" stroke="#475569" stroke-width="1.2"/>
+                <text x="632.0" y="154" text-anchor="middle" font-size="10" fill="#475569">26.0</text>
+      <circle cx="447.1" cy="99" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="450.1" cy="109" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="448.1" cy="99" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="451.2" cy="109" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="505" y="168" text-anchor="middle" font-size="10" fill="#64748b">Measured Volume (mL)</text>
+    </g>
+    <g>
+      <rect x="20" y="192" width="310" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="34" y="214" font-size="13" font-weight="700" fill="#0f172a">Trial Set C</text>
+      <line x1="200.4" y1="222" x2="200.4" y2="284" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="200.4" y="216" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">True: 25.00</text>
+      <line x1="44" y1="284" x2="306" y2="284" stroke="#475569" stroke-width="1.5"/>
+      <line x1="48.0" y1="284" x2="48.0" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="48.0" y="304" text-anchor="middle" font-size="10" fill="#475569">23.5</text><line x1="98.8" y1="284" x2="98.8" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="98.8" y="304" text-anchor="middle" font-size="10" fill="#475569">24.0</text><line x1="149.6" y1="284" x2="149.6" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="149.6" y="304" text-anchor="middle" font-size="10" fill="#475569">24.5</text><line x1="200.4" y1="284" x2="200.4" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="200.4" y="304" text-anchor="middle" font-size="10" fill="#475569">25.0</text><line x1="251.2" y1="284" x2="251.2" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="251.2" y="304" text-anchor="middle" font-size="10" fill="#475569">25.5</text><line x1="302.0" y1="284" x2="302.0" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="302.0" y="304" text-anchor="middle" font-size="10" fill="#475569">26.0</text>
+      <circle cx="129.3" cy="249" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="266.4" cy="259" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="159.8" cy="249" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="246.1" cy="259" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="175" y="318" text-anchor="middle" font-size="10" fill="#64748b">Measured Volume (mL)</text>
+    </g>
+    <g>
+      <rect x="350" y="192" width="310" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="364" y="214" font-size="13" font-weight="700" fill="#0f172a">Trial Set D</text>
+      <line x1="530.4" y1="222" x2="530.4" y2="284" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="530.4" y="216" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">True: 25.00</text>
+      <line x1="374" y1="284" x2="636" y2="284" stroke="#475569" stroke-width="1.5"/>
+      <line x1="378.0" y1="284" x2="378.0" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="378.0" y="304" text-anchor="middle" font-size="10" fill="#475569">23.5</text><line x1="428.8" y1="284" x2="428.8" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="428.8" y="304" text-anchor="middle" font-size="10" fill="#475569">24.0</text><line x1="479.6" y1="284" x2="479.6" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="479.6" y="304" text-anchor="middle" font-size="10" fill="#475569">24.5</text><line x1="530.4" y1="284" x2="530.4" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="530.4" y="304" text-anchor="middle" font-size="10" fill="#475569">25.0</text><line x1="581.2" y1="284" x2="581.2" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="581.2" y="304" text-anchor="middle" font-size="10" fill="#475569">25.5</text><line x1="632.0" y1="284" x2="632.0" y2="289" stroke="#475569" stroke-width="1.2"/>
+                <text x="632.0" y="304" text-anchor="middle" font-size="10" fill="#475569">26.0</text>
+      <circle cx="408.5" cy="249" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="505.0" cy="259" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="433.9" cy="249" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="479.6" cy="259" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+      <text x="505" y="318" text-anchor="middle" font-size="10" fill="#64748b">Measured Volume (mL)</text>
+    </g>
+</svg>

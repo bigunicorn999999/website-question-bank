@@ -21,7 +21,7 @@ setImmediate(async()=>{try{
  run("setReview('engr-exam2')");assert(get('#periodic-reference').hidden);assert(!get('#guide-reference').hidden);assert(get('#list').innerHTML.includes('class="open-guide"'));
  run("setReview('chem-1-5')");assert(!get('#periodic-reference').hidden);assert.equal(get('#result-count').textContent,'20 questions');assert(get('#list').innerHTML.includes('class="copy-problem"'));
  run("setReview('chem-6-8')");assert.equal(get('#result-count').textContent,'20 questions');assert(get('#guide-reference-body').innerHTML.includes('guide-table'));
- run("setReview('chem-final')");assert.equal(get('#result-count').textContent,'50 questions');assert(!get('#guide-reference').hidden);assert(!get('#periodic-reference').hidden);assert(get('#list').innerHTML.includes('Copy problem CHEM-F-01'));assert(get('#list').innerHTML.includes('Open review guide for CHEM-F-01'));run("setReview('chem-6-8')");
+ run("setReview('chem-final')");assert.equal(get('#result-count').textContent,'66 questions');assert(get('#list').innerHTML.includes('NOTES PRACTICE'));assert(!get('#guide-reference').hidden);assert(!get('#periodic-reference').hidden);assert(get('#list').innerHTML.includes('Copy problem CHEM-F-01'));assert(get('#list').innerHTML.includes('Open review guide for CHEM-F-01'));run("setReview('chem-6-8')");
  run("setReview('chem-final-hard')");assert.equal(get('#result-count').textContent,'97 questions');
  assert(!get('#periodic-reference').hidden);assert(get('#list').innerHTML.includes('Inspired by Exam 1 Q13'));
  get('#topic').value='CHEM 12';run("tab='answers';render()");

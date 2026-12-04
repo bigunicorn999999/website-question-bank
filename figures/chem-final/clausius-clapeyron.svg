@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="620" height="340" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="325" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Clausius–Clapeyron Plot: ln(P) vs 1/T</text>
+  <!-- Plot area: x=80..570 (1/T from 2.4 to 3.6 x10^-3 K^-1), y=45..280 (ln P from 7.5 down to 3.5) -->
+  <line x1="80" y1="45" x2="80" y2="280" stroke="#334155" stroke-width="1.8"/>
+  <line x1="80" y1="280" x2="570" y2="280" stroke="#334155" stroke-width="1.8"/>
+  <line x1="80" y1="250.625" x2="570" y2="250.625" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="72" y="254.625" text-anchor="end" font-size="11" fill="#334155">4.0</text><line x1="80" y1="191.875" x2="570" y2="191.875" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="72" y="195.875" text-anchor="end" font-size="11" fill="#334155">5.0</text><line x1="80" y1="133.125" x2="570" y2="133.125" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="72" y="137.125" text-anchor="end" font-size="11" fill="#334155">6.0</text><line x1="80" y1="74.375" x2="570" y2="74.375" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="72" y="78.375" text-anchor="end" font-size="11" fill="#334155">7.0</text>
+  <line x1="80" y1="280" x2="80" y2="285" stroke="#334155" stroke-width="1.2"/>
+            <text x="80" y="301" text-anchor="middle" font-size="11" fill="#334155">2.4</text><line x1="202.5000000000001" y1="280" x2="202.5000000000001" y2="285" stroke="#334155" stroke-width="1.2"/>
+            <text x="202.5000000000001" y="301" text-anchor="middle" font-size="11" fill="#334155">2.7</text><line x1="325.00000000000006" y1="280" x2="325.00000000000006" y2="285" stroke="#334155" stroke-width="1.2"/>
+            <text x="325.00000000000006" y="301" text-anchor="middle" font-size="11" fill="#334155">3.0</text><line x1="447.5" y1="280" x2="447.5" y2="285" stroke="#334155" stroke-width="1.2"/>
+            <text x="447.5" y="301" text-anchor="middle" font-size="11" fill="#334155">3.3</text><line x1="570.0000000000001" y1="280" x2="570.0000000000001" y2="285" stroke="#334155" stroke-width="1.2"/>
+            <text x="570.0000000000001" y="301" text-anchor="middle" font-size="11" fill="#334155">3.6</text>
+  <text x="325" y="325" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1 / T  (× 10⁻³ K⁻¹)</text>
+  <text x="26" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a" transform="rotate(-90 26 162)">ln(P / torr)</text>
+  <!-- Reference line ln(760) = 6.63 -->
+  <line x1="80" y1="96" x2="570" y2="96" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="565" y="88" text-anchor="end" font-size="11" font-weight="600" fill="#15803d">Normal bp: ln(760 torr) = 6.63</text>
+  <!-- Liquid Y (shallower slope, higher P): (110, 62) to (540, 178) -->
+  <line x1="110" y1="62" x2="540" y2="178" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="485" y="146" font-size="12" font-weight="700" fill="#2563eb">Liquid Y</text>
+  <!-- Liquid X (steeper slope, lower P): (110, 88) to (540, 265) -->
+  <line x1="110" y1="88" x2="540" y2="265" stroke="#dc2626" stroke-width="2.8"/>
+  <text x="410" y="256" font-size="12" font-weight="700" fill="#dc2626">Liquid X</text>
+</svg>

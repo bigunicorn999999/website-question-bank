@@ -302,3 +302,33 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .formula-page-controls button{font:inherit;color:var(--ink);background:var(--surface,white);border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-align:left}
 .formula-page-controls button[aria-pressed="true"]{font-weight:700;background:var(--ui-f5f8f5);border-color:currentColor}
 #final-formula-preview img[hidden]{display:none}
+
+/* Reflow the question column while the formula sheet is open. */
+@media (min-width: 901px) {
+  body:has(#periodic-container:not([hidden]) [data-formula-scope][open]) {
+    --formula-dock-width: clamp(265px, 32vw, 530px);
+  }
+
+  body:has(#periodic-container:not([hidden]) [data-formula-scope][open]) main,
+  body.sidebar-collapsed:has(#periodic-container:not([hidden]) [data-formula-scope][open]) main {
+    width: auto;
+    margin-right: calc(var(--formula-dock-width) + 64px);
+    padding-inline: clamp(12px, 2vw, 28px);
+  }
+
+  body:has(#periodic-container:not([hidden]) [data-formula-scope][open]) .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #periodic-container:not([hidden]) [data-formula-scope][open] .reference-panel {
+    width: var(--formula-dock-width);
+  }
+
+  body:has(#periodic-container:not([hidden]) [data-formula-scope][open]) #list .chapter {
+    overflow-wrap: anywhere;
+  }
+
+  body:has(#periodic-container:not([hidden]) [data-formula-scope][open]) .card-top {
+    flex-wrap: wrap;
+  }
+}

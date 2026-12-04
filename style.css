@@ -301,7 +301,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .formula-page-controls{display:flex;flex-wrap:wrap;gap:4px}
 .formula-page-controls button{font:inherit;color:var(--ink);background:var(--surface,white);border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-align:left}
 .formula-page-controls button[aria-pressed="true"]{font-weight:700;background:var(--ui-f5f8f5);border-color:currentColor}
-#final-formula-preview img[hidden]{display:none}
 
 /* Reflow the question column while the formula sheet is open. */
 @media (min-width: 901px) {
@@ -332,3 +331,38 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
     flex-wrap: wrap;
   }
 }
+
+.formula-sheet-page { container-type: inline-size; }
+.formula-sheet-page[hidden] { display: none; }
+.formula-sheet-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 12px; }
+@container (min-width: 620px) {
+  .formula-sheet-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.formula-sheet-group { min-width: 0; margin: 0 0 12px; }
+.formula-sheet-group h4 {
+  margin: 0;
+  padding: 5px 8px;
+  background: var(--ui-eef3e7);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.formula-sheet-group > .formula-sheet-math {
+  overflow-x: auto;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.formula-sheet-math .katex-display { margin: 0; }
+.formula-sheet-math .katex-display > .katex { text-align: left; }
+.formula-sheet-group dl { margin: 0; }
+.formula-sheet-group dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 10px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.formula-sheet-group dd { margin: 0; max-width: 100%; overflow-x: auto; }

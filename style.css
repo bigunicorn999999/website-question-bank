@@ -296,3 +296,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 :root[data-mode="dark"] .guide-drawer-nav{background:hsl(var(--theme-hue) 18% 15%)}
 :root[data-mode="dark"] .guide-drawer-scroll .guide-highlight{background:hsl(var(--theme-hue) 25% 22%)}
 :root[data-mode="dark"] .open-guide:hover{background:hsl(var(--theme-hue) 20% 20%)}
+
+.final-formula-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.formula-page-controls{display:flex;flex-wrap:wrap;gap:4px}
+.formula-page-controls button{font:inherit;color:var(--ink);background:var(--surface,white);border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-align:left}
+.formula-page-controls button[aria-pressed="true"]{font-weight:700;background:var(--ui-f5f8f5);border-color:currentColor}
+#final-formula-preview img[hidden]{display:none}

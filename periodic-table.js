@@ -16,3 +16,18 @@ document.querySelectorAll('#periodic-container details').forEach(panel=>panel.ad
 function closeReference(panel){panel.open=false;panel.querySelector('summary').focus()}
 document.querySelectorAll('.reference-close').forEach(button=>button.addEventListener('click',()=>closeReference(button.closest('details'))));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){const panel=document.querySelector('#periodic-container details[open]');if(panel){event.preventDefault();closeReference(panel)}}});
+
+const formulaPages=document.querySelector('.formula-page-controls');
+formulaPages?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-formula-page]');
+ if(!button||button.getAttribute('aria-pressed')==='true')return;
+ const preview=document.querySelector('#final-formula-preview');
+ const page=button.dataset.formulaPage;
+ for(const option of formulaPages.querySelectorAll('[data-formula-page]')){
+  option.setAttribute('aria-pressed',String(option===button));
+ }
+ for(const image of preview.querySelectorAll('[data-formula-sheet-page]')){
+  image.hidden=image.dataset.formulaSheetPage!==page;
+ }
+ preview.scrollTop=0;
+});

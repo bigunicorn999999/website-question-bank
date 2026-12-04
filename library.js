@@ -119,7 +119,12 @@ function syncReferenceRail(){
  const container=$('#periodic-container');
  if(!container)return;
  const chemTabs=[$('#periodic-reference'),...document.querySelectorAll('#periodic-container .reference-sheet')].filter(Boolean);
- for(const el of chemTabs){el.hidden=!isChem;if(!isChem&&el.open)el.open=false}
+ const formulaScope=review==='chem-final'||review==='chem-final-hard'?'final':'midterm';
+ for(const el of chemTabs){
+  const scope=el.dataset.formulaScope;
+  el.hidden=!isChem||Boolean(scope&&scope!==formulaScope);
+  if(el.hidden&&el.open)el.open=false;
+ }
  const guidePanel=$('#guide-reference');
  if(guidePanel){
   guidePanel.hidden=!showGuide;

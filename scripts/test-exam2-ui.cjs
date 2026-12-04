@@ -22,6 +22,11 @@ setImmediate(async()=>{try{
  run("setReview('chem-1-5')");assert(!get('#periodic-reference').hidden);assert.equal(get('#result-count').textContent,'20 questions');assert(get('#list').innerHTML.includes('class="copy-problem"'));
  run("setReview('chem-6-8')");assert.equal(get('#result-count').textContent,'20 questions');assert(get('#guide-reference-body').innerHTML.includes('guide-table'));
  run("setReview('chem-final')");assert.equal(get('#result-count').textContent,'50 questions');assert(!get('#guide-reference').hidden);assert(!get('#periodic-reference').hidden);assert(get('#list').innerHTML.includes('Copy problem CHEM-F-01'));assert(get('#list').innerHTML.includes('Open review guide for CHEM-F-01'));run("setReview('chem-6-8')");
+ run("setReview('chem-final-hard')");assert.equal(get('#result-count').textContent,'97 questions');
+ assert(!get('#periodic-reference').hidden);assert(get('#list').innerHTML.includes('Inspired by Exam 1 Q13'));
+ get('#topic').value='CHEM 12';run("tab='answers';render()");
+ assert.equal(get('#result-count').textContent,'12 questions');assert.equal(get('#list-title').textContent,'Answer key');
+ assert(get('#list').innerHTML.includes('Weak acid equilibrium'));run("setReview('chem-6-8')");get('#topic').value='';run('render()');
  // Grading compares exact sets; answer reveals with no choice do not create progress.
  function mockCard(q){
   const options=q.choices.map(()=>({classes:new Set(),classList:{toggle(){}}}));

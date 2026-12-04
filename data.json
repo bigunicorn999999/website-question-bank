@@ -70,7 +70,11 @@
     "CHEM-F-phases": "Intermolecular forces & phases",
     "CHEM-F-thermo": "Thermochemistry & thermodynamics",
     "CHEM-F-kinetics": "Kinetics",
-    "CHEM-F-equilibrium": "Equilibrium & acids"
+    "CHEM-F-equilibrium": "Equilibrium & acids",
+    "CHEM 9": "Chapter 9 · Thermochemistry",
+    "CHEM 10": "Chapter 10 · Entropy and Gibbs free energy",
+    "CHEM 11": "Chapter 11 · Chemical kinetics",
+    "CHEM 12": "Chapter 12 · Chemical equilibrium"
   },
   "questions": [
     {
@@ -30633,6 +30637,2390 @@
         ],
         "text": "B. \\(7.6\\times10^{-1}\\) Forming 0.24 M NH₃ consumes 0.12 M N₂ and 0.36 M H₂. Kc = 0.24²/[(0.60-0.12)(0.90-0.36)³] ≈ 0.762."
       }
+    },
+    {
+      "id": "CHEM-FH-01A",
+      "review": "chem-final-hard",
+      "section": "CHEM 1",
+      "title": "Density, geometry and unit conversion · 1",
+      "body": [
+        "A rectangular nickel foil measures 42.0 mm by 35.0 mm and weighs 0.0916 g. Density is 8.9 g/cm³ and atomic diameter is 249 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
+      ],
+      "choices": [
+        "2.81 × 10² atomic diameters",
+        "2.81 × 10⁴ atomic diameters",
+        "2.81 × 10³ atomic diameters",
+        "5.62 × 10⁴ atomic diameters"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.81 × 10⁴ atomic diameters"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q13 and Professor’s final review Q4"
+    },
+    {
+      "id": "CHEM-FH-01B",
+      "review": "chem-final-hard",
+      "section": "CHEM 1",
+      "title": "Density, geometry and unit conversion · 2",
+      "body": [
+        "A rectangular silver foil measures 36.0 mm by 22.0 mm and weighs 0.11 g. Density is 10.49 g/cm³ and atomic diameter is 289 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
+      ],
+      "choices": [
+        "4.58 × 10⁴ atomic diameters",
+        "4.58 × 10² atomic diameters",
+        "4.58 × 10³ atomic diameters",
+        "9.16 × 10⁴ atomic diameters"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 4.58 × 10⁴ atomic diameters"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q13 and Professor’s final review Q4"
+    },
+    {
+      "id": "CHEM-FH-01C",
+      "review": "chem-final-hard",
+      "section": "CHEM 1",
+      "title": "Density, geometry and unit conversion · 3",
+      "body": [
+        "A rectangular copper foil measures 51.0 mm by 18.0 mm and weighs 0.146 g. Density is 8.96 g/cm³ and atomic diameter is 256 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
+      ],
+      "choices": [
+        "6.93 × 10² atomic diameters",
+        "6.93 × 10³ atomic diameters",
+        "1.39 × 10⁵ atomic diameters",
+        "6.93 × 10⁴ atomic diameters"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 6.93 × 10⁴ atomic diameters"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q13 and Professor’s final review Q4"
+    },
+    {
+      "id": "CHEM-FH-02A",
+      "review": "chem-final-hard",
+      "section": "CHEM 2",
+      "title": "Missing isotope mass or abundance · 1",
+      "body": [
+        "An element has exactly two isotopes. Its average atomic mass is 70.328 u. The isotope with mass 69.210 u is 62.5% abundant. Find the other isotope’s mass."
+      ],
+      "choices": [
+        "43.315 u",
+        "71.446 u",
+        "72.191 u",
+        "113.584 u"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 72.191 u"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q1 and Professor’s final review Q2"
+    },
+    {
+      "id": "CHEM-FH-02B",
+      "review": "chem-final-hard",
+      "section": "CHEM 2",
+      "title": "Missing isotope mass or abundance · 2",
+      "body": [
+        "An element has exactly two isotopes. Its average atomic mass is 104.820 u. The isotope with mass 107.101 u is 41.8% abundant. Find the other isotope’s mass."
+      ],
+      "choices": [
+        "143.665 u",
+        "103.182 u",
+        "102.539 u",
+        "149.588 u"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 103.182 u"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q1 and Professor’s final review Q2"
+    },
+    {
+      "id": "CHEM-FH-02C",
+      "review": "chem-final-hard",
+      "section": "CHEM 2",
+      "title": "Missing isotope mass or abundance · 3",
+      "body": [
+        "An element has exactly two isotopes. Its average atomic mass is 207.411 u. The isotope with mass 205.972 u is 30.1% abundant. Find the other isotope’s mass."
+      ],
+      "choices": [
+        "208.031 u",
+        "483.101 u",
+        "208.850 u",
+        "269.409 u"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 208.031 u"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q1 and Professor’s final review Q2"
+    },
+    {
+      "id": "CHEM-FH-03A",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Molecular formula from mass percentages · 1",
+      "body": [
+        "A compound contains 40.00% C, 6.71% H, and 53.29% O by mass. Its molar mass is 150.13 g/mol. What is the molecular formula? Use C = 12.01, H = 1.008, O = 16.00 g/mol."
+      ],
+      "choices": [
+        "CH₂O",
+        "C₄H₈O₄",
+        "C₅H₅O₅",
+        "C₅H₁₀O₅"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. C₅H₁₀O₅"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q6 and Professor’s final review Q9"
+    },
+    {
+      "id": "CHEM-FH-03B",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Molecular formula from mass percentages · 2",
+      "body": [
+        "A nitrogen oxide contains 30.45% N by mass, with the remainder oxygen. Its molar mass is 92.02 g/mol. Find its molecular formula. Use N = 14.01 and O = 16.00 g/mol."
+      ],
+      "choices": [
+        "NO₂",
+        "N₂O₃",
+        "N₂O₄",
+        "N₄O₂"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. N₂O₄"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q6 and Professor’s final review Q9"
+    },
+    {
+      "id": "CHEM-FH-03C",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Molecular formula from mass percentages · 3",
+      "body": [
+        "A hydrocarbon has 85.63% C by mass and a molar mass of 112.22 g/mol. Find its molecular formula. Use C = 12.01 and H = 1.008 g/mol."
+      ],
+      "choices": [
+        "CH₂",
+        "C₈H₁₆",
+        "C₄H₈",
+        "C₈H₁₈"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. C₈H₁₆"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q6 and Professor’s final review Q9"
+    },
+    {
+      "id": "CHEM-FH-04A",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Ion molarity from multiple solutions · 1",
+      "body": [
+        "Combine 22.0 mL of 0.240 M AlCl₃ with 35.0 mL of 0.180 M MgCl₂ and dilute to 100.0 mL. Assume full dissociation and no reaction. Find [Cl⁻]."
+      ],
+      "choices": [
+        "0.2844 M",
+        "0.4989 M",
+        "0.1260 M",
+        "0.1584 M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.2844 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
+    },
+    {
+      "id": "CHEM-FH-04B",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Ion molarity from multiple solutions · 2",
+      "body": [
+        "Combine 30.0 mL of 0.125 M Ca(NO₃)₂ with 25.0 mL of 0.160 M Al(NO₃)₃ and dilute to 75.0 mL. Assume full dissociation and no reaction. Find [NO₃⁻]."
+      ],
+      "choices": [
+        "0.3545 M",
+        "0.1600 M",
+        "0.1000 M",
+        "0.2600 M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.2600 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
+    },
+    {
+      "id": "CHEM-FH-04C",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Ion molarity from multiple solutions · 3",
+      "body": [
+        "Combine 15.0 mL of 0.325 M Na₂SO₄ with 25.0 mL of 0.540 M (NH₄)₂SO₄ and dilute to 80.0 mL. Assume full dissociation and no reaction. Find [SO₄²⁻]."
+      ],
+      "choices": [
+        "0.4594 M",
+        "0.1688 M",
+        "0.2297 M",
+        "0.0609 M"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.2297 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
+    },
+    {
+      "id": "CHEM-FH-05A",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Excess ion after precipitation · 1",
+      "body": [
+        "Mix 120.0 mL of 0.250 M Na₃PO₄ with 180.0 mL of 0.150 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+      ],
+      "choices": [
+        "0.1000 M",
+        "0.0400 M",
+        "0.0700 M",
+        "0.0667 M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.0400 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q15"
+    },
+    {
+      "id": "CHEM-FH-05B",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Excess ion after precipitation · 2",
+      "body": [
+        "Mix 180.0 mL of 0.200 M Na₃PO₄ with 125.0 mL of 0.240 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+      ],
+      "choices": [
+        "0.0525 M",
+        "0.1180 M",
+        "0.0852 M",
+        "0.1280 M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.0525 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q15"
+    },
+    {
+      "id": "CHEM-FH-05C",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Excess ion after precipitation · 3",
+      "body": [
+        "Mix 135.0 mL of 0.280 M Na₃PO₄ with 110.0 mL of 0.180 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+      ],
+      "choices": [
+        "0.1543 M",
+        "0.1273 M",
+        "0.2236 M",
+        "0.1004 M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.1004 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q15"
+    },
+    {
+      "id": "CHEM-FH-06A",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Reactant required for a target yield · 1",
+      "body": [
+        "2 Al + 3 Cl₂ → 2 AlCl₃",
+        "A reaction gives 22.5 g of AlCl₃ at 84.0% yield. What minimum starting mass of Al was needed? Molar masses are 26.98 g/mol for Al and 133.33 g/mol for AlCl₃."
+      ],
+      "choices": [
+        "4.55 g",
+        "3.82 g",
+        "5.42 g",
+        "8.13 g"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 5.42 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q19 and Professor’s final review Q11"
+    },
+    {
+      "id": "CHEM-FH-06B",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Reactant required for a target yield · 2",
+      "body": [
+        "2 KClO₃ → 2 KCl + 3 O₂",
+        "A reaction gives 8.6 g of O₂ at 72.0% yield. What minimum starting mass of KClO₃ was needed? Molar masses are 122.55 g/mol for KClO₃ and 32.00 g/mol for O₂."
+      ],
+      "choices": [
+        "22 g",
+        "30.5 g",
+        "15.8 g",
+        "45.7 g"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 30.5 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q19 and Professor’s final review Q11"
+    },
+    {
+      "id": "CHEM-FH-06C",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Reactant required for a target yield · 3",
+      "body": [
+        "2 NaHCO₃ → Na₂CO₃ + CO₂ + H₂O",
+        "A reaction gives 12.4 g of Na₂CO₃ at 86.0% yield. What minimum starting mass of NaHCO₃ was needed? Molar masses are 84.01 g/mol for NaHCO₃ and 105.99 g/mol for Na₂CO₃."
+      ],
+      "choices": [
+        "22.9 g",
+        "19.7 g",
+        "16.9 g",
+        "34.3 g"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 22.9 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q19 and Professor’s final review Q11"
+    },
+    {
+      "id": "CHEM-FH-07A",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Titration with a non-1:1 mole ratio · 1",
+      "body": [
+        "A 27.80 mL sample of H₃PO₄ reaches complete neutralization after addition of 35.10 mL of 0.240 M NaOH. Find the initial acid molarity. For a polyprotic acid, assume all acidic protons are neutralized."
+      ],
+      "choices": [
+        "0.303 M",
+        "0.909 M",
+        "0.0634 M",
+        "0.101 M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.101 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q5 and Professor’s final review Q12"
+    },
+    {
+      "id": "CHEM-FH-07B",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Titration with a non-1:1 mole ratio · 2",
+      "body": [
+        "A 36.25 mL sample of H₂SO₄ reaches complete neutralization after addition of 28.40 mL of 0.315 M KOH. Find the initial acid molarity. For a polyprotic acid, assume all acidic protons are neutralized."
+      ],
+      "choices": [
+        "0.247 M",
+        "0.494 M",
+        "0.123 M",
+        "0.201 M"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.123 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q5 and Professor’s final review Q12"
+    },
+    {
+      "id": "CHEM-FH-07C",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Titration with a non-1:1 mole ratio · 3",
+      "body": [
+        "A 34.70 mL sample of HCl reaches complete neutralization after addition of 22.80 mL of 0.150 M Ba(OH)₂. Find the initial acid molarity. For a polyprotic acid, assume all acidic protons are neutralized."
+      ],
+      "choices": [
+        "0.0986 M",
+        "0.197 M",
+        "0.0493 M",
+        "0.457 M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.197 M"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q5 and Professor’s final review Q12"
+    },
+    {
+      "id": "CHEM-FH-08A",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Gas stoichiometry with a limiting reactant · 1",
+      "body": [
+        "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
+        "Mix 32.0 mL of 0.850 M HCl and 45.0 mL of 0.410 M Na₂CO₃. Find the volume of dry CO₂ collected at 1.03 atm and 303 K. Use R = 0.082057 L·atm/(mol·K)."
+      ],
+      "choices": [
+        "0.328 L",
+        "0.774 L",
+        "0.445 L",
+        "0.657 L"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.328 L"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q7 and Professor’s final review Q15"
+    },
+    {
+      "id": "CHEM-FH-08B",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Gas stoichiometry with a limiting reactant · 2",
+      "body": [
+        "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
+        "Mix 65.0 mL of 0.350 M HCl and 18.0 mL of 0.480 M Na₂CO₃. Find the volume of dry CO₂ collected at 0.945 atm and 315 K. Use R = 0.082057 L·atm/(mol·K)."
+      ],
+      "choices": [
+        "0.547 L",
+        "0.311 L",
+        "0.473 L",
+        "0.236 L"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.236 L"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q7 and Professor’s final review Q15"
+    },
+    {
+      "id": "CHEM-FH-08C",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Gas stoichiometry with a limiting reactant · 3",
+      "body": [
+        "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
+        "Mix 48.0 mL of 1.200 M HCl and 30.0 mL of 0.650 M Na₂CO₃. Find the volume of dry CO₂ collected at 1.12 atm and 298 K. Use R = 0.082057 L·atm/(mol·K)."
+      ],
+      "choices": [
+        "1.05 L",
+        "0.629 L",
+        "0.426 L",
+        "0.851 L"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.426 L"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q7 and Professor’s final review Q15"
+    },
+    {
+      "id": "CHEM-FH-09A",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Partial pressures and an unknown gas amount · 1",
+      "body": [
+        "A gas mixture contains 0.420 mol Ne, 0.720 mol Ar, and an unknown amount of Kr. Its total pressure is 845 torr and the Ar partial pressure is 314 torr. Find the moles of Kr."
+      ],
+      "choices": [
+        "1.94 mol",
+        "0.798 mol",
+        "1.52 mol",
+        "1.22 mol"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.798 mol"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q17"
+    },
+    {
+      "id": "CHEM-FH-09B",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Partial pressures and an unknown gas amount · 2",
+      "body": [
+        "A gas mixture contains 0.580 mol Ne, 0.320 mol Ar, and an unknown amount of Kr. Its total pressure is 690 torr and the Ar partial pressure is 182 torr. Find the moles of Kr."
+      ],
+      "choices": [
+        "0.313 mol",
+        "1.21 mol",
+        "0.633 mol",
+        "0.893 mol"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.313 mol"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q17"
+    },
+    {
+      "id": "CHEM-FH-09C",
+      "review": "chem-final-hard",
+      "section": "CHEM 5",
+      "title": "Partial pressures and an unknown gas amount · 3",
+      "body": [
+        "A gas mixture contains 0.710 mol Ne, 0.530 mol Ar, and an unknown amount of Kr. Its total pressure is 910 torr and the Ar partial pressure is 310 torr. Find the moles of Kr."
+      ],
+      "choices": [
+        "1.56 mol",
+        "0.846 mol",
+        "1.03 mol",
+        "0.316 mol"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.316 mol"
+        ]
+      },
+      "source": "Inspired by Exam 1 Q17"
+    },
+    {
+      "id": "CHEM-FH-10A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Orbital occupancy with an electron constraint · 1",
+      "body": [
+        "Ground-state Cu has configuration [Ar] 3d¹⁰ 4s¹. How many of its electrons have mℓ = −1?"
+      ],
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 6"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q5 and Professor’s final review Q19"
+    },
+    {
+      "id": "CHEM-FH-10B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Orbital occupancy with an electron constraint · 2",
+      "body": [
+        "Ground-state Fe has configuration [Ar] 3d⁶ 4s². How many electrons have both n = 3 and mₛ = +½? Use the standard orbital diagram with singly filled orbitals drawn spin-up."
+      ],
+      "choices": [
+        "4",
+        "9",
+        "5",
+        "10"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 9"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q5 and Professor’s final review Q19"
+    },
+    {
+      "id": "CHEM-FH-10C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Orbital occupancy with an electron constraint · 3",
+      "body": [
+        "Ground-state As has configuration [Ar] 3d¹⁰ 4s² 4p³. How many electrons have mℓ = +1?"
+      ],
+      "choices": [
+        "7",
+        "4",
+        "6",
+        "9"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 7"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q5 and Professor’s final review Q19"
+    },
+    {
+      "id": "CHEM-FH-11A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Photon energy and wavelength comparisons · 1",
+      "body": [
+        "Which photon has the lowest frequency? Use h = 6.626 × 10⁻³⁴ J·s and c = 2.998 × 10⁸ m/s."
+      ],
+      "choices": [
+        "ν = 5.20 × 10¹⁴ Hz",
+        "E = 3.42 × 10⁻¹⁹ J",
+        "Ejects an electron with 1.73 × 10⁻¹⁹ J of kinetic energy from a surface with binding energy 2.13 × 10⁻¹⁹ J.",
+        "λ = 645 nm"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. λ = 645 nm"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q8"
+    },
+    {
+      "id": "CHEM-FH-11B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Photon energy and wavelength comparisons · 2",
+      "body": [
+        "Which photon has the highest frequency? Use h = 6.626 × 10⁻³⁴ J·s and c = 2.998 × 10⁸ m/s."
+      ],
+      "choices": [
+        "λ = 510 nm",
+        "ν = 6.12 × 10¹⁴ Hz",
+        "Ejects an electron with 1.55 × 10⁻¹⁹ J of kinetic energy from a surface with binding energy 2.55 × 10⁻¹⁹ J.",
+        "E = 3.80 × 10⁻¹⁹ J"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. Ejects an electron with 1.55 × 10⁻¹⁹ J of kinetic energy from a surface with binding energy 2.55 × 10⁻¹⁹ J."
+        ]
+      },
+      "source": "Inspired by Exam 2 Q8"
+    },
+    {
+      "id": "CHEM-FH-11C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Photon energy and wavelength comparisons · 3",
+      "body": [
+        "Which photon has the smallest energy per photon? Use h = 6.626 × 10⁻³⁴ J·s and c = 2.998 × 10⁸ m/s."
+      ],
+      "choices": [
+        "λ = 580 nm",
+        "Ejects an electron with 1.17 × 10⁻¹⁹ J of kinetic energy from a surface with binding energy 2.15 × 10⁻¹⁹ J.",
+        "ν = 5.34 × 10¹⁴ Hz",
+        "E = 3.67 × 10⁻¹⁹ J"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Ejects an electron with 1.17 × 10⁻¹⁹ J of kinetic energy from a surface with binding energy 2.15 × 10⁻¹⁹ J."
+        ]
+      },
+      "source": "Inspired by Exam 2 Q8"
+    },
+    {
+      "id": "CHEM-FH-12A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Wavelength from two atomic transitions · 1",
+      "body": [
+        "For energy levels E₁ < E₂ < E₃, the E₃ → E₁ transition emits 198.0 nm light and the E₃ → E₂ transition emits 460.0 nm light. Find the wavelength emitted in E₂ → E₁."
+      ],
+      "choices": [
+        "347.6 nm",
+        "262.0 nm",
+        "138.4 nm",
+        "658.0 nm"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 347.6 nm"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q13"
+    },
+    {
+      "id": "CHEM-FH-12B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Wavelength from two atomic transitions · 2",
+      "body": [
+        "For energy levels E₁ < E₂ < E₃, the E₃ → E₁ transition emits 260.0 nm light and the E₃ → E₂ transition emits 720.0 nm light. Find the wavelength emitted in E₂ → E₁."
+      ],
+      "choices": [
+        "460.0 nm",
+        "191.0 nm",
+        "980.0 nm",
+        "407.0 nm"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 407.0 nm"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q13"
+    },
+    {
+      "id": "CHEM-FH-12C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Wavelength from two atomic transitions · 3",
+      "body": [
+        "For energy levels E₁ < E₂ < E₃, the E₃ → E₁ transition emits 151.0 nm light and the E₃ → E₂ transition emits 325.0 nm light. Find the wavelength emitted in E₂ → E₁."
+      ],
+      "choices": [
+        "174.0 nm",
+        "103.1 nm",
+        "282.0 nm",
+        "476.0 nm"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 282.0 nm"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q13"
+    },
+    {
+      "id": "CHEM-FH-13A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "de Broglie wavelength and particle mass · 1",
+      "body": [
+        "A neutral atom moving at 2.50 × 10⁶ m/s has a de Broglie wavelength of 3.990 × 10⁻¹⁴ m. Which isotope best matches its mass? Use h = 6.626 × 10⁻³⁴ J·s and 1 u = 1.6605 × 10⁻²⁷ kg."
+      ],
+      "choices": [
+        "¹H",
+        "⁴He",
+        "⁷Li",
+        "⁹Be"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. ⁴He"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q9"
+    },
+    {
+      "id": "CHEM-FH-13B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "de Broglie wavelength and particle mass · 2",
+      "body": [
+        "A neutral atom moving at 1.80 × 10⁶ m/s has a de Broglie wavelength of 3.800 × 10⁻¹⁵ m. Which isotope best matches its mass? Use h = 6.626 × 10⁻³⁴ J·s and 1 u = 1.6605 × 10⁻²⁷ kg."
+      ],
+      "choices": [
+        "⁵⁸Ni",
+        "⁴⁰Ar",
+        "²⁴Mg",
+        "¹²C"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. ⁵⁸Ni"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q9"
+    },
+    {
+      "id": "CHEM-FH-13C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "de Broglie wavelength and particle mass · 3",
+      "body": [
+        "A neutral atom moving at 2.18 × 10⁶ m/s has a de Broglie wavelength of 1.077 × 10⁻¹⁴ m. Which isotope best matches its mass? Use h = 6.626 × 10⁻³⁴ J·s and 1 u = 1.6605 × 10⁻²⁷ kg."
+      ],
+      "choices": [
+        "¹⁴N",
+        "²⁰Ne",
+        "¹²C",
+        "¹⁷O"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. ¹⁷O"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q9"
+    },
+    {
+      "id": "CHEM-FH-14A",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge and preferred Lewis structures · 1",
+      "body": [
+        "For SO₄²⁻, compare Lewis structures with four S–O connections. Using the expanded-octet convention and placing remaining negative formal charges on oxygen, how many S=O bonds are preferred?"
+      ],
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 2"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q2 and Professor’s final review Q22",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-14B",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge and preferred Lewis structures · 2",
+      "body": [
+        "For the preferred expanded-octet Lewis contributor of ClO₃⁻, what are the number of Cl=O bonds and the number of lone pairs on chlorine?"
+      ],
+      "choices": [
+        "1 double bond and 2 lone pairs",
+        "2 double bonds and 1 lone pair",
+        "3 double bonds and 1 lone pair",
+        "2 double bonds and 0 lone pairs"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2 double bonds and 1 lone pair"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q2 and Professor’s final review Q22",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-14C",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge and preferred Lewis structures · 3",
+      "body": [
+        "For one major octet Lewis contributor of CO₃²⁻, what are the number of π bonds and the total number of lone pairs on all three oxygens?"
+      ],
+      "choices": [
+        "1 π bond and 8 lone pairs",
+        "1 π bond and 7 lone pairs",
+        "2 π bonds and 7 lone pairs",
+        "0 π bonds and 9 lone pairs"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 1 π bond and 8 lone pairs"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q2 and Professor’s final review Q22",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-15A",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "VSEPR shape, hybridization and dipole · 1",
+      "body": [
+        "What are the molecular shape and ideal net dipole of XeF₂?"
+      ],
+      "choices": [
+        "Bent and nonzero net dipole",
+        "T-shaped and nonzero net dipole",
+        "Trigonal bipyramidal and zero net dipole",
+        "Linear and zero net dipole"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. Linear and zero net dipole"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q4 and Exam 2 Q17 and Professor’s final review Q24 and Professor’s final review Q26",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-15B",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "VSEPR shape, hybridization and dipole · 2",
+      "body": [
+        "For SF₄, choose the combination of electron geometry, molecular shape, and overall polarity."
+      ],
+      "choices": [
+        "Tetrahedral, seesaw, polar",
+        "Trigonal bipyramidal, seesaw, nonpolar",
+        "Trigonal bipyramidal, seesaw, polar",
+        "Octahedral, square planar, nonpolar"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. Trigonal bipyramidal, seesaw, polar"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q4 and Exam 2 Q17 and Professor’s final review Q24 and Professor’s final review Q26",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-15C",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "VSEPR shape, hybridization and dipole · 3",
+      "body": [
+        "What is the shape at central iodine in ICl₄⁻, and which electron geometry leads to that shape?"
+      ],
+      "choices": [
+        "Seesaw from trigonal bipyramidal",
+        "Square planar from octahedral",
+        "Tetrahedral from tetrahedral",
+        "Square pyramidal from octahedral"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Square planar from octahedral"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q4 and Exam 2 Q17 and Professor’s final review Q24 and Professor’s final review Q26",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-15D",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "VSEPR shape, hybridization and dipole · 4",
+      "body": [
+        "For the carbonyl carbon in CH₃C(=O)Cl, which hybridization and approximate angle are expected around that carbon?"
+      ],
+      "choices": [
+        "sp² and 120°",
+        "sp³ and 109.5°",
+        "sp and 180°",
+        "sp² and 90°"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. sp² and 120°"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q4 and Exam 2 Q17 and Professor’s final review Q24 and Professor’s final review Q26",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-16A",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Boiling point and vapor pressure · 1",
+      "body": [
+        "The normal boiling point of a liquid is 80.10 °C. At what temperature will it boil at 410 torr? Assume ΔHᵥₐₚ = 30.8 kJ/mol and use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "60.5 °C",
+        "333.6 °C",
+        "80.1 °C",
+        "102.2 °C"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 60.5 °C"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q18 and Professor’s final review Q29"
+    },
+    {
+      "id": "CHEM-FH-16B",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Boiling point and vapor pressure · 2",
+      "body": [
+        "The normal boiling point of a solvent is 56.00 °C. At what temperature will it boil at 515 torr? Assume ΔHᵥₐₚ = 29.1 kJ/mol and use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "317.5 °C",
+        "56.0 °C",
+        "68.5 °C",
+        "44.4 °C"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 44.4 °C"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q18 and Professor’s final review Q29"
+    },
+    {
+      "id": "CHEM-FH-16C",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Boiling point and vapor pressure · 3",
+      "body": [
+        "The normal boiling point of an unknown liquid is 116.00 °C. At what temperature will it boil at 285 torr? Assume ΔHᵥₐₚ = 42.0 kJ/mol and use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "361.8 °C",
+        "116.0 °C",
+        "88.7 °C",
+        "147.8 °C"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 88.7 °C"
+        ]
+      },
+      "source": "Inspired by Exam 2 Q18 and Professor’s final review Q29"
+    },
+    {
+      "id": "CHEM-FH-17A",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Solid–liquid phase boundary · 1",
+      "body": [
+        "On a pressure-versus-temperature diagram, the solid–liquid boundary slopes to the left as pressure increases. At the 1 atm melting temperature, pressure is increased slightly while temperature is held fixed. Which phase becomes favored?"
+      ],
+      "choices": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Solid and gas equally"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Liquid"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q28",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-17B",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Solid–liquid phase boundary · 2",
+      "body": [
+        "An ordinary substance has a positive solid–liquid boundary slope. At 250 K and 1.00 atm the solid and liquid coexist. After increasing pressure to 5.00 atm, how does the melting temperature change and which phase is favored at 250 K?"
+      ],
+      "choices": [
+        "Melting point rises, solid is favored",
+        "Melting point rises, liquid is favored",
+        "Melting point falls, solid is favored",
+        "Melting point falls, liquid is favored"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. Melting point rises, solid is favored"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q28",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-17C",
+      "review": "chem-final-hard",
+      "section": "CHEM 8",
+      "title": "Solid–liquid phase boundary · 3",
+      "body": [
+        "Substances X and Y have opposite solid–liquid boundary slopes. The melting temperature of X decreases with pressure and that of Y increases. In which substance is the liquid denser than its solid near the melting point?"
+      ],
+      "choices": [
+        "Y only",
+        "Both X and Y",
+        "Neither X nor Y",
+        "X only"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. X only"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q28",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-18A",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Ice and water heat budget · 1",
+      "body": [
+        "In an insulated cup, combine 40.0 g ice at -15.0 °C with 145.0 g water at 58.0 °C. Use c(ice) = 2.09 J/(g·K), c(water) = 4.184 J/(g·K), and ΔHfus = 333.5 J/g. Ignore the cup. All the ice melts. What is the final temperature?"
+      ],
+      "choices": [
+        "55.9 °C",
+        "39.9 °C",
+        "26.6 °C",
+        "29.0 °C"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 26.6 °C"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q31"
+    },
+    {
+      "id": "CHEM-FH-18B",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Ice and water heat budget · 2",
+      "body": [
+        "In an insulated cup, combine 95.0 g ice at -8.0 °C with 140.0 g water at 25.0 °C. Use c(ice) = 2.09 J/(g·K), c(water) = 4.184 J/(g·K), and ΔHfus = 333.5 J/g. Ignore the cup. How much ice remains at equilibrium?"
+      ],
+      "choices": [
+        "39.1 g of ice",
+        "55.9 g of ice",
+        "134.1 g of ice",
+        "0.0 g of ice"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 55.9 g of ice"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q31"
+    },
+    {
+      "id": "CHEM-FH-18C",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Ice and water heat budget · 3",
+      "body": [
+        "In an insulated cup, combine 75.0 g ice at -12.0 °C with 190.0 g water at 43.0 °C. Use c(ice) = 2.09 J/(g·K), c(water) = 4.184 J/(g·K), and ΔHfus = 333.5 J/g. Ignore the cup. All the ice melts. What is the final temperature?"
+      ],
+      "choices": [
+        "6.6 °C",
+        "40.6 °C",
+        "9.9 °C",
+        "21.5 °C"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 6.6 °C"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q31"
+    },
+    {
+      "id": "CHEM-FH-19A",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Hess’s law with reversal and scaling · 1",
+      "body": [
+        "Target: Fe₂O₃(s) + 3 H₂(g) → 2 Fe(s) + 3 H₂O(g).",
+        "Given 4 Fe(s) + 3 O₂(g) → 2 Fe₂O₃(s), ΔH = -1648.4 kJ, and 2 H₂(g) + O₂(g) → 2 H₂O(g), ΔH = −483.6 kJ. Find ΔH for the target equation."
+      ],
+      "choices": [
+        "-1549.6 kJ",
+        "1549.6 kJ",
+        "923.0 kJ",
+        "98.8 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 98.8 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q33"
+    },
+    {
+      "id": "CHEM-FH-19B",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Hess’s law with reversal and scaling · 2",
+      "body": [
+        "Target: Cr₂O₃(s) + 3 H₂(g) → 2 Cr(s) + 3 H₂O(g).",
+        "Given 4 Cr(s) + 3 O₂(g) → 2 Cr₂O₃(s), ΔH = -2279.4 kJ, and 2 H₂(g) + O₂(g) → 2 H₂O(g), ΔH = −483.6 kJ. Find ΔH for the target equation."
+      ],
+      "choices": [
+        "-1865.1 kJ",
+        "1865.1 kJ",
+        "414.3 kJ",
+        "1554.0 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 414.3 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q33"
+    },
+    {
+      "id": "CHEM-FH-19C",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Hess’s law with reversal and scaling · 3",
+      "body": [
+        "Target: Al₂O₃(s) + 3 H₂(g) → 2 Al(s) + 3 H₂O(g).",
+        "Given 4 Al(s) + 3 O₂(g) → 2 Al₂O₃(s), ΔH = -3351.4 kJ, and 2 H₂(g) + O₂(g) → 2 H₂O(g), ΔH = −483.6 kJ. Find ΔH for the target equation."
+      ],
+      "choices": [
+        "-2401.1 kJ",
+        "950.3 kJ",
+        "2401.1 kJ",
+        "2626.0 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 950.3 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q33"
+    },
+    {
+      "id": "CHEM-FH-20A",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Bond energies and reaction enthalpy · 1",
+      "body": [
+        "Estimate ΔH for C₂H₄(g) + H₂(g) → C₂H₆(g).",
+        "Average bond energies, kJ/mol: C=C 614, C–C 347, C–H 413, H–H 436."
+      ],
+      "choices": [
+        "−123 kJ",
+        "+123 kJ",
+        "−536 kJ",
+        "+290 kJ"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. −123 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q34"
+    },
+    {
+      "id": "CHEM-FH-20B",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Bond energies and reaction enthalpy · 2",
+      "body": [
+        "Estimate ΔH for 2 CO(g) + O₂(g) → 2 CO₂(g).",
+        "Average bond energies, kJ/mol: C≡O in CO 1072, O=O 498, C=O in CO₂ 799."
+      ],
+      "choices": [
+        "+554 kJ",
+        "+1044 kJ",
+        "−1076 kJ",
+        "−554 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. −554 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q34"
+    },
+    {
+      "id": "CHEM-FH-20C",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Bond energies and reaction enthalpy · 3",
+      "body": [
+        "Estimate ΔH for N₂(g) + O₂(g) → 2 NO(g).",
+        "Average bond energies, kJ/mol: N≡N 945, O=O 498, N–O in NO 631."
+      ],
+      "choices": [
+        "−181 kJ",
+        "+812 kJ",
+        "+181 kJ",
+        "−317 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. +181 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q34"
+    },
+    {
+      "id": "CHEM-FH-21A",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Formation enthalpies with phase or reaction basis · 1",
+      "body": [
+        "C₂H₆(g) + 7/2 O₂(g) → 2 CO₂(g) + 3 H₂O(l)",
+        "Use ΔH°f in kJ/mol: CO₂(g) -393.5, H₂O(l) -285.8, fuel -84.7, O₂(g) 0. Calculate ΔH° for the equation as written."
+      ],
+      "choices": [
+        "-1729.1 kJ",
+        "-1559.7 kJ",
+        "-1427.7 kJ",
+        "-779.9 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. -1559.7 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q36"
+    },
+    {
+      "id": "CHEM-FH-21B",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Formation enthalpies with phase or reaction basis · 2",
+      "body": [
+        "2 CH₃OH(l) + 3 O₂(g) → 2 CO₂(g) + 4 H₂O(g)",
+        "Use ΔH°f in kJ/mol: CO₂(g) -393.5, H₂O(g) -241.8, fuel -238.6, O₂(g) 0. Calculate ΔH° for the equation as written."
+      ],
+      "choices": [
+        "-1277.0 kJ",
+        "-2231.4 kJ",
+        "-1453.0 kJ",
+        "-638.5 kJ"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. -1277.0 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q36"
+    },
+    {
+      "id": "CHEM-FH-21C",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Formation enthalpies with phase or reaction basis · 3",
+      "body": [
+        "C₂H₄(g) + 3 O₂(g) → 2 CO₂(g) + 2 H₂O(l)",
+        "Use ΔH°f in kJ/mol: CO₂(g) -393.5, H₂O(l) -285.8, fuel 52.3, O₂(g) 0. Calculate ΔH° for the equation as written."
+      ],
+      "choices": [
+        "-1306.3 kJ",
+        "-1322.9 kJ",
+        "-705.4 kJ",
+        "-1410.9 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. -1410.9 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q36"
+    },
+    {
+      "id": "CHEM-FH-22A",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Heat from a limiting reactant · 1",
+      "body": [
+        "2 CO(g) + O₂(g) → 2 CO₂(g), ΔH° = −566.0 kJ as written.",
+        "React 5.60 g CO (28.01 g/mol) with 7.20 g O₂ (32.00 g/mol). Find the signed reaction heat assuming complete consumption of the limiting reactant."
+      ],
+      "choices": [
+        "-127 kJ",
+        "56.6 kJ",
+        "-56.6 kJ",
+        "-113 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. -56.6 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q35 and Exam 1 Q19"
+    },
+    {
+      "id": "CHEM-FH-22B",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Heat from a limiting reactant · 2",
+      "body": [
+        "2 CO(g) + O₂(g) → 2 CO₂(g), ΔH° = −566.0 kJ as written.",
+        "React 9.80 g CO (28.01 g/mol) with 3.84 g O₂ (32.00 g/mol). Find the signed reaction heat assuming complete consumption of the limiting reactant."
+      ],
+      "choices": [
+        "-99 kJ",
+        "-67.9 kJ",
+        "67.9 kJ",
+        "-136 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. -67.9 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q35 and Exam 1 Q19"
+    },
+    {
+      "id": "CHEM-FH-22C",
+      "review": "chem-final-hard",
+      "section": "CHEM 9",
+      "title": "Heat from a limiting reactant · 3",
+      "body": [
+        "2 CO(g) + O₂(g) → 2 CO₂(g), ΔH° = −566.0 kJ as written.",
+        "React 4.20 g CO (28.01 g/mol) with 9.60 g O₂ (32.00 g/mol). Find the signed reaction heat assuming complete consumption of the limiting reactant."
+      ],
+      "choices": [
+        "-42.4 kJ",
+        "-170 kJ",
+        "42.4 kJ",
+        "-84.9 kJ"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. -42.4 kJ"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q35 and Exam 1 Q19"
+    },
+    {
+      "id": "CHEM-FH-23A",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Build ΔS° from the balanced reaction · 1",
+      "body": [
+        "Balance this combustion equation with a coefficient of 1 for the fuel: C₂H₆(g) + O₂(g) → CO₂(g) + H₂O(l).",
+        "Standard molar entropies in J/(mol·K): fuel 229.2, O₂(g) 205.2, CO₂(g) 213.8, H₂O 70.0. Find ΔS° for the balanced equation."
+      ],
+      "choices": [
+        "309.8 J/K",
+        "408.4 J/K",
+        "-150.6 J/K",
+        "-309.8 J/K"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. -309.8 J/K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q37"
+    },
+    {
+      "id": "CHEM-FH-23B",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Build ΔS° from the balanced reaction · 2",
+      "body": [
+        "Balance this combustion equation with a coefficient of 1 for the fuel: C₃H₈(g) + O₂(g) → CO₂(g) + H₂O(g).",
+        "Standard molar entropies in J/(mol·K): fuel 270.3, O₂(g) 205.2, CO₂(g) 213.8, H₂O 188.8. Find ΔS° for the balanced equation."
+      ],
+      "choices": [
+        "-100.3 J/K",
+        "1126.3 J/K",
+        "100.3 J/K",
+        "-72.9 J/K"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 100.3 J/K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q37"
+    },
+    {
+      "id": "CHEM-FH-23C",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Build ΔS° from the balanced reaction · 3",
+      "body": [
+        "Balance this combustion equation with a coefficient of 1 for the fuel: C₂H₄(g) + O₂(g) → CO₂(g) + H₂O(l).",
+        "Standard molar entropies in J/(mol·K): fuel 219.6, O₂(g) 205.2, CO₂(g) 213.8, H₂O 70.0. Find ΔS° for the balanced equation."
+      ],
+      "choices": [
+        "267.6 J/K",
+        "-267.6 J/K",
+        "348.0 J/K",
+        "-141.0 J/K"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. -267.6 J/K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q37"
+    },
+    {
+      "id": "CHEM-FH-24A",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Gibbs free energy, signs and crossover · 1",
+      "body": [
+        "A reaction has ΔH° = -62.4 kJ and ΔS° = -143 J/K as written. Assume both are constant. Which choice gives ΔG° at 335 K and the range of temperatures favoring the forward direction under standard conditions?"
+      ],
+      "choices": [
+        "-14.5 kJ at 335 K, forward favored below 436 K",
+        "-14.5 kJ at 335 K, forward favored above 436 K",
+        "-110.3 kJ at 335 K, forward favored below 436 K",
+        "-14.5 kJ at 335 K, forward favored below 4360 K"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. -14.5 kJ at 335 K, forward favored below 436 K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q38 and Professor’s final review Q39"
+    },
+    {
+      "id": "CHEM-FH-24B",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Gibbs free energy, signs and crossover · 2",
+      "body": [
+        "A reaction has ΔH° = -88 kJ and ΔS° = -210 J/K as written. Assume both are constant. Which choice gives ΔG° at 470 K and the range of temperatures favoring the forward direction under standard conditions?"
+      ],
+      "choices": [
+        "10.7 kJ at 470 K, forward favored above 419 K",
+        "-186.7 kJ at 470 K, forward favored below 419 K",
+        "10.7 kJ at 470 K, forward favored below 4190 K",
+        "10.7 kJ at 470 K, forward favored below 419 K"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 10.7 kJ at 470 K, forward favored below 419 K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q38 and Professor’s final review Q39"
+    },
+    {
+      "id": "CHEM-FH-24C",
+      "review": "chem-final-hard",
+      "section": "CHEM 10",
+      "title": "Gibbs free energy, signs and crossover · 3",
+      "body": [
+        "A reaction has ΔH° = 48.6 kJ and ΔS° = 129 J/K as written. Assume both are constant. Which choice gives ΔG° at 425 K and the range of temperatures favoring the forward direction under standard conditions?"
+      ],
+      "choices": [
+        "-6.2 kJ at 425 K, forward favored below 377 K",
+        "103.4 kJ at 425 K, forward favored above 377 K",
+        "-6.2 kJ at 425 K, forward favored above 377 K",
+        "-6.2 kJ at 425 K, forward favored above 3770 K"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. -6.2 kJ at 425 K, forward favored above 377 K"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q38 and Professor’s final review Q39"
+    },
+    {
+      "id": "CHEM-FH-25A",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Rate law and k from initial rates · 1",
+      "body": [
+        "Trial A: [X] = 0.150 M, [Y] = 0.200 M, initial rate = 0.015 M/s.",
+        "Trial B: [X] = 0.300 M, [Y] = 0.200 M, initial rate = 0.03 M/s.",
+        "Trial C: [X] = 0.150 M, [Y] = 0.600 M, initial rate = 0.135 M/s.",
+        "Find the numeric value of k when concentrations are entered in mol/L and rates in mol/(L·s)."
+      ],
+      "choices": [
+        "0.375",
+        "2.5",
+        "0.5",
+        "16.7"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.5"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q40"
+    },
+    {
+      "id": "CHEM-FH-25B",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Rate law and k from initial rates · 2",
+      "body": [
+        "Trial A: [X] = 0.120 M, [Y] = 0.300 M, initial rate = 0.001944 M/s.",
+        "Trial B: [X] = 0.360 M, [Y] = 0.300 M, initial rate = 0.017496 M/s.",
+        "Trial C: [X] = 0.120 M, [Y] = 0.600 M, initial rate = 0.003888 M/s.",
+        "Find the numeric value of k when concentrations are entered in mol/L and rates in mol/(L·s)."
+      ],
+      "choices": [
+        "0.45",
+        "0.054",
+        "0.135",
+        "3.75"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.45"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q40"
+    },
+    {
+      "id": "CHEM-FH-25C",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Rate law and k from initial rates · 3",
+      "body": [
+        "Trial A: [X] = 0.100 M, [Y] = 0.250 M, initial rate = 0.08 M/s.",
+        "Trial B: [X] = 0.200 M, [Y] = 0.250 M, initial rate = 0.08 M/s.",
+        "Trial C: [X] = 0.100 M, [Y] = 0.500 M, initial rate = 0.32 M/s.",
+        "Find the numeric value of k when concentrations are entered in mol/L and rates in mol/(L·s)."
+      ],
+      "choices": [
+        "0.128",
+        "0.32",
+        "12.8",
+        "1.28"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 1.28"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q40"
+    },
+    {
+      "id": "CHEM-FH-26A",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Mechanism with fast pre-equilibrium · 1",
+      "body": [
+        "A ⇌ 2 I (fast equilibrium)",
+        "I + B → C (slow)",
+        "I + C → P (fast)",
+        "Which observed rate law follows from the mechanism?"
+      ],
+      "choices": [
+        "Rate = k[A][B]",
+        "Rate = k[A]²[B]",
+        "Rate = k[A]¹ᐟ²[B]",
+        "Rate = k[I][B]"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. Rate = k[A]¹ᐟ²[B]"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q42",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-26B",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Mechanism with fast pre-equilibrium · 2",
+      "body": [
+        "2 A ⇌ I (fast equilibrium)",
+        "I + B → P (slow)",
+        "What rate law is written in terms of stable reactants?"
+      ],
+      "choices": [
+        "Rate = k[A][B]",
+        "Rate = k[A]²[B]",
+        "Rate = k[A]¹ᐟ²[B]",
+        "Rate = k[A]²"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Rate = k[A]²[B]"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q42",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-26C",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Mechanism with fast pre-equilibrium · 3",
+      "body": [
+        "A + B ⇌ I (fast equilibrium)",
+        "I + B → P (slow)",
+        "Which observed rate law is consistent with the mechanism?"
+      ],
+      "choices": [
+        "Rate = k[A][B]²",
+        "Rate = k[A][B]",
+        "Rate = k[A]²[B]",
+        "Rate = k[B]²"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. Rate = k[A][B]²"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q42",
+      "kind": "conceptual"
+    },
+    {
+      "id": "CHEM-FH-27A",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Arrhenius rate ratios · 1",
+      "body": [
+        "A reaction has Eₐ = 74 kJ/mol. Compare the rate constants at T₁ = 295 K and T₂ = 325 K. What is k₂/k₁? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "0.0617",
+        "1",
+        "4.03",
+        "16.2"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 16.2"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q43"
+    },
+    {
+      "id": "CHEM-FH-27B",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Arrhenius rate ratios · 2",
+      "body": [
+        "A reaction has Eₐ = 104 kJ/mol. Compare the rate constants at T₁ = 310 K and T₂ = 342 K. What is k₂/k₁? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "0.0229",
+        "1",
+        "43.6",
+        "6.6"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 43.6"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q43"
+    },
+    {
+      "id": "CHEM-FH-27C",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "Arrhenius rate ratios · 3",
+      "body": [
+        "A reaction has Eₐ = 62.5 kJ/mol. Compare the rate constants at T₁ = 315 K and T₂ = 287 K. What is k₂/k₁? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "10.3",
+        "0.0975",
+        "0.998",
+        "0.312"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.0975"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q43"
+    },
+    {
+      "id": "CHEM-FH-28A",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "First-order decay and half-life · 1",
+      "body": [
+        "A first-order reaction has a half-life of 3.50 h. How long will it take for the reactant concentration to fall from 0.520 M to 0.091 M?"
+      ],
+      "choices": [
+        "8.80 h",
+        "6.10 h",
+        "20.00 h",
+        "1.39 h"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 8.80 h"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q44"
+    },
+    {
+      "id": "CHEM-FH-28B",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "First-order decay and half-life · 2",
+      "body": [
+        "A first-order reaction has a half-life of 2.75 h. How long will it take for the reactant concentration to fall from 0.448 M to 0.056 M?"
+      ],
+      "choices": [
+        "5.72 h",
+        "22.00 h",
+        "0.92 h",
+        "8.25 h"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 8.25 h"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q44"
+    },
+    {
+      "id": "CHEM-FH-28C",
+      "review": "chem-final-hard",
+      "section": "CHEM 11",
+      "title": "First-order decay and half-life · 3",
+      "body": [
+        "A first-order reaction has a half-life of 4.10 h. How long will it take for the reactant concentration to fall from 0.700 M to 0.124 M?"
+      ],
+      "choices": [
+        "7.10 h",
+        "23.15 h",
+        "10.24 h",
+        "1.64 h"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 10.24 h"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q44"
+    },
+    {
+      "id": "CHEM-FH-29A",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Molar solubility across salt stoichiometries · 1",
+      "body": [
+        "Using the hypothetical Kₛₚ values, which salt has the largest molar solubility in pure water? Assume ideal dilute behavior and neglect side reactions."
+      ],
+      "choices": [
+        "CaF₂, Kₛₚ = 2.40 × 10⁻¹³",
+        "AgCl, Kₛₚ = 4.00 × 10⁻⁸",
+        "LaF₃, Kₛₚ = 4.80 × 10⁻¹⁶",
+        "BaSO₄, Kₛₚ = 2.40 × 10⁻¹¹"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. AgCl, Kₛₚ = 4.00 × 10⁻⁸"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q45"
+    },
+    {
+      "id": "CHEM-FH-29B",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Molar solubility across salt stoichiometries · 2",
+      "body": [
+        "Using the hypothetical Kₛₚ values, which salt has the smallest molar solubility in pure water? Assume ideal dilute behavior and neglect side reactions."
+      ],
+      "choices": [
+        "BaSO₄, Kₛₚ = 1.60 × 10⁻¹¹",
+        "AgCl, Kₛₚ = 9.00 × 10⁻⁸",
+        "CaF₂, Kₛₚ = 4.00 × 10⁻¹⁰",
+        "LaF₃, Kₛₚ = 1.60 × 10⁻¹⁸"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. BaSO₄, Kₛₚ = 1.60 × 10⁻¹¹"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q45"
+    },
+    {
+      "id": "CHEM-FH-29C",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Molar solubility across salt stoichiometries · 3",
+      "body": [
+        "Using the hypothetical Kₛₚ values, which salt requires the most moles per liter to reach saturation in pure water? Assume ideal dilute behavior and neglect side reactions."
+      ],
+      "choices": [
+        "AgCl, Kₛₚ = 2.50 × 10⁻⁹",
+        "CaF₂, Kₛₚ = 4.00 × 10⁻¹⁸",
+        "BaSO₄, Kₛₚ = 9.00 × 10⁻¹⁰",
+        "LaF₃, Kₛₚ = 1.28 × 10⁻¹⁴"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. LaF₃, Kₛₚ = 1.28 × 10⁻¹⁴"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q45"
+    },
+    {
+      "id": "CHEM-FH-30A",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Weak acid equilibrium with a quadratic · 1",
+      "body": [
+        "HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)",
+        "The initial HA concentration is 0.085 M and Kₐ = 1.40 × 10⁻³. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
+      ],
+      "choices": [
+        "1.09 × 10⁻² M",
+        "1.40 × 10⁻³ M",
+        "1.02 × 10⁻² M",
+        "5.12 × 10⁻³ M"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 1.02 × 10⁻² M"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q47"
+    },
+    {
+      "id": "CHEM-FH-30B",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Weak acid equilibrium with a quadratic · 2",
+      "body": [
+        "HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)",
+        "The initial HA concentration is 0.240 M and Kₐ = 2.20 × 10⁻³. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
+      ],
+      "choices": [
+        "2.30 × 10⁻² M",
+        "2.19 × 10⁻² M",
+        "2.20 × 10⁻³ M",
+        "1.10 × 10⁻² M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.19 × 10⁻² M"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q47"
+    },
+    {
+      "id": "CHEM-FH-30C",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Weak acid equilibrium with a quadratic · 3",
+      "body": [
+        "HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)",
+        "The initial HA concentration is 0.045 M and Kₐ = 8.60 × 10⁻⁴. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
+      ],
+      "choices": [
+        "5.81 × 10⁻³ M",
+        "6.22 × 10⁻³ M",
+        "8.60 × 10⁻⁴ M",
+        "2.90 × 10⁻³ M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 5.81 × 10⁻³ M"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q47"
+    },
+    {
+      "id": "CHEM-FH-31A",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Standard Gibbs energy from an equilibrium constant · 1",
+      "body": [
+        "At 310 K the equilibrium constant for the balanced reaction is 3.20 × 10⁻⁶. What is ΔG° for the reaction as written? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "-32.61 kJ/mol of reaction",
+        "14.16 kJ/mol of reaction",
+        "0.00 kJ/mol of reaction",
+        "32.61 kJ/mol of reaction"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 32.61 kJ/mol of reaction"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q48"
+    },
+    {
+      "id": "CHEM-FH-31B",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Standard Gibbs energy from an equilibrium constant · 2",
+      "body": [
+        "At 335 K the equilibrium constant for the balanced reaction is 4.20 × 10¹. What is ΔG° for the reaction as written? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "10.41 kJ/mol of reaction",
+        "-4.52 kJ/mol of reaction",
+        "-10.41 kJ/mol of reaction",
+        "0.00 kJ/mol of reaction"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. -10.41 kJ/mol of reaction"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q48"
+    },
+    {
+      "id": "CHEM-FH-31C",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Standard Gibbs energy from an equilibrium constant · 3",
+      "body": [
+        "At 288 K the equilibrium constant for the balanced reaction is 4.20 × 10⁻². What is ΔG° for the reaction as written? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "-7.59 kJ/mol of reaction",
+        "7.59 kJ/mol of reaction",
+        "3.30 kJ/mol of reaction",
+        "0.00 kJ/mol of reaction"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 7.59 kJ/mol of reaction"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q48"
+    },
+    {
+      "id": "CHEM-FH-32A",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Equilibrium constant from an ICE table · 1",
+      "body": [
+        "A(g) + 3 B(g) ⇌ 2 C(g)",
+        "Initially [A] = 0.80 M, [B] = 1.25 M, and [C] = 0. At equilibrium [C] = 0.38 M. Find Kc."
+      ],
+      "choices": [
+        "0.348",
+        "0.0924",
+        "0.199",
+        "1.98"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.348"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q50"
+    },
+    {
+      "id": "CHEM-FH-32B",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Equilibrium constant from an ICE table · 2",
+      "body": [
+        "A(g) + 3 B(g) ⇌ 2 C(g)",
+        "Initially [A] = 0.46 M, [B] = 0.72 M, and [C] = 0. At equilibrium [C] = 0.20 M. Find Kc."
+      ],
+      "choices": [
+        "0.233",
+        "0.466",
+        "7.5",
+        "0.265"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.265"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q50"
+    },
+    {
+      "id": "CHEM-FH-32C",
+      "review": "chem-final-hard",
+      "section": "CHEM 12",
+      "title": "Equilibrium constant from an ICE table · 3",
+      "body": [
+        "A(g) + 3 B(g) ⇌ 2 C(g)",
+        "Initially [A] = 1.25 M, [B] = 1.60 M, and [C] = 0. At equilibrium [C] = 0.46 M. Find Kc."
+      ],
+      "choices": [
+        "0.0413",
+        "0.0807",
+        "0.228",
+        "0.598"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.228"
+        ]
+      },
+      "source": "Inspired by Professor’s final review Q50"
     }
   ],
   "guides": [
@@ -32469,6 +34857,12 @@
       "id": "chem-final",
       "title": "Final Exam Review",
       "course": "CHEM 107"
+    },
+    {
+      "id": "chem-final-hard",
+      "title": "Final Review · Hard Practice",
+      "course": "CHEM 107",
+      "answerOnly": true
     }
   ]
 }

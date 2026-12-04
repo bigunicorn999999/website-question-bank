@@ -9,7 +9,7 @@ const expected = {
   'chem-6-8': {chapters:[6,7,8], letters:'DBDCDBCBBDCCAABBACAC'}
 };
 assert.equal(new Set(data.questions.map(q=>q.id)).size, data.questions.length);
-assert.deepEqual(data.reviews.filter(r=>r.course==='CHEM 107').map(r=>r.id), Object.keys(expected));
+assert.deepEqual(data.reviews.filter(r=>r.course==='CHEM 107'&&r.id!=='chem-final').map(r=>r.id), Object.keys(expected));
 assert(!data.questions.some(q=>q.review==='chem-9'));
 
 for (const [id, {chapters, letters}] of Object.entries(expected)) {

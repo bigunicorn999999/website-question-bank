@@ -29144,14 +29144,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A Fe3+ ion is formed from the most common isotope of iron, 56Fe. How many protons, neutrons, and electrons does this ion have?"
+        "An \\(\\mathrm{Fe}^{3+}\\) ion is formed from the most common isotope of iron, \\(^{56}\\mathrm{Fe}\\). How many protons, neutrons, and electrons does this ion have?"
       ],
       "answer": {
         "blocks": [
           "A. 26 protons, 30 neutrons, 23 electrons",
-          "Iron has atomic number 26. Neutrons = 56 - 26 = 30; a 3+ ion has 26 - 3 = 23 electrons."
+          "Iron has atomic number \\(26\\). Neutrons \\(= 56 - 26 = 30\\); a \\(3+\\) ion has \\(26 - 3 = 23\\) electrons."
         ],
-        "text": "A. 26 protons, 30 neutrons, 23 electrons Iron has atomic number 26. Neutrons = 56 - 26 = 30; a 3+ ion has 26 - 3 = 23 electrons."
+        "text": "A. 26 protons, 30 neutrons, 23 electrons\n\nIron has atomic number \\(26\\). Neutrons \\(= 56 - 26 = 30\\); a \\(3+\\) ion has \\(26 - 3 = 23\\) electrons."
       }
     },
     {
@@ -29179,9 +29179,9 @@
       "answer": {
         "blocks": [
           "D. 83.2382 amu",
-          "Use 83.7659 = 0.4530(84.4031) + 0.5470(m₂), giving m₂ = 83.2382 amu."
+          "Use \\(83.7659 = 0.4530(84.4031) + 0.5470(m_2)\\), giving \\(m_2 = 83.2382\\text{ amu}\\)."
         ],
-        "text": "D. 83.2382 amu Use 83.7659 = 0.4530(84.4031) + 0.5470(m₂), giving m₂ = 83.2382 amu."
+        "text": "D. 83.2382 amu\n\nUse \\(83.7659 = 0.4530(84.4031) + 0.5470(m_2)\\), giving \\(m_2 = 83.2382\\text{ amu}\\)."
       }
     },
     {
@@ -29194,24 +29194,24 @@
       "sourceQuestion": 3,
       "practiceSet": "chem-final-source",
       "choices": [
-        "84 g of KNO₃",
-        "4.0 moles of Al₂O₃",
-        "1.204 × 10²⁴ molecules SO₂",
-        "75 g of H₂CO₃"
+        "84 g of \\(\\mathrm{KNO}_3\\)",
+        "4.0 moles of \\(\\mathrm{Al}_2\\mathrm{O}_3\\)",
+        "\\(1.204 \\times 10^{24}\\) molecules of \\(\\mathrm{SO}_2\\)",
+        "75 g of \\(\\mathrm{H}_2\\mathrm{CO}_3\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Which of the following samples contains the greatest number of oxygen atoms? (Molar masses: KNO₃ = 101 g/mol, H₂CO₃ = 62 g/mol)"
+        "Which of the following samples contains the greatest number of oxygen atoms? (Molar masses: \\(\\mathrm{KNO}_3 = 101\\text{ g/mol}\\), \\(\\mathrm{H}_2\\mathrm{CO}_3 = 62\\text{ g/mol}\\))"
       ],
       "answer": {
         "blocks": [
-          "B. 4.0 moles of Al₂O₃",
-          "Compare moles of oxygen atoms: 2.50, 12.0, 4.00, and 3.63 mol, respectively. Al₂O₃ gives the most."
+          "B. 4.0 moles of \\(\\mathrm{Al}_2\\mathrm{O}_3\\)",
+          "Compare moles of oxygen atoms: \\(2.50\\), \\(12.0\\), \\(4.00\\), and \\(3.63\\text{ mol}\\), respectively. \\(\\mathrm{Al}_2\\mathrm{O}_3\\) gives the most."
         ],
-        "text": "B. 4.0 moles of Al₂O₃ Compare moles of oxygen atoms: 2.50, 12.0, 4.00, and 3.63 mol, respectively. Al₂O₃ gives the most."
+        "text": "B. 4.0 moles of \\(\\mathrm{Al}_2\\mathrm{O}_3\\)\n\nCompare moles of oxygen atoms: \\(2.50\\), \\(12.0\\), \\(4.00\\), and \\(3.63\\text{ mol}\\), respectively. \\(\\mathrm{Al}_2\\mathrm{O}_3\\) gives the most."
       }
     },
     {
@@ -29234,14 +29234,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "How many moles of copper atoms are in the cube with a side length of 3.00 cm. Copper has a density of 8.96 g/cm³ and a molar mass of 63.55 g/mol."
+        "How many moles of copper atoms are in a cube with a side length of \\(3.00\\text{ cm}\\)? Copper has a density of \\(8.96\\text{ g/cm}^3\\) and a molar mass of \\(63.55\\text{ g/mol}\\)."
       ],
       "answer": {
         "blocks": [
           "B. 3.81 mol",
-          "Volume = 3.00³ = 27.0 cm³; mass = 27.0 × 8.96 = 241.92 g; moles = 241.92/63.55 = 3.81 mol."
+          "Volume \\(= 3.00^3 = 27.0\\text{ cm}^3\\); mass \\(= 27.0 \\times 8.96 = 241.92\\text{ g}\\); moles \\(= 241.92 / 63.55 = 3.81\\text{ mol}\\)."
         ],
-        "text": "B. 3.81 mol Volume = 3.00³ = 27.0 cm³; mass = 27.0 × 8.96 = 241.92 g; moles = 241.92/63.55 = 3.81 mol."
+        "text": "B. 3.81 mol\n\nVolume \\(= 3.00^3 = 27.0\\text{ cm}^3\\); mass \\(= 27.0 \\times 8.96 = 241.92\\text{ g}\\); moles \\(= 241.92 / 63.55 = 3.81\\text{ mol}\\)."
       }
     },
     {
@@ -29264,14 +29264,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Write the balanced chemical equation for the reaction of aluminum sulfate with sodium hydroxide: What is the coefficient of NaOH in the balanced equation?"
+        "Write the balanced chemical equation for the reaction of aluminum sulfate with sodium hydroxide. What is the coefficient of \\(\\mathrm{NaOH}\\) in the balanced equation?"
       ],
       "answer": {
         "blocks": [
           "A. 6",
-          "Al₂(SO₄)₃ + 6 NaOH → 2 Al(OH)₃ + 3 Na₂SO₄. The NaOH coefficient is 6."
+          "\\(\\mathrm{Al}_2(\\mathrm{SO}_4)_3 + 6\\,\\mathrm{NaOH} \\rightarrow 2\\,\\mathrm{Al}(\\mathrm{OH})_3 + 3\\,\\mathrm{Na}_2\\mathrm{SO}_4\\). The \\(\\mathrm{NaOH}\\) coefficient is \\(6\\)."
         ],
-        "text": "A. 6 Al₂(SO₄)₃ + 6 NaOH → 2 Al(OH)₃ + 3 Na₂SO₄. The NaOH coefficient is 6."
+        "text": "A. 6\n\n\\(\\mathrm{Al}_2(\\mathrm{SO}_4)_3 + 6\\,\\mathrm{NaOH} \\rightarrow 2\\,\\mathrm{Al}(\\mathrm{OH})_3 + 3\\,\\mathrm{Na}_2\\mathrm{SO}_4\\). The \\(\\mathrm{NaOH}\\) coefficient is \\(6\\)."
       }
     },
     {
@@ -29284,10 +29284,10 @@
       "sourceQuestion": 6,
       "practiceSet": "chem-final-source",
       "choices": [
-        "Na₂SO₄ and KNO₃",
-        "NH₄Cl and Na₂CO₃",
-        "Ba(NO₃)₂ and K₂SO₄",
-        "MgCl₂ and Na2SO4"
+        "\\(\\mathrm{Na}_2\\mathrm{SO}_4\\) and \\(\\mathrm{KNO}_3\\)",
+        "\\(\\mathrm{NH}_4\\mathrm{Cl}\\) and \\(\\mathrm{Na}_2\\mathrm{CO}_3\\)",
+        "\\(\\mathrm{Ba}(\\mathrm{NO}_3)_2\\) and \\(\\mathrm{K}_2\\mathrm{SO}_4\\)",
+        "\\(\\mathrm{MgCl}_2\\) and \\(\\mathrm{Na}_2\\mathrm{SO}_4\\)"
       ],
       "correctChoices": [
         2
@@ -29298,10 +29298,10 @@
       ],
       "answer": {
         "blocks": [
-          "C. Ba(NO₃)₂ and K₂SO₄",
-          "BaSO₄ is insoluble, so Ba(NO₃)₂ and K₂SO₄ form a precipitate."
+          "C. \\(\\mathrm{Ba}(\\mathrm{NO}_3)_2\\) and \\(\\mathrm{K}_2\\mathrm{SO}_4\\)",
+          "\\(\\mathrm{BaSO}_4\\) is insoluble, so \\(\\mathrm{Ba}(\\mathrm{NO}_3)_2\\) and \\(\\mathrm{K}_2\\mathrm{SO}_4\\) form a precipitate."
         ],
-        "text": "C. Ba(NO₃)₂ and K₂SO₄ BaSO₄ is insoluble, so Ba(NO₃)₂ and K₂SO₄ form a precipitate."
+        "text": "C. \\(\\mathrm{Ba}(\\mathrm{NO}_3)_2\\) and \\(\\mathrm{K}_2\\mathrm{SO}_4\\)\n\n\\(\\mathrm{BaSO}_4\\) is insoluble, so \\(\\mathrm{Ba}(\\mathrm{NO}_3)_2\\) and \\(\\mathrm{K}_2\\mathrm{SO}_4\\) form a precipitate."
       }
     },
     {
@@ -29314,24 +29314,27 @@
       "sourceQuestion": 7,
       "practiceSet": "chem-final-source",
       "choices": [
-        "Mg²⁺, OH⁻, H⁺, Cl⁻",
-        "Mg²⁺, H⁺, Cl⁻",
-        "H⁺, Cl⁻",
-        "Only Cl⁻"
+        "\\(\\mathrm{Mg}^{2+},\\; \\mathrm{OH}^-,\\; \\mathrm{H}^+,\\; \\mathrm{Cl}^-\\)",
+        "\\(\\mathrm{Mg}^{2+},\\; \\mathrm{H}^+,\\; \\mathrm{Cl}^-\\)",
+        "\\(\\mathrm{H}^+,\\; \\mathrm{Cl}^-\\)",
+        "Only \\(\\mathrm{Cl}^-\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Identify the spectator ion(s) in the reaction between solid magnesium hydroxide and hydrochloric acid: Mg(OH)2(s)+2HCl(aq)→MgCl2(aq)+2H2O(l)"
+        "Identify the spectator ion(s) in the reaction between solid magnesium hydroxide and hydrochloric acid:",
+        {
+          "math": "\\mathrm{Mg}(\\mathrm{OH})_2(s) + 2\\,\\mathrm{HCl}(aq) \\rightarrow \\mathrm{MgCl}_2(aq) + 2\\,\\mathrm{H}_2\\mathrm{O}(l)"
+        }
       ],
       "answer": {
         "blocks": [
-          "D. Only Cl⁻",
-          "Only Cl⁻ remains unchanged on both sides. Solid Mg(OH)₂ is not split into aqueous ions in the complete ionic equation."
+          "D. Only \\(\\mathrm{Cl}^-\\)",
+          "Only \\(\\mathrm{Cl}^-\\) remains unchanged on both sides. Solid \\(\\mathrm{Mg}(\\mathrm{OH})_2\\) is not split into aqueous ions in the complete ionic equation."
         ],
-        "text": "D. Only Cl⁻ Only Cl⁻ remains unchanged on both sides. Solid Mg(OH)₂ is not split into aqueous ions in the complete ionic equation."
+        "text": "D. Only \\(\\mathrm{Cl}^-\\)\n\nOnly \\(\\mathrm{Cl}^-\\) remains unchanged on both sides. Solid \\(\\mathrm{Mg}(\\mathrm{OH})_2\\) is not split into aqueous ions in the complete ionic equation."
       }
     },
     {
@@ -29354,14 +29357,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "If 10.0 mL of 0.300 M FeCl3 (aq) is mixed with 40.0 mL of 0.100 M CaCl2(aq), what is the final concentration of chloride ion?"
+        "If \\(10.0\\text{ mL}\\) of \\(0.300\\text{ M}\\; \\mathrm{FeCl}_3(aq)\\) is mixed with \\(40.0\\text{ mL}\\) of \\(0.100\\text{ M}\\; \\mathrm{CaCl}_2(aq)\\), what is the final concentration of chloride ion?"
       ],
       "answer": {
         "blocks": [
           "C. 0.340 M",
-          "Chloride moles = 3(0.0100)(0.300) + 2(0.0400)(0.100) = 0.0170 mol. Divide by 0.0500 L to obtain 0.340 M."
+          "Chloride moles \\(= 3(0.0100)(0.300) + 2(0.0400)(0.100) = 0.0170\\text{ mol}\\). Divide by \\(0.0500\\text{ L}\\) to obtain \\(0.340\\text{ M}\\)."
         ],
-        "text": "C. 0.340 M Chloride moles = 3(0.0100)(0.300) + 2(0.0400)(0.100) = 0.0170 mol. Divide by 0.0500 L to obtain 0.340 M."
+        "text": "C. 0.340 M\n\nChloride moles \\(= 3(0.0100)(0.300) + 2(0.0400)(0.100) = 0.0170\\text{ mol}\\). Divide by \\(0.0500\\text{ L}\\) to obtain \\(0.340\\text{ M}\\)."
       }
     },
     {
@@ -29374,24 +29377,24 @@
       "sourceQuestion": 9,
       "practiceSet": "chem-final-source",
       "choices": [
-        "SF",
-        "SF2",
-        "SF4",
-        "SF6"
+        "\\(\\mathrm{SF}\\)",
+        "\\(\\mathrm{SF}_2\\)",
+        "\\(\\mathrm{SF}_4\\)",
+        "\\(\\mathrm{SF}_6\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A compound containing only sulfur and fluorine is composed of 45.76% sulfur and 54.24% fluorine by mass. correctly identifies its empirical formula?"
+        "A compound containing only sulfur and fluorine is composed of \\(45.76\\%\\) sulfur and \\(54.24\\%\\) fluorine by mass. Which formula correctly identifies its empirical formula?"
       ],
       "answer": {
         "blocks": [
-          "B. SF2",
-          "For 100 g: S = 45.76/32.06 and F = 54.24/19.00 mol. Their ratio is approximately 1:2, giving SF₂."
+          "B. \\(\\mathrm{SF}_2\\)",
+          "For \\(100\\text{ g}\\): \\(\\mathrm{S} = 45.76/32.06\\) and \\(\\mathrm{F} = 54.24/19.00\\text{ mol}\\). Their ratio is approximately \\(1:2\\), giving \\(\\mathrm{SF}_2\\)."
         ],
-        "text": "B. SF2 For 100 g: S = 45.76/32.06 and F = 54.24/19.00 mol. Their ratio is approximately 1:2, giving SF₂."
+        "text": "B. \\(\\mathrm{SF}_2\\)\n\nFor \\(100\\text{ g}\\): \\(\\mathrm{S} = 45.76/32.06\\) and \\(\\mathrm{F} = 54.24/19.00\\text{ mol}\\). Their ratio is approximately \\(1:2\\), giving \\(\\mathrm{SF}_2\\)."
       }
     },
     {
@@ -29414,14 +29417,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A mixture of 18.0 g of phosphorus (MM = 30.97 g/mol) and 64.0 g of chlorine gas (MM = 70.90 g/mol) is allowed to react. What mass of phosphorus trichloride (MM = 137.33 g/mol) is formed? 2P(s)+3Cl2(g)→2PCl3(l)"
+        "A mixture of \\(18.0\\text{ g}\\) of phosphorus (\\(\\text{MM} = 30.97\\text{ g/mol}\\)) and \\(64.0\\text{ g}\\) of chlorine gas (\\(\\text{MM} = 70.90\\text{ g/mol}\\)) is allowed to react. What mass of phosphorus trichloride (\\(\\text{MM} = 137.33\\text{ g/mol}\\)) is formed?",
+        {
+          "math": "2\\,\\mathrm{P}(s) + 3\\,\\mathrm{Cl}_2(g) \\rightarrow 2\\,\\mathrm{PCl}_3(l)"
+        }
       ],
       "answer": {
         "blocks": [
           "B. 79.8 g",
-          "Phosphorus is limiting: 18.0/30.97 = 0.581 mol P, requiring 0.872 mol Cl₂ versus 0.903 mol available. Product = 0.581 × 137.33 = 79.8 g."
+          "Phosphorus is limiting: \\(18.0/30.97 = 0.581\\text{ mol P}\\), requiring \\(0.872\\text{ mol Cl}_2\\) versus \\(0.903\\text{ mol}\\) available. Product \\(= 0.581 \\times 137.33 = 79.8\\text{ g}\\)."
         ],
-        "text": "B. 79.8 g Phosphorus is limiting: 18.0/30.97 = 0.581 mol P, requiring 0.872 mol Cl₂ versus 0.903 mol available. Product = 0.581 × 137.33 = 79.8 g."
+        "text": "B. 79.8 g\n\nPhosphorus is limiting: \\(18.0/30.97 = 0.581\\text{ mol P}\\), requiring \\(0.872\\text{ mol Cl}_2\\) versus \\(0.903\\text{ mol}\\) available. Product \\(= 0.581 \\times 137.33 = 79.8\\text{ g}\\)."
       }
     },
     {
@@ -29444,14 +29450,18 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Ammonia reacts with oxygen to produce nitrogen monoxide and water according to the balanced equation: 4NH3(g)+5O2(g)→4NO(g)+6H2O(g) A student reacts 28.0 g of NH₃ with excess oxygen. After the reaction is complete, the student isolates 22.4 g of NO. What is the percent yield of NO?"
+        "Ammonia reacts with oxygen to produce nitrogen monoxide and water according to the balanced equation:",
+        {
+          "math": "4\\,\\mathrm{NH}_3(g) + 5\\,\\mathrm{O}_2(g) \\rightarrow 4\\,\\mathrm{NO}(g) + 6\\,\\mathrm{H}_2\\mathrm{O}(g)"
+        },
+        "A student reacts \\(28.0\\text{ g}\\) of \\(\\mathrm{NH}_3\\) with excess oxygen. After the reaction is complete, the student isolates \\(22.4\\text{ g}\\) of \\(\\mathrm{NO}\\). What is the percent yield of \\(\\mathrm{NO}\\)?"
       ],
       "answer": {
         "blocks": [
           "C. 45.4%",
-          "Theoretical NO = (28.0/17.03)(30.01) ≈ 49.3 g. Percent yield = 22.4/49.3 × 100 ≈ 45.4%."
+          "Theoretical \\(\\mathrm{NO} = (28.0/17.03)(30.01) \\approx 49.3\\text{ g}\\). Percent yield \\(= 22.4/49.3 \\times 100 \\approx 45.4\\%\\)."
         ],
-        "text": "C. 45.4% Theoretical NO = (28.0/17.03)(30.01) ≈ 49.3 g. Percent yield = 22.4/49.3 × 100 ≈ 45.4%."
+        "text": "C. 45.4%\n\nTheoretical \\(\\mathrm{NO} = (28.0/17.03)(30.01) \\approx 49.3\\text{ g}\\). Percent yield \\(= 22.4/49.3 \\times 100 \\approx 45.4\\%\\)."
       }
     },
     {
@@ -29474,14 +29484,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A 28.65 mL sample of Ca(OH)2 solution is titrated with 0.325 M HCl. If 23.47 mL of HCl is required to reach the equivalence point, what is the molarity of the Ca(OH)2 solution?"
+        "A \\(28.65\\text{ mL}\\) sample of \\(\\mathrm{Ca}(\\mathrm{OH})_2\\) solution is titrated with \\(0.325\\text{ M}\\; \\mathrm{HCl}\\). If \\(23.47\\text{ mL}\\) of \\(\\mathrm{HCl}\\) is required to reach the equivalence point, what is the molarity of the \\(\\mathrm{Ca}(\\mathrm{OH})_2\\) solution?"
       ],
       "answer": {
         "blocks": [
           "B. 0.133 M",
-          "Ca(OH)₂ + 2 HCl → CaCl₂ + 2 H₂O. M = (0.325 × 0.02347)/(2 × 0.02865) = 0.133 M."
+          "\\(\\mathrm{Ca}(\\mathrm{OH})_2 + 2\\,\\mathrm{HCl} \\rightarrow \\mathrm{CaCl}_2 + 2\\,\\mathrm{H}_2\\mathrm{O}\\). \\(M = (0.325 \\times 0.02347)/(2 \\times 0.02865) = 0.133\\text{ M}\\)."
         ],
-        "text": "B. 0.133 M Ca(OH)₂ + 2 HCl → CaCl₂ + 2 H₂O. M = (0.325 × 0.02347)/(2 × 0.02865) = 0.133 M."
+        "text": "B. 0.133 M\n\n\\(\\mathrm{Ca}(\\mathrm{OH})_2 + 2\\,\\mathrm{HCl} \\rightarrow \\mathrm{CaCl}_2 + 2\\,\\mathrm{H}_2\\mathrm{O}\\). \\(M = (0.325 \\times 0.02347)/(2 \\times 0.02865) = 0.133\\text{ M}\\)."
       }
     },
     {
@@ -29504,14 +29514,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A compressed gas cylinder contains 2.20 mol of helium in a volume of 5.10 L. What pressure does the gas exert on the walls of the cylinder if the temperature is 35°C?"
+        "A compressed gas cylinder contains \\(2.20\\text{ mol}\\) of helium in a volume of \\(5.10\\text{ L}\\). What pressure does the gas exert on the walls of the cylinder if the temperature is \\(35\\,^\\circ\\mathrm{C}\\)?"
       ],
       "answer": {
         "blocks": [
           "A. 10.9 atm",
-          "P = nRT/V = (2.20)(0.0821)(308.15)/5.10 ≈ 10.9 atm."
+          "\\(P = nRT/V = (2.20)(0.0821)(308.15)/5.10 \\approx 10.9\\text{ atm}\\)."
         ],
-        "text": "A. 10.9 atm P = nRT/V = (2.20)(0.0821)(308.15)/5.10 ≈ 10.9 atm."
+        "text": "A. 10.9 atm\n\n\\(P = nRT/V = (2.20)(0.0821)(308.15)/5.10 \\approx 10.9\\text{ atm}\\)."
       }
     },
     {
@@ -29524,24 +29534,24 @@
       "sourceQuestion": 14,
       "practiceSet": "chem-final-source",
       "choices": [
-        "CH₄",
-        "N₂",
-        "O₂",
-        "CO₂"
+        "\\(\\mathrm{CH}_4\\)",
+        "\\(\\mathrm{N}_2\\)",
+        "\\(\\mathrm{O}_2\\)",
+        "\\(\\mathrm{CO}_2\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A sample of an unknown gas has a mass of 3.52 g and occupies a volume of 2.00 L at 27.0 °C and 0.985 atm. Assuming ideal gas behavior, determine the identity of the gas."
+        "A sample of an unknown gas has a mass of \\(3.52\\text{ g}\\) and occupies a volume of \\(2.00\\text{ L}\\) at \\(27.0\\,^\\circ\\mathrm{C}\\) and \\(0.985\\text{ atm}\\). Assuming ideal gas behavior, determine the identity of the gas."
       ],
       "answer": {
         "blocks": [
-          "D. CO₂",
-          "M = mRT/(PV) = (3.52)(0.0821)(300.15)/[(0.985)(2.00)] ≈ 44.0 g/mol, identifying CO₂."
+          "D. \\(\\mathrm{CO}_2\\)",
+          "\\(M = mRT/(PV) = (3.52)(0.0821)(300.15)/[(0.985)(2.00)] \\approx 44.0\\text{ g/mol}\\), identifying \\(\\mathrm{CO}_2\\)."
         ],
-        "text": "D. CO₂ M = mRT/(PV) = (3.52)(0.0821)(300.15)/[(0.985)(2.00)] ≈ 44.0 g/mol, identifying CO₂."
+        "text": "D. \\(\\mathrm{CO}_2\\)\n\n\\(M = mRT/(PV) = (3.52)(0.0821)(300.15)/[(0.985)(2.00)] \\approx 44.0\\text{ g/mol}\\), identifying \\(\\mathrm{CO}_2\\)."
       }
     },
     {
@@ -29564,14 +29574,18 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Dinitrogen pentoxide decomposes according to the reaction: 2N2O5(g)→4NO2(g)+O2(g) If 110.0 g of N₂O₅ decomposes completely at 350 K and 2.00 atm, what volume of O₂ gas (in liters) is produced? (R = 0.0821 L·atm/mol·K)"
+        "Dinitrogen pentoxide decomposes according to the reaction:",
+        {
+          "math": "2\\,\\mathrm{N}_2\\mathrm{O}_5(g) \\rightarrow 4\\,\\mathrm{NO}_2(g) + \\mathrm{O}_2(g)"
+        },
+        "If \\(110.0\\text{ g}\\) of \\(\\mathrm{N}_2\\mathrm{O}_5\\) decomposes completely at \\(350\\text{ K}\\) and \\(2.00\\text{ atm}\\), what volume of \\(\\mathrm{O}_2\\) gas (in liters) is produced? (\\(R = 0.0821\\text{ L}\\cdot\\text{atm}/(\\text{mol}\\cdot\\text{K})\\))"
       ],
       "answer": {
         "blocks": [
           "A. 7.32 L",
-          "O₂ moles = (110.0/108.02)/2. V = nRT/P ≈ 7.32 L."
+          "\\(\\mathrm{O}_2\\) moles \\(= (110.0/108.02)/2\\). \\(V = nRT/P \\approx 7.32\\text{ L}\\)."
         ],
-        "text": "A. 7.32 L O₂ moles = (110.0/108.02)/2. V = nRT/P ≈ 7.32 L."
+        "text": "A. 7.32 L\n\n\\(\\mathrm{O}_2\\) moles \\(= (110.0/108.02)/2\\). \\(V = nRT/P \\approx 7.32\\text{ L}\\)."
       }
     },
     {
@@ -29584,24 +29598,24 @@
       "sourceQuestion": 16,
       "practiceSet": "chem-final-source",
       "choices": [
-        "CO₂",
-        "CH₄",
-        "O2",
-        "N₂"
+        "\\(\\mathrm{CO}_2\\)",
+        "\\(\\mathrm{CH}_4\\)",
+        "\\(\\mathrm{O}_2\\)",
+        "\\(\\mathrm{N}_2\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Consider the following gases at the same temperature of 300 K. According to the kinetic molecular theory of gases, which gas has the highest root-mean-square speed (vrms)?"
+        "Consider the following gases at the same temperature of \\(300\\text{ K}\\). According to the kinetic molecular theory of gases, which gas has the highest root-mean-square speed (\\(v_{\\text{rms}}\\))?"
       ],
       "answer": {
         "blocks": [
-          "B. CH₄",
-          "At equal temperature, rms speed is proportional to 1/√M. CH₄ has the smallest molar mass."
+          "B. \\(\\mathrm{CH}_4\\)",
+          "At equal temperature, rms speed is proportional to \\(1/\\sqrt{M}\\). \\(\\mathrm{CH}_4\\) has the smallest molar mass."
         ],
-        "text": "B. CH₄ At equal temperature, rms speed is proportional to 1/√M. CH₄ has the smallest molar mass."
+        "text": "B. \\(\\mathrm{CH}_4\\)\n\nAt equal temperature, rms speed is proportional to \\(1/\\sqrt{M}\\). \\(\\mathrm{CH}_4\\) has the smallest molar mass."
       }
     },
     {
@@ -29624,14 +29638,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Which of the following sets of quantum numbers (n, l, ml, ms)could represent the highest- energy electron in Ti+2?"
+        "Which of the following sets of quantum numbers \\((n, \\ell, m_\\ell, m_s)\\) could represent the highest-energy electron in \\(\\mathrm{Ti}^{2+}\\)?"
       ],
       "answer": {
         "blocks": [
           "A. 3, 2, –1, +1/2",
-          "Ti²⁺ is [Ar]3d² after losing the 4s electrons. A 3d electron has n = 3, l = 2; mₗ = -1 and mₛ = +1/2 are allowed."
+          "\\(\\mathrm{Ti}^{2+}\\) is \\([\\mathrm{Ar}]3d^2\\) after losing the \\(4s\\) electrons. A \\(3d\\) electron has \\(n = 3,\\; \\ell = 2\\); \\(m_\\ell = -1\\) and \\(m_s = +1/2\\) are allowed."
         ],
-        "text": "A. 3, 2, –1, +1/2 Ti²⁺ is [Ar]3d² after losing the 4s electrons. A 3d electron has n = 3, l = 2; mₗ = -1 and mₛ = +1/2 are allowed."
+        "text": "A. 3, 2, –1, +1/2\n\n\\(\\mathrm{Ti}^{2+}\\) is \\([\\mathrm{Ar}]3d^2\\) after losing the \\(4s\\) electrons. A \\(3d\\) electron has \\(n = 3,\\; \\ell = 2\\); \\(m_\\ell = -1\\) and \\(m_s = +1/2\\) are allowed."
       }
     },
     {
@@ -29686,14 +29700,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "How many electrons in the ground-state electron configuration of a neutral chromium (Cr) atom have a magnetic quantum number of (ml=-1)?"
+        "How many electrons in the ground-state electron configuration of a neutral chromium (\\(\\mathrm{Cr}\\)) atom have a magnetic quantum number of \\(m_\\ell = -1\\)?"
       ],
       "answer": {
         "blocks": [
           "A. 5",
-          "Cr is [Ar]3d⁵4s¹. The mₗ = -1 orbitals contribute 2 electrons from 2p, 2 from 3p, and 1 from 3d: total 5."
+          "\\(\\mathrm{Cr}\\) is \\([\\mathrm{Ar}]3d^5 4s^1\\). The \\(m_\\ell = -1\\) orbitals contribute \\(2\\) electrons from \\(2p\\), \\(2\\) from \\(3p\\), and \\(1\\) from \\(3d\\): total \\(5\\)."
         ],
-        "text": "A. 5 Cr is [Ar]3d⁵4s¹. The mₗ = -1 orbitals contribute 2 electrons from 2p, 2 from 3p, and 1 from 3d: total 5."
+        "text": "A. 5\n\n\\(\\mathrm{Cr}\\) is \\([\\mathrm{Ar}]3d^5 4s^1\\). The \\(m_\\ell = -1\\) orbitals contribute \\(2\\) electrons from \\(2p\\), \\(2\\) from \\(3p\\), and \\(1\\) from \\(3d\\): total \\(5\\)."
       }
     },
     {
@@ -29746,14 +29760,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "What is the total number of lone pairs of electrons in the Lewis structure of the nitrate ion (NO₃⁻)?"
+        "What is the total number of lone pairs of electrons in the Lewis structure of the nitrate ion (\\(\\mathrm{NO}_3^-\\))?"
       ],
       "answer": {
         "blocks": [
           "C. 8",
           "In one nitrate resonance structure, the double-bonded oxygen has 2 lone pairs and each single-bonded oxygen has 3: total 8."
         ],
-        "text": "C. 8 In one nitrate resonance structure, the double-bonded oxygen has 2 lone pairs and each single-bonded oxygen has 3: total 8."
+        "text": "C. 8\n\nIn one nitrate resonance structure, the double-bonded oxygen has 2 lone pairs and each single-bonded oxygen has 3: total 8."
       }
     },
     {
@@ -29776,14 +29790,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Considering formal charges, draw the best (most stable) Lewis structure for the perchlorate ion, ClO4‒. How many π bonds exist in this Lewis structure?"
+        "Considering formal charges, draw the best (most stable) Lewis structure for the perchlorate ion, \\(\\mathrm{ClO}_4^-\\). How many \\(\\pi\\) bonds exist in this Lewis structure?"
       ],
       "answer": {
         "blocks": [
           "C. 3",
-          "In the formal-charge-minimized expanded-octet Lewis model, three Cl=O bonds and one Cl–O⁻ bond give three pi bonds. Equivalent resonance structures distribute the bonding."
+          "In the formal-charge-minimized expanded-octet Lewis model, three \\(\\mathrm{Cl}=\\mathrm{O}\\) bonds and one \\(\\mathrm{Cl}-\\mathrm{O}^-\\) bond give three \\(\\pi\\) bonds. Equivalent resonance structures distribute the bonding."
         ],
-        "text": "C. 3 In the formal-charge-minimized expanded-octet Lewis model, three Cl=O bonds and one Cl–O⁻ bond give three pi bonds. Equivalent resonance structures distribute the bonding."
+        "text": "C. 3\n\nIn the formal-charge-minimized expanded-octet Lewis model, three \\(\\mathrm{Cl}=\\mathrm{O}\\) bonds and one \\(\\mathrm{Cl}-\\mathrm{O}^-\\) bond give three \\(\\pi\\) bonds. Equivalent resonance structures distribute the bonding."
       }
     },
     {
@@ -29806,14 +29820,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Predict the molecular shape and give the approximate bond angles of the COCl2 molecule"
+        "Predict the molecular shape and give the approximate bond angles of the \\(\\mathrm{COCl}_2\\) molecule."
       ],
       "answer": {
         "blocks": [
           "C. trigonal planar, 120",
-          "The central carbon has three electron domains and no lone pairs, giving trigonal planar geometry and approximately 120° angles."
+          "The central carbon has three electron domains and no lone pairs, giving trigonal planar geometry and approximately \\(120^\\circ\\) angles."
         ],
-        "text": "C. trigonal planar, 120 The central carbon has three electron domains and no lone pairs, giving trigonal planar geometry and approximately 120° angles."
+        "text": "C. trigonal planar, 120\n\nThe central carbon has three electron domains and no lone pairs, giving trigonal planar geometry and approximately \\(120^\\circ\\) angles."
       }
     },
     {
@@ -29836,14 +29850,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "What is the electron geometry of XeF4 as predicted by the VSEPR theory?"
+        "What is the electron geometry of \\(\\mathrm{XeF}_4\\) as predicted by VSEPR theory?"
       ],
       "answer": {
         "blocks": [
           "D. octahedral",
-          "XeF₄ has four bonds and two lone pairs: six electron domains, so its electron geometry is octahedral. Its molecular shape is square planar."
+          "\\(\\mathrm{XeF}_4\\) has four bonds and two lone pairs: six electron domains, so its electron geometry is octahedral. Its molecular shape is square planar."
         ],
-        "text": "D. octahedral XeF₄ has four bonds and two lone pairs: six electron domains, so its electron geometry is octahedral. Its molecular shape is square planar."
+        "text": "D. octahedral\n\n\\(\\mathrm{XeF}_4\\) has four bonds and two lone pairs: six electron domains, so its electron geometry is octahedral. Its molecular shape is square planar."
       }
     },
     {
@@ -29856,10 +29870,10 @@
       "sourceQuestion": 25,
       "practiceSet": "chem-final-source",
       "choices": [
-        "SO2",
-        "AlCl3",
-        "ClF3",
-        "PCl3"
+        "\\(\\mathrm{SO}_2\\)",
+        "\\(\\mathrm{AlCl}_3\\)",
+        "\\(\\mathrm{ClF}_3\\)",
+        "\\(\\mathrm{PCl}_3\\)"
       ],
       "correctChoices": [
         1
@@ -29870,10 +29884,10 @@
       ],
       "answer": {
         "blocks": [
-          "B. AlCl3",
-          "AlCl₃ is trigonal planar and symmetric in the molecular model used here, so its bond dipoles cancel."
+          "B. \\(\\mathrm{AlCl}_3\\)",
+          "\\(\\mathrm{AlCl}_3\\) is trigonal planar and symmetric in the molecular model used here, so its bond dipoles cancel."
         ],
-        "text": "B. AlCl3 AlCl₃ is trigonal planar and symmetric in the molecular model used here, so its bond dipoles cancel."
+        "text": "B. \\(\\mathrm{AlCl}_3\\)\n\n\\(\\mathrm{AlCl}_3\\) is trigonal planar and symmetric in the molecular model used here, so its bond dipoles cancel."
       }
     },
     {
@@ -29886,24 +29900,24 @@
       "sourceQuestion": 26,
       "practiceSet": "chem-final-source",
       "choices": [
-        "sp",
-        "sp²",
-        "sp³",
-        "sp³d"
+        "\\(sp\\)",
+        "\\(sp^2\\)",
+        "\\(sp^3\\)",
+        "\\(sp^3d\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Valence bond theory predicts that xenon will use ________ hybrid orbitals in XeO3."
+        "Valence bond theory predicts that xenon will use ________ hybrid orbitals in \\(\\mathrm{XeO}_3\\)."
       ],
       "answer": {
         "blocks": [
-          "C. sp³",
-          "XeO₃ has three bonding domains and one lone pair at Xe: four domains, corresponding to sp³ in the course hybridization model."
+          "C. \\(sp^3\\)",
+          "\\(\\mathrm{XeO}_3\\) has three bonding domains and one lone pair at \\(\\mathrm{Xe}\\): four domains, corresponding to \\(sp^3\\) in the course hybridization model."
         ],
-        "text": "C. sp³ XeO₃ has three bonding domains and one lone pair at Xe: four domains, corresponding to sp³ in the course hybridization model."
+        "text": "C. \\(sp^3\\)\n\n\\(\\mathrm{XeO}_3\\) has three bonding domains and one lone pair at \\(\\mathrm{Xe}\\): four domains, corresponding to \\(sp^3\\) in the course hybridization model."
       }
     },
     {
@@ -29916,10 +29930,10 @@
       "sourceQuestion": 27,
       "practiceSet": "chem-final-source",
       "choices": [
-        "H2S",
-        "H2O",
-        "CH4",
-        "N2"
+        "\\(\\mathrm{H}_2\\mathrm{S}\\)",
+        "\\(\\mathrm{H}_2\\mathrm{O}\\)",
+        "\\(\\mathrm{CH}_4\\)",
+        "\\(\\mathrm{N}_2\\)"
       ],
       "correctChoices": [
         1
@@ -29930,10 +29944,10 @@
       ],
       "answer": {
         "blocks": [
-          "B. H2O",
+          "B. \\(\\mathrm{H}_2\\mathrm{O}\\)",
           "Water forms strong hydrogen bonds and has the strongest intermolecular attractions among these choices, so its vapor pressure is lowest."
         ],
-        "text": "B. H2O Water forms strong hydrogen bonds and has the strongest intermolecular attractions among these choices, so its vapor pressure is lowest."
+        "text": "B. \\(\\mathrm{H}_2\\mathrm{O}\\)\n\nWater forms strong hydrogen bonds and has the strongest intermolecular attractions among these choices, so its vapor pressure is lowest."
       }
     },
     {
@@ -29956,14 +29970,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Based on the phase diagram shown below, a substance has a melting point of 175 K at a pressure of 1.00 atm. If the pressure is increased to 5.00 atm, which of the following statements regarding the melting point of this substance is correct?"
+        "Based on the phase diagram shown below, a substance has a melting point of \\(175\\text{ K}\\) at a pressure of \\(1.00\\text{ atm}\\). If the pressure is increased to \\(5.00\\text{ atm}\\), which of the following statements regarding the melting point of this substance is correct?"
       ],
       "answer": {
         "blocks": [
           "C. The melting point will be higher than 175 K.",
           "The solid–liquid boundary slopes upward to the right. Increasing pressure raises the melting temperature."
         ],
-        "text": "C. The melting point will be higher than 175 K. The solid–liquid boundary slopes upward to the right. Increasing pressure raises the melting temperature."
+        "text": "C. The melting point will be higher than 175 K.\n\nThe solid–liquid boundary slopes upward to the right. Increasing pressure raises the melting temperature."
       },
       "figure": "figures/chem-final/q28.png",
       "figureAlt": "Phase diagram with positively sloped solid–liquid boundary; melting at 175 K and 1.00 atm is marked."
@@ -29988,14 +30002,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "At the summit of Mount Everest, the atmospheric pressure is approximately 253 torr. The normal boiling point of water is 100.0 °C at 760 torr. Using the Clausius–Clapeyron equation, calculate the boiling point of water at the summit of Mount Everest. Assume that the enthalpy of vaporization of water is constant at 40.7 kJ/mol."
+        "At the summit of Mount Everest, the atmospheric pressure is approximately \\(253\\text{ torr}\\). The normal boiling point of water is \\(100.0\\,^\\circ\\mathrm{C}\\) at \\(760\\text{ torr}\\). Using the Clausius–Clapeyron equation, calculate the boiling point of water at the summit of Mount Everest. Assume that the enthalpy of vaporization of water is constant at \\(40.7\\text{ kJ/mol}\\)."
       ],
       "answer": {
         "blocks": [
           "B. 71.1 °C",
-          "Use ln(253/760) = -(40700/8.314)(1/T₂ - 1/373.15). T₂ ≈ 344.3 K = 71.1 °C."
+          "Use \\(\\ln(253/760) = -\\frac{40700}{8.314}\\left(\\frac{1}{T_2} - \\frac{1}{373.15}\\right)\\). \\(T_2 \\approx 344.3\\text{ K} = 71.1\\,^\\circ\\mathrm{C}\\)."
         ],
-        "text": "B. 71.1 °C Use ln(253/760) = -(40700/8.314)(1/T₂ - 1/373.15). T₂ ≈ 344.3 K = 71.1 °C."
+        "text": "B. 71.1 °C\n\nUse \\(\\ln(253/760) = -\\frac{40700}{8.314}\\left(\\frac{1}{T_2} - \\frac{1}{373.15}\\right)\\). \\(T_2 \\approx 344.3\\text{ K} = 71.1\\,^\\circ\\mathrm{C}\\)."
       }
     },
     {
@@ -30023,9 +30037,9 @@
       "answer": {
         "blocks": [
           "C. The specific heat capacity of the liquid.",
-          "Region C heats liquid water without changing phase. Its slope is ΔT/q = 1/(mc), so the liquid specific heat can be obtained if the mass is known."
+          "Region C heats liquid water without changing phase. Its slope is \\(\\Delta T / q = 1/(mc)\\), so the liquid specific heat can be obtained if the mass is known."
         ],
-        "text": "C. The specific heat capacity of the liquid. Region C heats liquid water without changing phase. Its slope is ΔT/q = 1/(mc), so the liquid specific heat can be obtained if the mass is known."
+        "text": "C. The specific heat capacity of the liquid.\n\nRegion C heats liquid water without changing phase. Its slope is \\(\\Delta T / q = 1/(mc)\\), so the liquid specific heat can be obtained if the mass is known."
       },
       "figure": "figures/chem-final/q32.png",
       "figureAlt": "Heating curve with regions A solid warming, B melting plateau, C liquid warming, D boiling plateau, E gas warming."
@@ -30050,14 +30064,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "What is the final temperature when 20.0 g of water at 25°C is mixed with 30.0 g of water at 80°C?"
+        "What is the final temperature when \\(20.0\\text{ g}\\) of water at \\(25\\,^\\circ\\mathrm{C}\\) is mixed with \\(30.0\\text{ g}\\) of water at \\(80\\,^\\circ\\mathrm{C}\\)?"
       ],
       "answer": {
         "blocks": [
           "D. 58°C",
-          "T = [20.0(25) + 30.0(80)]/(20.0 + 30.0) = 58 °C, assuming no heat loss."
+          "\\(T = \\frac{20.0(25) + 30.0(80)}{20.0 + 30.0} = 58\\,^\\circ\\mathrm{C}\\), assuming no heat loss."
         ],
-        "text": "D. 58°C T = [20.0(25) + 30.0(80)]/(20.0 + 30.0) = 58 °C, assuming no heat loss."
+        "text": "D. 58°C\n\n\\(T = \\frac{20.0(25) + 30.0(80)}{20.0 + 30.0} = 58\\,^\\circ\\mathrm{C}\\), assuming no heat loss."
       }
     },
     {
@@ -30080,14 +30094,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "A 50 g block of ice initially at -20 ℃ is mixed with 120 g of hot water initially at 75 ℃ in an insulated container. Assuming no heat is lost to the surroundings, what are the final temperature and physical phase of the mixture at equilibrium? (cice= 2.09 J/g°C: , cwater= 4.18 J/g°C, ΔHfusion = 334 J/g)"
+        "A \\(50\\text{ g}\\) block of ice initially at \\(-20\\,^\\circ\\mathrm{C}\\) is mixed with \\(120\\text{ g}\\) of hot water initially at \\(75\\,^\\circ\\mathrm{C}\\) in an insulated container. Assuming no heat is lost to the surroundings, what are the final temperature and physical phase of the mixture at equilibrium? (\\(c_{\\text{ice}} = 2.09\\text{ J}/(\\text{g}\\cdot\\!^\\circ\\mathrm{C})\\), \\(c_{\\text{water}} = 4.18\\text{ J}/(\\text{g}\\cdot\\!^\\circ\\mathrm{C})\\), \\(\\Delta H_{\\text{fusion}} = 334\\text{ J/g}\\))"
       ],
       "answer": {
         "blocks": [
           "C. 26.5 ℃; Liquid water",
-          "Cooling the hot water to 0 °C releases 37,620 J. Warming and melting the ice requires 2,090 + 16,700 = 18,790 J. The remaining 18,830 J warms 170 g of water to 26.5 °C."
+          "Cooling the hot water to \\(0\\,^\\circ\\mathrm{C}\\) releases \\(37{,}620\\text{ J}\\). Warming and melting the ice requires \\(2{,}090 + 16{,}700 = 18{,}790\\text{ J}\\). The remaining \\(18{,}830\\text{ J}\\) warms \\(170\\text{ g}\\) of water to \\(26.5\\,^\\circ\\mathrm{C}\\)."
         ],
-        "text": "C. 26.5 ℃; Liquid water Cooling the hot water to 0 °C releases 37,620 J. Warming and melting the ice requires 2,090 + 16,700 = 18,790 J. The remaining 18,830 J warms 170 g of water to 26.5 °C."
+        "text": "C. 26.5 ℃; Liquid water\n\nCooling the hot water to \\(0\\,^\\circ\\mathrm{C}\\) releases \\(37{,}620\\text{ J}\\). Warming and melting the ice requires \\(2{,}090 + 16{,}700 = 18{,}790\\text{ J}\\). The remaining \\(18{,}830\\text{ J}\\) warms \\(170\\text{ g}\\) of water to \\(26.5\\,^\\circ\\mathrm{C}\\)."
       }
     },
     {
@@ -30110,14 +30124,21 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Use Hess's Law to calculate the enthalpy change for the reaction WO3(s) + 3H2(g) → W(s) + 3H2O(g) from the following data: 2W(s) + 3O2(g) → 2WO3(s) ΔH = –1685.4 kJ 2H2(g) + O2(g) → 2H2O(g) ΔH = –477.84 kJ"
+        "Use Hess's Law to calculate the enthalpy change for the reaction:",
+        {
+          "math": "\\mathrm{WO}_3(s) + 3\\,\\mathrm{H}_2(g) \\rightarrow \\mathrm{W}(s) + 3\\,\\mathrm{H}_2\\mathrm{O}(g)"
+        },
+        "from the following data:",
+        {
+          "math": "\\begin{aligned} 2\\,\\mathrm{W}(s) + 3\\,\\mathrm{O}_2(g) &\\rightarrow 2\\,\\mathrm{WO}_3(s) && \\Delta H = -1685.4\\text{ kJ} \\\\ 2\\,\\mathrm{H}_2(g) + \\mathrm{O}_2(g) &\\rightarrow 2\\,\\mathrm{H}_2\\mathrm{O}(g) && \\Delta H = -477.84\\text{ kJ} \\end{aligned}"
+        }
       ],
       "answer": {
         "blocks": [
           "A. 125.9 kJ",
-          "Reverse half of the tungsten oxide equation: +842.7 kJ. Add 1.5 times the water equation: -716.76 kJ. Total = +125.94 kJ."
+          "Reverse half of the tungsten oxide equation: \\(+842.7\\text{ kJ}\\). Add \\(1.5\\) times the water equation: \\(-716.76\\text{ kJ}\\). Total \\(= +125.94\\text{ kJ}\\)."
         ],
-        "text": "A. 125.9 kJ Reverse half of the tungsten oxide equation: +842.7 kJ. Add 1.5 times the water equation: -716.76 kJ. Total = +125.94 kJ."
+        "text": "A. 125.9 kJ\n\nReverse half of the tungsten oxide equation: \\(+842.7\\text{ kJ}\\). Add \\(1.5\\) times the water equation: \\(-716.76\\text{ kJ}\\). Total \\(= +125.94\\text{ kJ}\\)."
       }
     },
     {
@@ -30140,14 +30161,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "For N₂(g) + 3 H₂(g) → 2 NH₃(g), calculate ΔH° using these bond energies: N≡N = 945, H–H = 436, and N–H = 391 kJ/mol."
+        "For the reaction below, calculate \\(\\Delta H^\\circ\\) using these bond energies: \\(\\mathrm{N}\\!\\equiv\\!\\mathrm{N} = 945\\), \\(\\mathrm{H}-\\mathrm{H} = 436\\), and \\(\\mathrm{N}-\\mathrm{H} = 391\\text{ kJ/mol}\\).",
+        {
+          "math": "\\mathrm{N}_2(g) + 3\\,\\mathrm{H}_2(g) \\rightarrow 2\\,\\mathrm{NH}_3(g)"
+        }
       ],
       "answer": {
         "blocks": [
           "C. –93 kJ",
-          "Bonds broken: 945 + 3(436) = 2253 kJ. Bonds formed: 6(391) = 2346 kJ. ΔH = -93 kJ."
+          "Bonds broken: \\(945 + 3(436) = 2253\\text{ kJ}\\). Bonds formed: \\(6(391) = 2346\\text{ kJ}\\). \\(\\Delta H^\\circ = -93\\text{ kJ}\\)."
         ],
-        "text": "C. –93 kJ Bonds broken: 945 + 3(436) = 2253 kJ. Bonds formed: 6(391) = 2346 kJ. ΔH = -93 kJ."
+        "text": "C. –93 kJ\n\nBonds broken: \\(945 + 3(436) = 2253\\text{ kJ}\\). Bonds formed: \\(6(391) = 2346\\text{ kJ}\\). \\(\\Delta H^\\circ = -93\\text{ kJ}\\)."
       }
     },
     {
@@ -30170,14 +30194,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Calculate the heat (in kJ) released when 8.00 g of magnesium (Mg, MM = 24.31 g/mol) react completely with 20.0 g of hydrochloric acid (HCl, MM = 36.46 g/mol): Mg(s)+2HCl(aq)→MgCl2(aq)+H2(g),ΔHrxn∘ =−467"
+        "Calculate the heat (in kJ) released when \\(8.00\\text{ g}\\) of magnesium (\\(\\text{MM} = 24.31\\text{ g/mol}\\)) react completely with \\(20.0\\text{ g}\\) of hydrochloric acid (\\(\\text{MM} = 36.46\\text{ g/mol}\\)):",
+        {
+          "math": "\\mathrm{Mg}(s) + 2\\,\\mathrm{HCl}(aq) \\rightarrow \\mathrm{MgCl}_2(aq) + \\mathrm{H}_2(g),\\quad \\Delta H^\\circ_{\\text{rxn}} = -467\\text{ kJ}"
+        }
       ],
       "answer": {
         "blocks": [
           "D. –128 kJ",
-          "HCl is limiting. Reaction extent = (20.0/36.46)/2 = 0.2743 mol. ΔH = 0.2743(-467) = -128 kJ, meaning 128 kJ of heat is released."
+          "\\(\\mathrm{HCl}\\) is limiting. Reaction extent \\(= (20.0/36.46)/2 = 0.2743\\text{ mol}\\). \\(\\Delta H = 0.2743(-467) = -128\\text{ kJ}\\), meaning \\(128\\text{ kJ}\\) of heat is released."
         ],
-        "text": "D. –128 kJ HCl is limiting. Reaction extent = (20.0/36.46)/2 = 0.2743 mol. ΔH = 0.2743(-467) = -128 kJ, meaning 128 kJ of heat is released."
+        "text": "D. –128 kJ\n\n\\(\\mathrm{HCl}\\) is limiting. Reaction extent \\(= (20.0/36.46)/2 = 0.2743\\text{ mol}\\). \\(\\Delta H = 0.2743(-467) = -128\\text{ kJ}\\), meaning \\(128\\text{ kJ}\\) of heat is released."
       }
     },
     {
@@ -30200,14 +30227,22 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Given the following standard enthalpies of formation (ΔHf∘): • ΔHf∘[CO2(g)]=−393.5 kJ/mol • ΔHf∘[H2O(l)]=−285.8 kJ/mol • ΔHf∘[CH4(g)]=−74.8 kJ/mol • ΔHf∘[O2(g)]=0 kJ/mol Calculate the enthalpy change (ΔHrxn) for the combustion of methane: CH4(g)+2O2(g)→CO2(g)+2H2O(l)"
+        "Given the following standard enthalpies of formation (\\(\\Delta H_f^\\circ\\)):",
+        "• \\(\\Delta H_f^\\circ[\\mathrm{CO}_2(g)] = -393.5\\text{ kJ/mol}\\)",
+        "• \\(\\Delta H_f^\\circ[\\mathrm{H}_2\\mathrm{O}(l)] = -285.8\\text{ kJ/mol}\\)",
+        "• \\(\\Delta H_f^\\circ[\\mathrm{CH}_4(g)] = -74.8\\text{ kJ/mol}\\)",
+        "• \\(\\Delta H_f^\\circ[\\mathrm{O}_2(g)] = 0\\text{ kJ/mol}\\)",
+        "Calculate the enthalpy change (\\(\\Delta H_{\\text{rxn}}^\\circ\\)) for the combustion of methane:",
+        {
+          "math": "\\mathrm{CH}_4(g) + 2\\,\\mathrm{O}_2(g) \\rightarrow \\mathrm{CO}_2(g) + 2\\,\\mathrm{H}_2\\mathrm{O}(l)"
+        }
       ],
       "answer": {
         "blocks": [
           "A. –890 kJ",
-          "ΔH = [-393.5 + 2(-285.8)] - [-74.8 + 0] = -890.3 kJ."
+          "\\(\\Delta H^\\circ_{\\text{rxn}} = [-393.5 + 2(-285.8)] - [-74.8 + 0] = -890.3\\text{ kJ}\\)."
         ],
-        "text": "A. –890 kJ ΔH = [-393.5 + 2(-285.8)] - [-74.8 + 0] = -890.3 kJ."
+        "text": "A. –890 kJ\n\n\\(\\Delta H^\\circ_{\\text{rxn}} = [-393.5 + 2(-285.8)] - [-74.8 + 0] = -890.3\\text{ kJ}\\)."
       }
     },
     {
@@ -30230,15 +30265,15 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Calculate ΔS° for combustion of ethane using the smallest whole-number balanced equation. The PDF prints the unbalanced skeleton C₂H₆(g) + O₂(g) → CO₂(g) + H₂O(g).",
-        "Use S° values (J mol⁻¹ K⁻¹): C₂H₆(g) = 229.2; O₂(g) = 205.2; CO₂(g) = 213.8; H₂O(g) = 188.8."
+        "Calculate \\(\\Delta S^\\circ\\) for the combustion of ethane using the smallest whole-number balanced equation. The PDF prints the unbalanced skeleton \\(\\mathrm{C}_2\\mathrm{H}_6(g) + \\mathrm{O}_2(g) \\rightarrow \\mathrm{CO}_2(g) + \\mathrm{H}_2\\mathrm{O}(g)\\).",
+        "Use \\(S^\\circ\\) values (\\(\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}\\)): \\(\\mathrm{C}_2\\mathrm{H}_6(g) = 229.2\\); \\(\\mathrm{O}_2(g) = 205.2\\); \\(\\mathrm{CO}_2(g) = 213.8\\); \\(\\mathrm{H}_2\\mathrm{O}(g) = 188.8\\)."
       ],
       "answer": {
         "blocks": [
           "C. +93.2 J/K",
-          "The PDF shows an unbalanced equation. Balance with smallest whole-number coefficients: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O(g). ΔS° = 4(213.8) + 6(188.8) - 2(229.2) - 7(205.2) = +93.2 J/K. Per mole of ethane it would be +46.6 J/K."
+          "Balance with smallest whole-number coefficients: \\(2\\,\\mathrm{C}_2\\mathrm{H}_6 + 7\\,\\mathrm{O}_2 \\rightarrow 4\\,\\mathrm{CO}_2 + 6\\,\\mathrm{H}_2\\mathrm{O}(g)\\). \\(\\Delta S^\\circ = 4(213.8) + 6(188.8) - 2(229.2) - 7(205.2) = +93.2\\text{ J/K}\\). Per mole of ethane it would be \\(+46.6\\text{ J/K}\\)."
         ],
-        "text": "C. +93.2 J/K The PDF shows an unbalanced equation. Balance with smallest whole-number coefficients: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O(g). ΔS° = 4(213.8) + 6(188.8) - 2(229.2) - 7(205.2) = +93.2 J/K. Per mole of ethane it would be +46.6 J/K."
+        "text": "C. +93.2 J/K\n\nBalance with smallest whole-number coefficients: \\(2\\,\\mathrm{C}_2\\mathrm{H}_6 + 7\\,\\mathrm{O}_2 \\rightarrow 4\\,\\mathrm{CO}_2 + 6\\,\\mathrm{H}_2\\mathrm{O}(g)\\). \\(\\Delta S^\\circ = 4(213.8) + 6(188.8) - 2(229.2) - 7(205.2) = +93.2\\text{ J/K}\\). Per mole of ethane it would be \\(+46.6\\text{ J/K}\\)."
       }
     },
     {
@@ -30251,24 +30286,24 @@
       "sourceQuestion": 38,
       "practiceSet": "chem-final-source",
       "choices": [
-        "2NaN3(s) → 3N2(g) + 2Na(s)",
-        "H2O(l) → H2O(g)",
-        "CaCO3(s) → CaO(s) + CO2(g)",
-        "N2(g) + 3H2(g) → 2NH3(g)"
+        "\\(2\\,\\mathrm{NaN}_3(s) \\rightarrow 3\\,\\mathrm{N}_2(g) + 2\\,\\mathrm{Na}(s)\\)",
+        "\\(\\mathrm{H}_2\\mathrm{O}(l) \\rightarrow \\mathrm{H}_2\\mathrm{O}(g)\\)",
+        "\\(\\mathrm{CaCO}_3(s) \\rightarrow \\mathrm{CaO}(s) + \\mathrm{CO}_2(g)\\)",
+        "\\(\\mathrm{N}_2(g) + 3\\,\\mathrm{H}_2(g) \\rightarrow 2\\,\\mathrm{NH}_3(g)\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "For which of the following reactions is ΔS∘<0 at 25°C?"
+        "For which of the following reactions is \\(\\Delta S^\\circ < 0\\) at \\(25\\,^\\circ\\mathrm{C}\\)?"
       ],
       "answer": {
         "blocks": [
-          "D. N2(g) + 3H2(g) → 2NH3(g)",
+          "D. \\(\\mathrm{N}_2(g) + 3\\,\\mathrm{H}_2(g) \\rightarrow 2\\,\\mathrm{NH}_3(g)\\)",
           "The ammonia reaction reduces gas moles from four to two, so entropy decreases. The other choices produce gas or vaporize liquid."
         ],
-        "text": "D. N2(g) + 3H2(g) → 2NH3(g) The ammonia reaction reduces gas moles from four to two, so entropy decreases. The other choices produce gas or vaporize liquid."
+        "text": "D. \\(\\mathrm{N}_2(g) + 3\\,\\mathrm{H}_2(g) \\rightarrow 2\\,\\mathrm{NH}_3(g)\\)\n\nThe ammonia reaction reduces gas moles from four to two, so entropy decreases. The other choices produce gas or vaporize liquid."
       }
     },
     {
@@ -30291,14 +30326,18 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "The formation of nitric acid occurs according to the reaction: N2(g)+5/2 O2(g)+H2O(l)→2HNO3(aq) Given: • ΔHrxn∘ =−117.0 kJ/mol • ΔSrxn∘ =−220.0 J/mol.K Calculate the standard Gibbs free energy change (ΔGrxn∘ ) at 298 K."
+        "The formation of nitric acid occurs according to the reaction:",
+        {
+          "math": "\\mathrm{N}_2(g) + \\tfrac{5}{2}\\,\\mathrm{O}_2(g) + \\mathrm{H}_2\\mathrm{O}(l) \\rightarrow 2\\,\\mathrm{HNO}_3(aq)"
+        },
+        "Given: \\(\\Delta H^\\circ_{\\text{rxn}} = -117.0\\text{ kJ/mol}\\) and \\(\\Delta S^\\circ_{\\text{rxn}} = -220.0\\text{ J}/(\\text{mol}\\cdot\\text{K})\\). Calculate the standard Gibbs free energy change (\\(\\Delta G^\\circ_{\\text{rxn}}\\)) at \\(298\\text{ K}\\)."
       ],
       "answer": {
         "blocks": [
           "A. –51.4 kJ",
-          "Convert entropy to kJ/K: ΔG° = -117.0 - 298(-0.2200) = -51.44 kJ."
+          "Convert entropy to \\(\\text{kJ/K}\\): \\(\\Delta G^\\circ = -117.0 - 298(-0.2200) = -51.44\\text{ kJ}\\)."
         ],
-        "text": "A. –51.4 kJ Convert entropy to kJ/K: ΔG° = -117.0 - 298(-0.2200) = -51.44 kJ."
+        "text": "A. –51.4 kJ\n\nConvert entropy to \\(\\text{kJ/K}\\): \\(\\Delta G^\\circ = -117.0 - 298(-0.2200) = -51.44\\text{ kJ}\\)."
       }
     },
     {
@@ -30321,7 +30360,10 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "For NH₄⁺(aq) + NO₂⁻(aq) → N₂(g) + 2 H₂O(l), determine the rate law from the following initial rates.",
+        "Determine the rate law from the following initial rates for:",
+        {
+          "math": "\\mathrm{NH}_4^+(aq) + \\mathrm{NO}_2^-(aq) \\rightarrow \\mathrm{N}_2(g) + 2\\,\\mathrm{H}_2\\mathrm{O}(l)"
+        },
         {
           "math": "\\begin{array}{c|c|c|c}\\text{Experiment}&[\\mathrm{NH_4^+}]\\ (\\mathrm M)&[\\mathrm{NO_2^-}]\\ (\\mathrm M)&\\text{Rate}\\ (\\mathrm{M/s})\\\\1&0.010&0.020&0.020\\\\2&0.015&0.020&0.030\\\\3&0.010&0.010&0.005\\end{array}"
         }
@@ -30329,9 +30371,9 @@
       "answer": {
         "blocks": [
           "D. \\(k[\\mathrm{NH_4^+}][\\mathrm{NO_2^-}]^2\\)",
-          "Experiments 1→2 show first order in NH₄⁺. Halving NO₂⁻ in 1→3 reduces rate by a factor of four, giving second order in NO₂⁻."
+          "Experiments \\(1 \\rightarrow 2\\) show first order in \\(\\mathrm{NH}_4^+\\). Halving \\(\\mathrm{NO}_2^-\\) in \\(1 \\rightarrow 3\\) reduces rate by a factor of four, giving second order in \\(\\mathrm{NO}_2^-\\)."
         ],
-        "text": "D. \\(k[\\mathrm{NH_4^+}][\\mathrm{NO_2^-}]^2\\) Experiments 1→2 show first order in NH₄⁺. Halving NO₂⁻ in 1→3 reduces rate by a factor of four, giving second order in NO₂⁻."
+        "text": "D. \\(k[\\mathrm{NH_4^+}][\\mathrm{NO_2^-}]^2\\)\n\nExperiments \\(1 \\rightarrow 2\\) show first order in \\(\\mathrm{NH}_4^+\\). Halving \\(\\mathrm{NO}_2^-\\) in \\(1 \\rightarrow 3\\) reduces rate by a factor of four, giving second order in \\(\\mathrm{NO}_2^-\\)."
       }
     },
     {
@@ -30359,9 +30401,9 @@
       "answer": {
         "blocks": [
           "B. The reverse reaction has an activation energy less than 50 kJ/mol.",
-          "For an endothermic forward reaction, products lie above reactants. Eₐ,reverse = Eₐ,forward - ΔE, so the reverse barrier is smaller than 50 kJ/mol."
+          "For an endothermic forward reaction, products lie above reactants. \\(E_{a,\\text{reverse}} = E_{a,\\text{forward}} - \\Delta E\\), so the reverse barrier is smaller than \\(50\\text{ kJ/mol}\\)."
         ],
-        "text": "B. The reverse reaction has an activation energy less than 50 kJ/mol. For an endothermic forward reaction, products lie above reactants. Eₐ,reverse = Eₐ,forward - ΔE, so the reverse barrier is smaller than 50 kJ/mol."
+        "text": "B. The reverse reaction has an activation energy less than 50 kJ/mol.\n\nFor an endothermic forward reaction, products lie above reactants. \\(E_{a,\\text{reverse}} = E_{a,\\text{forward}} - \\Delta E\\), so the reverse barrier is smaller than \\(50\\text{ kJ/mol}\\)."
       }
     },
     {
@@ -30384,17 +30426,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "For Br₂(g) + CH₄(g) → HBr(g) + CH₃Br(g), determine the rate law from the mechanism:",
-        "Step 1: Br₂(g) ⇌ 2 Br(g), fast equilibrium.",
-        "Step 2: Br(g) + CH₄(g) → HBr(g) + CH₃(g), slow.",
-        "Step 3: Br(g) + CH₃(g) → CH₃Br(g), fast."
+        "Determine the rate law for \\(\\mathrm{Br}_2(g) + \\mathrm{CH}_4(g) \\rightarrow \\mathrm{HBr}(g) + \\mathrm{CH}_3\\mathrm{Br}(g)\\) from the mechanism:",
+        "Step 1: \\(\\mathrm{Br}_2(g) \\rightleftharpoons 2\\,\\mathrm{Br}(g)\\) (fast equilibrium)",
+        "Step 2: \\(\\mathrm{Br}(g) + \\mathrm{CH}_4(g) \\rightarrow \\mathrm{HBr}(g) + \\mathrm{CH}_3(g)\\) (slow)",
+        "Step 3: \\(\\mathrm{Br}(g) + \\mathrm{CH}_3(g) \\rightarrow \\mathrm{CH}_3\\mathrm{Br}(g)\\) (fast)"
       ],
       "answer": {
         "blocks": [
           "B. \\(k[\\mathrm{Br_2}]^{1/2}[\\mathrm{CH_4}]\\)",
-          "The slow step gives rate = k₂[Br][CH₄]. The fast equilibrium gives [Br]² = K[Br₂]. Substitute to obtain rate = k[Br₂]¹ᐟ²[CH₄]."
+          "The slow step gives \\(\\text{rate} = k_2[\\mathrm{Br}][\\mathrm{CH}_4]\\). The fast equilibrium gives \\([\\mathrm{Br}]^2 = K[\\mathrm{Br}_2]\\). Substitute to obtain \\(\\text{rate} = k[\\mathrm{Br}_2]^{1/2}[\\mathrm{CH}_4]\\)."
         ],
-        "text": "B. \\(k[\\mathrm{Br_2}]^{1/2}[\\mathrm{CH_4}]\\) The slow step gives rate = k₂[Br][CH₄]. The fast equilibrium gives [Br]² = K[Br₂]. Substitute to obtain rate = k[Br₂]¹ᐟ²[CH₄]."
+        "text": "B. \\(k[\\mathrm{Br_2}]^{1/2}[\\mathrm{CH_4}]\\)\n\nThe slow step gives \\(\\text{rate} = k_2[\\mathrm{Br}][\\mathrm{CH}_4]\\). The fast equilibrium gives \\([\\mathrm{Br}]^2 = K[\\mathrm{Br}_2]\\). Substitute to obtain \\(\\text{rate} = k[\\mathrm{Br}_2]^{1/2}[\\mathrm{CH}_4]\\)."
       }
     },
     {
@@ -30417,14 +30459,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Suppose the activation energy of a certain reaction is 180 kJ/mol. If the rate constant at T1= 350 Kis k1and the rate constant at T2=380 Kis k2, then the reaction is ___ times faster at 380 K than at 350 K."
+        "Suppose the activation energy of a certain reaction is \\(180\\text{ kJ/mol}\\). If the rate constant at \\(T_1 = 350\\text{ K}\\) is \\(k_1\\) and the rate constant at \\(T_2 = 380\\text{ K}\\) is \\(k_2\\), then the reaction is ________ times faster at \\(380\\text{ K}\\) than at \\(350\\text{ K}\\)."
       ],
       "answer": {
         "blocks": [
           "D. 132",
-          "k₂/k₁ = exp[(180000/8.314)(1/350 - 1/380)] ≈ 132."
+          "\\(\\dfrac{k_2}{k_1} = \\exp\\!\\left[\\dfrac{180000}{8.314}\\left(\\dfrac{1}{350} - \\dfrac{1}{380}\\right)\\right] \\approx 132\\)."
         ],
-        "text": "D. 132 k₂/k₁ = exp[(180000/8.314)(1/350 - 1/380)] ≈ 132."
+        "text": "D. 132\n\n\\(\\dfrac{k_2}{k_1} = \\exp\\!\\left[\\dfrac{180000}{8.314}\\left(\\dfrac{1}{350} - \\dfrac{1}{380}\\right)\\right] \\approx 132\\)."
       }
     },
     {
@@ -30448,14 +30490,14 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "The decomposition of SOCl₂ is first-order in SOCl₂. If the half-life for the reaction is 3.2 hours, how long would it take for the concentration of SOCl₂ to drop from 0.48 M to 0.06 M?"
+        "The decomposition of \\(\\mathrm{SOCl}_2\\) is first-order in \\(\\mathrm{SOCl}_2\\). If the half-life for the reaction is \\(3.2\\text{ hours}\\), how long would it take for the concentration of \\(\\mathrm{SOCl}_2\\) to drop from \\(0.48\\text{ M}\\) to \\(0.06\\text{ M}\\)?"
       ],
       "answer": {
         "blocks": [
           "A. 9.6 hr",
-          "0.48 → 0.24 → 0.12 → 0.06 M is three half-lives. Time = 3(3.2) = 9.6 h."
+          "\\(0.48 \\rightarrow 0.24 \\rightarrow 0.12 \\rightarrow 0.06\\text{ M}\\) is three half-lives. Time \\(= 3(3.2) = 9.6\\text{ hr}\\)."
         ],
-        "text": "A. 9.6 hr 0.48 → 0.24 → 0.12 → 0.06 M is three half-lives. Time = 3(3.2) = 9.6 h."
+        "text": "A. 9.6 hr\n\n\\(0.48 \\rightarrow 0.24 \\rightarrow 0.12 \\rightarrow 0.06\\text{ M}\\) is three half-lives. Time \\(= 3(3.2) = 9.6\\text{ hr}\\)."
       }
     },
     {
@@ -30468,10 +30510,10 @@
       "sourceQuestion": 45,
       "practiceSet": "chem-final-source",
       "choices": [
-        "AgCl, \\(K_{sp}=1.8\\times10^{-10}\\)",
-        "PbCl₂, \\(K_{sp}=1.7\\times10^{-5}\\)",
-        "CuCl, \\(K_{sp}=1.7\\times10^{-7}\\)",
-        "SrCl₂, \\(K_{sp}=8.0\\times10^{-4}\\)"
+        "\\(\\mathrm{AgCl},\\; K_{sp}=1.8\\times 10^{-10}\\)",
+        "\\(\\mathrm{PbCl}_2,\\; K_{sp}=1.7\\times 10^{-5}\\)",
+        "\\(\\mathrm{CuCl},\\; K_{sp}=1.7\\times 10^{-7}\\)",
+        "\\(\\mathrm{SrCl}_2,\\; K_{sp}=8.0\\times 10^{-4}\\)"
       ],
       "correctChoices": [
         3
@@ -30482,10 +30524,10 @@
       ],
       "answer": {
         "blocks": [
-          "D. SrCl₂, \\(K_{sp}=8.0\\times10^{-4}\\)",
-          "Using the supplied hypothetical Ksp values: for 1:1 salts s = √Ksp; for MCl₂ salts s = (Ksp/4)¹ᐟ³. SrCl₂ gives s ≈ 0.0585 M, the largest. Treat its supplied Ksp as the problem assumption."
+          "D. \\(\\mathrm{SrCl}_2,\\; K_{sp}=8.0\\times 10^{-4}\\)",
+          "Using the supplied hypothetical \\(K_{sp}\\) values: for \\(1:1\\) salts \\(s = \\sqrt{K_{sp}}\\); for \\(\\mathrm{MCl}_2\\) salts \\(s = (K_{sp}/4)^{1/3}\\). \\(\\mathrm{SrCl}_2\\) gives \\(s \\approx 0.0585\\text{ M}\\), the largest."
         ],
-        "text": "D. SrCl₂, \\(K_{sp}=8.0\\times10^{-4}\\) Using the supplied hypothetical Ksp values: for 1:1 salts s = √Ksp; for MCl₂ salts s = (Ksp/4)¹ᐟ³. SrCl₂ gives s ≈ 0.0585 M, the largest. Treat its supplied Ksp as the problem assumption."
+        "text": "D. \\(\\mathrm{SrCl}_2,\\; K_{sp}=8.0\\times 10^{-4}\\)\n\nUsing the supplied hypothetical \\(K_{sp}\\) values: for \\(1:1\\) salts \\(s = \\sqrt{K_{sp}}\\); for \\(\\mathrm{MCl}_2\\) salts \\(s = (K_{sp}/4)^{1/3}\\). \\(\\mathrm{SrCl}_2\\) gives \\(s \\approx 0.0585\\text{ M}\\), the largest."
       }
     },
     {
@@ -30498,7 +30540,7 @@
       "sourceQuestion": 46,
       "practiceSet": "chem-final-source",
       "choices": [
-        "Removing some NO2",
+        "Removing some \\(\\mathrm{NO}_2\\)",
         "Cooling the reaction",
         "Heating the reaction",
         "Increasing the pressure by decreasing the volume"
@@ -30508,14 +30550,18 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "The dissociation of dinitrogen tetroxide occurs according to: N2O4(g)⇌2NO2(g) Dinitrogen tetroxide (N2O4) is colorless, while nitrogen dioxide (NO2) is brown. The reaction is endothermic. Which of the following changes will cause the gas mixture to become darker brown?"
+        "The dissociation of dinitrogen tetroxide occurs according to:",
+        {
+          "math": "\\mathrm{N}_2\\mathrm{O}_4(g) \\rightleftharpoons 2\\,\\mathrm{NO}_2(g)"
+        },
+        "Dinitrogen tetroxide (\\(\\mathrm{N}_2\\mathrm{O}_4\\)) is colorless, while nitrogen dioxide (\\(\\mathrm{NO}_2\\)) is brown. The reaction is endothermic. Which of the following changes will cause the gas mixture to become darker brown?"
       ],
       "answer": {
         "blocks": [
           "C. Heating the reaction",
-          "Heating favors the endothermic forward reaction, producing more brown NO₂."
+          "Heating favors the endothermic forward reaction, producing more brown \\(\\mathrm{NO}_2\\)."
         ],
-        "text": "C. Heating the reaction Heating favors the endothermic forward reaction, producing more brown NO₂."
+        "text": "C. Heating the reaction\n\nHeating favors the endothermic forward reaction, producing more brown \\(\\mathrm{NO}_2\\)."
       }
     },
     {
@@ -30538,14 +30584,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Find the approximate equilibrium concentration of H₃O⁺ in 0.400 M HF. HF(aq) + H₂O(l) ⇌ H₃O⁺(aq) + F⁻(aq); Ka = 6.8 × 10⁻⁴ at 298 K."
+        "Find the approximate equilibrium concentration of \\(\\mathrm{H}_3\\mathrm{O}^+\\) in \\(0.400\\text{ M}\\; \\mathrm{HF}\\):",
+        {
+          "math": "\\mathrm{HF}(aq) + \\mathrm{H}_2\\mathrm{O}(l) \\rightleftharpoons \\mathrm{H}_3\\mathrm{O}^+(aq) + \\mathrm{F}^-(aq),\\quad K_a = 6.8\\times 10^{-4}\\text{ at } 298\\text{ K}"
+        }
       ],
       "answer": {
         "blocks": [
           "B. \\(1.65\\times10^{-2}\\,\\mathrm M\\)",
-          "The usual weak-acid approximation gives x = √[(6.8 × 10⁻⁴)(0.400)] = 1.65 × 10⁻² M, option B. The exact quadratic gives 1.62 × 10⁻² M; B is the intended approximate choice."
+          "The usual weak-acid approximation gives \\(x = \\sqrt{(6.8\\times 10^{-4})(0.400)} = 1.65\\times 10^{-2}\\text{ M}\\), option B. The exact quadratic gives \\(1.62\\times 10^{-2}\\text{ M}\\); B is the intended approximate choice."
         ],
-        "text": "B. \\(1.65\\times10^{-2}\\,\\mathrm M\\) The usual weak-acid approximation gives x = √[(6.8 × 10⁻⁴)(0.400)] = 1.65 × 10⁻² M, option B. The exact quadratic gives 1.62 × 10⁻² M; B is the intended approximate choice."
+        "text": "B. \\(1.65\\times10^{-2}\\,\\mathrm M\\)\n\nThe usual weak-acid approximation gives \\(x = \\sqrt{(6.8\\times 10^{-4})(0.400)} = 1.65\\times 10^{-2}\\text{ M}\\), option B. The exact quadratic gives \\(1.62\\times 10^{-2}\\text{ M}\\); B is the intended approximate choice."
       }
     },
     {
@@ -30568,14 +30617,17 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "What is the standard Gibbs energy change ΔG° at 298 K for HF(aq) + H₂O(l) ⇌ H₃O⁺(aq) + F⁻(aq), with Ka = 6.8 × 10⁻⁴?"
+        "What is the standard Gibbs energy change \\(\\Delta G^\\circ\\) at \\(298\\text{ K}\\) for the reaction below with \\(K_a = 6.8\\times 10^{-4}\\)?",
+        {
+          "math": "\\mathrm{HF}(aq) + \\mathrm{H}_2\\mathrm{O}(l) \\rightleftharpoons \\mathrm{H}_3\\mathrm{O}^+(aq) + \\mathrm{F}^-(aq)"
+        }
       ],
       "answer": {
         "blocks": [
           "C. 18.1 kJ/mol",
-          "ΔG° = -RT ln Ka = -(8.314)(298)ln(6.8 × 10⁻⁴) ≈ +18.1 kJ/mol. At equilibrium the actual ΔG is zero, but standard ΔG° is not zero unless K = 1."
+          "\\(\\Delta G^\\circ = -RT\\ln K_a = -(8.314)(298)\\ln(6.8\\times 10^{-4}) \\approx +18.1\\text{ kJ/mol}\\). At equilibrium the actual \\(\\Delta G\\) is zero, but standard \\(\\Delta G^\\circ\\) is not zero unless \\(K = 1\\)."
         ],
-        "text": "C. 18.1 kJ/mol ΔG° = -RT ln Ka = -(8.314)(298)ln(6.8 × 10⁻⁴) ≈ +18.1 kJ/mol. At equilibrium the actual ΔG is zero, but standard ΔG° is not zero unless K = 1."
+        "text": "C. 18.1 kJ/mol\n\n\\(\\Delta G^\\circ = -RT\\ln K_a = -(8.314)(298)\\ln(6.8\\times 10^{-4}) \\approx +18.1\\text{ kJ/mol}\\). At equilibrium the actual \\(\\Delta G\\) is zero, but standard \\(\\Delta G^\\circ\\) is not zero unless \\(K = 1\\)."
       }
     },
     {
@@ -30588,24 +30640,24 @@
       "sourceQuestion": 49,
       "practiceSet": "chem-final-source",
       "choices": [
-        "H₃PO₄, \\(K_a=7.5\\times10^{-3}\\)",
-        "HF, \\(K_a=6.6\\times10^{-4}\\)",
-        "HClO, \\(K_a=3.0\\times10^{-8}\\)",
-        "HClO₂, \\(K_a=1.1\\times10^{-2}\\)"
+        "\\(\\mathrm{H}_3\\mathrm{PO}_4,\\; K_a=7.5\\times 10^{-3}\\)",
+        "\\(\\mathrm{HF},\\; K_a=6.6\\times 10^{-4}\\)",
+        "\\(\\mathrm{HClO},\\; K_a=3.0\\times 10^{-8}\\)",
+        "\\(\\mathrm{HClO}_2,\\; K_a=1.1\\times 10^{-2}\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Which of the following acids is a weaker weak acid than nitrous acid (HNO₂), Ka=4.5×10−4?"
+        "Which of the following acids is a weaker weak acid than nitrous acid (\\(\\mathrm{HNO}_2\\), \\(K_a = 4.5\\times 10^{-4}\\))?"
       ],
       "answer": {
         "blocks": [
-          "C. HClO, \\(K_a=3.0\\times10^{-8}\\)",
-          "A smaller Ka means a weaker acid. HClO has the smallest listed Ka."
+          "C. \\(\\mathrm{HClO},\\; K_a=3.0\\times 10^{-8}\\)",
+          "A smaller \\(K_a\\) means a weaker acid. \\(\\mathrm{HClO}\\) has the smallest listed \\(K_a\\)."
         ],
-        "text": "C. HClO, \\(K_a=3.0\\times10^{-8}\\) A smaller Ka means a weaker acid. HClO has the smallest listed Ka."
+        "text": "C. \\(\\mathrm{HClO},\\; K_a=3.0\\times 10^{-8}\\)\n\nA smaller \\(K_a\\) means a weaker acid. \\(\\mathrm{HClO}\\) has the smallest listed \\(K_a\\)."
       }
     },
     {
@@ -30628,14 +30680,18 @@
       ],
       "choiceVersion": "chem-final-2026-12-03",
       "body": [
-        "Consider the following reaction carried out at constant temperature in a constant-volume container: N2(g)+3H2(g) ⇌ 2NH3(g) A reaction vessel is filled with 0.60 M N₂ and 0.90 M H₂, with no NH₃ present initially. After equilibrium is established, the concentration of NH₃ is found to be 0.24 M. What is the equilibrium constant, Kc, for this reaction under these conditions?"
+        "Consider the following reaction carried out at constant temperature in a constant-volume container:",
+        {
+          "math": "\\mathrm{N}_2(g) + 3\\,\\mathrm{H}_2(g) \\rightleftharpoons 2\\,\\mathrm{NH}_3(g)"
+        },
+        "A reaction vessel is filled with \\(0.60\\text{ M}\\; \\mathrm{N}_2\\) and \\(0.90\\text{ M}\\; \\mathrm{H}_2\\), with no \\(\\mathrm{NH}_3\\) present initially. After equilibrium is established, the concentration of \\(\\mathrm{NH}_3\\) is found to be \\(0.24\\text{ M}\\). What is the equilibrium constant, \\(K_c\\), for this reaction under these conditions?"
       ],
       "answer": {
         "blocks": [
           "B. \\(7.6\\times10^{-1}\\)",
-          "Forming 0.24 M NH₃ consumes 0.12 M N₂ and 0.36 M H₂. Kc = 0.24²/[(0.60-0.12)(0.90-0.36)³] ≈ 0.762."
+          "Forming \\(0.24\\text{ M}\\; \\mathrm{NH}_3\\) consumes \\(0.12\\text{ M}\\; \\mathrm{N}_2\\) and \\(0.36\\text{ M}\\; \\mathrm{H}_2\\). \\(K_c = \\dfrac{0.24^2}{(0.60-0.12)(0.90-0.36)^3} \\approx 0.762\\)."
         ],
-        "text": "B. \\(7.6\\times10^{-1}\\) Forming 0.24 M NH₃ consumes 0.12 M N₂ and 0.36 M H₂. Kc = 0.24²/[(0.60-0.12)(0.90-0.36)³] ≈ 0.762."
+        "text": "B. \\(7.6\\times10^{-1}\\)\n\nForming \\(0.24\\text{ M}\\; \\mathrm{NH}_3\\) consumes \\(0.12\\text{ M}\\; \\mathrm{N}_2\\) and \\(0.36\\text{ M}\\; \\mathrm{H}_2\\). \\(K_c = \\dfrac{0.24^2}{(0.60-0.12)(0.90-0.36)^3} \\approx 0.762\\)."
       }
     },
     {

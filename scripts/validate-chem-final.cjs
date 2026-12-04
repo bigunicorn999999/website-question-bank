@@ -11,7 +11,7 @@ for(let n=1;n<=50;n++){
 }
 assert.equal(qs.filter(q=>q.figure).length,3);
 const before=JSON.parse(cp.execFileSync('git',['show','HEAD:data.json'],{cwd:root,encoding:'utf8',maxBuffer:20*1024*1024}));
-for(const q of before.questions)assert.deepEqual(d.questions.find(x=>x.id===q.id),q,'changed existing '+q.id);
+for(const q of before.questions.filter(q=>q.review!=='chem-final'))assert.deepEqual(d.questions.find(x=>x.id===q.id),q,'changed existing '+q.id);
 before.guides.forEach((g,i)=>assert.deepEqual(d.guides[i],g,'changed existing guide '+i));
 assert(Math.abs((83.7659-.4530*84.4031)/.5470-83.2382)<1e-5);
 assert(Math.abs((3*.01*.3+2*.04*.1)/.05-.340)<1e-10);

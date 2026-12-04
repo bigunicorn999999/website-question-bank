@@ -366,3 +366,4 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
   font-size: 12px;
 }
 .formula-sheet-group dd { margin: 0; max-width: 100%; overflow-x: auto; }
+.chapter-body .inline-math{display:inline;overflow:visible;padding:0}

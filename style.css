@@ -367,3 +367,22 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 }
 .formula-sheet-group dd { margin: 0; max-width: 100%; overflow-x: auto; }
 .chapter-body .inline-math{display:inline;overflow:visible;padding:0}
+#periodic-reference .periodic-cell{cursor:pointer;transition:border-color .12s,background .12s}
+#periodic-reference .periodic-cell:hover,#periodic-reference .periodic-cell:focus-visible{border-color:var(--theme-accent);outline:1.5px solid var(--theme-accent);outline-offset:-1px}
+#periodic-reference .periodic-cell.element-selected{border-color:var(--theme-accent);outline:2px solid var(--theme-accent);outline-offset:-2px;background:var(--ui-eef3e7)}
+#periodic-reference .periodic-scroll{position:relative}
+.element-detail[hidden]{display:none}
+.element-detail{position:absolute;top:24px;left:15.5%;width:51%;max-width:300px;margin:0 auto;right:33.5%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff);box-shadow:0 4px 14px rgba(15,23,42,.12);text-align:left;color:var(--ink);z-index:5}
+.element-detail-top{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:10.5px;line-height:1.2}
+.element-detail-z{font-weight:700;color:var(--theme-accent)}
+.element-detail-cat{padding:1px 6px;border-radius:999px;background:var(--ui-eef3e7);color:var(--ink);font-size:10px;font-weight:600}
+.element-detail-close{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;padding:0 3px;cursor:pointer;border-radius:4px}
+.element-detail-close:hover{color:var(--ink);background:var(--ui-eef3e7)}
+.element-detail-main{display:flex;align-items:center;gap:10px}
+.element-detail-symbol{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:var(--ui-f4f7ef);border:1px solid var(--ui-d4dfcf);font-size:21px;font-weight:800;line-height:1}
+.element-detail-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.element-detail-name{font-size:13px;line-height:1.2}
+.element-detail-mass{font-size:11.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.element-detail-pos{font-size:10.5px;line-height:1.2;color:var(--muted)}
+:root[data-mode="dark"] .element-detail{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+:root[data-mode="dark"] #periodic-reference .periodic-cell.element-selected{background:hsl(var(--theme-hue) 25% 23%)}

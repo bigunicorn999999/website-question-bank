@@ -30700,7 +30700,7 @@
       "section": "CHEM 1",
       "title": "Density, geometry and unit conversion · 1",
       "body": [
-        "A rectangular nickel foil measures 42.0 mm by 35.0 mm and weighs 0.0916 g. Density is 8.9 g/cm³ and atomic diameter is 249 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
+        "A rectangular nickel foil measures 42.0 mm by 35.0 mm and weighs 0.0916 g. Density is 8.90 g/cm³ and atomic diameter is 249 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
       ],
       "choices": [
         "2.81 × 10² atomic diameters",
@@ -30724,7 +30724,7 @@
       "section": "CHEM 1",
       "title": "Density, geometry and unit conversion · 2",
       "body": [
-        "A rectangular silver foil measures 36.0 mm by 22.0 mm and weighs 0.11 g. Density is 10.49 g/cm³ and atomic diameter is 289 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
+        "A rectangular silver foil measures 36.0 mm by 22.0 mm and weighs 0.110 g. Density is 10.49 g/cm³ and atomic diameter is 289 pm. Approximately how many atomic diameters thick is it? Use 1 pm = 10⁻¹⁰ cm."
       ],
       "choices": [
         "4.58 × 10⁴ atomic diameters",
@@ -30772,7 +30772,7 @@
       "section": "CHEM 2",
       "title": "Missing isotope mass or abundance · 1",
       "body": [
-        "An element has exactly two isotopes. Its average atomic mass is 70.328 u. The isotope with mass 69.210 u is 62.5% abundant. Find the other isotope’s mass."
+        "An element has exactly two isotopes. Its average atomic mass is 70.328 u. The isotope with mass 69.210 u is 62.50% abundant. Find the other isotope’s mass to the nearest 0.001 u."
       ],
       "choices": [
         "43.315 u",
@@ -30796,7 +30796,7 @@
       "section": "CHEM 2",
       "title": "Missing isotope mass or abundance · 2",
       "body": [
-        "An element has exactly two isotopes. Its average atomic mass is 104.820 u. The isotope with mass 107.101 u is 41.8% abundant. Find the other isotope’s mass."
+        "An element has exactly two isotopes. Its average atomic mass is 104.820 u. The isotope with mass 107.101 u is 41.80% abundant. Find the other isotope’s mass to the nearest 0.001 u."
       ],
       "choices": [
         "143.665 u",
@@ -30820,7 +30820,7 @@
       "section": "CHEM 2",
       "title": "Missing isotope mass or abundance · 3",
       "body": [
-        "An element has exactly two isotopes. Its average atomic mass is 207.411 u. The isotope with mass 205.972 u is 30.1% abundant. Find the other isotope’s mass."
+        "An element has exactly two isotopes. Its average atomic mass is 207.411 u. The isotope with mass 205.972 u is 30.10% abundant. Find the other isotope’s mass to the nearest 0.001 u."
       ],
       "choices": [
         "208.031 u",
@@ -30892,7 +30892,7 @@
       "section": "CHEM 3",
       "title": "Molecular formula from mass percentages · 3",
       "body": [
-        "A hydrocarbon has 85.63% C by mass and a molar mass of 112.22 g/mol. Find its molecular formula. Use C = 12.01 and H = 1.008 g/mol."
+        "A hydrocarbon has 85.63% C by mass and a molar mass of 112.21 g/mol. Find its molecular formula. Use C = 12.01 and H = 1.008 g/mol."
       ],
       "choices": [
         "CH₂",
@@ -30919,17 +30919,17 @@
         "Combine 22.0 mL of 0.240 M AlCl₃ with 35.0 mL of 0.180 M MgCl₂ and dilute to 100.0 mL. Assume full dissociation and no reaction. Find [Cl⁻]."
       ],
       "choices": [
-        "0.2844 M",
-        "0.4989 M",
-        "0.1260 M",
-        "0.1584 M"
+        "0.284 M",
+        "0.499 M",
+        "0.126 M",
+        "0.158 M"
       ],
       "correctChoices": [
         0
       ],
       "answer": {
         "blocks": [
-          "A. 0.2844 M"
+          "A. 0.284 M"
         ]
       },
       "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
@@ -30943,17 +30943,17 @@
         "Combine 30.0 mL of 0.125 M Ca(NO₃)₂ with 25.0 mL of 0.160 M Al(NO₃)₃ and dilute to 75.0 mL. Assume full dissociation and no reaction. Find [NO₃⁻]."
       ],
       "choices": [
-        "0.3545 M",
-        "0.1600 M",
-        "0.1000 M",
-        "0.2600 M"
+        "0.354 M",
+        "0.160 M",
+        "0.100 M",
+        "0.260 M"
       ],
       "correctChoices": [
         3
       ],
       "answer": {
         "blocks": [
-          "D. 0.2600 M"
+          "D. 0.260 M"
         ]
       },
       "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
@@ -30967,9 +30967,9 @@
         "Combine 15.0 mL of 0.325 M Na₂SO₄ with 25.0 mL of 0.540 M (NH₄)₂SO₄ and dilute to 80.0 mL. Assume full dissociation and no reaction. Find [SO₄²⁻]."
       ],
       "choices": [
-        "0.4594 M",
-        "0.1688 M",
-        "0.2297 M",
+        "0.459 M",
+        "0.169 M",
+        "0.230 M",
         "0.0609 M"
       ],
       "correctChoices": [
@@ -30977,7 +30977,7 @@
       ],
       "answer": {
         "blocks": [
-          "C. 0.2297 M"
+          "C. 0.230 M"
         ]
       },
       "source": "Inspired by Exam 1 Q14 and Professor’s final review Q8"
@@ -30988,7 +30988,7 @@
       "section": "CHEM 4",
       "title": "Excess ion after precipitation · 1",
       "body": [
-        "Mix 120.0 mL of 0.250 M Na₃PO₄ with 180.0 mL of 0.150 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+        "Mix 120.0 mL of 0.250 M Na₃PO₄ with 180.0 mL of 0.150 M Ca(NO₃)₂. Assume calcium phosphate precipitation consumes all of the limiting ion, volumes are additive, and phosphate acid–base reactions are negligible. What is the final phosphate concentration?"
       ],
       "choices": [
         "0.1000 M",
@@ -31012,7 +31012,7 @@
       "section": "CHEM 4",
       "title": "Excess ion after precipitation · 2",
       "body": [
-        "Mix 180.0 mL of 0.200 M Na₃PO₄ with 125.0 mL of 0.240 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+        "Mix 180.0 mL of 0.200 M Na₃PO₄ with 125.0 mL of 0.240 M Ca(NO₃)₂. Assume calcium phosphate precipitation consumes all of the limiting ion, volumes are additive, and phosphate acid–base reactions are negligible. What is the final phosphate concentration?"
       ],
       "choices": [
         "0.0525 M",
@@ -31036,7 +31036,7 @@
       "section": "CHEM 4",
       "title": "Excess ion after precipitation · 3",
       "body": [
-        "Mix 135.0 mL of 0.280 M Na₃PO₄ with 110.0 mL of 0.180 M Ca(NO₃)₂. Calcium phosphate precipitates completely. Assume volumes are additive. What is the final phosphate concentration?"
+        "Mix 135.0 mL of 0.280 M Na₃PO₄ with 110.0 mL of 0.180 M Ca(NO₃)₂. Assume calcium phosphate precipitation consumes all of the limiting ion, volumes are additive, and phosphate acid–base reactions are negligible. What is the final phosphate concentration?"
       ],
       "choices": [
         "0.1543 M",
@@ -31086,7 +31086,7 @@
       "title": "Reactant required for a target yield · 2",
       "body": [
         "2 KClO₃ → 2 KCl + 3 O₂",
-        "A reaction gives 8.6 g of O₂ at 72.0% yield. What minimum starting mass of KClO₃ was needed? Molar masses are 122.55 g/mol for KClO₃ and 32.00 g/mol for O₂."
+        "A reaction gives 8.60 g of O₂ at 72.0% yield. What minimum starting mass of KClO₃ was needed? Molar masses are 122.55 g/mol for KClO₃ and 32.00 g/mol for O₂."
       ],
       "choices": [
         "22 g",
@@ -31208,7 +31208,7 @@
       "title": "Gas stoichiometry with a limiting reactant · 1",
       "body": [
         "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
-        "Mix 32.0 mL of 0.850 M HCl and 45.0 mL of 0.410 M Na₂CO₃. Find the volume of dry CO₂ collected at 1.03 atm and 303 K. Use R = 0.082057 L·atm/(mol·K)."
+        "Mix 32.0 mL of 0.850 M HCl and 45.0 mL of 0.410 M Na₂CO₃. Assuming the reaction shown goes to completion and all CO₂ formed is collected dry, what volume is collected at 1.03 atm and 303 K? Use R = 0.082057 L·atm/(mol·K)."
       ],
       "choices": [
         "0.328 L",
@@ -31233,7 +31233,7 @@
       "title": "Gas stoichiometry with a limiting reactant · 2",
       "body": [
         "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
-        "Mix 65.0 mL of 0.350 M HCl and 18.0 mL of 0.480 M Na₂CO₃. Find the volume of dry CO₂ collected at 0.945 atm and 315 K. Use R = 0.082057 L·atm/(mol·K)."
+        "Mix 65.0 mL of 0.350 M HCl and 18.0 mL of 0.480 M Na₂CO₃. Assuming the reaction shown goes to completion and all CO₂ formed is collected dry, what volume is collected at 0.945 atm and 315 K? Use R = 0.082057 L·atm/(mol·K)."
       ],
       "choices": [
         "0.547 L",
@@ -31258,7 +31258,7 @@
       "title": "Gas stoichiometry with a limiting reactant · 3",
       "body": [
         "2 HCl(aq) + Na₂CO₃(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
-        "Mix 48.0 mL of 1.200 M HCl and 30.0 mL of 0.650 M Na₂CO₃. Find the volume of dry CO₂ collected at 1.12 atm and 298 K. Use R = 0.082057 L·atm/(mol·K)."
+        "Mix 48.0 mL of 1.200 M HCl and 30.0 mL of 0.650 M Na₂CO₃. Assuming the reaction shown goes to completion and all CO₂ formed is collected dry, what volume is collected at 1.12 atm and 298 K? Use R = 0.082057 L·atm/(mol·K)."
       ],
       "choices": [
         "1.05 L",
@@ -31642,7 +31642,7 @@
       "section": "CHEM 7",
       "title": "Formal charge and preferred Lewis structures · 1",
       "body": [
-        "For SO₄²⁻, compare Lewis structures with four S–O connections. Using the expanded-octet convention and placing remaining negative formal charges on oxygen, how many S=O bonds are preferred?"
+        "For SO₄²⁻, compare Lewis structures with four S–O connections. Allowing an expanded octet, minimize formal charges and place any remaining negative charges on oxygen. In one such resonance contributor, how many S=O bonds are preferred?"
       ],
       "choices": [
         "0",
@@ -31667,7 +31667,7 @@
       "section": "CHEM 7",
       "title": "Formal charge and preferred Lewis structures · 2",
       "body": [
-        "For the preferred expanded-octet Lewis contributor of ClO₃⁻, what are the number of Cl=O bonds and the number of lone pairs on chlorine?"
+        "For one expanded-octet Lewis contributor of ClO₃⁻ that minimizes formal charges and places the negative charge on oxygen, what are the number of Cl=O bonds and the number of lone pairs on chlorine?"
       ],
       "choices": [
         "1 double bond and 2 lone pairs",
@@ -32435,7 +32435,7 @@
       "section": "CHEM 10",
       "title": "Gibbs free energy, signs and crossover · 2",
       "body": [
-        "A reaction has ΔH° = -88 kJ and ΔS° = -210 J/K as written. Assume both are constant. Which choice gives ΔG° at 470 K and the range of temperatures favoring the forward direction under standard conditions?"
+        "A reaction has ΔH° = -88.0 kJ and ΔS° = -210 J/K as written. Assume both are constant. Which choice gives ΔG° at 470 K and the range of temperatures favoring the forward direction under standard conditions?"
       ],
       "choices": [
         "10.7 kJ at 470 K, forward favored above 419 K",
@@ -32567,7 +32567,7 @@
         "A ⇌ 2 I (fast equilibrium)",
         "I + B → C (slow)",
         "I + C → P (fast)",
-        "Which observed rate law follows from the mechanism?"
+        "Which rate law follows from the mechanism when written using only the overall reactant concentrations?"
       ],
       "choices": [
         "Rate = k[A][B]",
@@ -32621,7 +32621,7 @@
       "body": [
         "A + B ⇌ I (fast equilibrium)",
         "I + B → P (slow)",
-        "Which observed rate law is consistent with the mechanism?"
+        "Which rate law follows from the mechanism when written using only the overall reactant concentrations?"
       ],
       "choices": [
         "Rate = k[A][B]²",
@@ -32646,7 +32646,7 @@
       "section": "CHEM 11",
       "title": "Arrhenius rate ratios · 1",
       "body": [
-        "A reaction has Eₐ = 74 kJ/mol. Compare the rate constants at T₁ = 295 K and T₂ = 325 K. What is k₂/k₁? Use R = 8.314 J/(mol·K)."
+        "A reaction has Eₐ = 74.0 kJ/mol. Compare the rate constants at T₁ = 295 K and T₂ = 325 K. What is k₂/k₁? Use R = 8.314 J/(mol·K)."
       ],
       "choices": [
         "0.0617",
@@ -32718,7 +32718,7 @@
       "section": "CHEM 11",
       "title": "First-order decay and half-life · 1",
       "body": [
-        "A first-order reaction has a half-life of 3.50 h. How long will it take for the reactant concentration to fall from 0.520 M to 0.091 M?"
+        "A first-order reaction has a half-life of 3.50 h. How long will it take for the reactant concentration to fall from 0.520 M to 0.0910 M?"
       ],
       "choices": [
         "8.80 h",
@@ -32742,7 +32742,7 @@
       "section": "CHEM 11",
       "title": "First-order decay and half-life · 2",
       "body": [
-        "A first-order reaction has a half-life of 2.75 h. How long will it take for the reactant concentration to fall from 0.448 M to 0.056 M?"
+        "A first-order reaction has a half-life of 2.75 h. How long will it take for the reactant concentration to fall from 0.448 M to 0.0560 M?"
       ],
       "choices": [
         "5.72 h",
@@ -32770,8 +32770,8 @@
       ],
       "choices": [
         "7.10 h",
-        "23.15 h",
-        "10.24 h",
+        "23.2 h",
+        "10.2 h",
         "1.64 h"
       ],
       "correctChoices": [
@@ -32779,7 +32779,7 @@
       ],
       "answer": {
         "blocks": [
-          "C. 10.24 h"
+          "C. 10.2 h"
         ]
       },
       "source": "Inspired by Professor’s final review Q44"
@@ -32863,7 +32863,7 @@
       "title": "Weak acid equilibrium with a quadratic · 1",
       "body": [
         "HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)",
-        "The initial HA concentration is 0.085 M and Kₐ = 1.40 × 10⁻³. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
+        "The initial HA concentration is 0.0850 M and Kₐ = 1.40 × 10⁻³. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
       ],
       "choices": [
         "1.09 × 10⁻² M",
@@ -32913,7 +32913,7 @@
       "title": "Weak acid equilibrium with a quadratic · 3",
       "body": [
         "HA(aq) + H₂O(l) ⇌ H₃O⁺(aq) + A⁻(aq)",
-        "The initial HA concentration is 0.045 M and Kₐ = 8.60 × 10⁻⁴. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
+        "The initial HA concentration is 0.0450 M and Kₐ = 8.60 × 10⁻⁴. Find the equilibrium concentration of H₃O⁺ to three significant figures. Use the equilibrium expression without the small-x approximation."
       ],
       "choices": [
         "5.81 × 10⁻³ M",
@@ -33010,23 +33010,24 @@
       "title": "Equilibrium constant from an ICE table · 1",
       "body": [
         "A(g) + 3 B(g) ⇌ 2 C(g)",
-        "Initially [A] = 0.80 M, [B] = 1.25 M, and [C] = 0. At equilibrium [C] = 0.38 M. Find Kc."
+        "Initially [A] = 0.800 M, [B] = 1.250 M, and [C] = 0. At equilibrium [C] = 0.380 M. Find Kc to three significant figures."
       ],
       "choices": [
         "0.348",
         "0.0924",
         "0.199",
-        "1.98"
+        "0.753"
       ],
       "correctChoices": [
-        0
+        3
       ],
       "answer": {
         "blocks": [
-          "A. 0.348"
+          "D. 0.753"
         ]
       },
-      "source": "Inspired by Professor’s final review Q50"
+      "source": "Inspired by Professor’s final review Q50",
+      "choiceVersion": "equilibrium-key-correction-1"
     },
     {
       "id": "CHEM-FH-32B",
@@ -33035,23 +33036,24 @@
       "title": "Equilibrium constant from an ICE table · 2",
       "body": [
         "A(g) + 3 B(g) ⇌ 2 C(g)",
-        "Initially [A] = 0.46 M, [B] = 0.72 M, and [C] = 0. At equilibrium [C] = 0.20 M. Find Kc."
+        "Initially [A] = 0.460 M, [B] = 0.720 M, and [C] = 0. At equilibrium [C] = 0.200 M. Find Kc to three significant figures."
       ],
       "choices": [
         "0.233",
         "0.466",
-        "7.5",
+        "1.50",
         "0.265"
       ],
       "correctChoices": [
-        3
+        2
       ],
       "answer": {
         "blocks": [
-          "D. 0.265"
+          "C. 1.50"
         ]
       },
-      "source": "Inspired by Professor’s final review Q50"
+      "source": "Inspired by Professor’s final review Q50",
+      "choiceVersion": "equilibrium-key-correction-1"
     },
     {
       "id": "CHEM-FH-32C",
@@ -33060,23 +33062,24 @@
       "title": "Equilibrium constant from an ICE table · 3",
       "body": [
         "A(g) + 3 B(g) ⇌ 2 C(g)",
-        "Initially [A] = 1.25 M, [B] = 1.60 M, and [C] = 0. At equilibrium [C] = 0.46 M. Find Kc."
+        "Initially [A] = 1.250 M, [B] = 1.600 M, and [C] = 0. At equilibrium [C] = 0.460 M. Find Kc to three significant figures."
       ],
       "choices": [
         "0.0413",
         "0.0807",
         "0.228",
-        "0.598"
+        "0.275"
       ],
       "correctChoices": [
-        2
+        3
       ],
       "answer": {
         "blocks": [
-          "C. 0.228"
+          "D. 0.275"
         ]
       },
-      "source": "Inspired by Professor’s final review Q50"
+      "source": "Inspired by Professor’s final review Q50",
+      "choiceVersion": "equilibrium-key-correction-1"
     },
     {
       "id": "CHEM-F-N01",

@@ -33082,6 +33082,623 @@
       "choiceVersion": "equilibrium-key-correction-1"
     },
     {
+      "id": "CHEM-FH-E1C11A",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Net ionic equations and spectator ions · 1",
+      "body": [
+        "The reaction below occurs in water. Treat the aqueous acids and salts as fully dissociated.",
+        {
+          "math": "\\mathrm{MgCO_3(s)+2HCl(aq)\\rightarrow MgCl_2(aq)+H_2O(l)+CO_2(g)}"
+        },
+        "Which choice gives both the correct net ionic equation and the complete list of spectator ions?"
+      ],
+      "choices": [
+        "\\(\\mathrm{CO_3^{2-}(aq)+2H^+(aq)\\rightarrow H_2O(l)+CO_2(g)}\\) | The spectator ions are \\(\\mathrm{Mg^{2+}}\\) and \\(\\mathrm{Cl^-}\\).",
+        "\\(\\mathrm{MgCO_3(s)+2H^+(aq)\\rightarrow Mg^{2+}(aq)+H_2O(l)+CO_2(g)}\\) | Only \\(\\mathrm{Cl^-}\\) is a spectator ion.",
+        "\\(\\mathrm{MgCO_3(s)+2H^+(aq)\\rightarrow Mg^{2+}(aq)+H_2O(l)+CO_2(g)}\\) | The spectator ions are \\(\\mathrm{Mg^{2+}}\\) and \\(\\mathrm{Cl^-}\\).",
+        "\\(\\mathrm{MgCO_3(s)+2HCl(aq)\\rightarrow MgCl_2(aq)+H_2O(l)+CO_2(g)}\\) | No spectator ions."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\mathrm{MgCO_3(s)+2H^+(aq)\\rightarrow Mg^{2+}(aq)+H_2O(l)+CO_2(g)}\\) | Only \\(\\mathrm{Cl^-}\\) is a spectator ion."
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q11"
+    },
+    {
+      "id": "CHEM-FH-E1C11B",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Net ionic equations and spectator ions · 2",
+      "body": [
+        "The reaction below occurs in water. Treat the aqueous acids and salts as fully dissociated.",
+        {
+          "math": "\\mathrm{K_2CO_3(aq)+2HNO_3(aq)\\rightarrow 2KNO_3(aq)+H_2O(l)+CO_2(g)}"
+        },
+        "Which choice gives both the correct net ionic equation and the complete list of spectator ions?"
+      ],
+      "choices": [
+        "\\(\\mathrm{CO_3^{2-}(aq)+H^+(aq)\\rightarrow HCO_3^-(aq)}\\) | The spectator ions are \\(\\mathrm{K^+}\\) and \\(\\mathrm{NO_3^-}\\).",
+        "\\(\\mathrm{CO_3^{2-}(aq)+2H^+(aq)\\rightarrow H_2O(l)+CO_2(g)}\\) | Only \\(\\mathrm{NO_3^-}\\) is a spectator ion.",
+        "\\(\\mathrm{K_2CO_3(aq)+2H^+(aq)\\rightarrow 2K^+(aq)+H_2O(l)+CO_2(g)}\\) | Only \\(\\mathrm{NO_3^-}\\) is a spectator ion.",
+        "\\(\\mathrm{CO_3^{2-}(aq)+2H^+(aq)\\rightarrow H_2O(l)+CO_2(g)}\\) | The spectator ions are \\(\\mathrm{K^+}\\) and \\(\\mathrm{NO_3^-}\\)."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(\\mathrm{CO_3^{2-}(aq)+2H^+(aq)\\rightarrow H_2O(l)+CO_2(g)}\\) | The spectator ions are \\(\\mathrm{K^+}\\) and \\(\\mathrm{NO_3^-}\\)."
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q11"
+    },
+    {
+      "id": "CHEM-FH-E1C11C",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Net ionic equations and spectator ions · 3",
+      "body": [
+        "The reaction below occurs in water. Treat the aqueous acids and salts as fully dissociated.",
+        {
+          "math": "\\mathrm{Al(OH)_3(s)+3HBr(aq)\\rightarrow AlBr_3(aq)+3H_2O(l)}"
+        },
+        "Which choice gives both the correct net ionic equation and the complete list of spectator ions?"
+      ],
+      "choices": [
+        "\\(\\mathrm{Al(OH)_3(s)+3H^+(aq)\\rightarrow Al^{3+}(aq)+3H_2O(l)}\\) | Only \\(\\mathrm{Br^-}\\) is a spectator ion.",
+        "\\(\\mathrm{H^+(aq)+OH^-(aq)\\rightarrow H_2O(l)}\\) | The spectator ions are \\(\\mathrm{Al^{3+}}\\) and \\(\\mathrm{Br^-}\\).",
+        "\\(\\mathrm{Al(OH)_3(s)+3H^+(aq)\\rightarrow Al^{3+}(aq)+3H_2O(l)}\\) | The spectator ions are \\(\\mathrm{Al^{3+}}\\) and \\(\\mathrm{Br^-}\\).",
+        "\\(\\mathrm{Al(OH)_3(s)+3HBr(aq)\\rightarrow AlBr_3(aq)+3H_2O(l)}\\) | No spectator ions."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\mathrm{Al(OH)_3(s)+3H^+(aq)\\rightarrow Al^{3+}(aq)+3H_2O(l)}\\) | Only \\(\\mathrm{Br^-}\\) is a spectator ion."
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q11"
+    },
+    {
+      "id": "CHEM-FH-E1C18A",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Mass of an ionic compound from an atom count · 1",
+      "body": [
+        "A sample of iron(III) oxide contains \\(7.84\\times10^{23}\\) oxygen atoms. What is the mass of the sample?",
+        "Molar masses are Fe = 55.85 g/mol and O = 16.00 g/mol. Use \\(N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}\\)."
+      ],
+      "choices": [
+        "208 g",
+        "104 g",
+        "69.3 g",
+        "20.8 g"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 69.3 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q18"
+    },
+    {
+      "id": "CHEM-FH-E1C18B",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Mass of an ionic compound from an atom count · 2",
+      "body": [
+        "A sample of chromium(III) sulfide contains \\(3.68\\times10^{23}\\) chromium atoms. What is the mass of the sample?",
+        "Molar masses are Cr = 52.00 g/mol and S = 32.06 g/mol. Use \\(N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}\\)."
+      ],
+      "choices": [
+        "61.2 g",
+        "122 g",
+        "40.8 g",
+        "31.8 g"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 61.2 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q18"
+    },
+    {
+      "id": "CHEM-FH-E1C18C",
+      "review": "chem-final-hard",
+      "section": "CHEM 3",
+      "title": "Mass of an ionic compound from an atom count · 3",
+      "body": [
+        "A sample of copper(II) phosphate contains \\(9.15\\times10^{23}\\) oxygen atoms. What is the mass of the sample?",
+        "Phosphate is \\(\\mathrm{PO_4^{3-}}\\). Molar masses are Cu = 63.55 g/mol, P = 30.97 g/mol, and O = 16.00 g/mol. Use \\(N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}\\)."
+      ],
+      "choices": [
+        "145 g",
+        "289 g",
+        "72.3 g",
+        "24.3 g"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 72.3 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q18"
+    },
+    {
+      "id": "CHEM-FH-E1C19A",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Starting mass from actual yield · 1",
+      "body": [
+        {
+          "math": "\\mathrm{Fe_2O_3(s)+3CO(g)\\rightarrow2Fe(s)+3CO_2(g)}"
+        },
+        "Iron(III) oxide reacts with excess carbon monoxide. What mass of \\(\\mathrm{Fe_2O_3}\\) must react to obtain 18.6 g of \\(\\mathrm{Fe}\\) at 82.5% yield?",
+        "Molar masses are 159.70 g/mol for \\(\\mathrm{Fe_2O_3}\\) and 55.85 g/mol for \\(\\mathrm{Fe}\\)."
+      ],
+      "choices": [
+        "26.6 g",
+        "21.9 g",
+        "129 g",
+        "32.2 g"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 32.2 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q19"
+    },
+    {
+      "id": "CHEM-FH-E1C19B",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Starting mass from actual yield · 2",
+      "body": [
+        {
+          "math": "\\mathrm{TiCl_4(g)+2Mg(l)\\rightarrow Ti(s)+2MgCl_2(l)}"
+        },
+        "Titanium tetrachloride reacts with excess magnesium. What mass of \\(\\mathrm{TiCl_4}\\) must react to obtain 14.2 g of \\(\\mathrm{Ti}\\) at 71.3% yield?",
+        "Molar masses are 189.67 g/mol for \\(\\mathrm{TiCl_4}\\) and 47.87 g/mol for \\(\\mathrm{Ti}\\)."
+      ],
+      "choices": [
+        "56.3 g",
+        "78.9 g",
+        "40.1 g",
+        "19.9 g"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 78.9 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q19"
+    },
+    {
+      "id": "CHEM-FH-E1C19C",
+      "review": "chem-final-hard",
+      "section": "CHEM 4",
+      "title": "Starting mass from actual yield · 3",
+      "body": [
+        {
+          "math": "\\mathrm{SiO_2(s)+2C(s)\\rightarrow Si(s)+2CO(g)}"
+        },
+        "Carbon reacts with excess silicon dioxide. What mass of \\(\\mathrm{C}\\) must react to obtain 16.8 g of \\(\\mathrm{Si}\\) at 86.8% yield?",
+        "Molar masses are 12.01 g/mol for \\(\\mathrm{C}\\) and 28.09 g/mol for \\(\\mathrm{Si}\\)."
+      ],
+      "choices": [
+        "14.4 g",
+        "12.5 g",
+        "4.14 g",
+        "16.6 g"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 16.6 g"
+        ]
+      },
+      "source": "Inspired by Exam 1 · Version C · Q19"
+    },
+    {
+      "id": "CHEM-FH-E2B02A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Quantum numbers of a valence electron · 1",
+      "body": [
+        "Which set of quantum numbers \\((n,\\ell,m_\\ell,m_s)\\) can describe an electron in the highest-energy occupied valence subshell of a ground-state selenium atom (\\(Z=34\\))?"
+      ],
+      "choices": [
+        "\\(\\left(4,\\,0,\\,0,\\,+\\tfrac12\\right)\\)",
+        "\\(\\left(4,\\,1,\\,0,\\,+\\tfrac12\\right)\\)",
+        "\\(\\left(3,\\,2,\\,-1,\\,+\\tfrac12\\right)\\)",
+        "\\(\\left(4,\\,1,\\,-2,\\,-\\tfrac12\\right)\\)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\left(4,\\,1,\\,0,\\,+\\tfrac12\\right)\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q2"
+    },
+    {
+      "id": "CHEM-FH-E2B02B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Quantum numbers of a valence electron · 2",
+      "body": [
+        "Which set of quantum numbers \\((n,\\ell,m_\\ell,m_s)\\) can describe an electron in the highest-energy occupied valence subshell of a ground-state strontium atom (\\(Z=38\\))?"
+      ],
+      "choices": [
+        "\\(\\left(5,\\,0,\\,0,\\,-\\tfrac12\\right)\\)",
+        "\\(\\left(4,\\,1,\\,0,\\,-\\tfrac12\\right)\\)",
+        "\\(\\left(5,\\,1,\\,0,\\,+\\tfrac12\\right)\\)",
+        "\\(\\left(5,\\,0,\\,1,\\,+\\tfrac12\\right)\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\left(5,\\,0,\\,0,\\,-\\tfrac12\\right)\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q2"
+    },
+    {
+      "id": "CHEM-FH-E2B02C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Quantum numbers of a valence electron · 3",
+      "body": [
+        "Which set of quantum numbers \\((n,\\ell,m_\\ell,m_s)\\) can describe an electron in the highest-energy occupied valence subshell of a ground-state antimony atom (\\(Z=51\\))?"
+      ],
+      "choices": [
+        "\\(\\left(4,\\,2,\\,1,\\,-\\tfrac12\\right)\\)",
+        "\\(\\left(5,\\,0,\\,0,\\,-\\tfrac12\\right)\\)",
+        "\\(\\left(5,\\,1,\\,1,\\,+\\tfrac12\\right)\\)",
+        "\\(\\left(6,\\,1,\\,1,\\,+\\tfrac12\\right)\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(\\left(5,\\,1,\\,1,\\,+\\tfrac12\\right)\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q2"
+    },
+    {
+      "id": "CHEM-FH-E2B03A",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Lone pairs on the central atom · 1",
+      "body": [
+        "Draw a Lewis structure for \\(\\mathrm{ICl_2^-}\\) with iodine at the center and single bonds to chlorine. How many lone pairs are on iodine?"
+      ],
+      "choices": [
+        "0 lone pairs",
+        "1 lone pair",
+        "3 lone pairs",
+        "2 lone pairs"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 3 lone pairs"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q3"
+    },
+    {
+      "id": "CHEM-FH-E2B03B",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Lone pairs on the central atom · 2",
+      "body": [
+        "Draw a Lewis structure for \\(\\mathrm{ClF_4^+}\\) with chlorine at the center and single bonds to fluorine. How many lone pairs are on chlorine?"
+      ],
+      "choices": [
+        "1 lone pair",
+        "0 lone pairs",
+        "2 lone pairs",
+        "3 lone pairs"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 1 lone pair"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q3"
+    },
+    {
+      "id": "CHEM-FH-E2B03C",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Lone pairs on the central atom · 3",
+      "body": [
+        "Draw a Lewis structure for \\(\\mathrm{BrF_4^-}\\) with bromine at the center and single bonds to fluorine. How many lone pairs are on bromine?"
+      ],
+      "choices": [
+        "0 lone pairs",
+        "1 lone pair",
+        "3 lone pairs",
+        "2 lone pairs"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 2 lone pairs"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q3"
+    },
+    {
+      "id": "CHEM-FH-E2B09A",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge on one atom in a Lewis structure · 1",
+      "body": [
+        "Use the Lewis contributor shown for \\(\\mathrm{CN^-}\\). Each atom shown has an octet.",
+        {
+          "math": "\\mathrm{[C{\\equiv}N]^-}"
+        },
+        "What is the formal charge on carbon?"
+      ],
+      "choices": [
+        "−2",
+        "−1",
+        "0",
+        "+1"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. −1"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q9"
+    },
+    {
+      "id": "CHEM-FH-E2B09B",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge on one atom in a Lewis structure · 2",
+      "body": [
+        "Use the Lewis contributor shown for \\(\\mathrm{NO^+}\\). Each atom shown has an octet.",
+        {
+          "math": "\\mathrm{[N{\\equiv}O]^+}"
+        },
+        "What is the formal charge on oxygen?"
+      ],
+      "choices": [
+        "−2",
+        "−1",
+        "0",
+        "+1"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. +1"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q9"
+    },
+    {
+      "id": "CHEM-FH-E2B09C",
+      "review": "chem-final-hard",
+      "section": "CHEM 7",
+      "title": "Formal charge on one atom in a Lewis structure · 3",
+      "body": [
+        "Use the Lewis contributor shown for \\(\\mathrm{NO_2^-}\\). Each atom shown has an octet.",
+        {
+          "math": "\\mathrm{[O{=}N{-}O]^-}"
+        },
+        "What is the formal charge on the doubly bonded oxygen?"
+      ],
+      "choices": [
+        "−2",
+        "0",
+        "−1",
+        "+1"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q9"
+    },
+    {
+      "id": "CHEM-FH-E2B11A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing ionic radii · 1",
+      "body": [
+        "Which ion is predicted to have the largest ionic radius?"
+      ],
+      "choices": [
+        "\\(\\mathrm{Br^-}\\)",
+        "\\(\\mathrm{Cl^-}\\)",
+        "\\(\\mathrm{K^+}\\)",
+        "\\(\\mathrm{Ca^{2+}}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\mathrm{Br^-}\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q11"
+    },
+    {
+      "id": "CHEM-FH-E2B11B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing ionic radii · 2",
+      "body": [
+        "The four ions shown are isoelectronic. Which one has the smallest ionic radius?"
+      ],
+      "choices": [
+        "\\(\\mathrm{S^{2-}}\\)",
+        "\\(\\mathrm{Cl^-}\\)",
+        "\\(\\mathrm{Ca^{2+}}\\)",
+        "\\(\\mathrm{K^+}\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(\\mathrm{Ca^{2+}}\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q11"
+    },
+    {
+      "id": "CHEM-FH-E2B11C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing ionic radii · 3",
+      "body": [
+        "Order \\(\\mathrm{Br^-}\\), \\(\\mathrm{Sr^{2+}}\\), \\(\\mathrm{Se^{2-}}\\), and \\(\\mathrm{Rb^+}\\) from smallest to largest ionic radius."
+      ],
+      "choices": [
+        "\\(\\mathrm{Sr^{2+}}\\,<\\,\\mathrm{Rb^+}\\,<\\,\\mathrm{Br^-}\\,<\\,\\mathrm{Se^{2-}}\\)",
+        "\\(\\mathrm{Se^{2-}}\\,<\\,\\mathrm{Br^-}\\,<\\,\\mathrm{Rb^+}\\,<\\,\\mathrm{Sr^{2+}}\\)",
+        "\\(\\mathrm{Rb^+}\\,<\\,\\mathrm{Sr^{2+}}\\,<\\,\\mathrm{Se^{2-}}\\,<\\,\\mathrm{Br^-}\\)",
+        "\\(\\mathrm{Br^-}\\,<\\,\\mathrm{Se^{2-}}\\,<\\,\\mathrm{Sr^{2+}}\\,<\\,\\mathrm{Rb^+}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\mathrm{Sr^{2+}}\\,<\\,\\mathrm{Rb^+}\\,<\\,\\mathrm{Br^-}\\,<\\,\\mathrm{Se^{2-}}\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q11"
+    },
+    {
+      "id": "CHEM-FH-E2B12A",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing photons from wavelength, frequency and energy · 1",
+      "body": [
+        "Which photon has the lowest frequency? Use \\(h=6.626\\times10^{-34}\\ \\mathrm{J\\cdot s}\\) and \\(c=2.998\\times10^8\\ \\mathrm{m/s}\\)."
+      ],
+      "choices": [
+        "\\(\\nu=4.72\\times10^{14}\\ \\mathrm{Hz}\\)",
+        "\\(\\lambda=680.0\\ \\mathrm{nm}\\)",
+        "A photon that ejects an electron with maximum kinetic energy \\(0.52\\times10^{-19}\\ \\mathrm{J}\\) from a metal with work function \\(2.35\\times10^{-19}\\ \\mathrm{J}\\).",
+        "\\(E=3.04\\times10^{-19}\\ \\mathrm{J}\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. A photon that ejects an electron with maximum kinetic energy \\(0.52\\times10^{-19}\\ \\mathrm{J}\\) from a metal with work function \\(2.35\\times10^{-19}\\ \\mathrm{J}\\)."
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q12"
+    },
+    {
+      "id": "CHEM-FH-E2B12B",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing photons from wavelength, frequency and energy · 2",
+      "body": [
+        "Which photon has the longest wavelength? Use \\(h=6.626\\times10^{-34}\\ \\mathrm{J\\cdot s}\\) and \\(c=2.998\\times10^8\\ \\mathrm{m/s}\\)."
+      ],
+      "choices": [
+        "\\(\\nu=3.61\\times10^{14}\\ \\mathrm{Hz}\\)",
+        "\\(\\lambda=810.0\\ \\mathrm{nm}\\)",
+        "A photon that ejects an electron with maximum kinetic energy \\(0.33\\times10^{-19}\\ \\mathrm{J}\\) from a metal with threshold wavelength \\(930.0\\ \\mathrm{nm}\\).",
+        "\\(E=2.34\\times10^{-19}\\ \\mathrm{J}\\)"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(E=2.34\\times10^{-19}\\ \\mathrm{J}\\)"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q12"
+    },
+    {
+      "id": "CHEM-FH-E2B12C",
+      "review": "chem-final-hard",
+      "section": "CHEM 6",
+      "title": "Comparing photons from wavelength, frequency and energy · 3",
+      "body": [
+        "Rank the four photons in order of increasing frequency. Use \\(h=6.626\\times10^{-34}\\ \\mathrm{J\\cdot s}\\) and \\(c=2.998\\times10^8\\ \\mathrm{m/s}\\).",
+        "Photon W has \\(\\nu=5.05\\times10^{14}\\ \\mathrm{Hz}\\). Photon X has \\(\\lambda=610.0\\ \\mathrm{nm}\\). Photon Y has \\(E=3.50\\times10^{-19}\\ \\mathrm{J}\\).",
+        "Photon Z ejects an electron with maximum kinetic energy \\(0.90\\times10^{-19}\\ \\mathrm{J}\\) from a metal with work function \\(2.42\\times10^{-19}\\ \\mathrm{J}\\)."
+      ],
+      "choices": [
+        "X < W < Z < Y",
+        "X < Z < W < Y",
+        "Z < X < W < Y",
+        "Y < W < Z < X"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. X < Z < W < Y"
+        ]
+      },
+      "source": "Inspired by Exam 2 · Version B · Q12"
+    },
+    {
       "id": "CHEM-F-N01",
       "review": "chem-final",
       "section": "CHEM-F-atoms",

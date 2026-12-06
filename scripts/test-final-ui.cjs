@@ -27,7 +27,7 @@ const pick=(sel,...values)=>{for(const o of get(sel).options)o.selected=values.i
 setImmediate(async()=>{try{
  // Deep link: set + family + unit survive the initial load and stay in the URL.
  const fam30=review.families.find(f=>f.id==='FF30');
- assert.equal(run('review'),EPIC);assert.equal(get('#total').textContent,337);
+ assert.equal(run('review'),EPIC);assert.equal(get('#total').textContent,382);
  assert.deepEqual(get('#status').selectedOptions.map(o=>o.value),['final-new']);assert.deepEqual(get('#chem-family').selectedOptions.map(o=>o.value),['FF30']);assert.equal(get('#topic').value,'CHEM 9');
  assert.equal(count(),epicQs.filter(q=>q.practiceSet==='final-new'&&fam30.questionIds.includes(q.id)&&sectionOf(q)==='CHEM 9').length);assert.equal(count(),2);
  const p=new URLSearchParams(context.location.search);assert.equal(p.get('review'),EPIC);assert.equal(p.get('set'),'final-new');assert.equal(p.get('family'),'FF30');assert.equal(p.get('unit'),'CHEM 9');
@@ -43,7 +43,7 @@ setImmediate(async()=>{try{
  assert.equal(count(),epicQs.filter(q=>sectionOf(q)==='CHEM 9').length);
  assert(get('#list').innerHTML.includes('Thermochemistry & thermodynamics')===false,'professor questions show the chapter tag, not their topic section');
  // Every set filter, alone and combined with a concept.
- pick('#topic');const sets={'final-professor':50,'final-past-exams':40,'chem-final-notes':16,'final-hard':121,'final-new':66,'final-gap':44};
+ pick('#topic');const sets={'final-professor':50,'final-mock':45,'final-past-exams':40,'chem-final-notes':16,'final-hard':121,'final-new':66,'final-gap':44};
  for(const [v,n] of Object.entries(sets)){pick('#status',v);run('render()');assert.equal(count(),n,v)}
  pick('#status','final-professor','final-past-exams');run('render()');assert.equal(count(),90);
  pick('#status','final-professor');pick('#chem-family','FF10');run('render()');assert.equal(count(),1);
@@ -52,9 +52,9 @@ setImmediate(async()=>{try{
  // Checkbox menus keep the EPIC URL in sync.
  get('#multi-status').onchange({target:{matches:s=>s==='[data-filter]',value:'final-gap',checked:true}});
  assert.equal(new URLSearchParams(context.location.search).get('set'),'final-gap');assert.equal(count(),44);
- get('#multi-status').onclick({target:{closest:s=>s==='[data-clear-filter]'?{}:null}});assert.equal(new URLSearchParams(context.location.search).get('set'),null);assert.equal(count(),337);
+ get('#multi-status').onclick({target:{closest:s=>s==='[data-clear-filter]'?{}:null}});assert.equal(new URLSearchParams(context.location.search).get('set'),null);assert.equal(count(),382);
  // Answer key tab and guides tab.
- run("tab='answers';render()");assert.equal(count(),337);assert.equal(get('#list-title').textContent,'Answer key · answers & explanations');assert(get('#list').innerHTML.includes('Why: '));
+ run("tab='answers';render()");assert.equal(count(),382);assert.equal(get('#list-title').textContent,'Answer key · answers & explanations');assert(get('#list').innerHTML.includes('Why: '));
  run("tab='guides';render()");assert.equal(count(),12);assert(get('#list').innerHTML.includes('Chemical kinetics'));assert(get('#list').innerHTML.includes('Chapter 1 · Matter, density and units'));
  run("tab='questions';render()");assert(get('#guide-reference-body').innerHTML.includes('Integrated rate laws and half-lives'));
  // Neutral numbering with source labels off follows EPIC's chapter order.
@@ -81,7 +81,7 @@ setImmediate(async()=>{try{
  run('buildFolders()');const folders=get('#subject-folders').innerHTML;assert(folders.includes('<summary>Final Review EPIC</summary>'));
  const epicUnits=[...folders.matchAll(/data-review="chem-final-epic" data-unit="([^"]*)"/g)].map(m=>m[1]);assert.deepEqual(epicUnits,['',...Array.from({length:12},(_,i)=>`CHEM ${i+1}`)]);
  run('showHome()');assert(get('#home-page').innerHTML.includes('data-home-review="chem-final-epic"'));
- for(const [rid,n] of [['chem-1-5',20],['chem-6-8',20],['chem-final',66],['chem-final-hard',121]]){run(`setReview('${rid}')`);assert.equal(count(),n,rid);assert(get('#chem-family').hidden,rid+' has no concept filter');
+ for(const [rid,n] of [['chem-1-5',20],['chem-6-8',20],['chem-final',66],['chem-mock-final',45],['chem-final-hard',121]]){run(`setReview('${rid}')`);assert.equal(count(),n,rid);assert(get('#chem-family').hidden,rid+' has no concept filter');
   for(const o of statusOptions)if('chem-epic' in o.dataset)assert(o.hidden,rid+' hides '+o.value)}
  run("setReview('chem-6-8')");assert(!get('#list').innerHTML.includes('EPIC'));assert.deepEqual(get('#topic').options.map(o=>o.value).filter(Boolean),['CHEM 6','CHEM 7','CHEM 8']);
  run("setReview('chapter15')");assert(get('#periodic-reference').hidden);

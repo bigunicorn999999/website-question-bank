@@ -1,10 +1,19 @@
 # Practice review library
 
+## CHEM 107 · MOCK EXAM (December 6)
+
+Open [MOCK EXAM](https://bigunicorn999999.github.io/website-question-bank/?review=chem-mock-final) (`?review=chem-mock-final`). It holds the professor's 45-question mock final, in exam order with the original a–d choices.
+
+- Every question has a worked answer, and each wrong choice explains why it is wrong. All 45 keys match the professor's answer key and an independent solution. Q2, Q11 and Q39 use cropped figures; the PDFs and answer key pages are not published.
+- Topics are Chapters 1–12 (deep link `&unit=CHEM 11`). The tab uses the final-exam formula sheet.
+- The same questions join Final Review EPIC as the **Mock exam** set (`&set=final-mock`), which now has 382 questions. Progress is shared between the two tabs.
+- Rebuild with `python3 scripts/build-chem-mock.py`, then `python3 scripts/build-chem-final.py`. Validate with `node scripts/validate-mock.cjs` and `node scripts/test-mock-ui.cjs`. See [the coverage map](docs/chemistry-mock-coverage.md).
+
 ## CHEM 107 · Final Review EPIC (December 5)
 
 Open [Final Review EPIC](https://bigunicorn999999.github.io/website-question-bank/?review=chem-final-epic) (`?review=chem-final-epic`). It puts every resource for the cumulative final (Tue Dec 8, Chapters 1–12) in one tab.
 
-- **337 questions.** 227 are reused without copying: the professor's 50-question final review, the 16 notes questions, Exam 1 and Exam 2 (20 each), and the 121 hard-practice questions. They keep their ids, so bookmarks and progress are shared with their home tabs. 110 are new: 66 variants of final-review questions (`FN-`) and 44 gap questions weighted to Chapters 9–12 (`FG-`).
+- **337 questions** at launch (382 with the mock exam, added December 6). 227 are reused without copying: the professor's 50-question final review, the 16 notes questions, Exam 1 and Exam 2 (20 each), and the 121 hard-practice questions. They keep their ids, so bookmarks and progress are shared with their home tabs. 110 are new: 66 variants of final-review questions (`FN-`) and 44 gap questions weighted to Chapters 9–12 (`FG-`).
 - **Filters.** Topics are Chapters 1–12 in order. Question filters select a set: professor, past exams, notes, hard, new variants or gap. Concepts has 71 families: one per final-review question (Q1–Q50) plus 21 concepts the final review skips. Deep links: `&set=final-new`, `&unit=CHEM 9`, `&family=FF30`.
 - New questions explain each answer with a short worked solution, and a wrong choice shows why it is a common trap. EPIC adds Chapter 9–12 guides, reuses the Chapter 1–8 guides, and uses the final-exam formula sheet.
 - Rebuild with `python3 scripts/build-chem-final.py`. It is deterministic, recomputes every numerical answer, and changes other tabs only by adding the `extraReviews` tag. Validate with `node scripts/validate-final.cjs` and `node scripts/test-final-ui.cjs`. See [the coverage map](docs/chemistry-final-coverage.md).

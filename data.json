@@ -34892,6 +34892,1785 @@
       ]
     },
     {
+      "id": "CHEM-MF-01",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "Heating water through boiling",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 1,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "4.18 kJ",
+        "40.0 kJ",
+        "3.04 kJ",
+        "33.9 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "How much energy does it take to warm 15 g of water from 5 °C to 105 °C?",
+        {
+          "math": "\\begin{array}{l}C_{\\text{liq}} = 4.184\\ \\mathrm{J/(g\\cdot{}^\\circ C)}\\\\ C_{\\text{gas}} = 2.03\\ \\mathrm{J/(g\\cdot{}^\\circ C)}\\\\ T_{\\text{boil}} = 100\\ {}^\\circ\\mathrm C\\\\ \\Delta H_{\\text{vap}} = 2260\\ \\mathrm{J/g}\\end{array}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "B. 40.0 kJ",
+          "Heat it in three steps. Liquid 5 → 100 °C: 15 × 4.184 × 95 = 5.96 kJ. Boiling at 100 °C: 15 × 2260 = 33.9 kJ. Steam 100 → 105 °C: 15 × 2.03 × 5 = 0.152 kJ. Total = 40.0 kJ; vaporization is most of it."
+        ],
+        "text": "B. 40.0 kJ\n\nHeat it in three steps. Liquid 5 → 100 °C: 15 × 4.184 × 95 = 5.96 kJ. Boiling at 100 °C: 15 × 2260 = 33.9 kJ. Steam 100 → 105 °C: 15 × 2.03 × 5 = 0.152 kJ. Total = 40.0 kJ; vaporization is most of it."
+      },
+      "choiceRationale": {
+        "0": "Too small: warming the liquid to 100 °C alone takes 5.96 kJ, and boiling adds 33.9 kJ.",
+        "2": "15 × 2.03 × 100 = 3.04 kJ uses the steam heat capacity for the whole range and skips boiling.",
+        "3": "15 × 2260 J = 33.9 kJ is only the boiling step; the liquid and the steam still have to warm."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-02",
+      "review": "chem-mock-final",
+      "section": "CHEM 8",
+      "title": "Which molecule hydrogen bonds?",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 2,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Structure a (H₂C=O)",
+        "Structure b (CH₃NH₂)",
+        "Structure c (CH₃OCH₃)",
+        "All of these"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following species is capable of hydrogen bonding as a pure substance?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Structure b (CH₃NH₂)",
+          "A hydrogen bond needs H covalently bonded to N, O or F (the donor) and a lone pair on N, O or F (the acceptor). Only CH₃NH₂ has an N–H bond, so only it hydrogen bonds with itself. In H₂C=O and CH₃OCH₃ every H is on carbon: their O lone pairs can accept a hydrogen bond (from water, say), but neither molecule can donate one."
+        ],
+        "text": "B. Structure b (CH₃NH₂)\n\nA hydrogen bond needs H covalently bonded to N, O or F (the donor) and a lone pair on N, O or F (the acceptor). Only CH₃NH₂ has an N–H bond, so only it hydrogen bonds with itself. In H₂C=O and CH₃OCH₃ every H is on carbon: their O lone pairs can accept a hydrogen bond (from water, say), but neither molecule can donate one."
+      },
+      "choiceRationale": {
+        "0": "Both H atoms are bonded to C. The O can accept a hydrogen bond, but there is no O–H to donate one.",
+        "2": "Every H is on a carbon. The ether O has lone pairs but no O–H.",
+        "3": "Only structure b has an N–H, O–H or F–H bond."
+      },
+      "figure": "figures/chem-mock/q02.png",
+      "figureAlt": "Three Lewis structures. a) formaldehyde: C double-bonded to O (two lone pairs) and bonded to two H. b) methylamine: a CH₃ group bonded to N, which has one lone pair and two H. c) dimethyl ether: two CH₃ groups bonded to an O with two lone pairs.",
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-03",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "Hess’s law for burning carbon",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 3,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−394 kJ",
+        "−1216 kJ",
+        "+952 kJ",
+        "+2148 kJ"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Given the data below, find ΔH of the following reaction: C(s, gr) + O₂(g) → CO₂(g).",
+        {
+          "math": "\\begin{array}{ll}\\mathrm{SrO}(s) + \\mathrm{CO_2}(g) \\rightarrow \\mathrm{SrCO_3}(s) & \\Delta H = -234\\ \\mathrm{kJ}\\\\ 2\\,\\mathrm{SrO}(s) \\rightarrow 2\\,\\mathrm{Sr}(s) + \\mathrm{O_2}(g) & \\Delta H = +1184\\ \\mathrm{kJ}\\\\ 2\\,\\mathrm{SrCO_3}(s) \\rightarrow 2\\,\\mathrm{Sr}(s) + 2\\,\\mathrm C(s,\\text{gr}) + 3\\,\\mathrm{O_2}(g) & \\Delta H = +2440\\ \\mathrm{kJ}\\end{array}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "A. −394 kJ",
+          "Reverse and halve equation 3: Sr + C + 3/2 O₂ → SrCO₃, ΔH = −1220 kJ. Halve equation 2: SrO → Sr + ½ O₂, ΔH = +592 kJ. Reverse equation 1: SrCO₃ → SrO + CO₂, ΔH = +234 kJ. Sr, SrO, SrCO₃ and ½ O₂ cancel, leaving C + O₂ → CO₂ with ΔH = −1220 + 592 + 234 = −394 kJ."
+        ],
+        "text": "A. −394 kJ\n\nReverse and halve equation 3: Sr + C + 3/2 O₂ → SrCO₃, ΔH = −1220 kJ. Halve equation 2: SrO → Sr + ½ O₂, ΔH = +592 kJ. Reverse equation 1: SrCO₃ → SrO + CO₂, ΔH = +234 kJ. Sr, SrO, SrCO₃ and ½ O₂ cancel, leaving C + O₂ → CO₂ with ΔH = −1220 + 592 + 234 = −394 kJ."
+      },
+      "choiceRationale": {
+        "1": "Recheck the factors: halving an equation halves its ΔH, and reversing it flips the sign. The three adjusted values are −1220, +592 and +234 kJ.",
+        "2": "Burning carbon releases heat, so ΔH must be negative. Equation 3 enters reversed and halved (−1220 kJ).",
+        "3": "A positive ΔH means equation 3 was used as written. It must be reversed and halved: −1220 kJ."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-04",
+      "review": "chem-mock-final",
+      "section": "CHEM 12",
+      "title": "Temperature, K and volume for NO₂ ⇌ N₂O₄",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 4,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "increase, right",
+        "increase, left",
+        "decrease, right",
+        "decrease, left"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "For the reaction below at equilibrium, if temperature is increased, the value of K will ________. If the volume is increased, the equilibrium will shift to the ________ to compensate for the change.",
+        {
+          "math": "2\\,\\mathrm{NO_2}(g) \\rightleftharpoons \\mathrm{N_2O_4}(g) \\qquad \\Delta H = -57.2\\ \\mathrm{kJ}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "D. decrease, left",
+          "ΔH < 0, so heat acts as a product: raising T shifts the equilibrium left, and K for an exothermic reaction decreases. A larger volume lowers the pressure, so the equilibrium shifts toward more moles of gas: 2 mol NO₂ on the left versus 1 mol N₂O₄ on the right. Left."
+        ],
+        "text": "D. decrease, left\n\nΔH < 0, so heat acts as a product: raising T shifts the equilibrium left, and K for an exothermic reaction decreases. A larger volume lowers the pressure, so the equilibrium shifts toward more moles of gas: 2 mol NO₂ on the left versus 1 mol N₂O₄ on the right. Left."
+      },
+      "choiceRationale": {
+        "0": "K rises with temperature only for an endothermic reaction, and a larger volume favors the side with more gas moles (the left).",
+        "1": "K falls when an exothermic reaction is heated.",
+        "2": "K does decrease, but a larger volume favors the side with more gas moles: 2 NO₂ on the left."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-05",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Reaction order from initial rates",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 5,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Zeroth order",
+        "First order",
+        "Second order",
+        "Cannot be determined"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "What is the reaction order with respect to ClO₂(aq)?",
+        {
+          "math": "2\\,\\mathrm{ClO_2}(aq) + 2\\,\\mathrm{OH^-}(aq) \\rightarrow \\mathrm{ClO_3^-}(aq) + \\mathrm{ClO_2^-}(aq) + \\mathrm{H_2O}(l)"
+        },
+        {
+          "math": "\\begin{array}{c|c|c|c}\\text{Trial}&[\\mathrm{ClO_2}]\\ (\\mathrm M)&[\\mathrm{OH^-}]\\ (\\mathrm M)&\\text{Rate}\\ (\\mathrm{M/s})\\\\\\hline 1&0.012&0.012&2.0\\times10^{-4}\\\\ 2&0.018&0.012&3.0\\times10^{-4}\\\\ 3&0.012&0.024&8.0\\times10^{-4}\\end{array}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "B. First order",
+          "Trials 1 and 2 hold [OH⁻] fixed. [ClO₂] rises by 0.018/0.012 = 1.5 and the rate rises by 3.0/2.0 = 1.5, so 1.5ᵐ = 1.5 and m = 1. (Trials 1 and 3 show second order in OH⁻: doubling [OH⁻] quadruples the rate.)"
+        ],
+        "text": "B. First order\n\nTrials 1 and 2 hold [OH⁻] fixed. [ClO₂] rises by 0.018/0.012 = 1.5 and the rate rises by 3.0/2.0 = 1.5, so 1.5ᵐ = 1.5 and m = 1. (Trials 1 and 3 show second order in OH⁻: doubling [OH⁻] quadruples the rate.)"
+      },
+      "choiceRationale": {
+        "0": "The rate changed when [ClO₂] changed (trials 1 → 2), so the order is not zero.",
+        "2": "Second order is the order in OH⁻ (trials 1 → 3). For ClO₂ a 1.5× increase gives a 1.5× rate, not 2.25×.",
+        "3": "Trials 1 and 2 change only [ClO₂], which isolates its order."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-06",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Rate law from the slow step",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 6,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Rate = \\(k[\\mathrm{NO}]^2\\)",
+        "Rate = \\(k[\\mathrm{NO}][\\mathrm{H_2}]\\)",
+        "Rate = \\(k[\\mathrm{NO}]^2[\\mathrm{H_2}]\\)",
+        "Rate = \\(k[\\mathrm{NO}]^2[\\mathrm{H_2}]^2\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The elementary steps for the formation of nitrogen and water from nitric oxide and hydrogen are given below. What is the overall rate law for this reaction?",
+        {
+          "math": "\\begin{array}{ll}2\\,\\mathrm{NO}(g) \\rightarrow \\mathrm{N_2O_2}(g) & \\text{slow}\\\\ \\mathrm{N_2O_2}(g) + \\mathrm{H_2}(g) \\rightarrow \\mathrm{N_2O}(g) + \\mathrm{H_2O}(g) & \\text{fast}\\\\ \\mathrm{N_2O}(g) + \\mathrm{H_2}(g) \\rightarrow \\mathrm{N_2}(g) + \\mathrm{H_2O}(g) & \\text{fast}\\end{array}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "A. Rate = \\(k[\\mathrm{NO}]^2\\)",
+          "The slow first step is rate-determining, and because it is elementary its rate law follows its coefficients: rate = k[NO]². H₂ enters only in the fast steps after it, so it does not appear."
+        ],
+        "text": "A. Rate = \\(k[\\mathrm{NO}]^2\\)\n\nThe slow first step is rate-determining, and because it is elementary its rate law follows its coefficients: rate = k[NO]². H₂ enters only in the fast steps after it, so it does not appear."
+      },
+      "choiceRationale": {
+        "1": "The slow step involves two NO molecules and no H₂.",
+        "2": "This would be right only if H₂ took part in the slow step.",
+        "3": "This copies the overall equation (2 NO + 2 H₂ → N₂ + 2 H₂O). Rate laws come from the slow step, not the overall coefficients."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-07",
+      "review": "chem-mock-final",
+      "section": "CHEM 10",
+      "title": "Process with negative ΔS",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 7,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Evaporation of 1 mol of CCl₄(l)",
+        "Compressing 1 mole of Ne at constant temperature from 1.5 L to 0.5 L",
+        "Mixing 5 mL ethanol with 25 mL of water",
+        "Raising the temperature of 100 g Cu from 275 K to 295 K"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "For which process is ΔS negative?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Compressing 1 mole of Ne at constant temperature from 1.5 L to 0.5 L",
+          "Squeezing a gas into a third of its volume at constant T leaves its atoms fewer positions: ΔS = nR ln(V₂/V₁) = (1)(8.314) ln(0.5/1.5) = −9.13 J/K. Evaporation, mixing and heating all increase entropy."
+        ],
+        "text": "B. Compressing 1 mole of Ne at constant temperature from 1.5 L to 0.5 L\n\nSqueezing a gas into a third of its volume at constant T leaves its atoms fewer positions: ΔS = nR ln(V₂/V₁) = (1)(8.314) ln(0.5/1.5) = −9.13 J/K. Evaporation, mixing and heating all increase entropy."
+      },
+      "choiceRationale": {
+        "0": "Liquid → gas greatly increases entropy.",
+        "2": "Mixing spreads each liquid through a larger volume, so ΔS > 0.",
+        "3": "Heating increases the motion of the atoms, so ΔS > 0."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-08",
+      "review": "chem-mock-final",
+      "section": "CHEM 3",
+      "title": "Greatest mass of carbon",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 8,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "100 g CH₄",
+        "100 g CCl₄",
+        "100 g C₂H₄",
+        "100 g CH₂Cl₂"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following substances contains the greatest mass of carbon?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. 100 g C₂H₄",
+          "The samples weigh the same, so compare mass percent carbon: CH₄ 74.9%, CCl₄ 7.81%, C₂H₄ 85.6%, CH₂Cl₂ 14.1%. 100 g of C₂H₄ holds 85.6 g of carbon."
+        ],
+        "text": "C. 100 g C₂H₄\n\nThe samples weigh the same, so compare mass percent carbon: CH₄ 74.9%, CCl₄ 7.81%, C₂H₄ 85.6%, CH₂Cl₂ 14.1%. 100 g of C₂H₄ holds 85.6 g of carbon."
+      },
+      "choiceRationale": {
+        "0": "CH₄ is 74.9% carbon. C₂H₄ has fewer H per C, so it is richer in carbon (85.6%).",
+        "1": "The heavy Cl atoms make CCl₄ only 7.81% carbon.",
+        "3": "CH₂Cl₂ is only 14.1% carbon."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-09",
+      "review": "chem-mock-final",
+      "section": "CHEM 2",
+      "title": "Particles in ¹⁹⁷Au⁺",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 9,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "118, 79, 78",
+        "79, 118, 78",
+        "79, 197, 79",
+        "118, 197, 79"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "A cation of the most common isotope of gold, ¹⁹⁷Au⁺, has ________ protons, ________ neutrons, and ________ electrons."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 79, 118, 78",
+          "Gold is element 79: 79 protons. Neutrons = 197 − 79 = 118. A +1 cation has lost one electron: 79 − 1 = 78."
+        ],
+        "text": "B. 79, 118, 78\n\nGold is element 79: 79 protons. Neutrons = 197 − 79 = 118. A +1 cation has lost one electron: 79 − 1 = 78."
+      },
+      "choiceRationale": {
+        "0": "Protons and neutrons are swapped: the atomic number (79) counts protons.",
+        "2": "197 is the mass number (protons + neutrons), and a +1 ion has 78 electrons, not 79.",
+        "3": "The atomic number 79 counts protons; 197 is protons plus neutrons."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-10",
+      "review": "chem-mock-final",
+      "section": "CHEM 8",
+      "title": "Compressing a gas on a phase diagram",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 10,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Sublimation",
+        "Melting",
+        "Freezing",
+        "Condensation"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Use the information in the table below to sketch a phase diagram of unknown element X. Then use the phase diagram to answer the following question.",
+        {
+          "math": "\\begin{array}{l|l}\\text{Normal melting point} & 161.3\\ \\mathrm K\\\\ \\text{Normal boiling point} & 165.0\\ \\mathrm K\\\\ \\text{Triple point} & 0.37\\ \\mathrm{atm},\\ 152.0\\ \\mathrm K\\\\ \\text{Critical point} & 57.6\\ \\mathrm{atm},\\ 289.7\\ \\mathrm K\\end{array}"
+        },
+        "Fill in the blank: When a sample of X starting at 0.2 atm and 158 K is compressed (increased pressure) at constant temperature, the first phase change observed is ________."
+      ],
+      "answer": {
+        "blocks": [
+          "D. Condensation",
+          "Three boundaries leave the triple point (152.0 K, 0.37 atm): solid–gas below it, liquid–gas up to the normal boiling point (165.0 K, 1 atm), and solid–liquid up through the normal melting point (161.3 K, 1 atm). At 0.2 atm (below the triple-point pressure) and 158 K (above the triple-point temperature), X is a gas. Compressing at 158 K first reaches the liquid–gas curve (roughly 0.6 atm), so the gas condenses. Only at a higher pressure (roughly 0.8 atm) does it cross the solid–liquid line and freeze."
+        ],
+        "text": "D. Condensation\n\nThree boundaries leave the triple point (152.0 K, 0.37 atm): solid–gas below it, liquid–gas up to the normal boiling point (165.0 K, 1 atm), and solid–liquid up through the normal melting point (161.3 K, 1 atm). At 0.2 atm (below the triple-point pressure) and 158 K (above the triple-point temperature), X is a gas. Compressing at 158 K first reaches the liquid–gas curve (roughly 0.6 atm), so the gas condenses. Only at a higher pressure (roughly 0.8 atm) does it cross the solid–liquid line and freeze."
+      },
+      "choiceRationale": {
+        "0": "Sublimation is solid → gas. The sample starts as a gas, and compression pushes it toward denser phases.",
+        "1": "Melting is solid → liquid, but the sample starts as a gas.",
+        "2": "Freezing does happen, but only after the gas condenses at a lower pressure."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-11",
+      "review": "chem-mock-final",
+      "section": "CHEM 6",
+      "title": "Identifying an element from ionization energies",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 11,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Na",
+        "Mg",
+        "Al",
+        "Cannot be determined from the data"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The graph below shows the first 3 ionization energies for Na, Mg, and Al. Which element is represented by the labeled curve A?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Mg",
+          "A large jump appears once the valence shell is empty and a core electron must be removed. Curve A climbs gently from IE₁ to IE₂, then jumps about fivefold at IE₃, so its atom has two valence electrons: Mg ([Ne]3s²). The green curve jumps at IE₂ (one valence electron: Na); the blue curve has no jump through IE₃ (three valence electrons: Al)."
+        ],
+        "text": "B. Mg\n\nA large jump appears once the valence shell is empty and a core electron must be removed. Curve A climbs gently from IE₁ to IE₂, then jumps about fivefold at IE₃, so its atom has two valence electrons: Mg ([Ne]3s²). The green curve jumps at IE₂ (one valence electron: Na); the blue curve has no jump through IE₃ (three valence electrons: Al)."
+      },
+      "choiceRationale": {
+        "0": "Na has one valence electron, so its big jump comes at IE₂: that is the green curve.",
+        "2": "Al has three valence electrons, so it shows no big jump through IE₃: that is the blue curve.",
+        "3": "Where the big jump falls tells how many valence electrons the atom has."
+      },
+      "figure": "figures/chem-mock/q11.png",
+      "figureAlt": "Line graph of ionization energy (0–8000 kJ/mol) against number of electrons removed (1–3). Curve A (orange) rises slowly from about 740 to about 1450 kJ/mol, then jumps to about 7700 kJ/mol for the third electron. A green curve jumps from about 500 to about 4560 kJ/mol at the second electron and reaches about 6900 kJ/mol. A blue curve rises steadily from about 580 to about 1820 to about 2750 kJ/mol.",
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-12",
+      "review": "chem-mock-final",
+      "section": "CHEM 5",
+      "title": "Helium and oxygen balloons",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 12,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "When the temperature of both balloons decreases, the volume of both balloons increases.",
+        "The helium balloon contains more moles of gas than the oxygen balloon.",
+        "The weight of the helium balloon is lighter than the weight of the oxygen balloon.",
+        "When the pressure of both balloons increases, the volume of the two balloons increases."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Consider a balloon filled with helium, He (MM: 4.00 g/mol), and a balloon filled with oxygen, O₂ (MM: 32.00 g/mol). The balloons have been filled to identical volumes under identical temperature and pressure conditions. Both gases may be considered to be ideal. Which of the following statements is true?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. The weight of the helium balloon is lighter than the weight of the oxygen balloon.",
+          "Equal P, V and T mean equal moles (n = PV/RT, Avogadro’s law). Mass = n × MM, so the helium holds 4.00/32.00 = 1/8 the mass of the oxygen."
+        ],
+        "text": "C. The weight of the helium balloon is lighter than the weight of the oxygen balloon.\n\nEqual P, V and T mean equal moles (n = PV/RT, Avogadro’s law). Mass = n × MM, so the helium holds 4.00/32.00 = 1/8 the mass of the oxygen."
+      },
+      "choiceRationale": {
+        "0": "V ∝ T (Charles’s law): cooling shrinks both balloons.",
+        "1": "The same P, V and T give the same number of moles, whatever the gas.",
+        "3": "V ∝ 1/P (Boyle’s law): raising the pressure shrinks both balloons."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-13",
+      "review": "chem-mock-final",
+      "section": "CHEM 5",
+      "title": "Fastest average molecular speed",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 13,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "0.100 mol Ar (39.95 g/mol) at 300 K in a 1 L container",
+        "0.100 mol Ne (20.18 g/mol) at 400 K in a 1 L container",
+        "0.100 mol Kr (83.80 g/mol) at 300 K in a 1 L container",
+        "0.100 mol He (4.00 g/mol) at 400 K in a 1 L container"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following gases will have the highest average molecular speed?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.100 mol He (4.00 g/mol) at 400 K in a 1 L container",
+          "Molecular speed depends only on T and molar mass: v_rms = √(3RT/MM); the amount and container are the same for all four. He at 400 K: √(3 × 8.314 × 400 / 0.00400) = 1579 m/s, versus Ne 703, Ar 433 and Kr 299 m/s. The lightest gas at the higher temperature is fastest."
+        ],
+        "text": "D. 0.100 mol He (4.00 g/mol) at 400 K in a 1 L container\n\nMolecular speed depends only on T and molar mass: v_rms = √(3RT/MM); the amount and container are the same for all four. He at 400 K: √(3 × 8.314 × 400 / 0.00400) = 1579 m/s, versus Ne 703, Ar 433 and Kr 299 m/s. The lightest gas at the higher temperature is fastest."
+      },
+      "choiceRationale": {
+        "0": "Ar is ten times heavier than He and colder: about 433 m/s.",
+        "1": "Ne is at 400 K too, but it is five times heavier than He: about 703 m/s.",
+        "2": "Kr is the heaviest gas, at the lower temperature: the slowest, about 299 m/s."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-14",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "Enthalpy of burning 12.0 g of propane",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 14,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−8140 kJ",
+        "−2220 kJ",
+        "−1110 kJ",
+        "−605 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The molar enthalpy of combustion (\\(\\Delta H_{\\text{rxn}}\\)) for propane C₃H₈ is −2220 kJ/mol. Write and balance the chemical equation for the combustion of propane, then calculate the change in enthalpy when 12.0 g of propane (MM: 44 g/mol) is reacted with excess oxygen."
+      ],
+      "answer": {
+        "blocks": [
+          "D. −605 kJ",
+          "C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O. The −2220 kJ is per mole of propane, whose coefficient is 1. 12.0 g ÷ 44 g/mol = 0.273 mol, so ΔH = 0.273 mol × (−2220 kJ/mol) = −605 kJ."
+        ],
+        "text": "D. −605 kJ\n\nC₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O. The −2220 kJ is per mole of propane, whose coefficient is 1. 12.0 g ÷ 44 g/mol = 0.273 mol, so ΔH = 0.273 mol × (−2220 kJ/mol) = −605 kJ."
+      },
+      "choiceRationale": {
+        "0": "−2220 × 44/12.0 = −8140 kJ inverts the mass ratio; 12.0 g is less than one mole.",
+        "1": "−2220 kJ is for a full mole (44 g); only 12.0 g burns.",
+        "2": "−1110 kJ would be half a mole (22 g); 12.0 g is 0.273 mol."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-15",
+      "review": "chem-mock-final",
+      "section": "CHEM 6",
+      "title": "Wavelength of an n = 5 → 4 photon",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 15,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "2.47 × 10⁵ m",
+        "4.08 × 10⁻⁶ m",
+        "4.90 × 10⁻²⁰ m",
+        "1.46 × 10⁻⁶ m"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "What is the wavelength of light that is emitted when an excited electron in the hydrogen atom falls from n = 5 to n = 4? The photon that is emitted has 4.88 × 10⁻²⁰ J of energy."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 4.08 × 10⁻⁶ m",
+          "λ = hc/E = (6.63 × 10⁻³⁴ J·s)(3.00 × 10⁸ m/s) ÷ (4.88 × 10⁻²⁰ J) = 4.08 × 10⁻⁶ m (4080 nm, infrared)."
+        ],
+        "text": "B. 4.08 × 10⁻⁶ m\n\nλ = hc/E = (6.63 × 10⁻³⁴ J·s)(3.00 × 10⁸ m/s) ÷ (4.88 × 10⁻²⁰ J) = 4.08 × 10⁻⁶ m (4080 nm, infrared)."
+      },
+      "choiceRationale": {
+        "0": "About 2.47 × 10⁵ is 1/λ in m⁻¹ (E/hc, or the Rydberg formula for 5 → 4), not λ.",
+        "2": "This is close to the photon energy in joules, not a wavelength.",
+        "3": "This does not follow from λ = hc/E with these values."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-16",
+      "review": "chem-mock-final",
+      "section": "CHEM 7",
+      "title": "O–S–O angle in sulfate",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 16,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "90°",
+        "109.5°",
+        "120°",
+        "180°"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Draw a Lewis dot structure for SO₄²⁻. Predict the molecular geometry. What is the approximate O–S–O bond angle?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 109.5°",
+          "SO₄²⁻ has 6 + 4(6) + 2 = 32 valence electrons. S bonds to four O atoms and has no lone pair, so its four electron domains are tetrahedral and the O–S–O angle is 109.5°. Drawing S=O double bonds does not change the shape."
+        ],
+        "text": "B. 109.5°\n\nSO₄²⁻ has 6 + 4(6) + 2 = 32 valence electrons. S bonds to four O atoms and has no lone pair, so its four electron domains are tetrahedral and the O–S–O angle is 109.5°. Drawing S=O double bonds does not change the shape."
+      },
+      "choiceRationale": {
+        "0": "90° angles belong to square planar or octahedral arrangements; S here has four electron domains.",
+        "2": "120° needs three electron domains (trigonal planar); S has four.",
+        "3": "180° needs two electron domains (linear)."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-17",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "Heat capacity of a calorimeter",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 17,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−257 J/°C",
+        "−383 J/°C",
+        "257 J/°C",
+        "383 J/°C"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "A calorimeter contains 75.0 g of water with an initial temperature of 16.95 °C. A 53.3 g sample of iron initially at 85.58 °C is placed in the calorimeter. The final temperature is 19.68 °C. Calculate the heat capacity of the calorimeter in J/°C. The specific heat capacities of water and iron are 4.184 J/g°C and 0.444 J/g°C, respectively."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 257 J/°C",
+          "Heat lost by the iron: 53.3 × 0.444 × (85.58 − 19.68) = 1560 J. Heat gained by the water: 75.0 × 4.184 × (19.68 − 16.95) = 857 J. The calorimeter absorbed the rest, 703 J, while warming 2.73 °C: C_cal = 703 J ÷ 2.73 °C = 257 J/°C."
+        ],
+        "text": "C. 257 J/°C\n\nHeat lost by the iron: 53.3 × 0.444 × (85.58 − 19.68) = 1560 J. Heat gained by the water: 75.0 × 4.184 × (19.68 − 16.95) = 857 J. The calorimeter absorbed the rest, 703 J, while warming 2.73 °C: C_cal = 703 J ÷ 2.73 °C = 257 J/°C."
+      },
+      "choiceRationale": {
+        "0": "A heat capacity is never negative: the calorimeter warmed, so it absorbed heat.",
+        "1": "A heat capacity is never negative: the calorimeter warmed, so it absorbed heat.",
+        "3": "Check the balance: 1560 J lost by the iron − 857 J gained by the water leaves 703 J for the calorimeter, over 2.73 °C."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-18",
+      "review": "chem-mock-final",
+      "section": "CHEM 5",
+      "title": "CO₂ volume from decomposing CaCO₃",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 18,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "0.449 L",
+        "22.4 L",
+        "25.0 L",
+        "34.8 L"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "What volume (in L) of CO₂ gas at 645 torr and 800. K could be produced by the decomposition of 45.0 g of CaCO₃? (MM: 100.09 g/mol)",
+        {
+          "math": "\\mathrm{CaCO_3}(s) \\rightarrow \\mathrm{CaO}(s) + \\mathrm{CO_2}(g)"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "D. 34.8 L",
+          "n(CO₂) = n(CaCO₃) = 45.0 g ÷ 100.09 g/mol = 0.4496 mol. P = 645/760 = 0.8487 atm. V = nRT/P = (0.4496)(0.0821)(800.) ÷ 0.8487 = 34.8 L."
+        ],
+        "text": "D. 34.8 L\n\nn(CO₂) = n(CaCO₃) = 45.0 g ÷ 100.09 g/mol = 0.4496 mol. P = 645/760 = 0.8487 atm. V = nRT/P = (0.4496)(0.0821)(800.) ÷ 0.8487 = 34.8 L."
+      },
+      "choiceRationale": {
+        "0": "0.449 is the moles of CO₂, not its volume.",
+        "1": "22.4 L is the molar volume of one mole at STP; this is 0.450 mol at 800. K and 0.849 atm.",
+        "2": "25.0 L comes from multiplying by the pressure in atm instead of dividing by it."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-19",
+      "review": "chem-mock-final",
+      "section": "CHEM 4",
+      "title": "Equivalence-point volume",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 19,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "0.24 mL",
+        "13.1 mL",
+        "14.3 mL",
+        "0.076 mL"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "When titrating 13.7 mL of 0.129 M HCl, at what volume (mL) of 0.135 M NaOH do you expect to see the equivalence point?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 13.1 mL",
+          "HCl and NaOH react 1 : 1. HCl = 13.7 mL × 0.129 M = 1.767 mmol, so NaOH volume = 1.767 mmol ÷ 0.135 M = 13.1 mL."
+        ],
+        "text": "B. 13.1 mL\n\nHCl and NaOH react 1 : 1. HCl = 13.7 mL × 0.129 M = 1.767 mmol, so NaOH volume = 1.767 mmol ÷ 0.135 M = 13.1 mL."
+      },
+      "choiceRationale": {
+        "0": "13.7 × 0.129 × 0.135 = 0.24 multiplies by the NaOH molarity instead of dividing by it.",
+        "2": "13.7 × 0.135/0.129 = 14.3 mL inverts the concentration ratio. The more concentrated NaOH needs less volume.",
+        "3": "0.135/(13.7 × 0.129) = 0.076 puts the ratio upside down."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-20",
+      "review": "chem-mock-final",
+      "section": "CHEM 4",
+      "title": "Theoretical yield of HCl",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 20,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "23.1 g",
+        "25.7 g",
+        "92.4 g",
+        "103.8 g"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "What is the theoretical yield of HCl (in grams) that can be produced by combining 29.3 g of PCl₅ with 9.14 g of H₂O according to the reaction below? (Hint: Is it balanced?)",
+        {
+          "math": "\\mathrm{PCl_5} + 4\\,\\mathrm{H_2O} \\rightarrow \\mathrm{H_3PO_4} + 5\\,\\mathrm{HCl}"
+        },
+        "MM PCl₅: 208.2373 g/mol; MM H₂O: 18.0152 g/mol; MM HCl: 36.4606 g/mol"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 23.1 g",
+          "The equation is balanced (P 1, Cl 5, H 8, O 4 on each side). PCl₅: 29.3 ÷ 208.2373 = 0.1407 mol → 5 × 0.1407 = 0.7035 mol HCl. H₂O: 9.14 ÷ 18.0152 = 0.5073 mol → (5/4) × 0.5073 = 0.6342 mol HCl. Water gives less, so it is limiting: 0.6342 mol × 36.4606 g/mol = 23.1 g HCl."
+        ],
+        "text": "A. 23.1 g\n\nThe equation is balanced (P 1, Cl 5, H 8, O 4 on each side). PCl₅: 29.3 ÷ 208.2373 = 0.1407 mol → 5 × 0.1407 = 0.7035 mol HCl. H₂O: 9.14 ÷ 18.0152 = 0.5073 mol → (5/4) × 0.5073 = 0.6342 mol HCl. Water gives less, so it is limiting: 0.6342 mol × 36.4606 g/mol = 23.1 g HCl."
+      },
+      "choiceRationale": {
+        "1": "25.7 g is what the PCl₅ could make, but the water runs out first.",
+        "2": "About 92 g uses 5 HCl per H₂O; the ratio is 5 HCl per 4 H₂O.",
+        "3": "More than either reactant can supply; check the mole ratios and the limiting reactant."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-21",
+      "review": "chem-mock-final",
+      "section": "CHEM 3",
+      "title": "Molarity of Na⁺ in Na₂CO₃ solution",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 21,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "0.000898 M",
+        "0.449 M",
+        "0.898 M",
+        "1.80 M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "If you have 4.76 g of Na₂CO₃ (MM: 105.99 g/mol) that is dissolved to give 50.0 mL of solution, what is the molarity of the sodium ions?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. 1.80 M",
+          "Na₂CO₃: 4.76 ÷ 105.99 = 0.04491 mol in 0.0500 L = 0.898 M. Each formula unit releases 2 Na⁺, so [Na⁺] = 2 × 0.898 = 1.80 M."
+        ],
+        "text": "D. 1.80 M\n\nNa₂CO₃: 4.76 ÷ 105.99 = 0.04491 mol in 0.0500 L = 0.898 M. Each formula unit releases 2 Na⁺, so [Na⁺] = 2 × 0.898 = 1.80 M."
+      },
+      "choiceRationale": {
+        "0": "Divides by 50.0 mL instead of 0.0500 L.",
+        "1": "Halves the concentration; each Na₂CO₃ gives two Na⁺, so double it instead.",
+        "2": "0.898 M is the Na₂CO₃ concentration; each formula unit releases two Na⁺."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-22",
+      "review": "chem-mock-final",
+      "section": "CHEM 12",
+      "title": "Highest sulfide concentration from Ksp",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 22,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "NiS (\\(K_{\\text{sp}} = 3.0\\times10^{-19}\\))",
+        "ZnS (\\(K_{\\text{sp}} = 2.0\\times10^{-25}\\))",
+        "FeS (\\(K_{\\text{sp}} = 6.0\\times10^{-19}\\))",
+        "MnS (\\(K_{\\text{sp}} = 3.0\\times10^{-14}\\))"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following 1 µM solutions is predicted to contain the highest concentration of aqueous sulfide ions, [S²⁻]?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. MnS (\\(K_{\\text{sp}} = 3.0\\times10^{-14}\\))",
+          "Each salt dissolves 1 : 1 (MS ⇌ M²⁺ + S²⁻), so [S²⁻] = s = √Ksp and the largest Ksp gives the most sulfide. MnS: √(3.0 × 10⁻¹⁴) = 1.7 × 10⁻⁷ M, far above FeS (7.7 × 10⁻¹⁰ M), NiS (5.5 × 10⁻¹⁰ M) and ZnS (4.5 × 10⁻¹³ M). Each of these is below 1 µM, so every solution is saturated."
+        ],
+        "text": "D. MnS (\\(K_{\\text{sp}} = 3.0\\times10^{-14}\\))\n\nEach salt dissolves 1 : 1 (MS ⇌ M²⁺ + S²⁻), so [S²⁻] = s = √Ksp and the largest Ksp gives the most sulfide. MnS: √(3.0 × 10⁻¹⁴) = 1.7 × 10⁻⁷ M, far above FeS (7.7 × 10⁻¹⁰ M), NiS (5.5 × 10⁻¹⁰ M) and ZnS (4.5 × 10⁻¹³ M). Each of these is below 1 µM, so every solution is saturated."
+      },
+      "choiceRationale": {
+        "0": "NiS has a smaller Ksp than MnS, so less sulfide dissolves.",
+        "1": "ZnS has the smallest Ksp of the four, so it gives the least sulfide.",
+        "2": "FeS has a smaller Ksp than MnS, so less sulfide dissolves."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-23",
+      "review": "chem-mock-final",
+      "section": "CHEM 3",
+      "title": "Oxygen atoms in manganese(IV) oxide",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 23,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "1.89 × 10⁻²² O atoms",
+        "2 O atoms",
+        "2.65 × 10²³ O atoms",
+        "5.29 × 10²³ O atoms"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "How many oxygen atoms are in a 19.1 gram sample of manganese (IV) oxide?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. 2.65 × 10²³ O atoms",
+          "Manganese(IV) is Mn⁴⁺, so the oxide is MnO₂ (86.94 g/mol). 19.1 g ÷ 86.94 g/mol = 0.2197 mol MnO₂ → 0.4394 mol O atoms × 6.022 × 10²³ = 2.65 × 10²³ O atoms."
+        ],
+        "text": "C. 2.65 × 10²³ O atoms\n\nManganese(IV) is Mn⁴⁺, so the oxide is MnO₂ (86.94 g/mol). 19.1 g ÷ 86.94 g/mol = 0.2197 mol MnO₂ → 0.4394 mol O atoms × 6.022 × 10²³ = 2.65 × 10²³ O atoms."
+      },
+      "choiceRationale": {
+        "0": "A 19.1 g sample holds far more than one atom; this number is less than one.",
+        "1": "Two O atoms are in one formula unit of MnO₂, not in the whole sample.",
+        "3": "Twice the right count: MnO₂ has 2 O per formula unit, not 4."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-24",
+      "review": "chem-mock-final",
+      "section": "CHEM 3",
+      "title": "Net ionic equation for Fe₂S₃",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 24,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "3 (NH₄)₂S(aq) + 2 FeCl₃(aq) → 6 NH₄Cl(aq) + Fe₂S₃(s)",
+        "6 NH₄⁺(aq) + 6 Cl⁻(aq) → 6 NH₄Cl(s)",
+        "6 NH₄⁺(aq) + 3 S²⁻(aq) + 2 Fe³⁺(aq) + 6 Cl⁻(aq) → 6 NH₄⁺(aq) + 6 Cl⁻(aq) + Fe₂S₃(s)",
+        "3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s)"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "What is the net ionic equation for the balanced chemical reaction written below between aqueous solutions of ammonium sulfide and iron(III) chloride?",
+        {
+          "math": "3\\,(\\mathrm{NH_4})_2\\mathrm S(aq) + 2\\,\\mathrm{FeCl_3}(aq) \\rightarrow 6\\,\\mathrm{NH_4Cl}(aq) + \\mathrm{Fe_2S_3}(s)"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "D. 3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s)",
+          "Write the soluble salts as ions (the complete ionic equation, choice C), then cancel the spectators that appear unchanged on both sides: 6 NH₄⁺ and 6 Cl⁻. What remains is the precipitation: 3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s)."
+        ],
+        "text": "D. 3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s)\n\nWrite the soluble salts as ions (the complete ionic equation, choice C), then cancel the spectators that appear unchanged on both sides: 6 NH₄⁺ and 6 Cl⁻. What remains is the precipitation: 3 S²⁻(aq) + 2 Fe³⁺(aq) → Fe₂S₃(s)."
+      },
+      "choiceRationale": {
+        "0": "This is the molecular equation; the soluble salts are not split into ions.",
+        "1": "NH₄Cl is soluble. NH₄⁺ and Cl⁻ are the spectator ions that cancel.",
+        "2": "This is the complete ionic equation; the spectator ions still need to cancel."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-25",
+      "review": "chem-mock-final",
+      "section": "CHEM 7",
+      "title": "Largest dipole moment",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 25,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "SCl₄",
+        "CH₃CH₂CH₃",
+        "NH₃",
+        "CF₄"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following compounds do you expect to be most polar (i.e. have the largest dipole moment)? Selected electronegativities: H = 2.1, C = 2.5, S = 2.6, Cl = 3.0, N = 3.1, F = 4.0"
+      ],
+      "answer": {
+        "blocks": [
+          "C. NH₃",
+          "CF₄ is tetrahedral, so its four C–F dipoles cancel: nonpolar. Propane has only C–C and C–H bonds (ΔEN ≤ 0.4): nearly nonpolar. SCl₄ is a polar seesaw, but its S–Cl bonds differ by only 0.4. NH₃ is trigonal pyramidal with a lone pair on N and three N–H bonds that differ by 1.0, all pointing the same way: the largest dipole."
+        ],
+        "text": "C. NH₃\n\nCF₄ is tetrahedral, so its four C–F dipoles cancel: nonpolar. Propane has only C–C and C–H bonds (ΔEN ≤ 0.4): nearly nonpolar. SCl₄ is a polar seesaw, but its S–Cl bonds differ by only 0.4. NH₃ is trigonal pyramidal with a lone pair on N and three N–H bonds that differ by 1.0, all pointing the same way: the largest dipole."
+      },
+      "choiceRationale": {
+        "0": "SCl₄ is polar (seesaw), but its S–Cl bonds are only weakly polar (ΔEN = 0.4).",
+        "1": "C–H and C–C bonds are nearly nonpolar.",
+        "3": "CF₄ has very polar bonds, but its tetrahedral symmetry cancels them: no net dipole."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-26",
+      "review": "chem-mock-final",
+      "section": "CHEM 10",
+      "title": "Temperature range where K > 1",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 26,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "T < 979 K",
+        "T > 979 K",
+        "All temperatures",
+        "No temperatures"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Use the thermodynamic data below for the given reaction to determine the temperature range at which the equilibrium constant K > 1.",
+        {
+          "math": "\\mathrm{CO_2}(g) + \\mathrm{H_2}(g) \\rightarrow \\mathrm{CO}(g) + \\mathrm{H_2O}(g)"
+        },
+        {
+          "math": "\\begin{array}{l|cccc} & \\mathrm{CO_2}(g) & \\mathrm{H_2}(g) & \\mathrm{CO}(g) & \\mathrm{H_2O}(g)\\\\\\hline \\Delta H_f^\\circ\\ (\\mathrm{kJ/mol}) & -393.5 & 0 & -110.5 & -241.8\\\\ S^\\circ\\ (\\mathrm{J/(mol\\cdot K)}) & 213.7 & 130.7 & 197.7 & 188.8\\end{array}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "B. T > 979 K",
+          "ΔH° = (−110.5 − 241.8) − (−393.5 + 0) = +41.2 kJ. ΔS° = (197.7 + 188.8) − (213.7 + 130.7) = +42.1 J/K. K > 1 when ΔG° = ΔH° − TΔS° < 0, that is T > ΔH°/ΔS° = 41 200 J ÷ 42.1 J/K = 979 K. Both are positive, so products are favored only at high temperature."
+        ],
+        "text": "B. T > 979 K\n\nΔH° = (−110.5 − 241.8) − (−393.5 + 0) = +41.2 kJ. ΔS° = (197.7 + 188.8) − (213.7 + 130.7) = +42.1 J/K. K > 1 when ΔG° = ΔH° − TΔS° < 0, that is T > ΔH°/ΔS° = 41 200 J ÷ 42.1 J/K = 979 K. Both are positive, so products are favored only at high temperature."
+      },
+      "choiceRationale": {
+        "0": "With ΔH° > 0 and ΔS° > 0, ΔG° becomes negative above 979 K, not below it.",
+        "2": "All temperatures would need ΔH° < 0 and ΔS° > 0.",
+        "3": "No temperature would need ΔH° > 0 and ΔS° < 0."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-27",
+      "review": "chem-mock-final",
+      "section": "CHEM 2",
+      "title": "Mass of the third Mg isotope",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 27,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "24.55 amu",
+        "23.75 amu",
+        "25.98 amu",
+        "26.37 amu"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Magnesium has three naturally occurring isotopes: ²⁴Mg (23.985 amu) with 78.99% abundance, ²⁵Mg (24.986 amu) with 10.00% abundance and a third with 11.01% abundance. If the average atomic mass of magnesium is 24.305 amu, calculate the mass of the third isotope."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 25.98 amu",
+          "24.305 = 0.7899(23.985) + 0.1000(24.986) + 0.1101 m. The two known isotopes contribute 21.444 amu, leaving 2.8606 amu = 0.1101 m, so m = 25.98 amu (²⁶Mg)."
+        ],
+        "text": "C. 25.98 amu\n\n24.305 = 0.7899(23.985) + 0.1000(24.986) + 0.1101 m. The two known isotopes contribute 21.444 amu, leaving 2.8606 amu = 0.1101 m, so m = 25.98 amu (²⁶Mg)."
+      },
+      "choiceRationale": {
+        "0": "With 24.55 amu the weighted average would be 24.147 amu, not 24.305.",
+        "1": "With 23.75 amu the weighted average would be 24.059 amu, not 24.305.",
+        "3": "With 26.37 amu the weighted average would be 24.348 amu, not 24.305."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-28",
+      "review": "chem-mock-final",
+      "section": "CHEM 6",
+      "title": "Unpaired d electrons in Fe",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 28,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "one electron",
+        "two electrons",
+        "three electrons",
+        "four electrons"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Determine the electron configuration for iron. Fe has ___ that is/are unpaired in its d orbitals."
+      ],
+      "answer": {
+        "blocks": [
+          "D. four electrons",
+          "Fe (Z = 26) is [Ar] 4s² 3d⁶. Hund’s rule puts one electron in each of the five 3d orbitals before any pair; the sixth pairs up in one of them, leaving 4 unpaired d electrons."
+        ],
+        "text": "D. four electrons\n\nFe (Z = 26) is [Ar] 4s² 3d⁶. Hund’s rule puts one electron in each of the five 3d orbitals before any pair; the sixth pairs up in one of them, leaving 4 unpaired d electrons."
+      },
+      "choiceRationale": {
+        "0": "Only one 3d orbital is doubly occupied in 3d⁶; the other four hold single electrons.",
+        "1": "3d⁶ gives one pair and four single electrons, not two.",
+        "2": "Three unpaired electrons fit 3d³ or 3d⁷; Fe is 3d⁶."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-29",
+      "review": "chem-mock-final",
+      "section": "CHEM 4",
+      "title": "Percent yield of PbO",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 29,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "75.2%",
+        "2.09%",
+        "24.8%",
+        "132%"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Lead (II) carbonate (MM: 267.21 g/mol) decomposes to give lead (II) oxide (MM: 223.2 g/mol) and carbon dioxide according to the following balanced equation.",
+        {
+          "math": "\\mathrm{PbCO_3}(s) \\rightarrow \\mathrm{PbO}(s) + \\mathrm{CO_2}(g)"
+        },
+        "In one experiment, the decomposition of 2.50 g of lead (II) carbonate produced 1.57 grams of lead (II) oxide. What was the percent yield of this reaction?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 75.2%",
+          "Theoretical PbO = 2.50 g ÷ 267.21 g/mol × 223.2 g/mol = 2.088 g. Percent yield = 1.57 ÷ 2.088 × 100 = 75.2%."
+        ],
+        "text": "A. 75.2%\n\nTheoretical PbO = 2.50 g ÷ 267.21 g/mol × 223.2 g/mol = 2.088 g. Percent yield = 1.57 ÷ 2.088 × 100 = 75.2%."
+      },
+      "choiceRationale": {
+        "1": "2.09 is the theoretical yield in grams, not a percentage.",
+        "2": "24.8% is the shortfall (100 − 75.2), not the yield.",
+        "3": "Above 100% means the ratio is upside down: percent yield is actual ÷ theoretical."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-30",
+      "review": "chem-mock-final",
+      "section": "CHEM 7",
+      "title": "Shortest single bond",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 30,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "C–Cl",
+        "H–Cl",
+        "H–F",
+        "C–F"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following is the shortest single bond?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. H–F",
+          "Bond length tracks the sizes of the two atoms. H is the smallest atom, and F is smaller than Cl, so H–F is the shortest (about 92 pm, versus about 127 pm for H–Cl, 135 pm for C–F and 177 pm for C–Cl)."
+        ],
+        "text": "C. H–F\n\nBond length tracks the sizes of the two atoms. H is the smallest atom, and F is smaller than Cl, so H–F is the shortest (about 92 pm, versus about 127 pm for H–Cl, 135 pm for C–F and 177 pm for C–Cl)."
+      },
+      "choiceRationale": {
+        "0": "C and Cl are both larger than H and F: C–Cl is the longest of the four.",
+        "1": "Cl is larger than F, so H–Cl is longer than H–F.",
+        "3": "C is larger than H, so C–F is longer than H–F."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-31",
+      "review": "chem-mock-final",
+      "section": "CHEM 8",
+      "title": "Lowest boiling point",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 31,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "HF",
+        "NH₃",
+        "N₂",
+        "H₂O"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Based on intermolecular forces, which of the following should have the lowest boiling point?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. N₂",
+          "HF, NH₃ and H₂O all hydrogen bond. N₂ is small and nonpolar, held only by weak London dispersion forces, so it boils lowest (−196 °C)."
+        ],
+        "text": "C. N₂\n\nHF, NH₃ and H₂O all hydrogen bond. N₂ is small and nonpolar, held only by weak London dispersion forces, so it boils lowest (−196 °C)."
+      },
+      "choiceRationale": {
+        "0": "HF hydrogen bonds, which raises its boiling point far above that of N₂.",
+        "1": "NH₃ hydrogen bonds, which raises its boiling point far above that of N₂.",
+        "3": "H₂O hydrogen bonds extensively; it has the highest boiling point of the four."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-32",
+      "review": "chem-mock-final",
+      "section": "CHEM 1",
+      "title": "Classifying pure NH₃",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 32,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "An element",
+        "A compound",
+        "A homogenous mixture of N and H",
+        "A heterogenous mixture of N and H"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following is the best description of pure NH₃?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. A compound",
+          "NH₃ is a single substance made of two elements chemically bonded in a fixed ratio: a compound. A pure substance is not a mixture."
+        ],
+        "text": "B. A compound\n\nNH₃ is a single substance made of two elements chemically bonded in a fixed ratio: a compound. A pure substance is not a mixture."
+      },
+      "choiceRationale": {
+        "0": "An element contains only one kind of atom; NH₃ contains N and H.",
+        "2": "The N and H are chemically bonded in a fixed 1 : 3 ratio, not mixed.",
+        "3": "Pure NH₃ is uniform with a fixed composition; it is not a mixture."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-33",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Firefly activation energy",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 33,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−76 kJ/mol",
+        "76 kJ/mol",
+        "76000 kJ/mol",
+        "−76000 kJ/mol"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The flashing of fireflies is the result of a chemical reaction, and the rate of flashing can be described by the Arrhenius equation. A certain batch of fireflies were observed to flash with a rate constant of 16.0 min⁻¹ at 25 °C and with a rate constant of 5.5 min⁻¹ at 15 °C. Use these data to find the apparent activation energy for the reaction that causes the flies to flash."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 76 kJ/mol",
+          "ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂) with T₁ = 288.15 K (k₁ = 5.5 min⁻¹) and T₂ = 298.15 K (k₂ = 16.0 min⁻¹). ln(16.0/5.5) = 1.068 and 1/288.15 − 1/298.15 = 1.164 × 10⁻⁴ K⁻¹, so Ea = 8.314 × 1.068 ÷ (1.164 × 10⁻⁴) = 76273 J/mol ≈ 76 kJ/mol."
+        ],
+        "text": "B. 76 kJ/mol\n\nln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂) with T₁ = 288.15 K (k₁ = 5.5 min⁻¹) and T₂ = 298.15 K (k₂ = 16.0 min⁻¹). ln(16.0/5.5) = 1.068 and 1/288.15 − 1/298.15 = 1.164 × 10⁻⁴ K⁻¹, so Ea = 8.314 × 1.068 ÷ (1.164 × 10⁻⁴) = 76273 J/mol ≈ 76 kJ/mol."
+      },
+      "choiceRationale": {
+        "0": "Ea is positive: the rate rose with temperature.",
+        "2": "76 000 is the value in J/mol; in kJ/mol it is 76.",
+        "3": "Both the sign and the unit are wrong: Ea = +76 000 J/mol = +76 kJ/mol."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-34",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Half-life from 12.5% remaining",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 34,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "13.3 min",
+        "20.0 min",
+        "40.0 min",
+        "120.0 min"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "A substance undergoes first-order decomposition. After 40.0 min at 500 °C, only 12.5% of the original sample remains. What is the half-life of the reaction at 500 °C?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 13.3 min",
+          "12.5% = 1/8 = (1/2)³, so 40.0 min is three half-lives: t½ = 40.0 ÷ 3 = 13.3 min. (Check: k = ln 8 ÷ 40.0 = 0.0520 min⁻¹ and t½ = 0.693 ÷ 0.0520 = 13.3 min.)"
+        ],
+        "text": "A. 13.3 min\n\n12.5% = 1/8 = (1/2)³, so 40.0 min is three half-lives: t½ = 40.0 ÷ 3 = 13.3 min. (Check: k = ln 8 ÷ 40.0 = 0.0520 min⁻¹ and t½ = 0.693 ÷ 0.0520 = 13.3 min.)"
+      },
+      "choiceRationale": {
+        "1": "20.0 min means two half-lives in 40 min, which would leave 25%.",
+        "2": "40.0 min is the total time, which is three half-lives.",
+        "3": "Multiplies 40.0 min by 3 instead of dividing."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-35",
+      "review": "chem-mock-final",
+      "section": "CHEM 12",
+      "title": "Kp from an ammonia reactor",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 35,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "\\(K_\\mathrm{p} = 216\\)",
+        "\\(K_\\mathrm{p} = 0.00434\\)",
+        "\\(K_\\mathrm{p} = 231\\)",
+        "\\(K_\\mathrm{p} = 0.00463\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "An ammonia reactor that performs the balanced reaction below is initially filled with 50 atm of N₂ and H₂ and 200 atm of NH₃ gases. After equilibrium is reached (temperature stays constant), the equilibrium partial pressure of NH₃ is 196.3 atm. Determine Kp for the reaction.",
+        {
+          "math": "2\\,\\mathrm{NH_3}(g) \\rightleftharpoons \\mathrm{N_2}(g) + 3\\,\\mathrm{H_2}(g)"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(K_\\mathrm{p} = 231\\)",
+          "NH₃ fell by 200 − 196.3 = 3.7 atm = 2x, so x = 1.85 atm. N₂ = 50 + 1.85 = 51.85 atm; H₂ = 50 + 3(1.85) = 55.55 atm. Kp = (51.85)(55.55)³ ÷ (196.3)² = 231."
+        ],
+        "text": "C. \\(K_\\mathrm{p} = 231\\)\n\nNH₃ fell by 200 − 196.3 = 3.7 atm = 2x, so x = 1.85 atm. N₂ = 50 + 1.85 = 51.85 atm; H₂ = 50 + 3(1.85) = 55.55 atm. Kp = (51.85)(55.55)³ ÷ (196.3)² = 231."
+      },
+      "choiceRationale": {
+        "0": "216 adds the full 3.7 atm to both N₂ and H₂; use the 2 : 1 : 3 ratio (x = 1.85 atm).",
+        "1": "0.00434 = 1/231: the expression is upside down. Products go on top.",
+        "3": "0.00463 = 1/216: the expression is upside down, and the changes ignore the 2 : 1 : 3 ratio."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-36",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Rate of water formation",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 36,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "5.29 × 10⁻⁴ M/s",
+        "4.23 × 10⁻⁴ M/s",
+        "6.35 × 10⁻⁴ M/s",
+        "2.54 × 10⁻³ M/s"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Ammonia can also react with oxygen. When it does, it produces nitric oxide and water according to the balanced reaction below.",
+        {
+          "math": "4\\,\\mathrm{NH_3}(g) + 5\\,\\mathrm{O_2}(g) \\rightarrow 4\\,\\mathrm{NO}(g) + 6\\,\\mathrm{H_2O}(g)"
+        },
+        "If ammonia is consumed in an experiment at a rate of 4.23 × 10⁻⁴ M/s, at what rate is water vapor produced?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. 6.35 × 10⁻⁴ M/s",
+          "Rates scale with the coefficients: 6 H₂O form for every 4 NH₃ used. Rate(H₂O) = (6/4)(4.23 × 10⁻⁴ M/s) = 6.35 × 10⁻⁴ M/s."
+        ],
+        "text": "C. 6.35 × 10⁻⁴ M/s\n\nRates scale with the coefficients: 6 H₂O form for every 4 NH₃ used. Rate(H₂O) = (6/4)(4.23 × 10⁻⁴ M/s) = 6.35 × 10⁻⁴ M/s."
+      },
+      "choiceRationale": {
+        "0": "(5/4) × 4.23 × 10⁻⁴ is the rate at which O₂ is consumed.",
+        "1": "This is the rate NO forms (1 : 1 with NH₃); water has coefficient 6.",
+        "3": "Multiplies by 6 without dividing by 4."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-37",
+      "review": "chem-mock-final",
+      "section": "CHEM 12",
+      "title": "Combining equilibrium constants",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 37,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "K = −3.0 × 10⁻⁹",
+        "K = 1.1 × 10⁻⁷",
+        "K = 9.4 × 10⁻¹⁵",
+        "K = 0.039"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Reactions 1 and 2 have been determined to have the following equilibrium constants.",
+        {
+          "math": "\\begin{array}{ll}(1)\\ \\mathrm A(g) \\rightleftharpoons 2\\,\\mathrm B(g) + 2\\,\\mathrm C(g) & K = 2.9\\times10^{-4}\\\\ (2)\\ 2\\,\\mathrm D(g) \\rightleftharpoons \\mathrm B(g) + \\mathrm E(g) & K = 5.7\\times10^{-6}\\end{array}"
+        },
+        "Using the equilibrium constant values above, determine the equilibrium constant value for the following reaction, Reaction 3.",
+        {
+          "math": "(3)\\ 2\\,\\mathrm C(g) + 4\\,\\mathrm D(g) \\rightleftharpoons 2\\,\\mathrm E(g) + \\mathrm A(g) \\qquad K = ?"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "B. K = 1.1 × 10⁻⁷",
+          "Reverse reaction 1 (2 B + 2 C ⇌ A): K = 1/(2.9 × 10⁻⁴). Double reaction 2 (4 D ⇌ 2 B + 2 E): K = (5.7 × 10⁻⁶)². Adding them cancels 2 B and gives reaction 3: K = (5.7 × 10⁻⁶)² ÷ (2.9 × 10⁻⁴) = 1.1 × 10⁻⁷."
+        ],
+        "text": "B. K = 1.1 × 10⁻⁷\n\nReverse reaction 1 (2 B + 2 C ⇌ A): K = 1/(2.9 × 10⁻⁴). Double reaction 2 (4 D ⇌ 2 B + 2 E): K = (5.7 × 10⁻⁶)². Adding them cancels 2 B and gives reaction 3: K = (5.7 × 10⁻⁶)² ÷ (2.9 × 10⁻⁴) = 1.1 × 10⁻⁷."
+      },
+      "choiceRationale": {
+        "0": "An equilibrium constant can never be negative.",
+        "2": "K₁ × K₂² = 9.4 × 10⁻¹⁵ keeps reaction 1 forward. It must be reversed, so divide by K₁.",
+        "3": "2K₂/K₁ = 0.039 doubles K₂. Doubling a reaction squares its K."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-38",
+      "review": "chem-mock-final",
+      "section": "CHEM 6",
+      "title": "Quantum numbers in zinc",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 38,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "3, 2, −1, +1/2",
+        "3, 1, +1, −1/2",
+        "3, 2, −3, +1/2",
+        "3, 3, 0, −1/2"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Which of the following sets of quantum numbers (n, l, m_l, m_s) could represent the highest energy electron in zinc (atomic number 30)?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 3, 2, −1, +1/2",
+          "Zn is [Ar] 4s² 3d¹⁰, and the last subshell filled is 3d: n = 3 and l = 2, with m_l from −2 to +2. Only 3, 2, −1, +1/2 fits. (When Zn ionizes it loses its 4s electrons first, but no choice has n = 4.)"
+        ],
+        "text": "A. 3, 2, −1, +1/2\n\nZn is [Ar] 4s² 3d¹⁰, and the last subshell filled is 3d: n = 3 and l = 2, with m_l from −2 to +2. Only 3, 2, −1, +1/2 fits. (When Zn ionizes it loses its 4s electrons first, but no choice has n = 4.)"
+      },
+      "choiceRationale": {
+        "1": "l = 1 is a 3p electron, which lies lower in energy than 3d.",
+        "2": "For l = 2, m_l runs from −2 to +2; −3 is not allowed.",
+        "3": "l must be less than n, so l = 3 is impossible for n = 3."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-39",
+      "review": "chem-mock-final",
+      "section": "CHEM 7",
+      "title": "Charge of an iodine–oxygen structure",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 39,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−2",
+        "−1",
+        "0",
+        "+1"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Consider the Lewis structure below. Is this a neutral compound (overall charge of zero) or a polyatomic ion? What is its charge?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. −1",
+          "Count the electrons drawn: two double bonds (8) + one single bond (2) + lone pairs on I (2), on the two double-bonded O (8) and on the single-bonded O (6) = 26. Neutral I + 3 O has 7 + 3(6) = 25 valence electrons, so the drawing has one extra: charge −1 (iodate, IO₃⁻). Formal charges agree: I 0, each double-bonded O 0, and the single-bonded O −1."
+        ],
+        "text": "B. −1\n\nCount the electrons drawn: two double bonds (8) + one single bond (2) + lone pairs on I (2), on the two double-bonded O (8) and on the single-bonded O (6) = 26. Neutral I + 3 O has 7 + 3(6) = 25 valence electrons, so the drawing has one extra: charge −1 (iodate, IO₃⁻). Formal charges agree: I 0, each double-bonded O 0, and the single-bonded O −1."
+      },
+      "choiceRationale": {
+        "0": "−2 would need 27 electrons in the drawing; it shows 26.",
+        "2": "Neutral IO₃ has 25 valence electrons; the drawing shows 26.",
+        "3": "+1 would need 24 electrons, two fewer than drawn."
+      },
+      "figure": "figures/chem-mock/q39.png",
+      "figureAlt": "Lewis structure: iodine in the center with one lone pair, double-bonded to two oxygen atoms that each carry two lone pairs, and single-bonded to a third oxygen atom that carries three lone pairs.",
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-40",
+      "review": "chem-mock-final",
+      "section": "CHEM 10",
+      "title": "ΔG°f of CO from Ni(CO)₄",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 40,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "−38.77 kJ/mol",
+        "−94.31 kJ/mol",
+        "−137.2 kJ/mol",
+        "−587.4 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "Calculate the Gibb’s Free Energy of formation (ΔG°f) for CO(g) given the reaction below and the ΔG°f of Ni(CO)₄(g) = −587.4 kJ/mol.",
+        {
+          "math": "\\mathrm{Ni}(s) + 4\\,\\mathrm{CO}(g) \\rightarrow \\mathrm{Ni(CO)_4}(g) \\qquad \\Delta G^\\circ_{\\text{rxn}} = -38.77\\ \\mathrm{kJ}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "C. −137.2 kJ/mol",
+          "ΔG°rxn = ΔG°f[Ni(CO)₄] − 4 ΔG°f[CO] − ΔG°f[Ni], and ΔG°f of an element in its standard state is 0. −38.77 = −587.4 − 4x, so 4x = −548.63 kJ and x = −137.2 kJ/mol."
+        ],
+        "text": "C. −137.2 kJ/mol\n\nΔG°rxn = ΔG°f[Ni(CO)₄] − 4 ΔG°f[CO] − ΔG°f[Ni], and ΔG°f of an element in its standard state is 0. −38.77 = −587.4 − 4x, so 4x = −548.63 kJ and x = −137.2 kJ/mol."
+      },
+      "choiceRationale": {
+        "0": "−38.77 kJ is ΔG°rxn for the whole reaction, not ΔG°f of CO.",
+        "1": "Rearrange carefully: 4x = −587.4 − (−38.77) = −548.63 kJ, then divide by 4.",
+        "3": "−587.4 kJ/mol is ΔG°f of the product, Ni(CO)₄."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-41",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "When is heat added? (q = ΔE − w)",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 41,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "ΔE = −54 J, w = 41 J",
+        "ΔE = −32 J, w = −17 J",
+        "ΔE = −32 J, w = −64 J",
+        "None of these"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "In which case is heat (q) added to the system?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. ΔE = −32 J, w = −64 J",
+          "ΔE = q + w, so q = ΔE − w. (a) −54 − 41 = −95 J; (b) −32 − (−17) = −15 J; (c) −32 − (−64) = +32 J. Only (c) has q > 0: the system does 64 J of work, more than its 32 J energy drop, so 32 J of heat must flow in."
+        ],
+        "text": "C. ΔE = −32 J, w = −64 J\n\nΔE = q + w, so q = ΔE − w. (a) −54 − 41 = −95 J; (b) −32 − (−17) = −15 J; (c) −32 − (−64) = +32 J. Only (c) has q > 0: the system does 64 J of work, more than its 32 J energy drop, so 32 J of heat must flow in."
+      },
+      "choiceRationale": {
+        "0": "q = −54 − 41 = −95 J: heat leaves the system.",
+        "1": "q = −32 − (−17) = −15 J: heat leaves the system.",
+        "3": "Case (c) gives q = +32 J."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-42",
+      "review": "chem-mock-final",
+      "section": "CHEM 9",
+      "title": "Gold vs copper in cold water",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 42,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Both beakers will be at the same temperature, less than 15 °C.",
+        "Both beakers will be at the same temperature, greater than 75 °C.",
+        "The beaker with the copper sample in it will be at a higher temperature.",
+        "The beaker with the gold sample in it will be at a higher temperature."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The specific heat of gold is 0.130 J/g°C and that of copper is 0.385 J/g°C. Suppose that we heat both a 10-g sample of gold and a 10-g sample of copper to 75 °C and then drop them into identical beakers containing 100.0 mL of cold water at 15 °C. When each beaker reaches thermal equilibrium, which of the following will be true?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. The beaker with the copper sample in it will be at a higher temperature.",
+          "Copper’s specific heat is about three times gold’s, so the same mass cooling over the same range gives the water about three times as much heat. Balancing m c ΔT: copper beaker ≈ 15.55 °C, gold beaker ≈ 15.19 °C. Both end between 15 and 75 °C."
+        ],
+        "text": "C. The beaker with the copper sample in it will be at a higher temperature.\n\nCopper’s specific heat is about three times gold’s, so the same mass cooling over the same range gives the water about three times as much heat. Balancing m c ΔT: copper beaker ≈ 15.55 °C, gold beaker ≈ 15.19 °C. Both end between 15 and 75 °C."
+      },
+      "choiceRationale": {
+        "0": "Hot metal cannot cool the water below its starting 15 °C.",
+        "1": "The final temperature must lie between 15 °C and 75 °C.",
+        "3": "Gold has the lower specific heat, so it releases less heat."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-43",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Linear plot for a zero-order reaction",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 43,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "1/[A] versus time at constant temperature",
+        "ln[A] versus time at constant temperature",
+        "[A] versus time at constant temperature",
+        "None of the above"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "A reaction A → B follows the rate law: Rate = 5.0 × 10⁻³ M/s. A plot of which of the following would be most linear for this reaction?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. [A] versus time at constant temperature",
+          "The rate does not depend on [A] (rate = k), so the reaction is zero order: [A]ₜ = [A]₀ − kt. [A] versus t is a straight line with slope −k = −5.0 × 10⁻³ M/s."
+        ],
+        "text": "C. [A] versus time at constant temperature\n\nThe rate does not depend on [A] (rate = k), so the reaction is zero order: [A]ₜ = [A]₀ − kt. [A] versus t is a straight line with slope −k = −5.0 × 10⁻³ M/s."
+      },
+      "choiceRationale": {
+        "0": "1/[A] versus t is linear for a second-order reaction.",
+        "1": "ln[A] versus t is linear for a first-order reaction.",
+        "3": "A zero-order reaction gives a linear [A] versus t plot."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-44",
+      "review": "chem-mock-final",
+      "section": "CHEM 11",
+      "title": "Reverse activation energy",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 44,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "A catalyzed version of X → Y may have an activation energy of 110 kJ",
+        "The reverse reaction Y → X is endothermic",
+        "The activation energy of the reverse reaction Y → X is 110 kJ",
+        "The activation energy of the reverse reaction Y → X is 62 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "A particular reaction X → Y has an activation energy of 86 kJ and a ΔH of 24 kJ. Which of the following statements is true?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. The activation energy of the reverse reaction Y → X is 62 kJ",
+          "Y sits 24 kJ above X, and the transition state 86 kJ above X. From Y the barrier is 86 − 24 = 62 kJ."
+        ],
+        "text": "D. The activation energy of the reverse reaction Y → X is 62 kJ\n\nY sits 24 kJ above X, and the transition state 86 kJ above X. From Y the barrier is 86 − 24 = 62 kJ."
+      },
+      "choiceRationale": {
+        "0": "A catalyst lowers the activation energy; it cannot raise it to 110 kJ.",
+        "1": "The reverse of an endothermic reaction is exothermic (ΔH = −24 kJ).",
+        "2": "Adds ΔH instead of subtracting it: Y is already 24 kJ uphill, so its barrier is smaller."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
+      "id": "CHEM-MF-45",
+      "review": "chem-mock-final",
+      "section": "CHEM 12",
+      "title": "Shifting C + O₂ ⇌ CO₂",
+      "kind": "mcq",
+      "source": "Mock final exam",
+      "sourceQuestion": 45,
+      "practiceSet": "chem-mock-source",
+      "choices": [
+        "Decreasing the pressure of O₂(g)",
+        "Adding more C(s)",
+        "Heating the reaction",
+        "Increasing the pressure of O₂(g)"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-mock-2026-12-06",
+      "body": [
+        "The following equilibrium is established in a closed container:",
+        {
+          "math": "\\mathrm C(s) + \\mathrm{O_2}(g) \\rightleftharpoons \\mathrm{CO_2}(g) \\qquad \\Delta H^\\circ = -393\\ \\mathrm{kJ}"
+        },
+        "Which of the following disturbances to the system will create more CO₂(g)?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Increasing the pressure of O₂(g)",
+          "Raising P(O₂) adds reactant, so the system shifts right and forms more CO₂. A pure solid does not appear in K or Q, so extra C(s) changes nothing, and the reaction is exothermic, so heating shifts it left."
+        ],
+        "text": "D. Increasing the pressure of O₂(g)\n\nRaising P(O₂) adds reactant, so the system shifts right and forms more CO₂. A pure solid does not appear in K or Q, so extra C(s) changes nothing, and the reaction is exothermic, so heating shifts it left."
+      },
+      "choiceRationale": {
+        "0": "Removing O₂ (a reactant) shifts the equilibrium left, consuming CO₂.",
+        "1": "C(s) is a pure solid and does not appear in Q, so adding it causes no shift.",
+        "2": "The reaction is exothermic, so heating shifts it left."
+      },
+      "extraReviews": [
+        "chem-final-epic"
+      ]
+    },
+    {
       "id": "FN-01A",
       "review": "chem-final-epic",
       "section": "CHEM 2",
@@ -41021,6 +42800,60 @@
       "course": "CHEM 107"
     },
     {
+      "id": "chem-mock-final",
+      "title": "MOCK EXAM",
+      "course": "CHEM 107",
+      "description": "The professor’s 45-question mock final in exam order, with worked answers and why each wrong choice is wrong. Filter by chapter.",
+      "sortTopics": true,
+      "questionOrder": [
+        "CHEM-MF-01",
+        "CHEM-MF-02",
+        "CHEM-MF-03",
+        "CHEM-MF-04",
+        "CHEM-MF-05",
+        "CHEM-MF-06",
+        "CHEM-MF-07",
+        "CHEM-MF-08",
+        "CHEM-MF-09",
+        "CHEM-MF-10",
+        "CHEM-MF-11",
+        "CHEM-MF-12",
+        "CHEM-MF-13",
+        "CHEM-MF-14",
+        "CHEM-MF-15",
+        "CHEM-MF-16",
+        "CHEM-MF-17",
+        "CHEM-MF-18",
+        "CHEM-MF-19",
+        "CHEM-MF-20",
+        "CHEM-MF-21",
+        "CHEM-MF-22",
+        "CHEM-MF-23",
+        "CHEM-MF-24",
+        "CHEM-MF-25",
+        "CHEM-MF-26",
+        "CHEM-MF-27",
+        "CHEM-MF-28",
+        "CHEM-MF-29",
+        "CHEM-MF-30",
+        "CHEM-MF-31",
+        "CHEM-MF-32",
+        "CHEM-MF-33",
+        "CHEM-MF-34",
+        "CHEM-MF-35",
+        "CHEM-MF-36",
+        "CHEM-MF-37",
+        "CHEM-MF-38",
+        "CHEM-MF-39",
+        "CHEM-MF-40",
+        "CHEM-MF-41",
+        "CHEM-MF-42",
+        "CHEM-MF-43",
+        "CHEM-MF-44",
+        "CHEM-MF-45"
+      ]
+    },
+    {
       "id": "chem-final-hard",
       "title": "Final Review · Hard Practice",
       "course": "CHEM 107",
@@ -41030,7 +42863,7 @@
       "id": "chem-final-epic",
       "title": "Final Review EPIC",
       "course": "CHEM 107",
-      "description": "Every CHEM 107 final-exam resource in one tab: the professor’s 50-question final review, Exam 1 and Exam 2, the notes and hard practice sets, new variants of each final-review question, and Chapter 9–12 gap practice. Filter by chapter, set or concept.",
+      "description": "Every CHEM 107 final-exam resource in one tab: the professor’s 50-question final review and 45-question mock final, Exam 1 and Exam 2, the notes and hard practice sets, new variants of each final-review question, and Chapter 9–12 gap practice. Filter by chapter, set or concept.",
       "sortTopics": true,
       "sectionOverrides": {
         "CHEM-F-01": "CHEM 2",
@@ -41106,6 +42939,7 @@
           "title": "Q1 · Isotope notation: protons, neutrons, electrons",
           "questionIds": [
             "CHEM-F-01",
+            "CHEM-MF-09",
             "CHEM-E1-12",
             "FN-01A",
             "FN-01B"
@@ -41116,6 +42950,7 @@
           "title": "Q2 · Average atomic mass and isotope abundance",
           "questionIds": [
             "CHEM-F-02",
+            "CHEM-MF-27",
             "CHEM-E1-01",
             "CHEM-FH-02A",
             "CHEM-FH-02B",
@@ -41128,6 +42963,7 @@
           "title": "Q3 · Counting atoms in a sample",
           "questionIds": [
             "CHEM-F-03",
+            "CHEM-MF-23",
             "CHEM-E1-02",
             "CHEM-E1-18",
             "CHEM-FH-E1C18A",
@@ -41173,6 +43009,7 @@
           "title": "Q7 · Net ionic equations and spectator ions",
           "questionIds": [
             "CHEM-F-07",
+            "CHEM-MF-24",
             "CHEM-E1-11",
             "CHEM-FH-E1C11A",
             "CHEM-FH-E1C11B",
@@ -41185,6 +43022,7 @@
           "title": "Q8 · Ion concentration after mixing or dilution",
           "questionIds": [
             "CHEM-F-08",
+            "CHEM-MF-21",
             "CHEM-E1-14",
             "CHEM-FH-04A",
             "CHEM-FH-04B",
@@ -41197,6 +43035,7 @@
           "title": "Q9 · Empirical formulas and mass percent",
           "questionIds": [
             "CHEM-F-09",
+            "CHEM-MF-08",
             "CHEM-E1-06",
             "CHEM-F-N04",
             "CHEM-FH-03A",
@@ -41211,6 +43050,7 @@
           "title": "Q10 · Limiting reactant → mass of product",
           "questionIds": [
             "CHEM-F-10",
+            "CHEM-MF-20",
             "CHEM-E1-20",
             "FN-10A",
             "FN-10B"
@@ -41221,6 +43061,7 @@
           "title": "Q11 · Percent yield",
           "questionIds": [
             "CHEM-F-11",
+            "CHEM-MF-29",
             "CHEM-E1-19",
             "CHEM-FH-06A",
             "CHEM-FH-06B",
@@ -41236,6 +43077,7 @@
           "title": "Q12 · Acid–base titration stoichiometry",
           "questionIds": [
             "CHEM-F-12",
+            "CHEM-MF-19",
             "CHEM-E1-05",
             "CHEM-FH-07A",
             "CHEM-FH-07B",
@@ -41248,6 +43090,7 @@
           "title": "Q13 · Ideal gas law",
           "questionIds": [
             "CHEM-F-13",
+            "CHEM-MF-12",
             "CHEM-E1-09",
             "FN-13A"
           ]
@@ -41266,6 +43109,7 @@
           "title": "Q15 · Gas stoichiometry",
           "questionIds": [
             "CHEM-F-15",
+            "CHEM-MF-18",
             "CHEM-E1-07",
             "CHEM-FH-08A",
             "CHEM-FH-08B",
@@ -41278,6 +43122,7 @@
           "title": "Q16 · Kinetic molecular theory: speed and molar mass",
           "questionIds": [
             "CHEM-F-16",
+            "CHEM-MF-13",
             "CHEM-E1-10",
             "CHEM-E1-16",
             "CHEM-F-N06",
@@ -41290,6 +43135,7 @@
           "title": "Q17 · Ion configurations and quantum numbers",
           "questionIds": [
             "CHEM-F-17",
+            "CHEM-MF-38",
             "CHEM-E2-06",
             "CHEM-E2-11",
             "CHEM-FH-E2B02A",
@@ -41303,6 +43149,7 @@
           "title": "Q18 · Orbital diagrams: Pauli, Hund and aufbau",
           "questionIds": [
             "CHEM-F-18",
+            "CHEM-MF-28",
             "CHEM-E2-01",
             "FN-18A",
             "FN-18B"
@@ -41325,6 +43172,7 @@
           "title": "Q20 · Ionization-energy trends and exceptions",
           "questionIds": [
             "CHEM-F-20",
+            "CHEM-MF-11",
             "CHEM-E2-14",
             "CHEM-F-N02",
             "FN-20A",
@@ -41348,6 +43196,7 @@
           "title": "Q22 · Formal charge and the best Lewis structure",
           "questionIds": [
             "CHEM-F-22",
+            "CHEM-MF-39",
             "CHEM-E2-02",
             "CHEM-E2-07",
             "CHEM-F-N08",
@@ -41365,6 +43214,7 @@
           "title": "Q23 · Molecular shape and bond angle",
           "questionIds": [
             "CHEM-F-23",
+            "CHEM-MF-16",
             "CHEM-E2-15",
             "FN-23A"
           ]
@@ -41387,6 +43237,7 @@
           "title": "Q25 · Molecular polarity (dipole moment)",
           "questionIds": [
             "CHEM-F-25",
+            "CHEM-MF-25",
             "CHEM-E2-17",
             "FN-25A",
             "FN-25B"
@@ -41406,6 +43257,8 @@
           "title": "Q27 · Intermolecular forces → vapor pressure and boiling point",
           "questionIds": [
             "CHEM-F-27",
+            "CHEM-MF-02",
+            "CHEM-MF-31",
             "CHEM-E2-10",
             "CHEM-E2-12",
             "FN-27A",
@@ -41417,6 +43270,7 @@
           "title": "Q28 · Reading phase diagrams",
           "questionIds": [
             "CHEM-F-28",
+            "CHEM-MF-10",
             "CHEM-FH-17A",
             "CHEM-FH-17B",
             "CHEM-FH-17C",
@@ -41441,6 +43295,7 @@
           "title": "Q30 · Thermal equilibrium when mixing",
           "questionIds": [
             "CHEM-F-30",
+            "CHEM-MF-42",
             "FN-30A",
             "FN-30B"
           ]
@@ -41450,6 +43305,7 @@
           "title": "Q31 · Heat budget with a phase change",
           "questionIds": [
             "CHEM-F-31",
+            "CHEM-MF-01",
             "CHEM-FH-18A",
             "CHEM-FH-18B",
             "CHEM-FH-18C",
@@ -41470,6 +43326,7 @@
           "title": "Q33 · Hess’s law",
           "questionIds": [
             "CHEM-F-33",
+            "CHEM-MF-03",
             "CHEM-FH-19A",
             "CHEM-FH-19B",
             "CHEM-FH-19C",
@@ -41525,6 +43382,7 @@
           "title": "Q38 · Predicting entropy changes",
           "questionIds": [
             "CHEM-F-38",
+            "CHEM-MF-07",
             "FN-38A",
             "FG-22"
           ]
@@ -41534,6 +43392,7 @@
           "title": "Q39 · ΔG = ΔH − TΔS",
           "questionIds": [
             "CHEM-F-39",
+            "CHEM-MF-26",
             "CHEM-F-N12",
             "CHEM-FH-24A",
             "CHEM-FH-24B",
@@ -41546,6 +43405,7 @@
           "title": "Q40 · Rate law from initial rates",
           "questionIds": [
             "CHEM-F-40",
+            "CHEM-MF-05",
             "CHEM-FH-25A",
             "CHEM-FH-25B",
             "CHEM-FH-25C",
@@ -41557,6 +43417,7 @@
           "title": "Q41 · Activation energy and energy diagrams",
           "questionIds": [
             "CHEM-F-41",
+            "CHEM-MF-44",
             "CHEM-F-N14",
             "FN-41A",
             "FN-41B"
@@ -41567,6 +43428,7 @@
           "title": "Q42 · Mechanisms, intermediates and the slow step",
           "questionIds": [
             "CHEM-F-42",
+            "CHEM-MF-06",
             "CHEM-FH-26A",
             "CHEM-FH-26B",
             "CHEM-FH-26C",
@@ -41580,6 +43442,7 @@
           "title": "Q43 · Arrhenius equation",
           "questionIds": [
             "CHEM-F-43",
+            "CHEM-MF-33",
             "CHEM-FH-27A",
             "CHEM-FH-27B",
             "CHEM-FH-27C",
@@ -41591,6 +43454,7 @@
           "title": "Q44 · First-order kinetics and half-life",
           "questionIds": [
             "CHEM-F-44",
+            "CHEM-MF-34",
             "CHEM-FH-28A",
             "CHEM-FH-28B",
             "CHEM-FH-28C",
@@ -41602,6 +43466,7 @@
           "title": "Q45 · Molar solubility from Ksp",
           "questionIds": [
             "CHEM-F-45",
+            "CHEM-MF-22",
             "CHEM-FH-29A",
             "CHEM-FH-29B",
             "CHEM-FH-29C",
@@ -41613,6 +43478,8 @@
           "title": "Q46 · Le Chatelier’s principle",
           "questionIds": [
             "CHEM-F-46",
+            "CHEM-MF-04",
+            "CHEM-MF-45",
             "FN-46A",
             "FN-46B",
             "FG-41"
@@ -41656,6 +43523,7 @@
           "title": "Q50 · K from an ICE table",
           "questionIds": [
             "CHEM-F-50",
+            "CHEM-MF-35",
             "CHEM-FH-32A",
             "CHEM-FH-32B",
             "CHEM-FH-32C",
@@ -41675,6 +43543,7 @@
           "id": "FE02",
           "title": "Ch 1 · Matter and physical vs chemical change",
           "questionIds": [
+            "CHEM-MF-32",
             "CHEM-E1-03",
             "FG-03"
           ]
@@ -41729,6 +43598,7 @@
           "id": "FE08",
           "title": "Ch 6 · Photons, transitions and matter waves",
           "questionIds": [
+            "CHEM-MF-15",
             "CHEM-E2-08",
             "CHEM-E2-09",
             "CHEM-E2-13",
@@ -41761,6 +43631,7 @@
           "id": "FE10",
           "title": "Ch 7 · Bond length and bond order",
           "questionIds": [
+            "CHEM-MF-30",
             "CHEM-E2-19"
           ]
         },
@@ -41768,6 +43639,7 @@
           "id": "FE11",
           "title": "Ch 9 · Energy, the first law and units",
           "questionIds": [
+            "CHEM-MF-41",
             "CHEM-F-N10",
             "FG-10",
             "FG-11",
@@ -41778,6 +43650,7 @@
           "id": "FE12",
           "title": "Ch 9 · Calorimetry and heat flow",
           "questionIds": [
+            "CHEM-MF-17",
             "CHEM-F-N11",
             "FG-13",
             "FG-14",
@@ -41788,6 +43661,7 @@
           "id": "FE13",
           "title": "Ch 9 · Thermochemical equations and formation reactions",
           "questionIds": [
+            "CHEM-MF-14",
             "FG-16",
             "FG-17",
             "FG-18"
@@ -41807,6 +43681,7 @@
           "id": "FE15",
           "title": "Ch 10 · ΔG° from formation data; spontaneity vs rate",
           "questionIds": [
+            "CHEM-MF-40",
             "FG-24",
             "FG-25"
           ]
@@ -41815,6 +43690,7 @@
           "id": "FE16",
           "title": "Ch 11 · Rates and stoichiometry",
           "questionIds": [
+            "CHEM-MF-36",
             "FG-26",
             "FG-27"
           ]
@@ -41823,6 +43699,7 @@
           "id": "FE17",
           "title": "Ch 11 · Integrated rate laws and reaction order",
           "questionIds": [
+            "CHEM-MF-43",
             "CHEM-F-N13",
             "FG-28",
             "FG-29",
@@ -41842,6 +43719,7 @@
           "id": "FE19",
           "title": "Ch 12 · Equilibrium expressions and Kp",
           "questionIds": [
+            "CHEM-MF-37",
             "CHEM-F-N16",
             "FG-36",
             "FG-37"
@@ -41873,13 +43751,16 @@
         "CHEM-F-N01",
         "FG-01",
         "FG-02",
+        "CHEM-MF-32",
         "CHEM-E1-03",
         "FG-03",
         "CHEM-F-01",
+        "CHEM-MF-09",
         "CHEM-E1-12",
         "FN-01A",
         "FN-01B",
         "CHEM-F-02",
+        "CHEM-MF-27",
         "CHEM-E1-01",
         "CHEM-FH-02A",
         "CHEM-FH-02B",
@@ -41889,6 +43770,7 @@
         "CHEM-F-N03",
         "FG-04",
         "CHEM-F-03",
+        "CHEM-MF-23",
         "CHEM-E1-02",
         "CHEM-E1-18",
         "CHEM-FH-E1C18A",
@@ -41906,18 +43788,21 @@
         "FN-06A",
         "FN-06B",
         "CHEM-F-07",
+        "CHEM-MF-24",
         "CHEM-E1-11",
         "CHEM-FH-E1C11A",
         "CHEM-FH-E1C11B",
         "CHEM-FH-E1C11C",
         "FN-07A",
         "CHEM-F-08",
+        "CHEM-MF-21",
         "CHEM-E1-14",
         "CHEM-FH-04A",
         "CHEM-FH-04B",
         "CHEM-FH-04C",
         "FN-08A",
         "CHEM-F-09",
+        "CHEM-MF-08",
         "CHEM-E1-06",
         "CHEM-F-N04",
         "CHEM-FH-03A",
@@ -41927,10 +43812,12 @@
         "FG-06",
         "FG-05",
         "CHEM-F-10",
+        "CHEM-MF-20",
         "CHEM-E1-20",
         "FN-10A",
         "FN-10B",
         "CHEM-F-11",
+        "CHEM-MF-29",
         "CHEM-E1-19",
         "CHEM-FH-06A",
         "CHEM-FH-06B",
@@ -41940,6 +43827,7 @@
         "CHEM-FH-E1C19C",
         "FN-11A",
         "CHEM-F-12",
+        "CHEM-MF-19",
         "CHEM-E1-05",
         "CHEM-FH-07A",
         "CHEM-FH-07B",
@@ -41951,18 +43839,21 @@
         "CHEM-FH-05C",
         "FG-07",
         "CHEM-F-13",
+        "CHEM-MF-12",
         "CHEM-E1-09",
         "FN-13A",
         "CHEM-F-14",
         "FN-14A",
         "FN-14B",
         "CHEM-F-15",
+        "CHEM-MF-18",
         "CHEM-E1-07",
         "CHEM-FH-08A",
         "CHEM-FH-08B",
         "CHEM-FH-08C",
         "FN-15A",
         "CHEM-F-16",
+        "CHEM-MF-13",
         "CHEM-E1-10",
         "CHEM-E1-16",
         "CHEM-F-N06",
@@ -41976,6 +43867,7 @@
         "FG-09",
         "FG-08",
         "CHEM-F-17",
+        "CHEM-MF-38",
         "CHEM-E2-06",
         "CHEM-E2-11",
         "CHEM-FH-E2B02A",
@@ -41983,6 +43875,7 @@
         "CHEM-FH-E2B02C",
         "FN-17A",
         "CHEM-F-18",
+        "CHEM-MF-28",
         "CHEM-E2-01",
         "FN-18A",
         "FN-18B",
@@ -41993,10 +43886,12 @@
         "CHEM-FH-10C",
         "FN-19A",
         "CHEM-F-20",
+        "CHEM-MF-11",
         "CHEM-E2-14",
         "CHEM-F-N02",
         "FN-20A",
         "FN-20B",
+        "CHEM-MF-15",
         "CHEM-E2-08",
         "CHEM-E2-09",
         "CHEM-E2-13",
@@ -42024,6 +43919,7 @@
         "CHEM-FH-E2B03C",
         "FN-21A",
         "CHEM-F-22",
+        "CHEM-MF-39",
         "CHEM-E2-02",
         "CHEM-E2-07",
         "CHEM-F-N08",
@@ -42035,6 +43931,7 @@
         "CHEM-FH-E2B09C",
         "FN-22A",
         "CHEM-F-23",
+        "CHEM-MF-16",
         "CHEM-E2-15",
         "FN-23A",
         "CHEM-F-24",
@@ -42045,19 +43942,24 @@
         "CHEM-FH-15D",
         "FN-24A",
         "CHEM-F-25",
+        "CHEM-MF-25",
         "CHEM-E2-17",
         "FN-25A",
         "FN-25B",
         "CHEM-F-26",
         "CHEM-E2-16",
         "FN-26A",
+        "CHEM-MF-30",
         "CHEM-E2-19",
         "CHEM-F-27",
+        "CHEM-MF-02",
+        "CHEM-MF-31",
         "CHEM-E2-10",
         "CHEM-E2-12",
         "FN-27A",
         "FN-27B",
         "CHEM-F-28",
+        "CHEM-MF-10",
         "CHEM-FH-17A",
         "CHEM-FH-17B",
         "CHEM-FH-17C",
@@ -42070,9 +43972,11 @@
         "CHEM-FH-16C",
         "FN-29A",
         "CHEM-F-30",
+        "CHEM-MF-42",
         "FN-30A",
         "FN-30B",
         "CHEM-F-31",
+        "CHEM-MF-01",
         "CHEM-FH-18A",
         "CHEM-FH-18B",
         "CHEM-FH-18C",
@@ -42081,6 +43985,7 @@
         "FN-32A",
         "FN-32B",
         "CHEM-F-33",
+        "CHEM-MF-03",
         "CHEM-FH-19A",
         "CHEM-FH-19B",
         "CHEM-FH-19C",
@@ -42100,14 +44005,17 @@
         "CHEM-FH-21B",
         "CHEM-FH-21C",
         "FN-36A",
+        "CHEM-MF-41",
         "CHEM-F-N10",
         "FG-10",
         "FG-11",
         "FG-12",
+        "CHEM-MF-17",
         "CHEM-F-N11",
         "FG-13",
         "FG-14",
         "FG-15",
+        "CHEM-MF-14",
         "FG-16",
         "FG-17",
         "FG-18",
@@ -42117,9 +44025,11 @@
         "CHEM-FH-23C",
         "FN-37A",
         "CHEM-F-38",
+        "CHEM-MF-07",
         "FN-38A",
         "FG-22",
         "CHEM-F-39",
+        "CHEM-MF-26",
         "CHEM-F-N12",
         "CHEM-FH-24A",
         "CHEM-FH-24B",
@@ -42129,18 +44039,22 @@
         "FG-20",
         "FG-21",
         "FG-23",
+        "CHEM-MF-40",
         "FG-24",
         "FG-25",
         "CHEM-F-40",
+        "CHEM-MF-05",
         "CHEM-FH-25A",
         "CHEM-FH-25B",
         "CHEM-FH-25C",
         "FN-40A",
         "CHEM-F-41",
+        "CHEM-MF-44",
         "CHEM-F-N14",
         "FN-41A",
         "FN-41B",
         "CHEM-F-42",
+        "CHEM-MF-06",
         "CHEM-FH-26A",
         "CHEM-FH-26B",
         "CHEM-FH-26C",
@@ -42148,17 +44062,21 @@
         "FG-34",
         "FG-35",
         "CHEM-F-43",
+        "CHEM-MF-33",
         "CHEM-FH-27A",
         "CHEM-FH-27B",
         "CHEM-FH-27C",
         "FN-43A",
         "CHEM-F-44",
+        "CHEM-MF-34",
         "CHEM-FH-28A",
         "CHEM-FH-28B",
         "CHEM-FH-28C",
         "FN-44A",
+        "CHEM-MF-36",
         "FG-26",
         "FG-27",
+        "CHEM-MF-43",
         "CHEM-F-N13",
         "FG-28",
         "FG-29",
@@ -42167,11 +44085,14 @@
         "FG-32",
         "FG-33",
         "CHEM-F-45",
+        "CHEM-MF-22",
         "CHEM-FH-29A",
         "CHEM-FH-29B",
         "CHEM-FH-29C",
         "FN-45A",
         "CHEM-F-46",
+        "CHEM-MF-04",
+        "CHEM-MF-45",
         "FN-46A",
         "FN-46B",
         "FG-41",
@@ -42191,10 +44112,12 @@
         "FN-49A",
         "FN-49B",
         "CHEM-F-50",
+        "CHEM-MF-35",
         "CHEM-FH-32A",
         "CHEM-FH-32B",
         "CHEM-FH-32C",
         "FN-50A",
+        "CHEM-MF-37",
         "CHEM-F-N16",
         "FG-36",
         "FG-37",

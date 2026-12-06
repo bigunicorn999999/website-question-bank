@@ -5,7 +5,9 @@ EPIC aggregates every CHEM 107 final-exam resource in one tab without copying it
 * reused through `extraReviews: ["chem-final-epic"]` (ids, bookmarks and progress stay shared):
   the professor's 50-question final review and 16 notes questions (chem-final),
   Fall 2026 Exam 1 Form C and Exam 2 Form A (chem-1-5, chem-6-8), the 121 hard
-  variants (chem-final-hard), and the Chapter 1-8 guides;
+  variants (chem-final-hard), the professor's 45-question mock final
+  (chem-mock-final, built by scripts/build-chem-mock.py; run that first), and the
+  Chapter 1-8 guides;
 * new, owned by EPIC: FN- variants of final-review questions (practiceSet final-new),
   FG- gap questions weighted to Chapters 9-12 (practiceSet final-gap), and
   Chapter 9-12 guides.
@@ -180,9 +182,20 @@ assert len(hard_qs) == 121
 for q in hard_qs:
     group = re.fullmatch(r'CHEM-FH-(\d\d|E\d[BC]\d\d)[A-D]', q['id']).group(1)
     FAMILY_OF[q['id']] = fam_id(HARD[group])
-REUSED_REVIEWS = ('chem-final', 'chem-1-5', 'chem-6-8', 'chem-final-hard')
+# Mock final (chem-mock-final): filed under its own chapter section, so no override.
+MOCK = {1: 31, 2: 27, 3: 33, 4: 46, 5: 40, 6: 42, 7: 38, 8: 9, 9: 1, 10: 28, 11: 20, 12: 13, 13: 16, 14: 'FE13',
+        15: 'FE08', 16: 23, 17: 'FE12', 18: 15, 19: 12, 20: 10, 21: 8, 22: 45, 23: 3, 24: 7, 25: 25, 26: 39, 27: 2,
+        28: 18, 29: 11, 30: 'FE10', 31: 27, 32: 'FE02', 33: 43, 34: 44, 35: 50, 36: 'FE16', 37: 'FE19', 38: 17,
+        39: 22, 40: 'FE15', 41: 'FE11', 42: 30, 43: 'FE17', 44: 41, 45: 46}
+mock_qs = [q for q in D['questions'] if q['review'] == 'chem-mock-final']
+assert len(mock_qs) == 45, 'run scripts/build-chem-mock.py first'
+for q in mock_qs:
+    f = MOCK[q['sourceQuestion']]
+    FAMILY_OF[q['id']] = fam_id(f)
+    assert q['section'] == f'CHEM {FE[int(f[2:])][0] if isinstance(f, str) else PROF_CH[f]}', q['id']
+REUSED_REVIEWS = ('chem-final', 'chem-1-5', 'chem-6-8', 'chem-final-hard', 'chem-mock-final')
 reused = [q for q in D['questions'] if q['review'] in REUSED_REVIEWS]
-assert len(reused) == 66 + 20 + 20 + 121 and all(q['id'] in FAMILY_OF for q in reused)
+assert len(reused) == 66 + 20 + 20 + 121 + 45 and all(q['id'] in FAMILY_OF for q in reused)
 
 # ---------------------------------------------------------------- new questions
 Q = []
@@ -1149,14 +1162,15 @@ for q in reused:
 for q in Q:
     FAMILY_OF[q['id']] = q['family']
 ALL = reused + Q
-SET_RANK = {'chem-final-source': 0, 'chem-final-notes': 2, 'final-new': 4, 'final-gap': 5}
+SET_RANK = {'chem-final-source': 0, 'chem-mock-source': 1, 'chem-final-notes': 3, 'final-new': 5, 'final-gap': 6}
+NSETS = 7
 
 
 def set_of(q):
     if q['review'] in ('chem-1-5', 'chem-6-8'):
-        return 1
+        return 2
     if q['review'] == 'chem-final-hard':
-        return 3
+        return 4
     return SET_RANK[q['practiceSet']]
 
 
@@ -1174,8 +1188,8 @@ FAMILIES = [dict(id=f, title=fam_label(f), questionIds=[q['id'] for q in ORDER i
 assert {f'FF{n:02}' for n in range(1, 51)} <= set(fam_ids)
 assert all(len(f['questionIds']) >= 2 for f in FAMILIES if f['id'].startswith('FF')), [f['id'] for f in FAMILIES if len(f['questionIds']) < 2]
 review = dict(id=EPIC, title='Final Review EPIC', course='CHEM 107',
-              description='Every CHEM 107 final-exam resource in one tab: the professor’s 50-question final review, '
-                          'Exam 1 and Exam 2, the notes and hard practice sets, new variants of each final-review '
+              description='Every CHEM 107 final-exam resource in one tab: the professor’s 50-question final review '
+                          'and 45-question mock final, Exam 1 and Exam 2, the notes and hard practice sets, new variants of each final-review '
                           'question, and Chapter 9–12 gap practice. Filter by chapter, set or concept.',
               sortTopics=True, sectionOverrides=SECTION_OVERRIDES, families=FAMILIES, questionOrder=[q['id'] for q in ORDER])
 at = next(i for i, r in enumerate(D['reviews']) if r['id'] == 'chem-final-hard') + 1
@@ -1186,6 +1200,7 @@ DATA.write_text(json.dumps(D, ensure_ascii=False, indent=2) + '\n', encoding='ut
 
 # ============================================================ counts, index.html labels, coverage doc
 SETS = [('final-professor', 'Professor final review', lambda q: q.get('practiceSet') == 'chem-final-source'),
+        ('final-mock', 'Mock exam', lambda q: q['review'] == 'chem-mock-final'),
         ('final-past-exams', 'Past exams 1–2', lambda q: q['review'] in ('chem-1-5', 'chem-6-8')),
         ('chem-final-notes', 'Notes gap practice', lambda q: q.get('practiceSet') == 'chem-final-notes'),
         ('final-hard', 'Hard practice', lambda q: q['review'] == 'chem-final-hard'),
@@ -1204,11 +1219,11 @@ with open(html_path, 'w', encoding='utf-8', newline='') as fh:
     fh.write(html)
 
 by_ch = collections.Counter((chapter(q), set_of(q)) for q in ALL)
-rows = ['| Chapter | Professor | Past exams | Notes | Hard | New variants | Gap | Total |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+rows = ['| Chapter | Professor | Mock exam | Past exams | Notes | Hard | New variants | Gap | Total |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
 for ch in range(1, 13):
-    cells = [by_ch[(ch, s)] for s in (0, 1, 2, 3, 4, 5)]
+    cells = [by_ch[(ch, s)] for s in range(NSETS)]
     rows.append(f'| {ch} · {D["topics"][f"CHEM {ch}"].split(" · ", 1)[1]} | ' + ' | '.join(map(str, cells)) + f' | {sum(cells)} |')
-tot = [sum(by_ch[(ch, s)] for ch in range(1, 13)) for s in range(6)]
+tot = [sum(by_ch[(ch, s)] for ch in range(1, 13)) for s in range(NSETS)]
 rows.append('| **Total** | ' + ' | '.join(f'**{t}**' for t in tot) + f' | **{sum(tot)}** |')
 
 
@@ -1216,11 +1231,12 @@ def ids(f, pred):
     return ', '.join(i for i in f['questionIds'] if pred(BY_ID.get(i) or next(q for q in Q if q['id'] == i))) or '—'
 
 
-fam_rows = ['| Q | Concept (family) | Professor | Exam 1 / Exam 2 | Hard practice and notes | New EPIC variants |', '| --- | --- | --- | --- | --- | --- |']
+fam_rows = ['| Q | Concept (family) | Professor | Mock exam | Exam 1 / Exam 2 | Hard practice and notes | New EPIC variants |', '| --- | --- | --- | --- | --- | --- | --- |']
 for f in FAMILIES:
     if not f['id'].startswith('FF'):
         continue
     fam_rows.append(f'| {int(f["id"][2:])} | {FF[int(f["id"][2:])]} (`{f["id"]}`) | {ids(f, lambda q: q.get("practiceSet") == "chem-final-source")} | '
+                    f'{ids(f, lambda q: q["review"] == "chem-mock-final")} | '
                     f'{ids(f, lambda q: q["review"] in ("chem-1-5", "chem-6-8"))} | '
                     f'{ids(f, lambda q: q["review"] == "chem-final-hard" or q.get("practiceSet") == "chem-final-notes")} | '
                     f'{ids(f, lambda q: q["review"] == EPIC)} |')
@@ -1239,6 +1255,7 @@ are shared with their home tabs; they join EPIC through `extraReviews`. New ques
 | Set (filter value) | Source | Questions |
 | --- | --- | ---: |
 | `final-professor` | Professor’s 50-question final review (CHEM-F-01…50) | {count['final-professor']} |
+| `final-mock` | Professor’s 45-question mock final (CHEM-MF-01…45; own tab: MOCK EXAM) | {count['final-mock']} |
 | `final-past-exams` | Fall 2026 Exam 1 Form C and Exam 2 Form A (CHEM-E1-*, CHEM-E2-*) | {count['final-past-exams']} |
 | `chem-final-notes` | Lecture-notes gap practice (CHEM-F-N01…16) | {count['chem-final-notes']} |
 | `final-hard` | Hard practice (CHEM-FH-*) | {count['final-hard']} |
@@ -1269,6 +1286,7 @@ Concepts the exams, notes or slides test that the final review does not.
 
 ## Answer-key checks
 
+- Mock final: all 45 keyed answers match an independent solution (see `docs/chemistry-mock-coverage.md`).
 - Professor final review: all 50 keyed answers (1.A 2.D 3.B … 50.B) match an independent solution.
   Q47's key (1.65 × 10⁻² M) uses the x ≪ C approximation, which the 400 rule allows (0.400/6.8 × 10⁻⁴ = 588).
   The exact quadratic gives 1.62 × 10⁻² M.
@@ -1281,6 +1299,6 @@ Concepts the exams, notes or slides test that the final review does not.
 
 letters = collections.Counter(chr(65 + q['correctChoices'][0]) for q in Q)
 print(json.dumps({'reused': len(reused), 'new': count['final-new'], 'gap': count['final-gap'], 'total': len(ALL),
-                  'sets': count, 'chapters': {ch: sum(by_ch[(ch, s)] for s in range(6)) for ch in range(1, 13)},
-                  'newByChapter': {ch: by_ch[(ch, 4)] + by_ch[(ch, 5)] for ch in range(1, 13)},
+                  'sets': count, 'chapters': {ch: sum(by_ch[(ch, s)] for s in range(NSETS)) for ch in range(1, 13)},
+                  'newByChapter': {ch: by_ch[(ch, 5)] + by_ch[(ch, 6)] for ch in range(1, 13)},
                   'families': len(FAMILIES), 'answerLetters': dict(sorted(letters.items()))}, ensure_ascii=False))

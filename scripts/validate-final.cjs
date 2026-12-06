@@ -9,20 +9,20 @@ const qs=d.questions.filter(inEpic),byId=new Map(d.questions.map(q=>[q.id,q]));
 assert.equal(new Set(d.questions.map(q=>q.id)).size,d.questions.length,'duplicate question ids');
 
 // ---- sets and counts
-const SETS={'final-professor':q=>q.practiceSet==='chem-final-source','final-past-exams':q=>q.review==='chem-1-5'||q.review==='chem-6-8','chem-final-notes':q=>q.practiceSet==='chem-final-notes','final-hard':q=>q.review==='chem-final-hard','final-new':q=>q.practiceSet==='final-new','final-gap':q=>q.practiceSet==='final-gap'};
-const expected={'final-professor':50,'final-past-exams':40,'chem-final-notes':16,'final-hard':121,'final-new':66,'final-gap':44};
+const SETS={'final-professor':q=>q.practiceSet==='chem-final-source','final-mock':q=>q.review==='chem-mock-final','final-past-exams':q=>q.review==='chem-1-5'||q.review==='chem-6-8','chem-final-notes':q=>q.practiceSet==='chem-final-notes','final-hard':q=>q.review==='chem-final-hard','final-new':q=>q.practiceSet==='final-new','final-gap':q=>q.practiceSet==='final-gap'};
+const expected={'final-professor':50,'final-mock':45,'final-past-exams':40,'chem-final-notes':16,'final-hard':121,'final-new':66,'final-gap':44};
 for(const [k,n] of Object.entries(expected))assert.equal(qs.filter(SETS[k]).length,n,k);
-assert.equal(qs.length,337);for(const q of qs)assert.equal(Object.values(SETS).filter(f=>f(q)).length,1,'set membership '+q.id);
+assert.equal(qs.length,382);for(const q of qs)assert.equal(Object.values(SETS).filter(f=>f(q)).length,1,'set membership '+q.id);
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const [k,n] of Object.entries(expected))if(k!=='chem-final-notes')assert(new RegExp(`<option value="${k}" data-chem-epic hidden>[^<]* · ${n}</option>`).test(html),'index.html label '+k);
 assert(html.includes('<select id="chem-family" aria-label="Filter by concept" multiple hidden>'));
-assert(/library\.js\?v=chem-final-epic/.test(html),'library.js cache-buster');
+assert(/library\.js\?v=chem-mock-exam-2026-12-06/.test(html),'library.js cache-buster');
 
 // ---- reuse is by tag only; new items are owned by EPIC
 const owned=qs.filter(q=>q.review===EPIC),tagged=d.questions.filter(q=>(q.extraReviews||[]).includes(EPIC));
-assert.equal(owned.length,110);assert.equal(tagged.length,227);
-assert(tagged.every(q=>['chem-final','chem-1-5','chem-6-8','chem-final-hard'].includes(q.review)));
-for(const r of ['chem-final','chem-1-5','chem-6-8','chem-final-hard'])assert(d.questions.filter(q=>q.review===r).every(q=>q.extraReviews?.includes(EPIC)),r+' fully reused');
+assert.equal(owned.length,110);assert.equal(tagged.length,272);
+assert(tagged.every(q=>['chem-final','chem-1-5','chem-6-8','chem-final-hard','chem-mock-final'].includes(q.review)));
+for(const r of ['chem-final','chem-1-5','chem-6-8','chem-final-hard','chem-mock-final'])assert(d.questions.filter(q=>q.review===r).every(q=>q.extraReviews?.includes(EPIC)),r+' fully reused');
 
 // ---- schema of the new questions
 const topics=d.topics;

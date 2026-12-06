@@ -1,5 +1,14 @@
 # Practice review library
 
+## CHEM 107 · Final Review EPIC (December 5)
+
+Open [Final Review EPIC](https://bigunicorn999999.github.io/website-question-bank/?review=chem-final-epic) (`?review=chem-final-epic`). It puts every resource for the cumulative final (Tue Dec 8, Chapters 1–12) in one tab.
+
+- **337 questions.** 227 are reused without copying: the professor's 50-question final review, the 16 notes questions, Exam 1 and Exam 2 (20 each), and the 121 hard-practice questions. They keep their ids, so bookmarks and progress are shared with their home tabs. 110 are new: 66 variants of final-review questions (`FN-`) and 44 gap questions weighted to Chapters 9–12 (`FG-`).
+- **Filters.** Topics are Chapters 1–12 in order. Question filters select a set: professor, past exams, notes, hard, new variants or gap. Concepts has 71 families: one per final-review question (Q1–Q50) plus 21 concepts the final review skips. Deep links: `&set=final-new`, `&unit=CHEM 9`, `&family=FF30`.
+- New questions explain each answer with a short worked solution, and a wrong choice shows why it is a common trap. EPIC adds Chapter 9–12 guides, reuses the Chapter 1–8 guides, and uses the final-exam formula sheet.
+- Rebuild with `python3 scripts/build-chem-final.py`. It is deterministic, recomputes every numerical answer, and changes other tabs only by adding the `extraReviews` tag. Validate with `node scripts/validate-final.cjs` and `node scripts/test-final-ui.cjs`. See [the coverage map](docs/chemistry-final-coverage.md).
+
 ## CHEM 107 · Fall 2026 past exams
 
 The chemistry lecture bank contains 20 questions per exam, with [Exam 1 (Chapters 1–5)](https://bigunicorn999999.github.io/website-question-bank/?review=chem-1-5) and [Exam 2 (Chapters 6–8)](https://bigunicorn999999.github.io/website-question-bank/?review=chem-6-8). The supplied forms reorder the same questions, so the bank uses Exam 1 Form C and Exam 2 Form A as the reference order for source labels. Each card has a chapter tag and a final answer. The chapter guides focus on the tested topics, including a molecular shapes and polarity table in Chapter 7.

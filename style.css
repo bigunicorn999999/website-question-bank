@@ -386,3 +386,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .element-detail-pos{font-size:10.5px;line-height:1.2;color:var(--muted)}
 :root[data-mode="dark"] .element-detail{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 :root[data-mode="dark"] #periodic-reference .periodic-cell.element-selected{background:hsl(var(--theme-hue) 25% 23%)}
+
+/* Final Review EPIC: why a chosen wrong option is a common trap. */
+.mcq-option .choice-why{display:block;margin-top:6px;font-size:12.5px;font-weight:500;line-height:1.45;color:#642621}
+:root[data-mode="dark"] .mcq-option .choice-why{color:#ffd2d0}

@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'),d=require('../data.json'),katex=require('../vendor/katex/katex.min.js');
-const qs=d.questions.filter(q=>q.review==='chem-final'),gs=d.guides.filter(g=>g.review==='chem-final');
+const qs=d.questions.filter(q=>q.review==='chem-final'&&q.practiceSet==='chem-final-source'),gs=d.guides.filter(g=>g.review==='chem-final');
 assert.equal(qs.length,50);assert.equal(gs.length,8);assert.equal(new Set(d.questions.map(q=>q.id)).size,d.questions.length);
 const keys='A D B B A C D C B B C B A D A B A C A D C C C D B C B C B D C C A C D A C D A D B B D A D C B C C B'.split(' ');
 for(let n=1;n<=50;n++){
@@ -11,8 +11,10 @@ for(let n=1;n<=50;n++){
 }
 assert.equal(qs.filter(q=>q.figure).length,3);
 const before=JSON.parse(cp.execFileSync('git',['show','HEAD:data.json'],{cwd:root,encoding:'utf8',maxBuffer:20*1024*1024}));
-for(const q of before.questions.filter(q=>q.review!=='chem-final'))assert.deepEqual(d.questions.find(x=>x.id===q.id),q,'changed existing '+q.id);
-before.guides.forEach((g,i)=>assert.deepEqual(d.guides[i],g,'changed existing guide '+i));
+// Final Review EPIC reuses items by adding an `extraReviews` tag; that tag is not a content change.
+const untagged=x=>{if(!x)return x;const {extraReviews,...rest}=x;return rest};
+for(const q of before.questions.filter(q=>q.review!=='chem-final'))assert.deepEqual(untagged(d.questions.find(x=>x.id===q.id)),untagged(q),'changed existing '+q.id);
+before.guides.forEach((g,i)=>assert.deepEqual(untagged(d.guides[i]),untagged(g),'changed existing guide '+i));
 assert(Math.abs((83.7659-.4530*84.4031)/.5470-83.2382)<1e-5);
 assert(Math.abs((3*.01*.3+2*.04*.1)/.05-.340)<1e-10);
 assert(Math.abs(1/(1/373.15-8.314/40700*Math.log(253/760))-273.15-71.1)<.1);

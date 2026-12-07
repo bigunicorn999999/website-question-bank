@@ -82,7 +82,8 @@
     "CHEM-MM-gases": "Gases & kinetic theory",
     "CHEM-MM-thermo": "Thermochemistry & thermodynamics",
     "CHEM-MM-kinetics": "Kinetics",
-    "CHEM-MM-equilibrium": "Equilibrium, acids & solubility"
+    "CHEM-MM-equilibrium": "Equilibrium, acids & solubility",
+    "CHEM-MM-nomenclature": "Chemical nomenclature"
   },
   "questions": [
     {
@@ -36711,8 +36712,8 @@
       },
       "choiceRationale": {
         "0": "Extra electrons make an ion negative, not positive.",
-        "2": "The proton count (34) sets the element, not the electron count.",
-        "1": "The mass number is protons + neutrons, not neutrons alone."
+        "1": "The mass number is protons + neutrons, not neutrons alone.",
+        "2": "The proton count (34) sets the element, not the electron count."
       }
     },
     {
@@ -36747,9 +36748,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Same mass number, but Mn has Z = 25: 31 neutrons versus 30.",
         "0": "Same mass number, but Ca has 20 neutrons and Ar has 22.",
-        "2": "K⁺ and Ar share 18 electrons, not neutron counts (20 vs 22)."
+        "2": "K⁺ and Ar share 18 electrons, not neutron counts (20 vs 22).",
+        "3": "Same mass number, but Mn has Z = 25: 31 neutrons versus 30."
       }
     },
     {
@@ -36784,8 +36785,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "The third isotope’s 3.10% must still be included.",
         "0": "An unweighted mean ignores abundance.",
+        "1": "The third isotope’s 3.10% must still be included.",
         "3": "The third abundance is 100 − 92.23 − 4.67, not 100 − 92.23."
       }
     },
@@ -36822,8 +36823,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "The largest mass is not the most atoms: 25.0 g of water holds only 2.77 mol H.",
-        "0": "Most molecules, but only 3 H each: 2.25 mol H."
+        "0": "Most molecules, but only 3 H each: 2.25 mol H.",
+        "3": "The largest mass is not the most atoms: 25.0 g of water holds only 2.77 mol H."
       }
     },
     {
@@ -36859,8 +36860,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "2.00 mol O₂ is 4.00 mol of atoms, fewer than 6.23 mol.",
-        "0": "A large count of single atoms (1.99 mol) is still fewer atoms than 1.25 mol of five-atom CH₄."
+        "0": "A large count of single atoms (1.99 mol) is still fewer atoms than 1.25 mol of five-atom CH₄.",
+        "1": "2.00 mol O₂ is 4.00 mol of atoms, fewer than 6.23 mol."
       }
     },
     {
@@ -36895,8 +36896,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "That is the volume in cm³; a cube’s edge is its cube root.",
         "0": "A cube’s edge is the cube root, not the square root.",
+        "2": "That is the volume in cm³; a cube’s edge is its cube root.",
         "3": "Volume is mass ÷ density, not mass × density."
       }
     },
@@ -36932,8 +36933,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Propanol already contains one O per molecule; subtract those 2 O before dividing by 2.",
         "0": "That is the coefficient for propane, C₃H₈, which contains no oxygen.",
+        "2": "Propanol already contains one O per molecule; subtract those 2 O before dividing by 2.",
         "3": "Doubling 2C₃H₈O + 9O₂ is not the smallest whole-number set."
       }
     },
@@ -37004,9 +37005,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Ba²⁺ is an exception to the hydroxide rule, so Ba(OH)₂ stays dissolved; NaNO₃ is soluble.",
         "0": "Ammonium and potassium salts are all soluble, so no product precipitates.",
-        "2": "MgCl₂ and K₂SO₄ are both soluble; Mg²⁺ is not a sulfate exception."
+        "2": "MgCl₂ and K₂SO₄ are both soluble; Mg²⁺ is not a sulfate exception.",
+        "3": "Ba²⁺ is an exception to the hydroxide rule, so Ba(OH)₂ stays dissolved; NaNO₃ is soluble."
       }
     },
     {
@@ -37041,9 +37042,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "SrSO₄ precipitates: Sr²⁺ is a sulfate exception.",
         "1": "Ag₂CrO₄ precipitates: chromates are insoluble except Na⁺, K⁺, NH₄⁺.",
-        "2": "PbCl₂ precipitates: Pb²⁺ is a chloride exception."
+        "2": "PbCl₂ precipitates: Pb²⁺ is a chloride exception.",
+        "3": "SrSO₄ precipitates: Sr²⁺ is a sulfate exception."
       }
     },
     {
@@ -37078,9 +37079,9 @@
         ]
       },
       "choiceRationale": {
+        "1": "K⁺ appears unchanged on both sides and must be cancelled.",
         "2": "That net equation is for a strong acid; HF is not split into H⁺ and F⁻.",
-        "3": "KF is soluble, so it does not precipitate.",
-        "1": "K⁺ appears unchanged on both sides and must be cancelled."
+        "3": "KF is soluble, so it does not precipitate."
       }
     },
     {
@@ -37115,9 +37116,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Each Na₃PO₄ supplies three Na⁺, and the volumes combine.",
         "1": "The added solution also dilutes the mixture; the total volume is V + 50.0 mL.",
-        "2": "The NaCl already supplies 0.00500 mol Na⁺.",
-        "0": "Each Na₃PO₄ supplies three Na⁺, and the volumes combine."
+        "2": "The NaCl already supplies 0.00500 mol Na⁺."
       }
     },
     {
@@ -37152,9 +37153,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "O:Fe is 1.50, not 1; ratios ending in .5 must be doubled, not rounded.",
         "0": "Rounding 1.5 up to 2 changes the formula; multiply by 2 instead.",
-        "1": "Fe₃O₄ has O:Fe = 1.33, not 1.50."
+        "1": "Fe₃O₄ has O:Fe = 1.33, not 1.50.",
+        "3": "O:Fe is 1.50, not 1; ratios ending in .5 must be doubled, not rounded."
       }
     },
     {
@@ -37191,8 +37192,8 @@
       },
       "choiceRationale": {
         "0": "That uses H₂ as limiting; H₂ is in excess.",
-        "3": "Mass is conserved only if both reactants are used up; excess H₂ remains.",
-        "1": "Each O₂ gives two H₂O, not one."
+        "1": "Each O₂ gives two H₂O, not one.",
+        "3": "Mass is conserved only if both reactants are used up; excess H₂ remains."
       }
     },
     {
@@ -37228,9 +37229,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "That is the N₂ consumed, not the N₂ left.",
+        "1": "That assumes a 1:1 ratio; the reaction uses 3 H₂ per N₂.",
         "2": "H₂ is the limiting reactant, so none of it remains.",
-        "1": "That assumes a 1:1 ratio; the reaction uses 3 H₂ per N₂."
+        "3": "That is the N₂ consumed, not the N₂ left."
       }
     },
     {
@@ -37266,9 +37267,9 @@
         ]
       },
       "choiceRationale": {
-        "2": "That is the theoretical yield; the actual yield is 85.0% of it.",
         "0": "Dividing by 0.850 finds a starting mass, not an actual yield.",
-        "1": "Percent yield applies to the product’s theoretical mass, not the reactant’s mass."
+        "1": "Percent yield applies to the product’s theoretical mass, not the reactant’s mass.",
+        "2": "That is the theoretical yield; the actual yield is 85.0% of it."
       }
     },
     {
@@ -37340,9 +37341,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Oxygen gas is O₂, 32.00 g/mol.",
         "2": "Temperature must be in kelvins.",
-        "3": "Convert mmHg to atm (÷ 760) to match R.",
-        "0": "Oxygen gas is O₂, 32.00 g/mol."
+        "3": "Convert mmHg to atm (÷ 760) to match R."
       }
     },
     {
@@ -37413,9 +37414,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Temperature must be in kelvins.",
+        "1": "Use 0.2500 L, not 250.0.",
         "2": "Convert 745 torr to atm (÷ 760) to match R.",
-        "1": "Use 0.2500 L, not 250.0."
+        "3": "Temperature must be in kelvins."
       }
     },
     {
@@ -37450,8 +37451,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Five O₂ are needed per propane.",
         "0": "The 3 is the CO₂ coefficient; use O₂’s 5.",
+        "1": "Five O₂ are needed per propane.",
         "2": "22.4 L/mol applies only at 0 °C and 1 atm, not 298 K."
       }
     },
@@ -37560,8 +37561,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "3d electrons stay; 4s is emptied first when the ion forms.",
         "1": "Ground-state Fe has no 4p electrons.",
+        "2": "3d electrons stay; 4s is emptied first when the ion forms.",
         "3": "3p is a core subshell and is not ionized here."
       }
     },
@@ -37597,9 +37598,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "This is the correct ground state: three unpaired 2p electrons.",
         "1": "Two parallel spins in one orbital break the Pauli principle.",
-        "2": "This puts an electron in 2p before 2s is full (aufbau). Its 2p pairing is forced, since there are four 2p electrons."
+        "2": "This puts an electron in 2p before 2s is full (aufbau). Its 2p pairing is forced, since there are four 2p electrons.",
+        "3": "This is the correct ground state: three unpaired 2p electrons."
       }
     },
     {
@@ -37634,9 +37635,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Five electrons occupy five 3d orbitals singly before any pairing.",
         "1": "Ions lose 4s electrons before 3d.",
-        "3": "Fe³⁺ has 23 electrons and all 4s electrons are removed first.",
-        "0": "Five electrons occupy five 3d orbitals singly before any pairing."
+        "3": "Fe³⁺ has 23 electrons and all 4s electrons are removed first."
       }
     },
     {
@@ -37708,8 +37709,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "B lies to the right of Be, but its single 2p electron is easier to remove than a 2s electron.",
-        "0": "Mg lies below Be, so its outer electron is farther from the nucleus."
+        "0": "Mg lies below Be, so its outer electron is farther from the nucleus.",
+        "3": "B lies to the right of Be, but its single 2p electron is easier to remove than a 2s electron."
       }
     },
     {
@@ -37816,8 +37817,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "Three double bonds give Cl a formal charge of 7 − 2 − 6 = −1, which is worse.",
-        "0": "In the all-single-bond structure, Cl owns 2 + 3 = 5 electrons, not 7."
+        "0": "In the all-single-bond structure, Cl owns 2 + 3 = 5 electrons, not 7.",
+        "3": "Three double bonds give Cl a formal charge of 7 − 2 − 6 = −1, which is worse."
       }
     },
     {
@@ -37852,9 +37853,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "S keeps a lone pair, unlike CO₂.",
         "0": "S has three domains, not four.",
-        "2": "Lone pairs are not counted in the molecular shape."
+        "2": "Lone pairs are not counted in the molecular shape.",
+        "3": "S keeps a lone pair, unlike CO₂."
       }
     },
     {
@@ -37926,9 +37927,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "OF₂ is bent and polar.",
         "1": "SF₄ is seesaw-shaped, so its bond dipoles do not cancel.",
-        "2": "NF₃ is trigonal pyramidal and polar.",
-        "0": "OF₂ is bent and polar."
+        "2": "NF₃ is trigonal pyramidal and polar."
       }
     },
     {
@@ -37963,8 +37964,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Trigonal bipyramidal with identical ligands: dipoles cancel.",
         "0": "Octahedral with identical ligands: nonpolar.",
+        "1": "Trigonal bipyramidal with identical ligands: dipoles cancel.",
         "2": "Linear and symmetric: the two C=O dipoles cancel."
       }
     },
@@ -38001,8 +38002,8 @@
       },
       "choiceRationale": {
         "0": "C in CO₂ has two domains: sp.",
-        "3": "N in NH₄⁺ has four domains: sp³.",
-        "1": "B in BF₃ has three domains: sp²."
+        "1": "B in BF₃ has three domains: sp².",
+        "3": "N in NH₄⁺ has four domains: sp³."
       }
     },
     {
@@ -38074,8 +38075,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Molar mass alone misses water’s hydrogen bonding.",
-        "0": "Water’s hydrogen bonds outweigh the larger dispersion forces of H₂Se."
+        "0": "Water’s hydrogen bonds outweigh the larger dispersion forces of H₂Se.",
+        "1": "Molar mass alone misses water’s hydrogen bonding."
       }
     },
     {
@@ -38145,8 +38146,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "A sign slip: below the boiling point the vapor pressure must be less than 760 torr.",
         "0": "ΔHvap must be in J/mol to match R.",
+        "1": "A sign slip: below the boiling point the vapor pressure must be less than 760 torr.",
         "3": "e^(−2.36) is P/760; multiply by 760 torr."
       }
     },
@@ -38182,9 +38183,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "The specific heats were swapped between iron and water.",
         "1": "A mass-weighted average ignores the very different specific heats.",
-        "2": "A plain average ignores both masses and specific heats.",
-        "0": "The specific heats were swapped between iron and water."
+        "2": "A plain average ignores both masses and specific heats."
       }
     },
     {
@@ -38219,9 +38220,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "The metal ends at 25.4 °C, so its ΔT is 98.0 − 25.4 = 72.6 °C.",
         "0": "The masses were swapped.",
-        "1": "Use the metal’s temperature change, not its final temperature."
+        "1": "Use the metal’s temperature change, not its final temperature.",
+        "3": "The metal ends at 25.4 °C, so its ΔT is 98.0 − 25.4 = 72.6 °C."
       }
     },
     {
@@ -38256,9 +38257,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Multiply by the specific heat, 4.18 J/g·°C.",
         "0": "Melting uses ΔHfus, not ΔHvap.",
-        "1": "Ice absorbs latent heat while melting; it is not equal-mass mixing."
+        "1": "Ice absorbs latent heat while melting; it is not equal-mass mixing.",
+        "3": "Multiply by the specific heat, 4.18 J/g·°C."
       }
     },
     {
@@ -38329,8 +38330,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "The melting plateau (36.0 g × 334 J/g) dominates; it cannot be skipped.",
         "0": "This skips melting and uses water’s c across both phases.",
+        "1": "The melting plateau (36.0 g × 334 J/g) dominates; it cannot be skipped.",
         "3": "Include warming the ice from −10.0 °C to 0 °C."
       }
     },
@@ -38366,9 +38367,9 @@
         ]
       },
       "choiceRationale": {
-        "2": "The second equation must be reversed before adding.",
+        "0": "The CO equation is used once, not doubled.",
         "1": "Reverse only the CO equation, not the result.",
-        "0": "The CO equation is used once, not doubled."
+        "2": "The second equation must be reversed before adding."
       }
     },
     {
@@ -38403,9 +38404,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "ΔH ≈ bonds broken − bonds formed, not the reverse.",
         "1": "Two O₂ and two H₂O molecules: use the coefficients.",
-        "2": "Each H₂O has two O–H bonds: four O–H bonds form."
+        "2": "Each H₂O has two O–H bonds: four O–H bonds form.",
+        "3": "ΔH ≈ bonds broken − bonds formed, not the reverse."
       }
     },
     {
@@ -38440,9 +38441,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "N₂ is in excess; O₂ limits.",
         "0": "180.6 kJ is per mole of reaction as written (2 mol NO), not per mole of NO.",
-        "2": "A positive ΔH means heat is absorbed."
+        "2": "A positive ΔH means heat is absorbed.",
+        "3": "N₂ is in excess; O₂ limits."
       }
     },
     {
@@ -38478,8 +38479,8 @@
       },
       "choiceRationale": {
         "0": "Sign slip when solving for the reactant term.",
-        "3": "The reaction ΔH must be subtracted from the product sum, not added.",
-        "2": "Multiply by the coefficients 2 and 3."
+        "2": "Multiply by the coefficients 2 and 3.",
+        "3": "The reaction ΔH must be subtracted from the product sum, not added."
       }
     },
     {
@@ -38515,8 +38516,8 @@
       },
       "choiceRationale": {
         "0": "The product is liquid water, so use 70.0, not the gas value.",
-        "2": "Multiply each S° by its coefficient.",
-        "1": "Gas → liquid lowers entropy; ΔS° is negative."
+        "1": "Gas → liquid lowers entropy; ΔS° is negative.",
+        "2": "Multiply each S° by its coefficient."
       }
     },
     {
@@ -38551,8 +38552,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Dissolving an ionic solid frees the ions, so entropy increases.",
         "0": "Liquid → gas increases entropy.",
+        "1": "Dissolving an ionic solid frees the ions, so entropy increases.",
         "2": "One gas molecule becomes two, so entropy increases."
       }
     },
@@ -38589,8 +38590,8 @@
       },
       "choiceRationale": {
         "0": "TΔS (35.4 kJ) is smaller than ΔH, so ΔG° stays positive.",
-        "3": "Convert ΔS° to kJ/K before subtracting.",
-        "1": "ΔG = ΔH − TΔS: subtract TΔS."
+        "1": "ΔG = ΔH − TΔS: subtract TΔS.",
+        "3": "Convert ΔS° to kJ/K before subtracting."
       }
     },
     {
@@ -38626,8 +38627,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "B does not change the rate: zero order in B.",
         "0": "s⁻¹ is the unit for a first-order overall rate law.",
+        "1": "B does not change the rate: zero order in B.",
         "3": "Doubling [A] gave four times the rate: second order in A."
       }
     },
@@ -38663,9 +38664,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Ea(rev) = Ea(fwd) − ΔH = 45 + 60.",
+        "0": "The forward and reverse barriers are equal only when ΔH = 0.",
         "2": "Activation energies are never negative.",
-        "0": "The forward and reverse barriers are equal only when ΔH = 0."
+        "3": "Ea(rev) = Ea(fwd) − ΔH = 45 + 60."
       }
     },
     {
@@ -38700,8 +38701,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Products are higher than reactants, so ΔH is positive.",
         "0": "Ea is measured from the reactants, not from zero.",
+        "2": "Products are higher than reactants, so ΔH is positive.",
         "3": "40 kJ/mol is the reverse barrier (130 − 90)."
       }
     },
@@ -38737,8 +38738,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "The overall equation’s coefficients do not give the rate law.",
         "0": "NO is a product of the overall reaction.",
+        "2": "The overall equation’s coefficients do not give the rate law.",
         "3": "Step 2 is fast, so it does not control the rate."
       }
     },
@@ -38774,9 +38775,9 @@
         ]
       },
       "choiceRationale": {
+        "1": "The Arrhenius form uses the natural log.",
         "2": "Use kelvins: 1/27 − 1/37 treats °C as absolute.",
-        "3": "Take ln of the ratio (0.693), not the ratio itself.",
-        "1": "The Arrhenius form uses the natural log."
+        "3": "Take ln of the ratio (0.693), not the ratio itself."
       }
     },
     {
@@ -38811,9 +38812,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "That is the percentage that has reacted.",
         "2": "Half-lives multiply by ½ each time; they do not divide 100% linearly.",
-        "3": "Use e, not 10, in the integrated first-order law.",
-        "0": "That is the percentage that has reacted."
+        "3": "Use e, not 10, in the integrated first-order law."
       }
     },
     {
@@ -38849,8 +38850,8 @@
       },
       "choiceRationale": {
         "1": "Ksp values compare directly only for salts with the same ion ratio.",
-        "3": "Ksp = 4s³ for Ag₂CrO₄; include the 4.",
-        "2": "s is √Ksp for AgCl, not Ksp itself."
+        "2": "s is √Ksp for AgCl, not Ksp itself.",
+        "3": "Ksp = 4s³ for Ag₂CrO₄; include the 4."
       }
     },
     {
@@ -38886,8 +38887,8 @@
       },
       "choiceRationale": {
         "0": "For an exothermic reaction, heating shifts toward reactants and lowers K.",
-        "2": "An inert gas at constant volume leaves every partial pressure unchanged: no shift.",
-        "1": "A catalyst speeds both directions equally; the equilibrium amount is unchanged."
+        "1": "A catalyst speeds both directions equally; the equilibrium amount is unchanged.",
+        "2": "An inert gas at constant volume leaves every partial pressure unchanged: no shift."
       }
     },
     {
@@ -38922,8 +38923,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Removing CO₂ lowers Q below K, so more CaCO₃ decomposes.",
         "0": "Heating an endothermic reaction raises K = [CO₂].",
+        "2": "Removing CO₂ lowers Q below K, so more CaCO₃ decomposes.",
         "3": "Higher pressure shifts toward the side with less gas, consuming CO₂."
       }
     },
@@ -38959,9 +38960,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Multiply x/C by 100 to get a percentage.",
         "1": "Multiply Ka by C before the square root.",
-        "2": "Ka is not the fraction ionized.",
-        "0": "Multiply x/C by 100 to get a percentage."
+        "2": "Ka is not the fraction ionized."
       }
     },
     {
@@ -39103,9 +39104,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Square P(HI): its coefficient is 2.",
+        "0": "Products go in the numerator.",
         "2": "Use equilibrium, not initial, pressures.",
-        "0": "Products go in the numerator."
+        "3": "Square P(HI): its coefficient is 2."
       }
     },
     {
@@ -39140,8 +39141,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Three significant figures overstates the precision of 4.6 mL.",
-        "1": "Two significant figures are justified, not one."
+        "1": "Two significant figures are justified, not one.",
+        "2": "Three significant figures overstates the precision of 4.6 mL."
       }
     },
     {
@@ -39176,8 +39177,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Both conversion factors are inverted.",
         "0": "gal is in the denominator, so divide by 3.785 L/gal.",
+        "1": "Both conversion factors are inverted.",
         "2": "Miles must be multiplied by 1.609 km/mi."
       }
     },
@@ -39214,8 +39215,8 @@
       },
       "choiceRationale": {
         "0": "A change of state is physical.",
-        "3": "Dissolved sugar is still sugar.",
-        "1": "Sublimation is a change of state."
+        "1": "Sublimation is a change of state.",
+        "3": "Dissolved sugar is still sugar."
       }
     },
     {
@@ -39250,8 +39251,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "FeSO₄ is iron(II) sulfate.",
         "1": "The Roman numeral is iron’s charge, not a subscript.",
+        "2": "FeSO₄ is iron(II) sulfate.",
         "3": "One Fe³⁺ cannot balance three SO₄²⁻ (−6)."
       }
     },
@@ -39287,8 +39288,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "NaCl gives only two ions per formula unit.",
-        "2": "Acetic acid is a weak electrolyte: only a few percent ionizes."
+        "2": "Acetic acid is a weak electrolyte: only a few percent ionizes.",
+        "3": "NaCl gives only two ions per formula unit."
       }
     },
     {
@@ -39323,9 +39324,9 @@
         ]
       },
       "choiceRationale": {
-        "2": "Ammonium nitrate contains two N atoms (one in NH₄⁺, one in NO₃⁻).",
+        "0": "That is the hydrogen percentage.",
         "1": "That is the oxygen percentage.",
-        "0": "That is the hydrogen percentage."
+        "2": "Ammonium nitrate contains two N atoms (one in NH₄⁺, one in NO₃⁻)."
       }
     },
     {
@@ -39397,8 +39398,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Graham’s law has a square root: square the rate ratio.",
         "1": "The slower gas must be heavier than O₂.",
+        "2": "Graham’s law has a square root: square the rate ratio.",
         "3": "Slower means heavier, and the ratio is squared."
       }
     },
@@ -39434,8 +39435,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Partial pressure follows mole fraction, not mass fraction.",
         "0": "Pressure splits by moles, not equally between two gases.",
+        "1": "Partial pressure follows mole fraction, not mass fraction.",
         "3": "That is helium’s partial pressure."
       }
     },
@@ -39471,9 +39472,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Work done by the system is negative.",
+        "0": "The system did more work than the heat it absorbed.",
         "1": "Heat absorbed is positive.",
-        "0": "The system did more work than the heat it absorbed."
+        "3": "Work done by the system is negative."
       }
     },
     {
@@ -39508,8 +39509,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "That treats Cal as the small calorie.",
         "1": "Multiply by 4.184; do not divide.",
+        "2": "That treats Cal as the small calorie.",
         "3": "kcal → kJ already uses 4.184; no extra × 1000."
       }
     },
@@ -39545,8 +39546,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Two moles of gas become two moles of gas: Δn = 0.",
         "0": "No gas: PΔV ≈ 0.",
+        "1": "Two moles of gas become two moles of gas: Δn = 0.",
         "2": "Δn(gas) = +1, smaller than |−3|."
       }
     },
@@ -39582,9 +39583,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "A larger specific heat means a smaller temperature change.",
         "1": "ΔT depends on c as well as q.",
-        "2": "The ratio is inverted."
+        "2": "The ratio is inverted.",
+        "3": "A larger specific heat means a smaller temperature change."
       }
     },
     {
@@ -39620,8 +39621,8 @@
       },
       "choiceRationale": {
         "1": "The solution warmed, so the reaction released heat: ΔH < 0.",
-        "3": "Only 0.0500 mol of each reactant, so 0.0500 mol of water.",
-        "2": "Divide by the moles of water formed."
+        "2": "Divide by the moles of water formed.",
+        "3": "Only 0.0500 mol of each reactant, so 0.0500 mol of water."
       }
     },
     {
@@ -39692,9 +39693,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Graphite, not diamond, is carbon’s standard state.",
         "1": "CO is a compound, not an element.",
-        "3": "That makes 2 mol, so its ΔH is twice ΔH°f.",
-        "0": "Graphite, not diamond, is carbon’s standard state."
+        "3": "That makes 2 mol, so its ΔH is twice ΔH°f."
       }
     },
     {
@@ -39729,9 +39730,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Divide by 4 once, not twice.",
         "1": "ΔH is for 4 mol Al, so divide by 4.",
-        "3": "The equation produces 4 mol Al, not 2.",
-        "0": "Divide by 4 once, not twice."
+        "3": "The equation produces 4 mol Al, not 2."
       }
     },
     {
@@ -39766,9 +39767,9 @@
         ]
       },
       "choiceRationale": {
+        "0": "Halve, do not double.",
         "1": "Reversing the equation changes the sign.",
-        "3": "Only 1 mol H₂O decomposes, so halve it.",
-        "0": "Halve, do not double."
+        "3": "Only 1 mol H₂O decomposes, so halve it."
       }
     },
     {
@@ -39803,8 +39804,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "An exothermic reaction raises the entropy of the surroundings.",
         "0": "Convert ΔH to J before dividing by T.",
+        "2": "An exothermic reaction raises the entropy of the surroundings.",
         "3": "ΔS(univ) > 0 means the process is spontaneous."
       }
     },
@@ -39840,8 +39841,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "An endothermic process lowers ΔS(surr), so both terms would be negative.",
-        "0": "The second law concerns the universe, not the system alone."
+        "0": "The second law concerns the universe, not the system alone.",
+        "3": "An endothermic process lowers ΔS(surr), so both terms would be negative."
       }
     },
     {
@@ -39876,8 +39877,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Elements in their standard states have ΔH°f = 0, but S° > 0.",
-        "0": "0 °C is 273 K, not absolute zero."
+        "0": "0 °C is 273 K, not absolute zero.",
+        "2": "Elements in their standard states have ΔH°f = 0, but S° > 0."
       }
     },
     {
@@ -39949,8 +39950,8 @@
       },
       "choiceRationale": {
         "0": "T must be in kelvins.",
-        "3": "Convert kJ to J to get J/K.",
-        "1": "Liquid → gas increases entropy."
+        "1": "Liquid → gas increases entropy.",
+        "3": "Convert kJ to J to get J/K."
       }
     },
     {
@@ -39985,8 +39986,8 @@
         ]
       },
       "choiceRationale": {
-        "1": "Multiply by the coefficients (2).",
         "0": "Subtract the reactant term.",
+        "1": "Multiply by the coefficients (2).",
         "3": "Products minus reactants, not the reverse."
       }
     },
@@ -40058,8 +40059,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Two H₂O form per O₂ consumed.",
-        "0": "The ratio is inverted."
+        "0": "The ratio is inverted.",
+        "2": "Two H₂O form per O₂ consumed."
       }
     },
     {
@@ -40094,9 +40095,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Rates are reported as positive numbers.",
         "1": "Use the change in concentration, not the final value.",
-        "2": "Divide by 100.0 s, not 10 s."
+        "2": "Divide by 100.0 s, not 10 s.",
+        "3": "Rates are reported as positive numbers."
       }
     },
     {
@@ -40131,9 +40132,9 @@
         ]
       },
       "choiceRationale": {
-        "2": "That uses the first-order law.",
         "0": "Zero-order half-lives shrink as [A] falls; two equal half-lives do not apply.",
-        "1": "That uses the second-order law."
+        "1": "That uses the second-order law.",
+        "2": "That uses the first-order law."
       }
     },
     {
@@ -40169,8 +40170,8 @@
       },
       "choiceRationale": {
         "0": "ln2/k is the first-order half-life.",
-        "3": "Only first-order half-lives are constant.",
-        "1": "t½ = 1/(k[A]₀), not k[A]₀."
+        "1": "t½ = 1/(k[A]₀), not k[A]₀.",
+        "3": "Only first-order half-lives are constant."
       }
     },
     {
@@ -40241,9 +40242,9 @@
         ]
       },
       "choiceRationale": {
+        "1": "ΔH depends only on reactants and products.",
         "2": "Only temperature changes K.",
-        "3": "The reverse reaction shares the same lowered barrier.",
-        "1": "ΔH depends only on reactants and products."
+        "3": "The reverse reaction shares the same lowered barrier."
       }
     },
     {
@@ -40315,8 +40316,8 @@
       },
       "choiceRationale": {
         "0": "Ea does not change with temperature.",
-        "3": "Collision frequency rises only slightly (about √T).",
-        "1": "k increases with temperature."
+        "1": "k increases with temperature.",
+        "3": "Collision frequency rises only slightly (about √T)."
       }
     },
     {
@@ -40351,8 +40352,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Br₂ is made in step 1 and used in step 2: an intermediate.",
-        "0": "Br⁻ cancels in the overall equation."
+        "0": "Br⁻ cancels in the overall equation.",
+        "2": "Br₂ is made in step 1 and used in step 2: an intermediate."
       }
     },
     {
@@ -40423,8 +40424,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "Pure solids do not appear in K.",
         "0": "The coefficients 2 become exponents.",
+        "2": "Pure solids do not appear in K.",
         "3": "Coefficients are exponents, not multipliers."
       }
     },
@@ -40498,8 +40499,8 @@
       },
       "choiceRationale": {
         "0": "Q > K means too much product: the shift is to the left.",
-        "3": "Square [NO₂].",
-        "1": "Products go in the numerator."
+        "1": "Products go in the numerator.",
+        "3": "Square [NO₂]."
       }
     },
     {
@@ -40534,9 +40535,9 @@
         ]
       },
       "choiceRationale": {
-        "2": "ln 0.020 is negative, so RT ln Q lowers ΔG.",
+        "0": "ΔG° must be included.",
         "1": "ΔG° describes standard conditions (1 atm each), not this mixture.",
-        "0": "ΔG° must be included."
+        "2": "ln 0.020 is negative, so RT ln Q lowers ΔG."
       }
     },
     {
@@ -40571,8 +40572,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "Concentration changes shift the position, not K.",
-        "1": "The shift toward products raises [NH₃]."
+        "1": "The shift toward products raises [NH₃].",
+        "3": "Concentration changes shift the position, not K."
       }
     },
     {
@@ -40607,8 +40608,8 @@
         ]
       },
       "choiceRationale": {
-        "3": "K decreased on heating, so heating disfavors HI.",
-        "0": "Δn(gas) = 0 removes the pressure effect, not the temperature effect."
+        "0": "Δn(gas) = 0 removes the pressure effect, not the temperature effect.",
+        "3": "K decreased on heating, so heating disfavors HI."
       }
     },
     {
@@ -40644,8 +40645,8 @@
       },
       "choiceRationale": {
         "1": "s² fits a 1:1 salt; this one is 2:1.",
-        "3": "Square the 2s for Ag⁺.",
-        "2": "Include the carbonate concentration, s."
+        "2": "Include the carbonate concentration, s.",
+        "3": "Square the 2s for Ag⁺."
       }
     },
     {
@@ -40680,9 +40681,9 @@
         ]
       },
       "choiceRationale": {
-        "3": "Multiply Kb by the concentration before the square root.",
+        "0": "NH₃ is a weak base and ionizes only slightly.",
         "1": "Take the square root.",
-        "0": "NH₃ is a weak base and ionizes only slightly."
+        "3": "Multiply Kb by the concentration before the square root."
       }
     },
     {
@@ -40717,8 +40718,8 @@
         ]
       },
       "choiceRationale": {
-        "2": "A Ka below 1 alone does not make x small.",
         "1": "The threshold is 400, not 100.",
+        "2": "A Ka below 1 alone does not make x small.",
         "3": "When [HA]₀/Ka > 400 the approximation is fine."
       }
     },
@@ -44220,6 +44221,118 @@
           "C. \\(1.44 \\times 10^{-9}\\); yes"
         ],
         "text": "C. \\(1.44 \\times 10^{-9}\\); yes"
+      }
+    },
+    {
+      "id": "CHEM-MM-125",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-nomenclature",
+      "title": "Chemical nomenclature",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 125,
+      "choices": [
+        "Nitrogen dioxide",
+        "Dinitrogen tetroxide",
+        "Dinitrogen pentoxide",
+        "Tetranitrogen dioxide"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the systematic name of N₂O₄?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. Dinitrogen tetroxide"
+        ],
+        "text": "B. Dinitrogen tetroxide"
+      }
+    },
+    {
+      "id": "CHEM-MM-126",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-nomenclature",
+      "title": "Chemical nomenclature",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 126,
+      "choices": [
+        "Hypochlorous acid",
+        "Chloric acid",
+        "Hydrochloric acid",
+        "Chlorous acid"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the name of HClO₂(aq)?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Chlorous acid"
+        ],
+        "text": "D. Chlorous acid"
+      }
+    },
+    {
+      "id": "CHEM-MM-127",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-nomenclature",
+      "title": "Chemical nomenclature",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 127,
+      "choices": [
+        "Fe₂(SO₄)₃",
+        "FeSO₄",
+        "Fe₂(SO₃)₃",
+        "Fe₃(SO₄)₂"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which formula represents iron(III) sulfate?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Fe₂(SO₄)₃"
+        ],
+        "text": "A. Fe₂(SO₄)₃"
+      }
+    },
+    {
+      "id": "CHEM-MM-128",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-nomenclature",
+      "title": "Chemical nomenclature",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 128,
+      "choices": [
+        "Copper(I) nitrate trihydrate",
+        "Copper(II) nitrite trihydrate",
+        "Copper(II) nitrate trihydrate",
+        "Copper(II) nitrate dihydrate"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the full name of Cu(NO₃)₂·3H₂O?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Copper(II) nitrate trihydrate"
+        ],
+        "text": "C. Copper(II) nitrate trihydrate"
       }
     }
   ],

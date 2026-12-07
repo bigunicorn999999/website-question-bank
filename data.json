@@ -74,7 +74,15 @@
     "CHEM 9": "Chapter 9 · Thermochemistry",
     "CHEM 10": "Chapter 10 · Entropy and Gibbs free energy",
     "CHEM 11": "Chapter 11 · Chemical kinetics",
-    "CHEM 12": "Chapter 12 · Chemical equilibrium"
+    "CHEM 12": "Chapter 12 · Chemical equilibrium",
+    "CHEM-MM-matter": "Matter & classification",
+    "CHEM-MM-solutions": "Net ionic & solution molarity",
+    "CHEM-MM-bonding": "Bonding & polarity",
+    "CHEM-MM-quantum": "Quantum numbers & periodic trends",
+    "CHEM-MM-gases": "Gases & kinetic theory",
+    "CHEM-MM-thermo": "Thermochemistry & thermodynamics",
+    "CHEM-MM-kinetics": "Kinetics",
+    "CHEM-MM-equilibrium": "Equilibrium, acids & solubility"
   },
   "questions": [
     {
@@ -40713,6 +40721,3506 @@
         "1": "The threshold is 400, not 100.",
         "3": "When [HA]₀/Ka > 400 the approximation is fine."
       }
+    },
+    {
+      "id": "CHEM-MM-001",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-matter",
+      "title": "Classification of matter",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 1,
+      "choices": [
+        "Pure compound",
+        "Homogeneous mixture",
+        "Pure element",
+        "Heterogeneous mixture"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A sealed flask contains only gaseous O₂. Which classification is most precise?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Pure element"
+        ],
+        "text": "C. Pure element"
+      }
+    },
+    {
+      "id": "CHEM-MM-002",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-matter",
+      "title": "Classification of matter",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 2,
+      "choices": [
+        "Homogeneous mixture",
+        "Heterogeneous mixture",
+        "Pure compound",
+        "Pure element"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A clear sample contains ethanol and water mixed uniformly throughout. How should the sample be classified?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Homogeneous mixture"
+        ],
+        "text": "A. Homogeneous mixture"
+      }
+    },
+    {
+      "id": "CHEM-MM-003",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-matter",
+      "title": "Classification of matter",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 3,
+      "choices": [
+        "A homogeneous mixture of two compounds",
+        "A heterogeneous mixture of two chemical substances",
+        "One pure compound present in two phases",
+        "One pure element present in two phases"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A closed vial at 0 °C contains only pure ice and liquid water in equilibrium. Classify the matter in the vial."
+      ],
+      "answer": {
+        "blocks": [
+          "C. One pure compound present in two phases"
+        ],
+        "text": "C. One pure compound present in two phases"
+      }
+    },
+    {
+      "id": "CHEM-MM-004",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-matter",
+      "title": "Classification of matter",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 4,
+      "choices": [
+        "I is a homogeneous mixture; II is a pure compound in two phases.",
+        "I is a pure compound; II is a pure compound in two phases.",
+        "I is a homogeneous mixture; II is a pure element in two phases.",
+        "I is a pure element; II is a heterogeneous mixture of two substances."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Container I holds only O₂ and O₃ gases, uniformly mixed. Container II holds only CO₂ and solid CO₂. Which classification is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. I is a homogeneous mixture; II is a pure compound in two phases."
+        ],
+        "text": "A. I is a homogeneous mixture; II is a pure compound in two phases."
+      }
+    },
+    {
+      "id": "CHEM-MM-005",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Net ionic equations & spectators",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 5,
+      "choices": [
+        "2 Na⁺(aq) + SO₄²⁻(aq) → Na₂SO₄(s)",
+        "Ba²⁺(aq) + 2 NO₃⁻(aq) → Ba(NO₃)₂(s)",
+        "Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)",
+        "Ba(NO₃)₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2 NaNO₃(aq)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Aqueous barium nitrate and sodium sulfate are mixed. All nitrates and sodium salts are soluble; BaSO₄ is insoluble. Choose the net ionic equation."
+      ],
+      "answer": {
+        "blocks": [
+          "C. Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)"
+        ],
+        "text": "C. Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)"
+      }
+    },
+    {
+      "id": "CHEM-MM-006",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Net ionic equations & spectators",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 6,
+      "choices": [
+        "K⁺ and OH⁻",
+        "H⁺ and Br⁻",
+        "H⁺ and OH⁻",
+        "K⁺ and Br⁻"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Aqueous HBr and KOH react to form KBr(aq) and water. HBr and KOH are strong electrolytes. Which ions are spectators?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. K⁺ and Br⁻"
+        ],
+        "text": "D. K⁺ and Br⁻"
+      }
+    },
+    {
+      "id": "CHEM-MM-007",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Net ionic equations & spectators",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 7,
+      "choices": [
+        "Ba²⁺(aq) + 2 C₂H₃O₂⁻(aq) → Ba(C₂H₃O₂)₂(s)",
+        "H⁺(aq) + OH⁻(aq) → H₂O(l)",
+        "HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)",
+        "2 HC₂H₃O₂(aq) + Ba(OH)₂(aq) → Ba(C₂H₃O₂)₂(aq) + 2 H₂O(l)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Aqueous acetic acid, HC₂H₃O₂, is neutralized by aqueous Ba(OH)₂. Acetic acid is weak, the dissolved base is fully dissociated, and barium acetate is soluble. Choose the net ionic equation with the lowest whole-number coefficients."
+      ],
+      "answer": {
+        "blocks": [
+          "C. HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)"
+        ],
+        "text": "C. HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)"
+      }
+    },
+    {
+      "id": "CHEM-MM-008",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Net ionic equations & spectators",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 8,
+      "choices": [
+        "Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: Mg²⁺",
+        "Mg(OH)₂(s) + 2 HNO₃(aq) → Mg(NO₃)₂(aq) + 2 H₂O(l); no spectators",
+        "H⁺(aq) + OH⁻(aq) → H₂O(l); spectators: Mg²⁺ and NO₃⁻",
+        "Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Solid Mg(OH)₂ reacts with aqueous HNO₃ to make Mg(NO₃)₂(aq) and water. Nitric acid and magnesium nitrate dissociate completely in water. Which net ionic equation and spectator-ion list match the stated reaction?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+        ],
+        "text": "D. Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+      }
+    },
+    {
+      "id": "CHEM-MM-009",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Solution molarity & dilution",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 9,
+      "choices": [
+        "0.1600 M",
+        "0.3199 M",
+        "0.0800 M",
+        "0.0400 M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Dissolve 2.84 g Na₂SO₄ (142.04 g/mol) to make 250.0 mL of solution. Assume complete dissociation. Find [Na⁺]."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.1600 M"
+        ],
+        "text": "A. 0.1600 M"
+      }
+    },
+    {
+      "id": "CHEM-MM-010",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Solution molarity & dilution",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 10,
+      "choices": [
+        "0.392 M",
+        "0.059 M",
+        "0.131 M",
+        "0.261 M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Dissolve 4.16 g K₃PO₄ (212.27 g/mol) and dilute to a final volume of 150.0 mL. Assume complete dissociation. Find [K⁺]."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.392 M"
+        ],
+        "text": "A. 0.392 M"
+      }
+    },
+    {
+      "id": "CHEM-MM-011",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Solution molarity & dilution",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 11,
+      "choices": [
+        "0.1152 M",
+        "0.3075 M",
+        "0.1574 M",
+        "0.0998 M"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Mix 24.0 mL of 0.220 M NaCl with 40.0 mL of 0.180 M MgCl₂. Dilute the mixture to 125.0 mL. Assume complete dissociation and no reaction. Find [Cl⁻]."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.1574 M"
+        ],
+        "text": "C. 0.1574 M"
+      }
+    },
+    {
+      "id": "CHEM-MM-012",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-solutions",
+      "title": "Solution molarity & dilution",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 12,
+      "choices": [
+        "0.0458 M",
+        "0.7324 M",
+        "0.0153 M",
+        "0.3662 M"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A student makes 100.0 mL of stock solution by dissolving 5.20 g Al(NO₃)₃ (213.00 g/mol). She transfers 12.50 mL of this stock to a 200.0 mL volumetric flask and fills it to the mark. Assume complete dissociation. Find the final nitrate concentration."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.0458 M"
+        ],
+        "text": "A. 0.0458 M"
+      }
+    },
+    {
+      "id": "CHEM-MM-013",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Bond length & bond order",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 13,
+      "choices": [
+        "H–I",
+        "H–Cl",
+        "H–Br",
+        "H–F"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which H–halogen single bond is expected to be shortest?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. H–F"
+        ],
+        "text": "D. H–F"
+      }
+    },
+    {
+      "id": "CHEM-MM-014",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Bond length & bond order",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 14,
+      "choices": [
+        "C≡C < C–C < C=C",
+        "C≡C < C=C < C–C",
+        "C=C < C≡C < C–C",
+        "C–C < C=C < C≡C"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Order the carbon–carbon bonds from shortest to longest."
+      ],
+      "answer": {
+        "blocks": [
+          "B. C≡C < C=C < C–C"
+        ],
+        "text": "B. C≡C < C=C < C–C"
+      }
+    },
+    {
+      "id": "CHEM-MM-015",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Bond length & bond order",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 15,
+      "choices": [
+        "Formaldehyde < formate < methanol",
+        "Methanol < formate < formaldehyde",
+        "Formaldehyde < methanol < formate",
+        "Formate < formaldehyde < methanol"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Compare C–O bond lengths in methanol (C–O single), the formate ion (two equivalent C–O bonds), and formaldehyde (C=O). Based on bond order, what is the expected order from shortest to longest?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Formaldehyde < formate < methanol"
+        ],
+        "text": "A. Formaldehyde < formate < methanol"
+      }
+    },
+    {
+      "id": "CHEM-MM-016",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Bond length & bond order",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 16,
+      "choices": [
+        "Both ions have average N–O bond order 1.5, so bond order predicts equal lengths.",
+        "Nitrate has the higher average N–O bond order, so its N–O bonds are expected to be shorter.",
+        "Nitrite has the lower average N–O bond order, so its N–O bonds are expected to be longer.",
+        "Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Compare the N–O bonds in nitrite, NO₂⁻, and nitrate, NO₃⁻. Use the equivalent major octet resonance contributors and average bond order. Which statement is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+        ],
+        "text": "D. Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+      }
+    },
+    {
+      "id": "CHEM-MM-017",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Molecular polarity & dipoles",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 17,
+      "choices": [
+        "H₂S (bent)",
+        "BCl₃ (trigonal planar)",
+        "SiCl₄ (tetrahedral)",
+        "CO₂ (linear)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which molecule has a nonzero permanent dipole? Use the stated geometries."
+      ],
+      "answer": {
+        "blocks": [
+          "A. H₂S (bent)"
+        ],
+        "text": "A. H₂S (bent)"
+      }
+    },
+    {
+      "id": "CHEM-MM-018",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Molecular polarity & dipoles",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 18,
+      "choices": [
+        "SF₆ (octahedral)",
+        "XeF₂ (linear)",
+        "NH₃ (trigonal pyramidal)",
+        "PF₅ (trigonal bipyramidal)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Use the VSEPR shapes to predict which molecule has the largest permanent dipole among these choices."
+      ],
+      "answer": {
+        "blocks": [
+          "C. NH₃ (trigonal pyramidal)"
+        ],
+        "text": "C. NH₃ (trigonal pyramidal)"
+      }
+    },
+    {
+      "id": "CHEM-MM-019",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Molecular polarity & dipoles",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 19,
+      "choices": [
+        "SF₆ and XeF₄",
+        "SF₄ and XeF₂",
+        "SF₄ and XeOF₄",
+        "XeOF₄ and BF₃"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which pair consists of two molecules with nonzero permanent dipoles? Assume ideal VSEPR geometries."
+      ],
+      "answer": {
+        "blocks": [
+          "C. SF₄ and XeOF₄"
+        ],
+        "text": "C. SF₄ and XeOF₄"
+      }
+    },
+    {
+      "id": "CHEM-MM-020",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-bonding",
+      "title": "Molecular polarity & dipoles",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 20,
+      "choices": [
+        "Both isomers have zero net dipole because the formulas are identical.",
+        "The cis isomer has a nonzero net dipole; the trans isomer’s bond dipoles cancel by symmetry.",
+        "The trans isomer has a nonzero net dipole; the cis isomer’s bond dipoles cancel by symmetry.",
+        "Both isomers have the same nonzero net dipole because both contain polar C–Cl bonds."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Two isomers of C₂H₂Cl₂ have one H and one Cl bonded to each carbon of a C=C bond. In the cis isomer the Cl atoms are on the same side; in the trans isomer they are on opposite sides. Which statement is correct for their flat geometries?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. The cis isomer has a nonzero net dipole; the trans isomer’s bond dipoles cancel by symmetry."
+        ],
+        "text": "B. The cis isomer has a nonzero net dipole; the trans isomer’s bond dipoles cancel by symmetry."
+      }
+    },
+    {
+      "id": "CHEM-MM-021",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Valence & ion electron configurations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 21,
+      "choices": [
+        "(4, 1, +2, −½)",
+        "(4, 1, 0, +½)",
+        "(4, 0, 0, −½)",
+        "(3, 2, +1, +½)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For a ground-state bromine atom (Z = 35), which tuple (n, ℓ, mℓ, mₛ) could describe an electron in the highest-energy occupied valence subshell?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. (4, 1, 0, +½)"
+        ],
+        "text": "B. (4, 1, 0, +½)"
+      }
+    },
+    {
+      "id": "CHEM-MM-022",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Valence & ion electron configurations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 22,
+      "choices": [
+        "(3, 0, 0, +½)",
+        "(3, 1, 0, +½)",
+        "(2, 1, 0, −½)",
+        "(3, 1, −2, −½)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For a ground-state sulfur atom (Z = 16), which tuple (n, ℓ, mℓ, mₛ) could describe an electron in the highest-energy occupied valence subshell?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. (3, 1, 0, +½)"
+        ],
+        "text": "B. (3, 1, 0, +½)"
+      }
+    },
+    {
+      "id": "CHEM-MM-023",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Valence & ion electron configurations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 23,
+      "choices": [
+        "(4, 2, 0, +½)",
+        "(5, 0, −1, +½)",
+        "(5, 1, 0, +½)",
+        "(5, 0, 0, −½)"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which tuple (n, ℓ, mℓ, mₛ) can describe an electron in the outermost occupied shell of ground-state Sn²⁺ (Sn has Z = 50)?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. (5, 0, 0, −½)"
+        ],
+        "text": "D. (5, 0, 0, −½)"
+      }
+    },
+    {
+      "id": "CHEM-MM-024",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Valence & ion electron configurations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 24,
+      "choices": [
+        "It has configuration [Ar] 3d⁴ and four unpaired electrons.",
+        "It has configuration [Ar] 3d⁵ and five unpaired electrons.",
+        "It has configuration [Ar] 3d³ 4s¹ and four unpaired electrons.",
+        "It has configuration [Ar] 3d⁴ and two unpaired electrons."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which statement about ground-state Cr²⁺ (Cr has Z = 24) is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. It has configuration [Ar] 3d⁴ and four unpaired electrons."
+        ],
+        "text": "A. It has configuration [Ar] 3d⁴ and four unpaired electrons."
+      }
+    },
+    {
+      "id": "CHEM-MM-025",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Allowed quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 25,
+      "choices": [
+        "(3, 0, 0, 0)",
+        "(3, 3, 0, −½)",
+        "(3, 2, −2, +½)",
+        "(3, 1, +2, +½)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which tuple (n, ℓ, mℓ, mₛ) is allowed?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. (3, 2, −2, +½)"
+        ],
+        "text": "C. (3, 2, −2, +½)"
+      }
+    },
+    {
+      "id": "CHEM-MM-026",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Allowed quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 26,
+      "choices": [
+        "4f",
+        "4d",
+        "3d",
+        "4p"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which subshell does n = 4 and ℓ = 2 identify?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 4d"
+        ],
+        "text": "B. 4d"
+      }
+    },
+    {
+      "id": "CHEM-MM-027",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Allowed quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 27,
+      "choices": [
+        "2",
+        "8",
+        "4",
+        "6"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "How many distinct allowed tuples (n, ℓ, mℓ, mₛ) have n = 4 and mℓ = −2? Count both permitted spin values."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 4"
+        ],
+        "text": "C. 4"
+      }
+    },
+    {
+      "id": "CHEM-MM-028",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Allowed quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 28,
+      "choices": [
+        "(4, 2, −1, +½) and (4, 2, −1, −½)",
+        "(4, 2, −1, +½) and (4, 1, −1, −½)",
+        "(4, 2, −1, +½) and (4, 2, 0, −½)",
+        "(4, 2, −1, +½) and (4, 2, −1, +½)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which pair of tuples can describe two different electrons occupying the same orbital at the same time? Tuple order is (n, ℓ, mℓ, mₛ)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. (4, 2, −1, +½) and (4, 2, −1, −½)"
+        ],
+        "text": "A. (4, 2, −1, +½) and (4, 2, −1, −½)"
+      }
+    },
+    {
+      "id": "CHEM-MM-029",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 29,
+      "choices": [
+        "2",
+        "3",
+        "18",
+        "6"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the maximum number of electrons in a single atom that can have n = 3 and ℓ = 1?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. 6"
+        ],
+        "text": "D. 6"
+      }
+    },
+    {
+      "id": "CHEM-MM-030",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 30,
+      "choices": [
+        "2",
+        "10",
+        "1",
+        "5"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the maximum number of electrons in a single atom that can have n = 4, ℓ = 2, and mℓ = +1?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 2"
+        ],
+        "text": "A. 2"
+      }
+    },
+    {
+      "id": "CHEM-MM-031",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 31,
+      "choices": [
+        "8",
+        "5",
+        "18",
+        "9"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the maximum number of electrons in one atom with n = 3 and mₛ = −½? Count every permitted subshell in that shell."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 9"
+        ],
+        "text": "D. 9"
+      }
+    },
+    {
+      "id": "CHEM-MM-032",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 32,
+      "choices": [
+        "12",
+        "3",
+        "8",
+        "6"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "What is the maximum number of electrons in one atom with n = 4, |mℓ| = 1, and mₛ = +½?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. 6"
+        ],
+        "text": "D. 6"
+      }
+    },
+    {
+      "id": "CHEM-MM-033",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 33,
+      "choices": [
+        "8",
+        "18",
+        "12",
+        "6"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "In ground-state Ca (Z = 20), how many occupied electrons have ℓ = 1? Include core electrons."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 12"
+        ],
+        "text": "C. 12"
+      }
+    },
+    {
+      "id": "CHEM-MM-034",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 34,
+      "choices": [
+        "10",
+        "5",
+        "2",
+        "8"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "In ground-state Zn²⁺ (Zn has Z = 30), how many electrons have n = 3 and ℓ = 2?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 10"
+        ],
+        "text": "A. 10"
+      }
+    },
+    {
+      "id": "CHEM-MM-035",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 35,
+      "choices": [
+        "8",
+        "9",
+        "7",
+        "4"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Ground-state Mn³⁺ has configuration [Ar] 3d⁴. How many electrons have both n = 3 and mₛ = +½? Use a Hund's-rule orbital diagram with singly occupied orbitals drawn spin-up."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 8"
+        ],
+        "text": "A. 8"
+      }
+    },
+    {
+      "id": "CHEM-MM-036",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Electron counting & quantum numbers",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 36,
+      "choices": [
+        "6",
+        "8",
+        "10",
+        "4"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Ground-state Sr (Z = 38) has configuration [Kr] 5s². How many of its occupied electrons have mℓ = −1? Include the core."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 8"
+        ],
+        "text": "B. 8"
+      }
+    },
+    {
+      "id": "CHEM-MM-037",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Ionization energy & periodic trends",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 37,
+      "choices": [
+        "Group 13",
+        "Group 14",
+        "Group 2",
+        "Group 1"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "The first four ionization energies of element X are approximately 580, 1,820, 2,750, and 11,600 kJ/mol. Which main-group family does the large jump indicate?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Group 13"
+        ],
+        "text": "A. Group 13"
+      }
+    },
+    {
+      "id": "CHEM-MM-038",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Ionization energy & periodic trends",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 38,
+      "choices": [
+        "II",
+        "I",
+        "All three",
+        "III"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Three elements from Period 3 have successive ionization energies as shown (kJ/mol). Which data set belongs to Mg?",
+        "I: 496, 4,560, 6,910",
+        "II: 738, 1,450, 7,730",
+        "III: 578, 1,820, 2,750"
+      ],
+      "answer": {
+        "blocks": [
+          "A. II"
+        ],
+        "text": "A. II"
+      }
+    },
+    {
+      "id": "CHEM-MM-039",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Ionization energy & periodic trends",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 39,
+      "choices": [
+        "3p²",
+        "3s²",
+        "3s¹ 3p¹",
+        "3s² 3p²"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A Period 3 main-group element shows a large jump from its fourth to its fifth ionization energy. What is the ground-state valence configuration of its 2+ ion?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 3s²"
+        ],
+        "text": "B. 3s²"
+      }
+    },
+    {
+      "id": "CHEM-MM-040",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-quantum",
+      "title": "Ionization energy & periodic trends",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 40,
+      "choices": [
+        "X is Al, Y is Mg, and X has the larger neutral atomic radius.",
+        "X is Al, Y is Na, and X has the smaller neutral atomic radius.",
+        "X is Mg, Y is Na, and X has the smaller neutral atomic radius.",
+        "X is Al, Y is Na, and X has the larger neutral atomic radius."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A Period 3 element X has its largest jump among the first six ionization energies between IE₃ and IE₄. A second Period 3 element Y has a corresponding jump between IE₁ and IE₂. Which comparison is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. X is Al, Y is Na, and X has the smaller neutral atomic radius."
+        ],
+        "text": "B. X is Al, Y is Na, and X has the smaller neutral atomic radius."
+      }
+    },
+    {
+      "id": "CHEM-MM-041",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-gases",
+      "title": "Ideal gas laws & KMT",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 41,
+      "choices": [
+        "Number of atoms",
+        "Root-mean-square speed",
+        "Mass",
+        "Density"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Two ideal-gas bulbs of equal volume hold pure Ne and pure Ar at the same temperature and pressure. Which quantity is equal for the gases?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Number of atoms"
+        ],
+        "text": "A. Number of atoms"
+      }
+    },
+    {
+      "id": "CHEM-MM-042",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-gases",
+      "title": "Ideal gas laws & KMT",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 42,
+      "choices": [
+        "CH₄ has greater average translational kinetic energy per molecule; the densities are the same.",
+        "Both gases have the same root-mean-square speed; CO₂ has greater density.",
+        "CO₂ has smaller density; both gases have the same average translational kinetic energy per molecule.",
+        "CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Separate bulbs hold ideal CH₄ and CO₂ at the same temperature and pressure. Which statement is true?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+        ],
+        "text": "D. CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+      }
+    },
+    {
+      "id": "CHEM-MM-043",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-gases",
+      "title": "Ideal gas laws & KMT",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 43,
+      "choices": [
+        "1.50 and 0.297",
+        "1.00 and 0.198",
+        "0.667 and 0.132",
+        "0.667 and 0.198"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Two equal-volume bulbs contain ideal He and Ne at the same pressure. The He is at 450 K and the Ne is at 300 K. Using M(He) = 4.00 and M(Ne) = 20.18 g/mol, what are n(He)/n(Ne) and ρ(He)/ρ(Ne)?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.667 and 0.132"
+        ],
+        "text": "C. 0.667 and 0.132"
+      }
+    },
+    {
+      "id": "CHEM-MM-044",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-gases",
+      "title": "Ideal gas laws & KMT",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 44,
+      "choices": [
+        "1.07 and 1.14",
+        "1.00 and 0.876",
+        "0.936 and 0.876",
+        "1.07 and 0.876"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Ideal N₂ and O₂ samples are both at 320 K and 1.25 atm, each in a 1.80 L bulb. What are u_rms(N₂)/u_rms(O₂) and m(N₂)/m(O₂)? Use M(N₂) = 28.02 g/mol and M(O₂) = 32.00 g/mol."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 1.07 and 0.876"
+        ],
+        "text": "D. 1.07 and 0.876"
+      }
+    },
+    {
+      "id": "CHEM-MM-045",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "First law & reaction enthalpy",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 45,
+      "choices": [
+        "44 J",
+        "100 J",
+        "-100 J",
+        "-44 J"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A system absorbs 72 J of heat and does 28 J of work on its surroundings. Find ΔE for the system."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 44 J"
+        ],
+        "text": "A. 44 J"
+      }
+    },
+    {
+      "id": "CHEM-MM-046",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "First law & reaction enthalpy",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 46,
+      "choices": [
+        "-200.1 kJ",
+        "-100.0 kJ",
+        "100.0 kJ",
+        "-1633.1 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At constant pressure, the reaction 2 H₂(g) + O₂(g) → 2 H₂O(l) has ΔH = −571.6 kJ as written. What is the signed heat when 0.350 mol of H₂O(l) forms?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. -100.0 kJ"
+        ],
+        "text": "B. -100.0 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-047",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "First law & reaction enthalpy",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 47,
+      "choices": [
+        "460 J",
+        "-1100 J",
+        "-320 J",
+        "1100 J"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A gas is compressed from 8.50 L to 3.00 L against a constant external pressure of 1.40 atm. During compression, the gas releases 320 J of heat. Find ΔE for the gas. Use 1 L·atm = 101.325 J."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 460 J"
+        ],
+        "text": "A. 460 J"
+      }
+    },
+    {
+      "id": "CHEM-MM-048",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "First law & reaction enthalpy",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 48,
+      "choices": [
+        "-84.9 kJ",
+        "70.8 kJ",
+        "-70.8 kJ",
+        "-35.4 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 CO(g) + O₂(g) → 2 CO₂(g), ΔH = −566.0 kJ as written. A sample containing 8.40 g CO reacts with 4.00 g O₂ at constant pressure. Molar masses are 28.01 g/mol for CO and 32.00 g/mol for O₂. What is the signed reaction heat when the limiting reactant is consumed?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. -70.8 kJ"
+        ],
+        "text": "C. -70.8 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-049",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Calorimetry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 49,
+      "choices": [
+        "The water in both cups stays at 20.0 °C.",
+        "The cup with X ends warmer.",
+        "The cup with Y ends warmer.",
+        "Both cups end at the same temperature."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Two 20.0 g metal samples each start at 80.0 °C. Each is placed in its own insulated cup with 80.0 g of water at 20.0 °C. Metal X has c = 0.240 J/(g·°C) and metal Y has c = 0.520 J/(g·°C). Ignore the cups. Compare the final water temperatures."
+      ],
+      "answer": {
+        "blocks": [
+          "C. The cup with Y ends warmer."
+        ],
+        "text": "C. The cup with Y ends warmer."
+      }
+    },
+    {
+      "id": "CHEM-MM-050",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Calorimetry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 50,
+      "choices": [
+        "0.405 J/(g·°C)",
+        "8.046 J/(g·°C)",
+        "0.110 J/(g·°C)",
+        "0.386 J/(g·°C)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A 52.0 g metal sample at 94.0 °C is placed in 100.0 g of water at 21.0 °C. The final temperature is 24.5 °C. Ignore cup heat capacity. Find the metal’s specific heat. Use c(water) = 4.184 J/(g·°C)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.405 J/(g·°C)"
+        ],
+        "text": "A. 0.405 J/(g·°C)"
+      }
+    },
+    {
+      "id": "CHEM-MM-051",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Calorimetry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 51,
+      "choices": [
+        "313.8 J/°C",
+        "675.8 J/°C",
+        "48.2 J/°C",
+        "362.0 J/°C"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A 55.0 g sample of copper at 96.0 °C is placed in 75.0 g of water in a calorimeter. The water and calorimeter both start at 20.00 °C, and the final temperature is 24.20 °C. Find the calorimeter heat capacity. Use c(Cu) = 0.385 and c(water) = 4.184 J/(g·°C)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 48.2 J/°C"
+        ],
+        "text": "C. 48.2 J/°C"
+      }
+    },
+    {
+      "id": "CHEM-MM-052",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Calorimetry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 52,
+      "choices": [
+        "-0 kJ/mol",
+        "-1220 kJ/mol",
+        "-17 kJ/mol",
+        "1220 kJ/mol"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "In a calibrated bomb calorimeter with total heat capacity 7.80 kJ/°C, burning 0.825 g of a fuel raises the temperature by 2.15 °C. The fuel's molar mass is 60.0 g/mol. Find the molar internal-energy change of combustion, ΔEcomb. Assume the calorimeter captures all the heat."
+      ],
+      "answer": {
+        "blocks": [
+          "B. -1220 kJ/mol"
+        ],
+        "text": "B. -1220 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-053",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Heating curves & phase changes",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 53,
+      "choices": [
+        "13.43 kJ",
+        "12.55 kJ",
+        "11.67 kJ",
+        "0.88 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "How much heat is needed to warm 35.0 g of ice from −12.0 °C to 0.0 °C and melt all of it? Use c(ice) = 2.09 J/(g·°C) and ΔHfus = 333.5 J/g."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 12.55 kJ"
+        ],
+        "text": "B. 12.55 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-054",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Heating curves & phase changes",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 54,
+      "choices": [
+        "Increasing the average kinetic energy while the temperature stays constant",
+        "Breaking the covalent bonds inside each molecule",
+        "Separating molecules as the liquid becomes a gas",
+        "Decreasing the energy of the vapor as it forms"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A pure liquid is boiling at constant pressure. Heat continues to enter during the flat section of its heating curve. Where does most of that energy go?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Separating molecules as the liquid becomes a gas"
+        ],
+        "text": "C. Separating molecules as the liquid becomes a gas"
+      }
+    },
+    {
+      "id": "CHEM-MM-055",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Heating curves & phase changes",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 55,
+      "choices": [
+        "37.7 g",
+        "27.3 g",
+        "0.0 g",
+        "33.6 g"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "In an insulated cup, mix 65.0 g of ice at −10.0 °C with 100.0 g of water at 25.0 °C. Ignore cup heat capacity. How much ice remains at equilibrium? Use c(ice) = 2.09 J/(g·°C), c(water) = 4.184 J/(g·°C), ΔHfus = 333.5 J/g."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 37.7 g"
+        ],
+        "text": "A. 37.7 g"
+      }
+    },
+    {
+      "id": "CHEM-MM-056",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Heating curves & phase changes",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 56,
+      "choices": [
+        "6.8 kJ",
+        "47.0 kJ",
+        "41.1 kJ",
+        "47.5 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At 1 atm, how much heat is required to take 18.0 g of liquid water at 22.0 °C to steam at 112.0 °C? Use c(liquid) = 4.184 J/(g·°C), c(steam) = 2.03 J/(g·°C), ΔHvap = 2260 J/g, and the boiling point 100.0 °C."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 47.0 kJ"
+        ],
+        "text": "B. 47.0 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-057",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Hess’s law, ΔH°f & bond energies",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 57,
+      "choices": [
+        "-504.0 kJ",
+        "283.0 kJ",
+        "-393.5 kJ",
+        "-283.0 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Use Hess’s law to find ΔH for CO(g) + ½ O₂(g) → CO₂(g).",
+        "C(s, graphite) + O₂(g) → CO₂(g), ΔH = −393.5 kJ.",
+        "C(s, graphite) + ½ O₂(g) → CO(g), ΔH = −110.5 kJ."
+      ],
+      "answer": {
+        "blocks": [
+          "D. -283.0 kJ"
+        ],
+        "text": "D. -283.0 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-058",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Hess’s law, ΔH°f & bond energies",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 58,
+      "choices": [
+        "-560.5 kJ",
+        "-890.3 kJ",
+        "-802.3 kJ",
+        "-951.9 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Find ΔH° for CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g). Standard formation enthalpies (kJ/mol) are CH₄(g) −74.8, CO₂(g) −393.5, H₂O(g) −241.8, and O₂(g) 0.0."
+      ],
+      "answer": {
+        "blocks": [
+          "C. -802.3 kJ"
+        ],
+        "text": "C. -802.3 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-059",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Hess’s law, ΔH°f & bond energies",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 59,
+      "choices": [
+        "318 kJ",
+        "-113 kJ",
+        "113 kJ",
+        "1126 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Estimate ΔH for CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g) using average bond energies (kJ/mol): C–H 413, Cl–Cl 243, C–Cl 338, H–Cl 431."
+      ],
+      "answer": {
+        "blocks": [
+          "B. -113 kJ"
+        ],
+        "text": "B. -113 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-060",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Hess’s law, ΔH°f & bond energies",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 60,
+      "choices": [
+        "-494.6 kJ",
+        "-197.8 kJ",
+        "-1385.0 kJ",
+        "197.8 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Use the following thermochemical equations to find ΔH for 2 SO₂(g) + O₂(g) → 2 SO₃(g).",
+        "2 S(s) + 3 O₂(g) → 2 SO₃(g), ΔH = −791.4 kJ.",
+        "S(s) + O₂(g) → SO₂(g), ΔH = −296.8 kJ."
+      ],
+      "answer": {
+        "blocks": [
+          "B. -197.8 kJ"
+        ],
+        "text": "B. -197.8 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-061",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Entropy & the second law",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 61,
+      "choices": [
+        "Ice melts at its melting point.",
+        "Liquid water evaporates.",
+        "Water vapor condenses to liquid water.",
+        "Solid iodine sublimes to iodine vapor."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For which process is ΔSsys most clearly negative?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Water vapor condenses to liquid water."
+        ],
+        "text": "C. Water vapor condenses to liquid water."
+      }
+    },
+    {
+      "id": "CHEM-MM-062",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Entropy & the second law",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 62,
+      "choices": [
+        "-173.0 J/K",
+        "32.2 J/K",
+        "-189.1 J/K",
+        "173.0 J/K"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Calculate ΔS° for 2 CO(g) + O₂(g) → 2 CO₂(g). Standard molar entropies are CO(g) 197.7, O₂(g) 205.2, and CO₂(g) 213.8 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. -173.0 J/K"
+        ],
+        "text": "A. -173.0 J/K"
+      }
+    },
+    {
+      "id": "CHEM-MM-063",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Entropy & the second law",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 63,
+      "choices": [
+        "135.0 J/K",
+        "-135.0 J/K",
+        "80.0 J/K",
+        "25.0 J/K"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For a process at constant temperature and pressure, ΔHsys = −24.0 kJ and ΔSsys = −55.0 J/K. Find ΔSuniv at 300. K."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 25.0 J/K"
+        ],
+        "text": "D. 25.0 J/K"
+      }
+    },
+    {
+      "id": "CHEM-MM-064",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Entropy & the second law",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 64,
+      "choices": [
+        "ΔSsys = +38.0; ΔSsurr = −38.0",
+        "ΔSsys = −38.0; ΔSsurr = 0",
+        "ΔSsys = −38.0; ΔSsurr = +38.0",
+        "ΔSsys = −38.0; ΔSsurr = −38.0"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "One mole of a pure liquid freezes reversibly at its normal freezing point of 250. K. Its molar enthalpy of fusion is +9.50 kJ/mol. What are ΔSsys and ΔSsurr, in J/K, for the freezing process?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. ΔSsys = −38.0; ΔSsurr = +38.0"
+        ],
+        "text": "C. ΔSsys = −38.0; ΔSsurr = +38.0"
+      }
+    },
+    {
+      "id": "CHEM-MM-065",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 65,
+      "choices": [
+        "Below 400 K",
+        "Below 650 K",
+        "Above 400 K",
+        "Above 650 K"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For A(g) → B(g), the standard formation enthalpies of A and B are +10.0 and +36.0 kJ/mol. Their standard molar entropies are 180.0 and 245.0 J/(mol·K), respectively. Assume these data are constant. At what temperatures is K > 1?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Above 400 K"
+        ],
+        "text": "C. Above 400 K"
+      }
+    },
+    {
+      "id": "CHEM-MM-066",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 66,
+      "choices": [
+        "-70.9 kJ/mol",
+        "11.1 kJ/mol",
+        "-38.0 kJ/mol",
+        "-11.1 kJ/mol"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At 325 K, find ΔG° for a reaction with ΔH° = −41.0 kJ/mol and ΔS° = −92.0 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. -11.1 kJ/mol"
+        ],
+        "text": "D. -11.1 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-067",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 67,
+      "choices": [
+        "K < 1 at 400 K and K > 1 at 500 K.",
+        "K > 1 at 400 K and K < 1 at 500 K.",
+        "K > 1 at both temperatures.",
+        "K < 1 at both temperatures."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 A(g) → 3 B(g), ΔH°f(A) = −20.0 kJ/mol and ΔH°f(B) = −4.00 kJ/mol. Standard molar entropies are S°(A) = 180.0 and S°(B) = 140.0 J/(mol·K). Assume these data are constant. Which statement about K at 400 K and 500 K is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. K < 1 at 400 K and K > 1 at 500 K."
+        ],
+        "text": "A. K < 1 at 400 K and K > 1 at 500 K."
+      }
+    },
+    {
+      "id": "CHEM-MM-068",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 68,
+      "choices": [
+        "ΔS° = +120 J/(mol·K), and K > 1 below 400 K.",
+        "ΔS° = −120 J/(mol·K), and K > 1 above 400 K.",
+        "ΔS° = −120 J/(mol·K), and K > 1 below 400 K.",
+        "ΔS° = +120 J/(mol·K), and K > 1 above 400 K."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A plot of ΔG° versus T is linear with slope +0.120 kJ/(mol·K) and intercept −48.0 kJ/mol. Which interpretation is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. ΔS° = −120 J/(mol·K), and K > 1 below 400 K."
+        ],
+        "text": "C. ΔS° = −120 J/(mol·K), and K > 1 below 400 K."
+      }
+    },
+    {
+      "id": "CHEM-MM-069",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 69,
+      "choices": [
+        "-257.2 kJ/mol",
+        "137.2 kJ/mol",
+        "-137.2 kJ/mol",
+        "-651.6 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At 298 K, C(s, graphite) + O₂(g) → CO₂(g) has ΔG° = −394.4 kJ as written. The reaction CO(g) + ½ O₂(g) → CO₂(g) has ΔG° = −257.2 kJ as written. Find ΔG°f for CO(g)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. -137.2 kJ/mol"
+        ],
+        "text": "C. -137.2 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-070",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 70,
+      "choices": [
+        "-35.3 kJ",
+        "275.8 kJ",
+        "70.6 kJ",
+        "-70.6 kJ"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Find ΔG° for 2 NO(g) + O₂(g) → 2 NO₂(g). The standard free energies of formation are +86.6 kJ/mol for NO(g), +51.3 kJ/mol for NO₂(g), and 0 for O₂(g)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. -70.6 kJ"
+        ],
+        "text": "D. -70.6 kJ"
+      }
+    },
+    {
+      "id": "CHEM-MM-071",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 71,
+      "choices": [
+        "79.5 kJ/mol",
+        "-441.0 kJ/mol",
+        "-370.5 kJ/mol",
+        "229.5 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 SO₂(g) + O₂(g) → 2 SO₃(g), ΔG° = −141.0 kJ as written. Given ΔG°f[SO₂(g)] = −300.0 kJ/mol and ΔG°f[O₂(g)] = 0, find ΔG°f[SO₃(g)]."
+      ],
+      "answer": {
+        "blocks": [
+          "C. -370.5 kJ/mol"
+        ],
+        "text": "C. -370.5 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-072",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-thermo",
+      "title": "Gibbs free energy & ΔG°f",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 72,
+      "choices": [
+        "-2.0 kJ/mol",
+        "24.0 kJ/mol",
+        "-86.0 kJ/mol",
+        "38.0 kJ/mol"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A −42.0 kJ standard free-energy change is reported for A(g) + 2 B(g) → 3 C(g) as written. Given ΔG°f(B) = +10.0 kJ/mol and ΔG°f(C) = −8.00 kJ/mol, find ΔG°f(A)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. -2.0 kJ/mol"
+        ],
+        "text": "A. -2.0 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-073",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction rates & stoichiometry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 73,
+      "choices": [
+        "2.10",
+        "4.20",
+        "1.05",
+        "8.40"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 N₂O₅(g) → 4 NO₂(g) + O₂(g), the disappearance rate of N₂O₅ is \\(4.20 \\times 10^{-4}\\) M/s. Find the rate of formation of NO₂. Choices are in units of 10⁻⁴ M/s."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 8.40"
+        ],
+        "text": "D. 8.40"
+      }
+    },
+    {
+      "id": "CHEM-MM-074",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction rates & stoichiometry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 74,
+      "choices": [
+        "7.20",
+        "0.90",
+        "1.80",
+        "3.60"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 H₂O₂(aq) → 2 H₂O(l) + O₂(g), O₂ is being formed at \\(1.80 \\times 10^{-5}\\) M/s. How fast is H₂O₂ disappearing? Choices are in units of 10⁻⁵ M/s."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 3.60"
+        ],
+        "text": "D. 3.60"
+      }
+    },
+    {
+      "id": "CHEM-MM-075",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction rates & stoichiometry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 75,
+      "choices": [
+        "8.00",
+        "24.00",
+        "5.33",
+        "16.00"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 3 A(aq) → 2 B(aq) + C(aq) in a constant-volume vessel, [B] increases from 0.0400 M to 0.0880 M in 30.0 s. Calculate the average reaction rate normalized to the equation as written. Choices are in units of 10⁻⁴ M/s."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 8.00"
+        ],
+        "text": "A. 8.00"
+      }
+    },
+    {
+      "id": "CHEM-MM-076",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction rates & stoichiometry",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 76,
+      "choices": [
+        "0.0480 M/s and 0.0720 M/s",
+        "0.0120 M/s and 0.0360 M/s",
+        "0.0120 M/s and 0.0240 M/s",
+        "0.0240 M/s and 0.0720 M/s"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 A(aq) + B(aq) → 3 C(aq), the slope of the tangent to the [A] versus time curve at 18.0 s is −0.0240 M/s. Which pair gives the instantaneous disappearance rate of B and the instantaneous formation rate of C?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.0120 M/s and 0.0360 M/s"
+        ],
+        "text": "B. 0.0120 M/s and 0.0360 M/s"
+      }
+    },
+    {
+      "id": "CHEM-MM-077",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Method of initial rates",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 77,
+      "choices": [
+        "6",
+        "7",
+        "12",
+        "36"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A reaction is first order in A and second order in B. At fixed temperature, by what factor does the initial rate change when [A] is tripled and [B] is doubled?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. 12"
+        ],
+        "text": "C. 12"
+      }
+    },
+    {
+      "id": "CHEM-MM-078",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Method of initial rates",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 78,
+      "choices": [
+        "rate = k[A]²[B]",
+        "rate = k[A]²[B]³",
+        "rate = k[A][B]",
+        "rate = k[A][B]²"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Given the initial-rate table below, choose the rate law. Concentrations are in M and rates are in M/s.",
+        {
+          "code": "Trial  [A]    [B]    Rate\n1      0.100  0.100  0.00400\n2      0.200  0.100  0.0160\n3      0.100  0.300  0.0120"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "A. rate = k[A]²[B]"
+        ],
+        "text": "A. rate = k[A]²[B]"
+      }
+    },
+    {
+      "id": "CHEM-MM-079",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Method of initial rates",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 79,
+      "choices": [
+        "Second order; M⁻² s⁻¹",
+        "Second order; M⁻¹ s⁻¹",
+        "Third order; M⁻³ s⁻¹",
+        "Third order; M⁻² s⁻¹"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For the trials below, choose the overall order and the units of k. Concentrations are in M and rates are in M/s.",
+        {
+          "code": "Trial  [X]    [Y]    Rate\n1      0.100  0.100  0.00200\n2      0.200  0.100  0.00400\n3      0.200  0.300  0.0360"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "D. Third order; M⁻² s⁻¹"
+        ],
+        "text": "D. Third order; M⁻² s⁻¹"
+      }
+    },
+    {
+      "id": "CHEM-MM-080",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Method of initial rates",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 80,
+      "choices": [
+        "20.0 M⁻² s⁻¹",
+        "2.00 M⁻² s⁻¹",
+        "0.200 M⁻² s⁻¹",
+        "2.00 M⁻¹ s⁻¹"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Initial rates for a reaction are shown below. Concentrations are in M and rates are in M/s. What is k, with its correct units?",
+        {
+          "code": "Trial  [A]    [B]    Rate\n1      0.100  0.100  0.00200\n2      0.200  0.100  0.00800\n3      0.200  0.300  0.0240"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.00 M⁻² s⁻¹"
+        ],
+        "text": "B. 2.00 M⁻² s⁻¹"
+      }
+    },
+    {
+      "id": "CHEM-MM-081",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "First-order half-life",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 81,
+      "choices": [
+        "18.0 min",
+        "12.0 min",
+        "9.0 min",
+        "72.0 min"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A first-order decay leaves 25.0% of the reactant after 36.0 min. Find the half-life."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 18.0 min"
+        ],
+        "text": "A. 18.0 min"
+      }
+    },
+    {
+      "id": "CHEM-MM-082",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "First-order half-life",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 82,
+      "choices": [
+        "13.5 min",
+        "9.0 min",
+        "27.0 min",
+        "3.0 min"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For a first-order decomposition, the reactant concentration falls from 0.720 M to 0.0900 M in 27.0 min. Find the half-life."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 9.0 min"
+        ],
+        "text": "B. 9.0 min"
+      }
+    },
+    {
+      "id": "CHEM-MM-083",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "First-order half-life",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 83,
+      "choices": [
+        "75.5 %",
+        "18.0 %",
+        "82.0 %",
+        "8.5 %"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A first-order reaction has a half-life of 17.0 min. What percent of the starting reactant remains after 42.0 min?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 18.0 %"
+        ],
+        "text": "B. 18.0 %"
+      }
+    },
+    {
+      "id": "CHEM-MM-084",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "First-order half-life",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 84,
+      "choices": [
+        "38.4 min",
+        "1.8 min",
+        "5.2 min",
+        "113.4 min"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A first-order reaction has consumed 68.0% of its starting reactant after 19.0 min. How long from the start does it take for 90.0% to be consumed?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. 38.4 min"
+        ],
+        "text": "A. 38.4 min"
+      }
+    },
+    {
+      "id": "CHEM-MM-085",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Integrated rate laws",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 85,
+      "choices": [
+        "[A]² versus time",
+        "1/[A] versus time",
+        "[A] versus time",
+        "ln[A] versus time"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For A → products, the rate law is rate = k[A]². Which plot is linear?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 1/[A] versus time"
+        ],
+        "text": "B. 1/[A] versus time"
+      }
+    },
+    {
+      "id": "CHEM-MM-086",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Integrated rate laws",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 86,
+      "choices": [
+        "First order; k is the intercept.",
+        "First order; k is the magnitude of the slope.",
+        "Second order; k is the intercept.",
+        "Zero order; k is the magnitude of the slope."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "An experiment gives a straight line with negative slope when ln[A] is plotted versus time. What is the order in A and what equals k?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. First order; k is the magnitude of the slope."
+        ],
+        "text": "B. First order; k is the magnitude of the slope."
+      }
+    },
+    {
+      "id": "CHEM-MM-087",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Integrated rate laws",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 87,
+      "choices": [
+        "0.167 M",
+        "0.200 M",
+        "0.440 M",
+        "0.0909 M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For A → products, a plot of 1/[A] versus time is a line with slope +0.240 M⁻¹ s⁻¹ and intercept 5.00 M⁻¹. What is [A] at 25.0 s?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.0909 M"
+        ],
+        "text": "D. 0.0909 M"
+      }
+    },
+    {
+      "id": "CHEM-MM-088",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Integrated rate laws",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 88,
+      "choices": [
+        "[A] versus time; 70.0 s",
+        "ln[A] versus time; 72.3 s",
+        "[A] versus time; 80.0 s",
+        "1/[A] versus time; 280 s"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For A → products, [A] at 0, 20.0, and 40.0 s is 0.240, 0.180, and 0.120 M, respectively. Which plot is linear for the implied order, and when will [A] reach 0.0300 M?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. [A] versus time; 70.0 s"
+        ],
+        "text": "A. [A] versus time; 70.0 s"
+      }
+    },
+    {
+      "id": "CHEM-MM-089",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction mechanisms",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 89,
+      "choices": [
+        "rate = k[I][B]",
+        "rate = k[A]²[B]",
+        "rate = k[A]",
+        "rate = k[A]²"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Assume a slow elementary step controls the overall rate.",
+        "Step 1: 2 A → I (slow)",
+        "Step 2: I + B → P (fast)",
+        "Which rate law follows?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. rate = k[A]²"
+        ],
+        "text": "D. rate = k[A]²"
+      }
+    },
+    {
+      "id": "CHEM-MM-090",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction mechanisms",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 90,
+      "choices": [
+        "X is the catalyst; I is the intermediate.",
+        "I is the catalyst; X is the intermediate.",
+        "B is the catalyst; X is the intermediate.",
+        "A is the catalyst; P is the intermediate."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Consider these elementary steps.",
+        "Step 1: A + X → I (slow)",
+        "Step 2: I + B → P + X (fast)",
+        "Which species is the catalyst and which is the intermediate?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. X is the catalyst; I is the intermediate."
+        ],
+        "text": "A. X is the catalyst; I is the intermediate."
+      }
+    },
+    {
+      "id": "CHEM-MM-091",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction mechanisms",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 91,
+      "choices": [
+        "rate = k[A₂]²[B]",
+        "rate = k[A₂][B]^(1/2)",
+        "rate = k[A₂][B]",
+        "rate = k[A₂]^(1/2)[B]"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Consider these elementary steps.",
+        "Step 1: A₂ ⇌ 2 A (fast equilibrium)",
+        "Step 2: A + B → P (slow)",
+        "What rate law does the mechanism predict in terms of A₂ and B?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. rate = k[A₂]^(1/2)[B]"
+        ],
+        "text": "D. rate = k[A₂]^(1/2)[B]"
+      }
+    },
+    {
+      "id": "CHEM-MM-092",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Reaction mechanisms",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 92,
+      "choices": [
+        "rate = k[X]²; second order",
+        "rate = k[X]²[Y]; third order",
+        "rate = k[X][Y]; second order",
+        "rate = k[X]^(1/2)[Y]; one-and-a-half order"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Consider these elementary steps.",
+        "Step 1: 2 X ⇌ I (fast equilibrium)",
+        "Step 2: I + Y → P (slow)",
+        "Which rate law in terms of the overall reactants and overall order follow?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. rate = k[X]²[Y]; third order"
+        ],
+        "text": "B. rate = k[X]²[Y]; third order"
+      }
+    },
+    {
+      "id": "CHEM-MM-093",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Activation energy & catalysis",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 93,
+      "choices": [
+        "74 kJ/mol",
+        "18 kJ/mol",
+        "110 kJ/mol",
+        "92 kJ/mol"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "The forward activation energy is 92 kJ/mol and ΔH for the forward reaction is +18 kJ/mol. Find the reverse activation energy."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 74 kJ/mol"
+        ],
+        "text": "A. 74 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-094",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Activation energy & catalysis",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 94,
+      "choices": [
+        "27 kJ/mol",
+        "21 kJ/mol",
+        "48 kJ/mol",
+        "75 kJ/mol"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "An exothermic reaction has forward Eₐ = 48 kJ/mol and ΔH = −27 kJ/mol. Find reverse Eₐ."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 75 kJ/mol"
+        ],
+        "text": "D. 75 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-095",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Activation energy & catalysis",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 95,
+      "choices": [
+        "+28 and 83",
+        "−28 and 83",
+        "−28 and 55",
+        "+28 and 55"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "An energy profile has reactants at 40 kJ/mol, products at 12 kJ/mol, and a single transition state at 95 kJ/mol on the same energy scale. What are ΔH and Eₐ(reverse), in kJ/mol?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. −28 and 83"
+        ],
+        "text": "B. −28 and 83"
+      }
+    },
+    {
+      "id": "CHEM-MM-096",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Activation energy & catalysis",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 96,
+      "choices": [
+        "27 kJ/mol; K increases.",
+        "27 kJ/mol; K is unchanged.",
+        "58 kJ/mol; K decreases.",
+        "75 kJ/mol; K is unchanged."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For an endothermic reaction, ΔH = +24 kJ/mol. A catalyst lowers the forward activation energy from 82 to 51 kJ/mol along an alternate path with one barrier. What is the catalyzed reverse activation energy, and what happens to K at fixed temperature?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. 27 kJ/mol; K is unchanged."
+        ],
+        "text": "B. 27 kJ/mol; K is unchanged."
+      }
+    },
+    {
+      "id": "CHEM-MM-097",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Arrhenius equation",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 97,
+      "choices": [
+        "401.3 kJ/mol",
+        "17.4 kJ/mol",
+        "-40.1 kJ/mol",
+        "40.1 kJ/mol"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A reaction has k = 0.0820 s⁻¹ at 290.0 K and k = 0.240 s⁻¹ at 310.0 K. Find its activation energy. Use R = 8.314 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 40.1 kJ/mol"
+        ],
+        "text": "D. 40.1 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-098",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Arrhenius equation",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 98,
+      "choices": [
+        "-55.0 kJ/mol",
+        "55.0 kJ/mol",
+        "0.4 kJ/mol",
+        "23.9 kJ/mol"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A reaction's rate constant is 0.610 min⁻¹ at 20.0 °C and 1.83 min⁻¹ at 35.0 °C. Find Eₐ. Use R = 8.314 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 55.0 kJ/mol"
+        ],
+        "text": "B. 55.0 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-099",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Arrhenius equation",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 99,
+      "choices": [
+        "19.5 kJ/mol",
+        "-45.0 kJ/mol",
+        "45.0 kJ/mol",
+        "22.5 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A first-order reaction has a half-life of 160. s at 300. K and 40.0 s at 325 K. What activation energy follows from these data? Use R = 8.314 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 45.0 kJ/mol"
+        ],
+        "text": "C. 45.0 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-100",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-kinetics",
+      "title": "Arrhenius equation",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 100,
+      "choices": [
+        "10.24",
+        "0.31",
+        "3.20",
+        "2.79"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At a fixed reactant concentration, a reaction is 3.20 times as fast at 320. K as at 300. K. Assume its rate law and Arrhenius parameters apply over 300–340 K. What is k(340 K)/k(320 K)? Use R = 8.314 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 2.79"
+        ],
+        "text": "D. 2.79"
+      }
+    },
+    {
+      "id": "CHEM-MM-101",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 101,
+      "choices": [
+        "K increases; the volume increase shifts equilibrium left.",
+        "K decreases; the volume increase shifts equilibrium left.",
+        "K stays the same; the volume increase shifts equilibrium left.",
+        "K decreases; the volume increase shifts equilibrium right."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 NO(g) + O₂(g) ⇌ 2 NO₂(g), the forward reaction is exothermic. In separate trials, first raise the temperature and then, in a fresh equilibrium sample at the original temperature, increase the container volume. How do K and the equilibrium position respond, respectively?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. K decreases; the volume increase shifts equilibrium left."
+        ],
+        "text": "B. K decreases; the volume increase shifts equilibrium left."
+      }
+    },
+    {
+      "id": "CHEM-MM-102",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 102,
+      "choices": [
+        "K is unchanged; compression shifts right.",
+        "K increases; compression shifts left.",
+        "K decreases; compression shifts left.",
+        "K decreases; compression shifts right."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), ΔH° > 0. In separate trials, cool the system or compress it at constant temperature. What happens to K on cooling, and which way does compression shift the equilibrium?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. K decreases; compression shifts left."
+        ],
+        "text": "C. K decreases; compression shifts left."
+      }
+    },
+    {
+      "id": "CHEM-MM-103",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 103,
+      "choices": [
+        "Heating increases K; compression causes no shift.",
+        "Heating decreases K; compression shifts right.",
+        "Heating decreases K; compression causes no shift.",
+        "Heating has no effect on K; compression shifts left."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g), the forward reaction is exothermic. Raise the temperature while keeping the vessel volume fixed. Separately, compress the original equilibrium mixture at its original temperature. Which outcomes follow for ideal gases?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Heating decreases K; compression causes no shift."
+        ],
+        "text": "C. Heating decreases K; compression causes no shift."
+      }
+    },
+    {
+      "id": "CHEM-MM-104",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 104,
+      "choices": [
+        "Immediately after compression Qp = Kp; heating leaves Kp unchanged.",
+        "Immediately after compression Qp = Kp/3; heating increases Kp.",
+        "Immediately after compression Qp = Kp/3; heating decreases Kp.",
+        "Immediately after compression Qp = 3Kp; heating decreases Kp."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g), ΔH° < 0. An equilibrium mixture is compressed at constant temperature, and immediately after compression every reacting gas’s partial pressure is three times its old value. In a separate trial at fixed volume, the original mixture is heated. Which statement is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Immediately after compression Qp = Kp/3; heating decreases Kp."
+        ],
+        "text": "C. Immediately after compression Qp = Kp/3; heating decreases Kp."
+      }
+    },
+    {
+      "id": "CHEM-MM-105",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 105,
+      "choices": [
+        "Remove some H₂.",
+        "Decrease the volume at constant temperature.",
+        "Add more HI.",
+        "Lower the temperature."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which change to an equilibrium mixture of H₂(g) + I₂(g) ⇌ 2 HI(g), ΔH° < 0, causes a net shift toward HI formation?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Lower the temperature."
+        ],
+        "text": "D. Lower the temperature."
+      }
+    },
+    {
+      "id": "CHEM-MM-106",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 106,
+      "choices": [
+        "Add a catalyst at constant temperature.",
+        "Add more solid CaCO₃ at constant temperature.",
+        "Raise the temperature.",
+        "Add more solid CaO at constant temperature."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For CaCO₃(s) ⇌ CaO(s) + CO₂(g), ΔH° > 0, both solids are present. Which change increases the equilibrium partial pressure of CO₂?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Raise the temperature."
+        ],
+        "text": "C. Raise the temperature."
+      }
+    },
+    {
+      "id": "CHEM-MM-107",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 107,
+      "choices": [
+        "Qp is unchanged because solid carbon is present; there is no shift.",
+        "Qp rises above Kp; the net reaction consumes CO.",
+        "Qp falls below Kp; the net reaction makes CO.",
+        "Kp increases; the net reaction makes CO."
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For CO₂(g) + C(s) ⇌ 2 CO(g), an equilibrium mixture at fixed temperature and volume receives an injection of CO₂. The solid remains present. What happens immediately and then during reequilibration?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. Qp falls below Kp; the net reaction makes CO."
+        ],
+        "text": "C. Qp falls below Kp; the net reaction makes CO."
+      }
+    },
+    {
+      "id": "CHEM-MM-108",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Le Chatelier’s principle & Q vs K",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 108,
+      "choices": [
+        "Add a catalyst; add inert gas at constant volume.",
+        "Compress the vessel at constant temperature; add more solid carbon.",
+        "Raise the temperature; remove some O₂ at constant volume.",
+        "Lower the temperature; add O₂ at constant volume."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For C(s) + O₂(g) ⇌ CO₂(g), ΔH° < 0, all three substances are present at equilibrium. Which pair of changes both favor making more CO₂, considered separately?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Lower the temperature; add O₂ at constant volume."
+        ],
+        "text": "D. Lower the temperature; add O₂ at constant volume."
+      }
+    },
+    {
+      "id": "CHEM-MM-109",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Equilibrium Kp & Kc calculations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 109,
+      "choices": [
+        "0.349",
+        "0.256",
+        "0.727",
+        "0.549"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A rigid vessel at fixed temperature initially contains only N₂O₄(g) at 0.900 atm. When N₂O₄(g) ⇌ 2 NO₂(g) reaches equilibrium, P(NO₂) = 0.480 atm. Find Kp using pressures in atm."
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.349"
+        ],
+        "text": "A. 0.349"
+      }
+    },
+    {
+      "id": "CHEM-MM-110",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Equilibrium Kp & Kc calculations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 110,
+      "choices": [
+        "0.087",
+        "0.082",
+        "8.295",
+        "0.121"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "In a rigid vessel at fixed temperature, PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Initially, the partial pressures are 0.750 atm PCl₅, 0.100 atm PCl₃, and no Cl₂. At equilibrium P(Cl₂) = 0.210 atm. Find Kp using pressures in atm."
+      ],
+      "answer": {
+        "blocks": [
+          "D. 0.121"
+        ],
+        "text": "D. 0.121"
+      }
+    },
+    {
+      "id": "CHEM-MM-111",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Equilibrium Kp & Kc calculations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 111,
+      "choices": [
+        "1.69",
+        "2.86",
+        "0.78",
+        "5.71"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g) in a rigid vessel at constant temperature, the initial partial pressures are 0.800, 0.500, and 0.200 atm, respectively. The final total pressure is 1.35 atm. Assume ideal gases. Find Kp using pressures in atm."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.86"
+        ],
+        "text": "B. 2.86"
+      }
+    },
+    {
+      "id": "CHEM-MM-112",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Equilibrium Kp & Kc calculations",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 112,
+      "choices": [
+        "Kp = 0.421; Kc = 13.8",
+        "Kp = 0.373; Kc = 0.0114",
+        "Kp = 0.421; Kc = 0.421",
+        "Kp = 0.421; Kc = 0.0128"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At 400. K in a rigid vessel, 2 NO₂(g) ⇌ 2 NO(g) + O₂(g). Initially P(NO₂) = 0.300, P(NO) = 0.850, and P(O₂) = 0.450 atm. At equilibrium P(NO₂) = 0.540 atm. Find Kp and Kc for the reaction as written. Use R = 0.08206 L·atm/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. Kp = 0.421; Kc = 0.0128"
+        ],
+        "text": "D. Kp = 0.421; Kc = 0.0128"
+      }
+    },
+    {
+      "id": "CHEM-MM-113",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Free energy & equilibrium constant",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 113,
+      "choices": [
+        "0.0 kJ/mol",
+        "-13.7 kJ/mol",
+        "13.7 kJ/mol",
+        "5.9 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At 298 K, K = \\(4.00 \\times 10^{-3}\\). Find ΔG° for the balanced reaction as written. Use R = 8.314 J/(mol·K)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. 13.7 kJ/mol"
+        ],
+        "text": "C. 13.7 kJ/mol"
+      }
+    },
+    {
+      "id": "CHEM-MM-114",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Free energy & equilibrium constant",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 114,
+      "choices": [
+        "ΔG° = 0; ΔG < 0",
+        "ΔG° < 0; ΔG > 0",
+        "ΔG° > 0; ΔG > 0",
+        "ΔG° > 0; ΔG < 0"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For a reaction at a given temperature, K = 0.080 and the current mixture has Q = 0.020. What are the signs of ΔG° and ΔG for the reaction as written?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. ΔG° > 0; ΔG < 0"
+        ],
+        "text": "D. ΔG° > 0; ΔG < 0"
+      }
+    },
+    {
+      "id": "CHEM-MM-115",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Free energy & equilibrium constant",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 115,
+      "choices": [
+        "\\(1.25 \\times 10^{4}\\)",
+        "\\(6.25 \\times 10^{5}\\)",
+        "\\(1.60 \\times 10^{-6}\\)",
+        "\\(1.00 \\times 10^{-1}\\)"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "At a fixed temperature, A(g) ⇌ 2 B(g) has K = \\(4.00 \\times 10^{-3}\\) and B(g) ⇌ C(g) has K = \\(2.00 \\times 10^{-2}\\). Find K for 2 C(g) ⇌ A(g)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(6.25 \\times 10^{5}\\)"
+        ],
+        "text": "B. \\(6.25 \\times 10^{5}\\)"
+      }
+    },
+    {
+      "id": "CHEM-MM-116",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Free energy & equilibrium constant",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 116,
+      "choices": [
+        "−2.56 kJ/mol; forward",
+        "+7.98 kJ/mol; reverse",
+        "−5.41 kJ/mol; forward",
+        "+2.56 kJ/mol; reverse"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For A(g) ⇌ 2 B(g) at 298 K, K = 0.0400. The current partial pressures are P(A) = 0.800 atm and P(B) = 0.300 atm. Use R = 8.314 J/(mol·K) and pressures relative to 1 atm. Find ΔG and the net reaction direction."
+      ],
+      "answer": {
+        "blocks": [
+          "D. +2.56 kJ/mol; reverse"
+        ],
+        "text": "D. +2.56 kJ/mol; reverse"
+      }
+    },
+    {
+      "id": "CHEM-MM-117",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Weak acid & base equilibria",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 117,
+      "choices": [
+        "HA, \\(1.6 \\times 10^{-3}\\)",
+        "HD, \\(8.0 \\times 10^{-10}\\)",
+        "HC, \\(7.2 \\times 10^{-8}\\)",
+        "HB, \\(4.1 \\times 10^{-5}\\)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Which is the strongest weak acid at the same temperature? The constants shown are Ka values."
+      ],
+      "answer": {
+        "blocks": [
+          "A. HA, \\(1.6 \\times 10^{-3}\\)"
+        ],
+        "text": "A. HA, \\(1.6 \\times 10^{-3}\\)"
+      }
+    },
+    {
+      "id": "CHEM-MM-118",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Weak acid & base equilibria",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 118,
+      "choices": [
+        "\\(1.60 \\times 10^{-5}\\) M",
+        "\\(2.00 \\times 10^{-3}\\) M",
+        "\\(4.00 \\times 10^{-3}\\) M",
+        "\\(4.00 \\times 10^{-6}\\) M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A 0.250 M solution of a monoprotic weak acid HA has Ka = \\(1.60 \\times 10^{-5}\\). Estimate [H₃O⁺] using the small-x approximation."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(2.00 \\times 10^{-3}\\) M"
+        ],
+        "text": "B. \\(2.00 \\times 10^{-3}\\) M"
+      }
+    },
+    {
+      "id": "CHEM-MM-119",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Weak acid & base equilibria",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 119,
+      "choices": [
+        "1.2 %",
+        "14.6 %",
+        "15.8 %",
+        "2.5 %"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A 0.0800 M monoprotic weak acid has Ka = \\(2.00 \\times 10^{-3}\\). Find the equilibrium percent ionization without dropping x from the denominator."
+      ],
+      "answer": {
+        "blocks": [
+          "B. 14.6 %"
+        ],
+        "text": "B. 14.6 %"
+      }
+    },
+    {
+      "id": "CHEM-MM-120",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Weak acid & base equilibria",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 120,
+      "choices": [
+        "\\(1.80 \\times 10^{-5}\\) M and pH 9.26",
+        "\\(9.49 \\times 10^{-4}\\) M and pH 3.02",
+        "\\(5.00 \\times 10^{-2}\\) M and pH 12.70",
+        "\\(9.49 \\times 10^{-4}\\) M and pH 10.98"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "A 0.0500 M solution of a weak base B has Kb = \\(1.80 \\times 10^{-5}\\) at 25 °C. Estimate [OH⁻] and the pH using the small-x approximation."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(9.49 \\times 10^{-4}\\) M and pH 10.98"
+        ],
+        "text": "D. \\(9.49 \\times 10^{-4}\\) M and pH 10.98"
+      }
+    },
+    {
+      "id": "CHEM-MM-121",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Solubility product Ksp & Qsp",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 121,
+      "choices": [
+        "2[Ag⁺][CrO₄²⁻]",
+        "[Ag⁺]²[CrO₄²⁻]",
+        "[Ag⁺]²[CrO₄²⁻]/[Ag₂CrO₄]",
+        "[Ag⁺][CrO₄²⁻]²"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "For Ag₂CrO₄(s) ⇌ 2 Ag⁺(aq) + CrO₄²⁻(aq), what is the Ksp expression?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. [Ag⁺]²[CrO₄²⁻]"
+        ],
+        "text": "B. [Ag⁺]²[CrO₄²⁻]"
+      }
+    },
+    {
+      "id": "CHEM-MM-122",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Solubility product Ksp & Qsp",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 122,
+      "choices": [
+        "\\(1.59 \\times 10^{-4}\\) M",
+        "\\(2.00 \\times 10^{-4}\\) M",
+        "\\(2.00 \\times 10^{-6}\\) M",
+        "\\(1.00 \\times 10^{-4}\\) M"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "The Ksp of a hypothetical salt MX₂ is \\(4.00 \\times 10^{-12}\\) at 25 °C. What is its molar solubility in pure water? Assume ideal dissociation and no side reactions."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(1.00 \\times 10^{-4}\\) M"
+        ],
+        "text": "D. \\(1.00 \\times 10^{-4}\\) M"
+      }
+    },
+    {
+      "id": "CHEM-MM-123",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Solubility product Ksp & Qsp",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 123,
+      "choices": [
+        "AX is 312.5 times as soluble as BX₂.",
+        "BX₂ is 2.00 times as soluble as AX.",
+        "AX is 2.00 times as soluble as BX₂.",
+        "The molar solubilities are equal."
+      ],
+      "correctChoices": [
+        1
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Compare two hypothetical salts in pure water. AX has Ksp = \\(1.00 \\times 10^{-8}\\) and BX₂ has Ksp = \\(3.20 \\times 10^{-11}\\). Assume ideal dissociation and no side reactions. Which has greater molar solubility, and by what factor?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. BX₂ is 2.00 times as soluble as AX."
+        ],
+        "text": "B. BX₂ is 2.00 times as soluble as AX."
+      }
+    },
+    {
+      "id": "CHEM-MM-124",
+      "review": "chem-most-missed",
+      "section": "CHEM-MM-equilibrium",
+      "title": "Solubility product Ksp & Qsp",
+      "kind": "mcq",
+      "source": "Most Missed Practice",
+      "sourceQuestion": 124,
+      "choices": [
+        "\\(1.44 \\times 10^{-11}\\); no",
+        "\\(6.00 \\times 10^{-9}\\); yes",
+        "\\(1.44 \\times 10^{-9}\\); yes",
+        "\\(1.44 \\times 10^{-9}\\); no"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "choiceVersion": "chem-most-missed-2026-12-07",
+      "body": [
+        "Mix 20.0 mL of \\(2.00 \\times 10^{-4}\\) M AgNO₃ with 30.0 mL of \\(3.00 \\times 10^{-5}\\) M NaCl. Volumes are additive. For AgCl, Ksp = \\(1.80 \\times 10^{-10}\\). What is Qsp immediately after mixing, and is precipitation favored?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(1.44 \\times 10^{-9}\\); yes"
+        ],
+        "text": "C. \\(1.44 \\times 10^{-9}\\); yes"
+      }
     }
   ],
   "guides": [
@@ -44127,6 +47635,12 @@
         "FG-42",
         "FG-43"
       ]
+    },
+    {
+      "id": "chem-most-missed",
+      "title": "Most Missed Practice",
+      "course": "CHEM 107",
+      "answerOnly": true
     }
   ]
 }

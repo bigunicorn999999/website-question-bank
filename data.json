@@ -40742,7 +40742,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A sealed flask contains only gaseous O₂. Which classification is most precise?"
+        "A sealed flask contains only gaseous \\(\\mathrm{O_{2}}\\). Which classification is most precise?"
       ],
       "answer": {
         "blocks": [
@@ -40798,7 +40798,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A closed vial at 0 °C contains only pure ice and liquid water in equilibrium. Classify the matter in the vial."
+        "A closed vial at \\(0\\,^\\circ\\text{C}\\) contains only pure ice and liquid water in equilibrium. Classify the matter in the vial."
       ],
       "answer": {
         "blocks": [
@@ -40826,7 +40826,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Container I holds only O₂ and O₃ gases, uniformly mixed. Container II holds only CO₂ and solid CO₂. Which classification is correct?"
+        "Container I holds only \\(\\mathrm{O_{2}}\\) and \\(\\mathrm{O_{3}}\\) gases, uniformly mixed. Container II holds only \\(\\mathrm{CO_{2}}\\) and solid \\(\\mathrm{CO_{2}}\\). Which classification is correct?"
       ],
       "answer": {
         "blocks": [
@@ -40844,23 +40844,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 5,
       "choices": [
-        "2 Na⁺(aq) + SO₄²⁻(aq) → Na₂SO₄(s)",
-        "Ba²⁺(aq) + 2 NO₃⁻(aq) → Ba(NO₃)₂(s)",
-        "Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)",
-        "Ba(NO₃)₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2 NaNO₃(aq)"
+        "\\(2\\,\\mathrm{Na^{+}}(aq) + \\mathrm{SO_{4}^{2-}}(aq) \\rightarrow \\mathrm{Na_{2}SO_{4}}(s)\\)",
+        "\\(\\mathrm{Ba^{2+}}(aq) + 2\\,\\mathrm{NO_{3}^{-}}(aq) \\rightarrow \\mathrm{Ba(NO_{3})_{2}}(s)\\)",
+        "\\(\\mathrm{Ba^{2+}}(aq) + \\mathrm{SO_{4}^{2-}}(aq) \\rightarrow \\mathrm{BaSO_{4}}(s)\\)",
+        "\\(\\mathrm{Ba(NO_{3})_{2}}(aq) + \\mathrm{Na_{2}SO_{4}}(aq) \\rightarrow \\mathrm{BaSO_{4}}(s) + 2\\,\\mathrm{NaNO_{3}}(aq)\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Aqueous barium nitrate and sodium sulfate are mixed. All nitrates and sodium salts are soluble; BaSO₄ is insoluble. Choose the net ionic equation."
+        "Aqueous barium nitrate and sodium sulfate are mixed. All nitrates and sodium salts are soluble; \\(\\mathrm{BaSO_{4}}\\) is insoluble. Choose the net ionic equation."
       ],
       "answer": {
         "blocks": [
-          "C. Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)"
+          "C. \\(\\mathrm{Ba^{2+}}(aq) + \\mathrm{SO_{4}^{2-}}(aq) \\rightarrow \\mathrm{BaSO_{4}}(s)\\)"
         ],
-        "text": "C. Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)"
+        "text": "C. \\(\\mathrm{Ba^{2+}}(aq) + \\mathrm{SO_{4}^{2-}}(aq) \\rightarrow \\mathrm{BaSO_{4}}(s)\\)"
       }
     },
     {
@@ -40872,23 +40872,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 6,
       "choices": [
-        "K⁺ and OH⁻",
-        "H⁺ and Br⁻",
-        "H⁺ and OH⁻",
-        "K⁺ and Br⁻"
+        "\\(\\mathrm{K^{+}}\\) and \\(\\mathrm{OH^{-}}\\)",
+        "\\(\\mathrm{H^{+}}\\) and \\(\\mathrm{Br^{-}}\\)",
+        "\\(\\mathrm{H^{+}}\\) and \\(\\mathrm{OH^{-}}\\)",
+        "\\(\\mathrm{K^{+}}\\) and \\(\\mathrm{Br^{-}}\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Aqueous HBr and KOH react to form KBr(aq) and water. HBr and KOH are strong electrolytes. Which ions are spectators?"
+        "Aqueous HBr and KOH react to form \\(\\mathrm{KBr}(aq)\\) and water. HBr and KOH are strong electrolytes. Which ions are spectators?"
       ],
       "answer": {
         "blocks": [
-          "D. K⁺ and Br⁻"
+          "D. \\(\\mathrm{K^{+}}\\) and \\(\\mathrm{Br^{-}}\\)"
         ],
-        "text": "D. K⁺ and Br⁻"
+        "text": "D. \\(\\mathrm{K^{+}}\\) and \\(\\mathrm{Br^{-}}\\)"
       }
     },
     {
@@ -40900,23 +40900,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 7,
       "choices": [
-        "Ba²⁺(aq) + 2 C₂H₃O₂⁻(aq) → Ba(C₂H₃O₂)₂(s)",
-        "H⁺(aq) + OH⁻(aq) → H₂O(l)",
-        "HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)",
-        "2 HC₂H₃O₂(aq) + Ba(OH)₂(aq) → Ba(C₂H₃O₂)₂(aq) + 2 H₂O(l)"
+        "\\(\\mathrm{Ba^{2+}}(aq) + 2\\,\\mathrm{C_{2}H_{3}O_{2}^{-}}(aq) \\rightarrow \\mathrm{Ba(C_{2}H_{3}O_{2})_{2}}(s)\\)",
+        "\\(\\mathrm{H^{+}}(aq) + \\mathrm{OH^{-}}(aq) \\rightarrow \\mathrm{H_{2}O}(l)\\)",
+        "\\(\\mathrm{HC_{2}H_{3}O_{2}}(aq) + \\mathrm{OH^{-}}(aq) \\rightarrow \\mathrm{C_{2}H_{3}O_{2}^{-}}(aq) + \\mathrm{H_{2}O}(l)\\)",
+        "\\(2\\,\\mathrm{HC_{2}H_{3}O_{2}}(aq) + \\mathrm{Ba(OH)_{2}}(aq) \\rightarrow \\mathrm{Ba(C_{2}H_{3}O_{2})_{2}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Aqueous acetic acid, HC₂H₃O₂, is neutralized by aqueous Ba(OH)₂. Acetic acid is weak, the dissolved base is fully dissociated, and barium acetate is soluble. Choose the net ionic equation with the lowest whole-number coefficients."
+        "Aqueous acetic acid, \\(\\mathrm{HC_{2}H_{3}O_{2}}\\), is neutralized by aqueous \\(\\mathrm{Ba(OH)_{2}}\\). Acetic acid is weak, the dissolved base is fully dissociated, and barium acetate is soluble. Choose the net ionic equation with the lowest whole-number coefficients."
       ],
       "answer": {
         "blocks": [
-          "C. HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)"
+          "C. \\(\\mathrm{HC_{2}H_{3}O_{2}}(aq) + \\mathrm{OH^{-}}(aq) \\rightarrow \\mathrm{C_{2}H_{3}O_{2}^{-}}(aq) + \\mathrm{H_{2}O}(l)\\)"
         ],
-        "text": "C. HC₂H₃O₂(aq) + OH⁻(aq) → C₂H₃O₂⁻(aq) + H₂O(l)"
+        "text": "C. \\(\\mathrm{HC_{2}H_{3}O_{2}}(aq) + \\mathrm{OH^{-}}(aq) \\rightarrow \\mathrm{C_{2}H_{3}O_{2}^{-}}(aq) + \\mathrm{H_{2}O}(l)\\)"
       }
     },
     {
@@ -40928,23 +40928,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 8,
       "choices": [
-        "Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: Mg²⁺",
-        "Mg(OH)₂(s) + 2 HNO₃(aq) → Mg(NO₃)₂(aq) + 2 H₂O(l); no spectators",
-        "H⁺(aq) + OH⁻(aq) → H₂O(l); spectators: Mg²⁺ and NO₃⁻",
-        "Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+        "\\(\\mathrm{Mg(OH)_{2}}(s) + 2\\,\\mathrm{H^{+}}(aq) \\rightarrow \\mathrm{Mg^{2+}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\); spectator: \\(\\mathrm{Mg^{2+}}\\)",
+        "\\(\\mathrm{Mg(OH)_{2}}(s) + 2\\,\\mathrm{HNO_{3}}(aq) \\rightarrow \\mathrm{Mg(NO_{3})_{2}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\); no spectators",
+        "\\(\\mathrm{H^{+}}(aq) + \\mathrm{OH^{-}}(aq) \\rightarrow \\mathrm{H_{2}O}(l)\\); spectators: \\(\\mathrm{Mg^{2+}}\\) and \\(\\mathrm{NO_{3}^{-}}\\)",
+        "\\(\\mathrm{Mg(OH)_{2}}(s) + 2\\,\\mathrm{H^{+}}(aq) \\rightarrow \\mathrm{Mg^{2+}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\); spectator: \\(\\mathrm{NO_{3}^{-}}\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Solid Mg(OH)₂ reacts with aqueous HNO₃ to make Mg(NO₃)₂(aq) and water. Nitric acid and magnesium nitrate dissociate completely in water. Which net ionic equation and spectator-ion list match the stated reaction?"
+        "Solid \\(\\mathrm{Mg(OH)_{2}}\\) reacts with aqueous \\(\\mathrm{HNO_{3}}\\) to make \\(\\mathrm{Mg(NO_{3})_{2}}(aq)\\) and water. Nitric acid and magnesium nitrate dissociate completely in water. Which net ionic equation and spectator-ion list match the stated reaction?"
       ],
       "answer": {
         "blocks": [
-          "D. Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+          "D. \\(\\mathrm{Mg(OH)_{2}}(s) + 2\\,\\mathrm{H^{+}}(aq) \\rightarrow \\mathrm{Mg^{2+}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\); spectator: \\(\\mathrm{NO_{3}^{-}}\\)"
         ],
-        "text": "D. Mg(OH)₂(s) + 2 H⁺(aq) → Mg²⁺(aq) + 2 H₂O(l); spectator: NO₃⁻"
+        "text": "D. \\(\\mathrm{Mg(OH)_{2}}(s) + 2\\,\\mathrm{H^{+}}(aq) \\rightarrow \\mathrm{Mg^{2+}}(aq) + 2\\,\\mathrm{H_{2}O}(l)\\); spectator: \\(\\mathrm{NO_{3}^{-}}\\)"
       }
     },
     {
@@ -40966,7 +40966,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Dissolve 2.84 g Na₂SO₄ (142.04 g/mol) to make 250.0 mL of solution. Assume complete dissociation. Find [Na⁺]."
+        "Dissolve 2.84 g \\(\\mathrm{Na_{2}SO_{4}}\\) (142.04 g/mol) to make 250.0 mL of solution. Assume complete dissociation. Find \\([\\mathrm{Na^{+}}]\\)."
       ],
       "answer": {
         "blocks": [
@@ -40994,7 +40994,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Dissolve 4.16 g K₃PO₄ (212.27 g/mol) and dilute to a final volume of 150.0 mL. Assume complete dissociation. Find [K⁺]."
+        "Dissolve 4.16 g \\(\\mathrm{K_{3}PO_{4}}\\) (212.27 g/mol) and dilute to a final volume of 150.0 mL. Assume complete dissociation. Find \\([\\mathrm{K^{+}}]\\)."
       ],
       "answer": {
         "blocks": [
@@ -41022,7 +41022,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Mix 24.0 mL of 0.220 M NaCl with 40.0 mL of 0.180 M MgCl₂. Dilute the mixture to 125.0 mL. Assume complete dissociation and no reaction. Find [Cl⁻]."
+        "Mix 24.0 mL of 0.220 M NaCl with 40.0 mL of 0.180 M \\(\\mathrm{MgCl_{2}}\\). Dilute the mixture to 125.0 mL. Assume complete dissociation and no reaction. Find \\([\\mathrm{Cl^{-}}]\\)."
       ],
       "answer": {
         "blocks": [
@@ -41050,7 +41050,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A student makes 100.0 mL of stock solution by dissolving 5.20 g Al(NO₃)₃ (213.00 g/mol). She transfers 12.50 mL of this stock to a 200.0 mL volumetric flask and fills it to the mark. Assume complete dissociation. Find the final nitrate concentration."
+        "A student makes 100.0 mL of stock solution by dissolving 5.20 g \\(\\mathrm{Al(NO_{3})_{3}}\\) (213.00 g/mol). She transfers 12.50 mL of this stock to a 200.0 mL volumetric flask and fills it to the mark. Assume complete dissociation. Find the final nitrate concentration."
       ],
       "answer": {
         "blocks": [
@@ -41068,10 +41068,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 13,
       "choices": [
-        "H–I",
-        "H–Cl",
-        "H–Br",
-        "H–F"
+        "\\(\\mathrm{H}{-}\\mathrm{I}\\)",
+        "\\(\\mathrm{H}{-}\\mathrm{Cl}\\)",
+        "\\(\\mathrm{H}{-}\\mathrm{Br}\\)",
+        "\\(\\mathrm{H}{-}\\mathrm{F}\\)"
       ],
       "correctChoices": [
         3
@@ -41082,9 +41082,9 @@
       ],
       "answer": {
         "blocks": [
-          "D. H–F"
+          "D. \\(\\mathrm{H}{-}\\mathrm{F}\\)"
         ],
-        "text": "D. H–F"
+        "text": "D. \\(\\mathrm{H}{-}\\mathrm{F}\\)"
       }
     },
     {
@@ -41096,10 +41096,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 14,
       "choices": [
-        "C≡C < C–C < C=C",
-        "C≡C < C=C < C–C",
-        "C=C < C≡C < C–C",
-        "C–C < C=C < C≡C"
+        "\\(\\mathrm{C}{\\equiv}\\mathrm{C} < \\mathrm{C}{-}\\mathrm{C} < \\mathrm{C}{=}\\mathrm{C}\\)",
+        "\\(\\mathrm{C}{\\equiv}\\mathrm{C} < \\mathrm{C}{=}\\mathrm{C} < \\mathrm{C}{-}\\mathrm{C}\\)",
+        "\\(\\mathrm{C}{=}\\mathrm{C} < \\mathrm{C}{\\equiv}\\mathrm{C} < \\mathrm{C}{-}\\mathrm{C}\\)",
+        "\\(\\mathrm{C}{-}\\mathrm{C} < \\mathrm{C}{=}\\mathrm{C} < \\mathrm{C}{\\equiv}\\mathrm{C}\\)"
       ],
       "correctChoices": [
         1
@@ -41110,9 +41110,9 @@
       ],
       "answer": {
         "blocks": [
-          "B. C≡C < C=C < C–C"
+          "B. \\(\\mathrm{C}{\\equiv}\\mathrm{C} < \\mathrm{C}{=}\\mathrm{C} < \\mathrm{C}{-}\\mathrm{C}\\)"
         ],
-        "text": "B. C≡C < C=C < C–C"
+        "text": "B. \\(\\mathrm{C}{\\equiv}\\mathrm{C} < \\mathrm{C}{=}\\mathrm{C} < \\mathrm{C}{-}\\mathrm{C}\\)"
       }
     },
     {
@@ -41134,7 +41134,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Compare C–O bond lengths in methanol (C–O single), the formate ion (two equivalent C–O bonds), and formaldehyde (C=O). Based on bond order, what is the expected order from shortest to longest?"
+        "Compare \\(\\mathrm{C}{-}\\mathrm{O}\\) bond lengths in methanol (\\(\\mathrm{C}{-}\\mathrm{O}\\) single), the formate ion (two equivalent \\(\\mathrm{C}{-}\\mathrm{O}\\) bonds), and formaldehyde (\\(\\mathrm{C}{=}\\mathrm{O}\\)). Based on bond order, what is the expected order from shortest to longest?"
       ],
       "answer": {
         "blocks": [
@@ -41152,23 +41152,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 16,
       "choices": [
-        "Both ions have average N–O bond order 1.5, so bond order predicts equal lengths.",
-        "Nitrate has the higher average N–O bond order, so its N–O bonds are expected to be shorter.",
-        "Nitrite has the lower average N–O bond order, so its N–O bonds are expected to be longer.",
-        "Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+        "Both ions have average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order 1.5, so bond order predicts equal lengths.",
+        "Nitrate has the higher average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order, so its \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds are expected to be shorter.",
+        "Nitrite has the lower average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order, so its \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds are expected to be longer.",
+        "Nitrite has the higher average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order, so its \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds are expected to be shorter."
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Compare the N–O bonds in nitrite, NO₂⁻, and nitrate, NO₃⁻. Use the equivalent major octet resonance contributors and average bond order. Which statement is correct?"
+        "Compare the \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds in nitrite, \\(\\mathrm{NO_{2}^{-}}\\), and nitrate, \\(\\mathrm{NO_{3}^{-}}\\). Use the equivalent major octet resonance contributors and average bond order. Which statement is correct?"
       ],
       "answer": {
         "blocks": [
-          "D. Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+          "D. Nitrite has the higher average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order, so its \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds are expected to be shorter."
         ],
-        "text": "D. Nitrite has the higher average N–O bond order, so its N–O bonds are expected to be shorter."
+        "text": "D. Nitrite has the higher average \\(\\mathrm{N}{-}\\mathrm{O}\\) bond order, so its \\(\\mathrm{N}{-}\\mathrm{O}\\) bonds are expected to be shorter."
       }
     },
     {
@@ -41180,10 +41180,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 17,
       "choices": [
-        "H₂S (bent)",
-        "BCl₃ (trigonal planar)",
-        "SiCl₄ (tetrahedral)",
-        "CO₂ (linear)"
+        "\\(\\mathrm{H_{2}S}\\) (bent)",
+        "\\(\\mathrm{BCl_{3}}\\) (trigonal planar)",
+        "\\(\\mathrm{SiCl_{4}}\\) (tetrahedral)",
+        "\\(\\mathrm{CO_{2}}\\) (linear)"
       ],
       "correctChoices": [
         0
@@ -41194,9 +41194,9 @@
       ],
       "answer": {
         "blocks": [
-          "A. H₂S (bent)"
+          "A. \\(\\mathrm{H_{2}S}\\) (bent)"
         ],
-        "text": "A. H₂S (bent)"
+        "text": "A. \\(\\mathrm{H_{2}S}\\) (bent)"
       }
     },
     {
@@ -41208,10 +41208,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 18,
       "choices": [
-        "SF₆ (octahedral)",
-        "XeF₂ (linear)",
-        "NH₃ (trigonal pyramidal)",
-        "PF₅ (trigonal bipyramidal)"
+        "\\(\\mathrm{SF_{6}}\\) (octahedral)",
+        "\\(\\mathrm{XeF_{2}}\\) (linear)",
+        "\\(\\mathrm{NH_{3}}\\) (trigonal pyramidal)",
+        "\\(\\mathrm{PF_{5}}\\) (trigonal bipyramidal)"
       ],
       "correctChoices": [
         2
@@ -41222,9 +41222,9 @@
       ],
       "answer": {
         "blocks": [
-          "C. NH₃ (trigonal pyramidal)"
+          "C. \\(\\mathrm{NH_{3}}\\) (trigonal pyramidal)"
         ],
-        "text": "C. NH₃ (trigonal pyramidal)"
+        "text": "C. \\(\\mathrm{NH_{3}}\\) (trigonal pyramidal)"
       }
     },
     {
@@ -41236,10 +41236,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 19,
       "choices": [
-        "SF₆ and XeF₄",
-        "SF₄ and XeF₂",
-        "SF₄ and XeOF₄",
-        "XeOF₄ and BF₃"
+        "\\(\\mathrm{SF_{6}}\\) and \\(\\mathrm{XeF_{4}}\\)",
+        "\\(\\mathrm{SF_{4}}\\) and \\(\\mathrm{XeF_{2}}\\)",
+        "\\(\\mathrm{SF_{4}}\\) and \\(\\mathrm{XeOF_{4}}\\)",
+        "\\(\\mathrm{XeOF_{4}}\\) and \\(\\mathrm{BF_{3}}\\)"
       ],
       "correctChoices": [
         2
@@ -41250,9 +41250,9 @@
       ],
       "answer": {
         "blocks": [
-          "C. SF₄ and XeOF₄"
+          "C. \\(\\mathrm{SF_{4}}\\) and \\(\\mathrm{XeOF_{4}}\\)"
         ],
-        "text": "C. SF₄ and XeOF₄"
+        "text": "C. \\(\\mathrm{SF_{4}}\\) and \\(\\mathrm{XeOF_{4}}\\)"
       }
     },
     {
@@ -41267,14 +41267,14 @@
         "Both isomers have zero net dipole because the formulas are identical.",
         "The cis isomer has a nonzero net dipole; the trans isomer’s bond dipoles cancel by symmetry.",
         "The trans isomer has a nonzero net dipole; the cis isomer’s bond dipoles cancel by symmetry.",
-        "Both isomers have the same nonzero net dipole because both contain polar C–Cl bonds."
+        "Both isomers have the same nonzero net dipole because both contain polar \\(\\mathrm{C}{-}\\mathrm{Cl}\\) bonds."
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Two isomers of C₂H₂Cl₂ have one H and one Cl bonded to each carbon of a C=C bond. In the cis isomer the Cl atoms are on the same side; in the trans isomer they are on opposite sides. Which statement is correct for their flat geometries?"
+        "Two isomers of \\(\\mathrm{C_{2}H_{2}Cl_{2}}\\) have one H and one Cl bonded to each carbon of a \\(\\mathrm{C}{=}\\mathrm{C}\\) bond. In the cis isomer the Cl atoms are on the same side; in the trans isomer they are on opposite sides. Which statement is correct for their flat geometries?"
       ],
       "answer": {
         "blocks": [
@@ -41292,23 +41292,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 21,
       "choices": [
-        "(4, 1, +2, −½)",
-        "(4, 1, 0, +½)",
-        "(4, 0, 0, −½)",
-        "(3, 2, +1, +½)"
+        "\\((4, 1, +2, -\\tfrac{1}{2})\\)",
+        "\\((4, 1, 0, +\\tfrac{1}{2})\\)",
+        "\\((4, 0, 0, -\\tfrac{1}{2})\\)",
+        "\\((3, 2, +1, +\\tfrac{1}{2})\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For a ground-state bromine atom (Z = 35), which tuple (n, ℓ, mℓ, mₛ) could describe an electron in the highest-energy occupied valence subshell?"
+        "For a ground-state bromine atom (Z = 35), which tuple \\((n, \\ell , m_\\ell, m_s)\\) could describe an electron in the highest-energy occupied valence subshell?"
       ],
       "answer": {
         "blocks": [
-          "B. (4, 1, 0, +½)"
+          "B. \\((4, 1, 0, +\\tfrac{1}{2})\\)"
         ],
-        "text": "B. (4, 1, 0, +½)"
+        "text": "B. \\((4, 1, 0, +\\tfrac{1}{2})\\)"
       }
     },
     {
@@ -41320,23 +41320,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 22,
       "choices": [
-        "(3, 0, 0, +½)",
-        "(3, 1, 0, +½)",
-        "(2, 1, 0, −½)",
-        "(3, 1, −2, −½)"
+        "\\((3, 0, 0, +\\tfrac{1}{2})\\)",
+        "\\((3, 1, 0, +\\tfrac{1}{2})\\)",
+        "\\((2, 1, 0, -\\tfrac{1}{2})\\)",
+        "\\((3, 1, -2, -\\tfrac{1}{2})\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For a ground-state sulfur atom (Z = 16), which tuple (n, ℓ, mℓ, mₛ) could describe an electron in the highest-energy occupied valence subshell?"
+        "For a ground-state sulfur atom (Z = 16), which tuple \\((n, \\ell , m_\\ell, m_s)\\) could describe an electron in the highest-energy occupied valence subshell?"
       ],
       "answer": {
         "blocks": [
-          "B. (3, 1, 0, +½)"
+          "B. \\((3, 1, 0, +\\tfrac{1}{2})\\)"
         ],
-        "text": "B. (3, 1, 0, +½)"
+        "text": "B. \\((3, 1, 0, +\\tfrac{1}{2})\\)"
       }
     },
     {
@@ -41348,23 +41348,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 23,
       "choices": [
-        "(4, 2, 0, +½)",
-        "(5, 0, −1, +½)",
-        "(5, 1, 0, +½)",
-        "(5, 0, 0, −½)"
+        "\\((4, 2, 0, +\\tfrac{1}{2})\\)",
+        "\\((5, 0, -1, +\\tfrac{1}{2})\\)",
+        "\\((5, 1, 0, +\\tfrac{1}{2})\\)",
+        "\\((5, 0, 0, -\\tfrac{1}{2})\\)"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which tuple (n, ℓ, mℓ, mₛ) can describe an electron in the outermost occupied shell of ground-state Sn²⁺ (Sn has Z = 50)?"
+        "Which tuple \\((n, \\ell , m_\\ell, m_s)\\) can describe an electron in the outermost occupied shell of ground-state \\(\\mathrm{Sn^{2+}}\\) (Sn has Z = 50)?"
       ],
       "answer": {
         "blocks": [
-          "D. (5, 0, 0, −½)"
+          "D. \\((5, 0, 0, -\\tfrac{1}{2})\\)"
         ],
-        "text": "D. (5, 0, 0, −½)"
+        "text": "D. \\((5, 0, 0, -\\tfrac{1}{2})\\)"
       }
     },
     {
@@ -41376,23 +41376,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 24,
       "choices": [
-        "It has configuration [Ar] 3d⁴ and four unpaired electrons.",
-        "It has configuration [Ar] 3d⁵ and five unpaired electrons.",
-        "It has configuration [Ar] 3d³ 4s¹ and four unpaired electrons.",
-        "It has configuration [Ar] 3d⁴ and two unpaired electrons."
+        "It has configuration \\([\\mathrm{Ar}] 3d^{4}\\)and four unpaired electrons.",
+        "It has configuration \\([\\mathrm{Ar}] 3d^{5}\\)and five unpaired electrons.",
+        "It has configuration \\([\\mathrm{Ar}] 3d^{3} 4s^{1}\\)and four unpaired electrons.",
+        "It has configuration \\([\\mathrm{Ar}] 3d^{4}\\)and two unpaired electrons."
       ],
       "correctChoices": [
         0
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which statement about ground-state Cr²⁺ (Cr has Z = 24) is correct?"
+        "Which statement about ground-state \\(\\mathrm{Cr^{2+}}\\) (Cr has Z = 24) is correct?"
       ],
       "answer": {
         "blocks": [
-          "A. It has configuration [Ar] 3d⁴ and four unpaired electrons."
+          "A. It has configuration \\([\\mathrm{Ar}] 3d^{4}\\)and four unpaired electrons."
         ],
-        "text": "A. It has configuration [Ar] 3d⁴ and four unpaired electrons."
+        "text": "A. It has configuration \\([\\mathrm{Ar}] 3d^{4}\\)and four unpaired electrons."
       }
     },
     {
@@ -41404,23 +41404,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 25,
       "choices": [
-        "(3, 0, 0, 0)",
-        "(3, 3, 0, −½)",
-        "(3, 2, −2, +½)",
-        "(3, 1, +2, +½)"
+        "\\((3, 0, 0, 0)\\)",
+        "\\((3, 3, 0, -\\tfrac{1}{2})\\)",
+        "\\((3, 2, -2, +\\tfrac{1}{2})\\)",
+        "\\((3, 1, +2, +\\tfrac{1}{2})\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which tuple (n, ℓ, mℓ, mₛ) is allowed?"
+        "Which tuple \\((n, \\ell , m_\\ell, m_s)\\) is allowed?"
       ],
       "answer": {
         "blocks": [
-          "C. (3, 2, −2, +½)"
+          "C. \\((3, 2, -2, +\\tfrac{1}{2})\\)"
         ],
-        "text": "C. (3, 2, −2, +½)"
+        "text": "C. \\((3, 2, -2, +\\tfrac{1}{2})\\)"
       }
     },
     {
@@ -41442,7 +41442,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which subshell does n = 4 and ℓ = 2 identify?"
+        "Which subshell does \\(n = 4\\) and \\(\\ell  = 2\\) identify?"
       ],
       "answer": {
         "blocks": [
@@ -41470,7 +41470,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "How many distinct allowed tuples (n, ℓ, mℓ, mₛ) have n = 4 and mℓ = −2? Count both permitted spin values."
+        "How many distinct allowed tuples \\((n, \\ell , m_\\ell, m_s)\\) have \\(n = 4\\) and \\(m_\\ell = -2\\)? Count both permitted spin values."
       ],
       "answer": {
         "blocks": [
@@ -41488,23 +41488,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 28,
       "choices": [
-        "(4, 2, −1, +½) and (4, 2, −1, −½)",
-        "(4, 2, −1, +½) and (4, 1, −1, −½)",
-        "(4, 2, −1, +½) and (4, 2, 0, −½)",
-        "(4, 2, −1, +½) and (4, 2, −1, +½)"
+        "\\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 2, -1, -\\tfrac{1}{2})\\)",
+        "\\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 1, -1, -\\tfrac{1}{2})\\)",
+        "\\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 2, 0, -\\tfrac{1}{2})\\)",
+        "\\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 2, -1, +\\tfrac{1}{2})\\)"
       ],
       "correctChoices": [
         0
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which pair of tuples can describe two different electrons occupying the same orbital at the same time? Tuple order is (n, ℓ, mℓ, mₛ)."
+        "Which pair of tuples can describe two different electrons occupying the same orbital at the same time? Tuple order is \\((n, \\ell , m_\\ell, m_s)\\)."
       ],
       "answer": {
         "blocks": [
-          "A. (4, 2, −1, +½) and (4, 2, −1, −½)"
+          "A. \\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 2, -1, -\\tfrac{1}{2})\\)"
         ],
-        "text": "A. (4, 2, −1, +½) and (4, 2, −1, −½)"
+        "text": "A. \\((4, 2, -1, +\\tfrac{1}{2})\\) and \\((4, 2, -1, -\\tfrac{1}{2})\\)"
       }
     },
     {
@@ -41526,7 +41526,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the maximum number of electrons in a single atom that can have n = 3 and ℓ = 1?"
+        "What is the maximum number of electrons in a single atom that can have \\(n = 3\\) and \\(\\ell  = 1\\)?"
       ],
       "answer": {
         "blocks": [
@@ -41554,7 +41554,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the maximum number of electrons in a single atom that can have n = 4, ℓ = 2, and mℓ = +1?"
+        "What is the maximum number of electrons in a single atom that can have \\(n = 4\\), \\(\\ell  = 2\\), and \\(m_\\ell = +1\\)?"
       ],
       "answer": {
         "blocks": [
@@ -41582,7 +41582,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the maximum number of electrons in one atom with n = 3 and mₛ = −½? Count every permitted subshell in that shell."
+        "What is the maximum number of electrons in one atom with \\(n = 3\\) and \\(m_s = -\\tfrac{1}{2}\\)? Count every permitted subshell in that shell."
       ],
       "answer": {
         "blocks": [
@@ -41610,7 +41610,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the maximum number of electrons in one atom with n = 4, |mℓ| = 1, and mₛ = +½?"
+        "What is the maximum number of electrons in one atom with \\(n = 4\\), \\(|m_\\ell| = 1\\), and \\(m_s = +\\tfrac{1}{2}\\)?"
       ],
       "answer": {
         "blocks": [
@@ -41638,7 +41638,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "In ground-state Ca (Z = 20), how many occupied electrons have ℓ = 1? Include core electrons."
+        "In ground-state Ca (Z = 20), how many occupied electrons have \\(\\ell  = 1\\)? Include core electrons."
       ],
       "answer": {
         "blocks": [
@@ -41666,7 +41666,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "In ground-state Zn²⁺ (Zn has Z = 30), how many electrons have n = 3 and ℓ = 2?"
+        "In ground-state \\(\\mathrm{Zn^{2+}}\\) (Zn has Z = 30), how many electrons have \\(n = 3\\) and \\(\\ell  = 2\\)?"
       ],
       "answer": {
         "blocks": [
@@ -41694,7 +41694,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Ground-state Mn³⁺ has configuration [Ar] 3d⁴. How many electrons have both n = 3 and mₛ = +½? Use a Hund's-rule orbital diagram with singly occupied orbitals drawn spin-up."
+        "Ground-state \\(\\mathrm{Mn^{3+}}\\) has configuration \\([\\mathrm{Ar}] 3d^{4}\\). How many electrons have both \\(n = 3\\) and \\(m_s = +\\tfrac{1}{2}\\)? Use a Hund's-rule orbital diagram with singly occupied orbitals drawn spin-up."
       ],
       "answer": {
         "blocks": [
@@ -41722,7 +41722,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Ground-state Sr (Z = 38) has configuration [Kr] 5s². How many of its occupied electrons have mℓ = −1? Include the core."
+        "Ground-state Sr (Z = 38) has configuration \\([\\mathrm{Kr}] 5s^{2}\\). How many of its occupied electrons have \\(m_\\ell = -1\\)? Include the core."
       ],
       "answer": {
         "blocks": [
@@ -41799,10 +41799,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 39,
       "choices": [
-        "3p²",
-        "3s²",
-        "3s¹ 3p¹",
-        "3s² 3p²"
+        "\\(3p^{2}\\)",
+        "\\(3s^{2}\\)",
+        "\\(3s^{1} 3p^{1}\\)",
+        "\\(3s^{2} 3p^{2}\\)"
       ],
       "correctChoices": [
         1
@@ -41813,9 +41813,9 @@
       ],
       "answer": {
         "blocks": [
-          "B. 3s²"
+          "B. \\(3s^{2}\\)"
         ],
-        "text": "B. 3s²"
+        "text": "B. \\(3s^{2}\\)"
       }
     },
     {
@@ -41837,7 +41837,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A Period 3 element X has its largest jump among the first six ionization energies between IE₃ and IE₄. A second Period 3 element Y has a corresponding jump between IE₁ and IE₂. Which comparison is correct?"
+        "A Period 3 element X has its largest jump among the first six ionization energies between \\(\\text{IE}_{3}\\) and \\(\\text{IE}_{4}\\). A second Period 3 element Y has a corresponding jump between \\(\\text{IE}_{1}\\) and \\(\\text{IE}_{2}\\). Which comparison is correct?"
       ],
       "answer": {
         "blocks": [
@@ -41883,23 +41883,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 42,
       "choices": [
-        "CH₄ has greater average translational kinetic energy per molecule; the densities are the same.",
-        "Both gases have the same root-mean-square speed; CO₂ has greater density.",
-        "CO₂ has smaller density; both gases have the same average translational kinetic energy per molecule.",
-        "CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+        "\\(\\mathrm{CH_{4}}\\) has greater average translational kinetic energy per molecule; the densities are the same.",
+        "Both gases have the same root-mean-square speed; \\(\\mathrm{CO_{2}}\\) has greater density.",
+        "\\(\\mathrm{CO_{2}}\\) has smaller density; both gases have the same average translational kinetic energy per molecule.",
+        "\\(\\mathrm{CO_{2}}\\) has greater density; both gases have the same average translational kinetic energy per molecule."
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Separate bulbs hold ideal CH₄ and CO₂ at the same temperature and pressure. Which statement is true?"
+        "Separate bulbs hold ideal \\(\\mathrm{CH_{4}}\\) and \\(\\mathrm{CO_{2}}\\) at the same temperature and pressure. Which statement is true?"
       ],
       "answer": {
         "blocks": [
-          "D. CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+          "D. \\(\\mathrm{CO_{2}}\\) has greater density; both gases have the same average translational kinetic energy per molecule."
         ],
-        "text": "D. CO₂ has greater density; both gases have the same average translational kinetic energy per molecule."
+        "text": "D. \\(\\mathrm{CO_{2}}\\) has greater density; both gases have the same average translational kinetic energy per molecule."
       }
     },
     {
@@ -41921,7 +41921,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Two equal-volume bulbs contain ideal He and Ne at the same pressure. The He is at 450 K and the Ne is at 300 K. Using M(He) = 4.00 and M(Ne) = 20.18 g/mol, what are n(He)/n(Ne) and ρ(He)/ρ(Ne)?"
+        "Two equal-volume bulbs contain ideal He and Ne at the same pressure. The He is at 450 K and the Ne is at 300 K. Using M(He) = 4.00 and M(Ne) = 20.18 g/mol, what are \\(n(\\mathrm{He})/n(\\mathrm{Ne})\\) and \\(\\rho (\\mathrm{He})/\\rho (\\mathrm{Ne})\\)?"
       ],
       "answer": {
         "blocks": [
@@ -41949,7 +41949,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Ideal N₂ and O₂ samples are both at 320 K and 1.25 atm, each in a 1.80 L bulb. What are u_rms(N₂)/u_rms(O₂) and m(N₂)/m(O₂)? Use M(N₂) = 28.02 g/mol and M(O₂) = 32.00 g/mol."
+        "Ideal \\(\\mathrm{N_{2}}\\) and \\(\\mathrm{O_{2}}\\) samples are both at 320 K and 1.25 atm, each in a 1.80 L bulb. What are \\(u_{\\text{rms}}(N_{2})/u_{\\text{rms}}(O_{2})\\) and \\(m(\\mathrm{N_{2}})/m(\\mathrm{O_{2}})\\)? Use \\(\\mathrm{M(N_{2})}\\) = 28.02 g/mol and \\(\\mathrm{M(O_{2})}\\) = 32.00 g/mol."
       ],
       "answer": {
         "blocks": [
@@ -41977,7 +41977,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A system absorbs 72 J of heat and does 28 J of work on its surroundings. Find ΔE for the system."
+        "A system absorbs 72 J of heat and does 28 J of work on its surroundings. Find \\(\\Delta E\\) for the system."
       ],
       "answer": {
         "blocks": [
@@ -42005,7 +42005,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At constant pressure, the reaction 2 H₂(g) + O₂(g) → 2 H₂O(l) has ΔH = −571.6 kJ as written. What is the signed heat when 0.350 mol of H₂O(l) forms?"
+        "At constant pressure, the reaction \\(2\\,\\mathrm{H_{2}}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{H_{2}O}(l)\\) has \\(\\Delta H\\) = \\(-571.6\\) kJ as written. What is the signed heat when 0.350 mol of \\(\\mathrm{H_{2}O}(l)\\) forms?"
       ],
       "answer": {
         "blocks": [
@@ -42033,7 +42033,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A gas is compressed from 8.50 L to 3.00 L against a constant external pressure of 1.40 atm. During compression, the gas releases 320 J of heat. Find ΔE for the gas. Use 1 L·atm = 101.325 J."
+        "A gas is compressed from 8.50 L to 3.00 L against a constant external pressure of 1.40 atm. During compression, the gas releases 320 J of heat. Find \\(\\Delta E\\) for the gas. Use 1 \\(\\text{L}\\cdot \\text{atm}\\) = 101.325 J."
       ],
       "answer": {
         "blocks": [
@@ -42061,7 +42061,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 CO(g) + O₂(g) → 2 CO₂(g), ΔH = −566.0 kJ as written. A sample containing 8.40 g CO reacts with 4.00 g O₂ at constant pressure. Molar masses are 28.01 g/mol for CO and 32.00 g/mol for O₂. What is the signed reaction heat when the limiting reactant is consumed?"
+        "For \\(2\\,\\mathrm{CO}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{CO_{2}}(g)\\), \\(\\Delta H\\) = \\(-566.0\\) kJ as written. A sample containing 8.40 g CO reacts with 4.00 g \\(\\mathrm{O_{2}}\\) at constant pressure. Molar masses are 28.01 g/mol for CO and 32.00 g/mol for \\(\\mathrm{O_{2}}\\). What is the signed reaction heat when the limiting reactant is consumed?"
       ],
       "answer": {
         "blocks": [
@@ -42079,7 +42079,7 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 49,
       "choices": [
-        "The water in both cups stays at 20.0 °C.",
+        "The water in both cups stays at \\(20.0\\,^\\circ\\text{C}\\).",
         "The cup with X ends warmer.",
         "The cup with Y ends warmer.",
         "Both cups end at the same temperature."
@@ -42089,7 +42089,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Two 20.0 g metal samples each start at 80.0 °C. Each is placed in its own insulated cup with 80.0 g of water at 20.0 °C. Metal X has c = 0.240 J/(g·°C) and metal Y has c = 0.520 J/(g·°C). Ignore the cups. Compare the final water temperatures."
+        "Two 20.0 g metal samples each start at \\(80.0\\,^\\circ\\text{C}\\). Each is placed in its own insulated cup with 80.0 g of water at \\(20.0\\,^\\circ\\text{C}\\). Metal X has c = 0.240 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\) and metal Y has c = 0.520 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\). Ignore the cups. Compare the final water temperatures."
       ],
       "answer": {
         "blocks": [
@@ -42107,23 +42107,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 50,
       "choices": [
-        "0.405 J/(g·°C)",
-        "8.046 J/(g·°C)",
-        "0.110 J/(g·°C)",
-        "0.386 J/(g·°C)"
+        "0.405 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)",
+        "8.046 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)",
+        "0.110 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)",
+        "0.386 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)"
       ],
       "correctChoices": [
         0
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A 52.0 g metal sample at 94.0 °C is placed in 100.0 g of water at 21.0 °C. The final temperature is 24.5 °C. Ignore cup heat capacity. Find the metal’s specific heat. Use c(water) = 4.184 J/(g·°C)."
+        "A 52.0 g metal sample at \\(94.0\\,^\\circ\\text{C}\\) is placed in 100.0 g of water at \\(21.0\\,^\\circ\\text{C}\\). The final temperature is \\(24.5\\,^\\circ\\text{C}\\). Ignore cup heat capacity. Find the metal’s specific heat. Use c(water) = 4.184 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)."
       ],
       "answer": {
         "blocks": [
-          "A. 0.405 J/(g·°C)"
+          "A. 0.405 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)"
         ],
-        "text": "A. 0.405 J/(g·°C)"
+        "text": "A. 0.405 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)"
       }
     },
     {
@@ -42145,7 +42145,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A 55.0 g sample of copper at 96.0 °C is placed in 75.0 g of water in a calorimeter. The water and calorimeter both start at 20.00 °C, and the final temperature is 24.20 °C. Find the calorimeter heat capacity. Use c(Cu) = 0.385 and c(water) = 4.184 J/(g·°C)."
+        "A 55.0 g sample of copper at \\(96.0\\,^\\circ\\text{C}\\) is placed in 75.0 g of water in a calorimeter. The water and calorimeter both start at \\(20.00\\,^\\circ\\text{C}\\), and the final temperature is \\(24.20\\,^\\circ\\text{C}\\). Find the calorimeter heat capacity. Use c(Cu) = 0.385 and c(water) = 4.184 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\)."
       ],
       "answer": {
         "blocks": [
@@ -42173,7 +42173,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "In a calibrated bomb calorimeter with total heat capacity 7.80 kJ/°C, burning 0.825 g of a fuel raises the temperature by 2.15 °C. The fuel's molar mass is 60.0 g/mol. Find the molar internal-energy change of combustion, ΔEcomb. Assume the calorimeter captures all the heat."
+        "In a calibrated bomb calorimeter with total heat capacity 7.80 \\(\\text{kJ}/^\\circ\\text{C}\\), burning 0.825 g of a fuel raises the temperature by \\(2.15\\,^\\circ\\text{C}\\). The fuel's molar mass is 60.0 g/mol. Find the molar internal-energy change of combustion, \\(\\Delta E_{\\text{comb}}\\). Assume the calorimeter captures all the heat."
       ],
       "answer": {
         "blocks": [
@@ -42201,7 +42201,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "How much heat is needed to warm 35.0 g of ice from −12.0 °C to 0.0 °C and melt all of it? Use c(ice) = 2.09 J/(g·°C) and ΔHfus = 333.5 J/g."
+        "How much heat is needed to warm 35.0 g of ice from \\(-12.0\\,^\\circ\\text{C}\\) to \\(0.0\\,^\\circ\\text{C}\\) and melt all of it? Use c(ice) = 2.09 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\) and \\(\\Delta H_{\\text{fus}}\\) = 333.5 J/g."
       ],
       "answer": {
         "blocks": [
@@ -42257,7 +42257,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "In an insulated cup, mix 65.0 g of ice at −10.0 °C with 100.0 g of water at 25.0 °C. Ignore cup heat capacity. How much ice remains at equilibrium? Use c(ice) = 2.09 J/(g·°C), c(water) = 4.184 J/(g·°C), ΔHfus = 333.5 J/g."
+        "In an insulated cup, mix 65.0 g of ice at \\(-10.0\\,^\\circ\\text{C}\\) with 100.0 g of water at \\(25.0\\,^\\circ\\text{C}\\). Ignore cup heat capacity. How much ice remains at equilibrium? Use c(ice) = 2.09 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\), c(water) = 4.184 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\), \\(\\Delta H_{\\text{fus}}\\) = 333.5 J/g."
       ],
       "answer": {
         "blocks": [
@@ -42285,7 +42285,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At 1 atm, how much heat is required to take 18.0 g of liquid water at 22.0 °C to steam at 112.0 °C? Use c(liquid) = 4.184 J/(g·°C), c(steam) = 2.03 J/(g·°C), ΔHvap = 2260 J/g, and the boiling point 100.0 °C."
+        "At 1 atm, how much heat is required to take 18.0 g of liquid water at \\(22.0\\,^\\circ\\text{C}\\) to steam at \\(112.0\\,^\\circ\\text{C}\\)? Use c(liquid) = 4.184 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\), c(steam) = 2.03 \\(\\text{J}/(\\text{g}\\cdot ^\\circ\\text{C})\\), \\(\\Delta H_{\\text{vap}}\\) = 2260 J/g, and the boiling point \\(100.0\\,^\\circ\\text{C}\\)."
       ],
       "answer": {
         "blocks": [
@@ -42313,9 +42313,9 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Use Hess’s law to find ΔH for CO(g) + ½ O₂(g) → CO₂(g).",
-        "C(s, graphite) + O₂(g) → CO₂(g), ΔH = −393.5 kJ.",
-        "C(s, graphite) + ½ O₂(g) → CO(g), ΔH = −110.5 kJ."
+        "Use Hess’s law to find \\(\\Delta H\\) for \\(\\mathrm{CO}(g) + \\tfrac{1}{2}\\,\\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO_{2}}(g)\\).",
+        "\\(\\mathrm{C}(s,\\,\\text{graphite}) + \\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO_{2}}(g)\\), \\(\\Delta H\\) = \\(-393.5\\) kJ.",
+        "\\(\\mathrm{C}(s,\\,\\text{graphite}) + \\tfrac{1}{2}\\,\\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO}(g)\\), \\(\\Delta H\\) = \\(-110.5\\) kJ."
       ],
       "answer": {
         "blocks": [
@@ -42343,7 +42343,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Find ΔH° for CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g). Standard formation enthalpies (kJ/mol) are CH₄(g) −74.8, CO₂(g) −393.5, H₂O(g) −241.8, and O₂(g) 0.0."
+        "Find \\(\\Delta H^\\circ\\) for \\(\\mathrm{CH_{4}}(g) + 2\\,\\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO_{2}}(g) + 2\\,\\mathrm{H_{2}O}(g)\\). Standard formation enthalpies (kJ/mol) are \\(\\mathrm{CH_{4}}(g)\\) \\(-74.8\\), \\(\\mathrm{CO_{2}}(g)\\) \\(-393.5\\), \\(\\mathrm{H_{2}O}(g)\\) \\(-241.8\\), and \\(\\mathrm{O_{2}}(g)\\) 0.0."
       ],
       "answer": {
         "blocks": [
@@ -42371,7 +42371,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Estimate ΔH for CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g) using average bond energies (kJ/mol): C–H 413, Cl–Cl 243, C–Cl 338, H–Cl 431."
+        "Estimate \\(\\Delta H\\) for \\(\\mathrm{CH_{4}}(g) + \\mathrm{Cl_{2}}(g) \\rightarrow \\mathrm{CH_{3}Cl}(g) + \\mathrm{HCl}(g)\\) using average bond energies (kJ/mol): \\(\\mathrm{C}{-}\\mathrm{H}\\) 413, \\(\\mathrm{Cl}{-}\\mathrm{Cl}\\) 243, \\(\\mathrm{C}{-}\\mathrm{Cl}\\) 338, \\(\\mathrm{H}{-}\\mathrm{Cl}\\) 431."
       ],
       "answer": {
         "blocks": [
@@ -42399,9 +42399,9 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Use the following thermochemical equations to find ΔH for 2 SO₂(g) + O₂(g) → 2 SO₃(g).",
-        "2 S(s) + 3 O₂(g) → 2 SO₃(g), ΔH = −791.4 kJ.",
-        "S(s) + O₂(g) → SO₂(g), ΔH = −296.8 kJ."
+        "Use the following thermochemical equations to find \\(\\Delta H\\) for \\(2\\,\\mathrm{SO_{2}}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{SO_{3}}(g)\\).",
+        "\\(2\\,\\mathrm{S}(s) + 3\\,\\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{SO_{3}}(g)\\), \\(\\Delta H\\) = \\(-791.4\\) kJ.",
+        "\\(\\mathrm{S}(s) + \\mathrm{O_{2}}(g) \\rightarrow \\mathrm{SO_{2}}(g)\\), \\(\\Delta H\\) = \\(-296.8\\) kJ."
       ],
       "answer": {
         "blocks": [
@@ -42429,7 +42429,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For which process is ΔSsys most clearly negative?"
+        "For which process is \\(\\Delta S_{\\text{sys}}\\) most clearly negative?"
       ],
       "answer": {
         "blocks": [
@@ -42457,7 +42457,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Calculate ΔS° for 2 CO(g) + O₂(g) → 2 CO₂(g). Standard molar entropies are CO(g) 197.7, O₂(g) 205.2, and CO₂(g) 213.8 J/(mol·K)."
+        "Calculate \\(\\Delta S^\\circ\\) for \\(2\\,\\mathrm{CO}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{CO_{2}}(g)\\). Standard molar entropies are \\(\\mathrm{CO}(g)\\) 197.7, \\(\\mathrm{O_{2}}(g)\\) 205.2, and \\(\\mathrm{CO_{2}}(g)\\) 213.8 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -42485,7 +42485,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For a process at constant temperature and pressure, ΔHsys = −24.0 kJ and ΔSsys = −55.0 J/K. Find ΔSuniv at 300. K."
+        "For a process at constant temperature and pressure, \\(\\Delta H_{\\text{sys}}\\) = \\(-24.0\\) kJ and \\(\\Delta S_{\\text{sys}}\\) = \\(-55.0\\) J/K. Find \\(\\Delta S_{\\text{univ}}\\) at 300. K."
       ],
       "answer": {
         "blocks": [
@@ -42503,23 +42503,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 64,
       "choices": [
-        "ΔSsys = +38.0; ΔSsurr = −38.0",
-        "ΔSsys = −38.0; ΔSsurr = 0",
-        "ΔSsys = −38.0; ΔSsurr = +38.0",
-        "ΔSsys = −38.0; ΔSsurr = −38.0"
+        "\\(\\Delta S_{\\text{sys}}\\) = +38.0; \\(\\Delta S_{\\text{surr}}\\) = \\(-38.0\\)",
+        "\\(\\Delta S_{\\text{sys}}\\) = \\(-38.0\\); \\(\\Delta S_{\\text{surr}}\\) = 0",
+        "\\(\\Delta S_{\\text{sys}}\\) = \\(-38.0\\); \\(\\Delta S_{\\text{surr}}\\) = +38.0",
+        "\\(\\Delta S_{\\text{sys}}\\) = \\(-38.0\\); \\(\\Delta S_{\\text{surr}}\\) = \\(-38.0\\)"
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "One mole of a pure liquid freezes reversibly at its normal freezing point of 250. K. Its molar enthalpy of fusion is +9.50 kJ/mol. What are ΔSsys and ΔSsurr, in J/K, for the freezing process?"
+        "One mole of a pure liquid freezes reversibly at its normal freezing point of 250. K. Its molar enthalpy of fusion is +9.50 kJ/mol. What are \\(\\Delta S_{\\text{sys}}\\) and \\(\\Delta S_{\\text{surr}}\\), in J/K, for the freezing process?"
       ],
       "answer": {
         "blocks": [
-          "C. ΔSsys = −38.0; ΔSsurr = +38.0"
+          "C. \\(\\Delta S_{\\text{sys}}\\) = \\(-38.0\\); \\(\\Delta S_{\\text{surr}}\\) = +38.0"
         ],
-        "text": "C. ΔSsys = −38.0; ΔSsurr = +38.0"
+        "text": "C. \\(\\Delta S_{\\text{sys}}\\) = \\(-38.0\\); \\(\\Delta S_{\\text{surr}}\\) = +38.0"
       }
     },
     {
@@ -42541,7 +42541,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For A(g) → B(g), the standard formation enthalpies of A and B are +10.0 and +36.0 kJ/mol. Their standard molar entropies are 180.0 and 245.0 J/(mol·K), respectively. Assume these data are constant. At what temperatures is K > 1?"
+        "For \\(\\mathrm{A}(g) \\rightarrow \\mathrm{B}(g)\\), the standard formation enthalpies of A and B are +10.0 and +36.0 kJ/mol. Their standard molar entropies are 180.0 and 245.0 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), respectively. Assume these data are constant. At what temperatures is K > 1?"
       ],
       "answer": {
         "blocks": [
@@ -42569,7 +42569,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At 325 K, find ΔG° for a reaction with ΔH° = −41.0 kJ/mol and ΔS° = −92.0 J/(mol·K)."
+        "At 325 K, find \\(\\Delta G^\\circ\\) for a reaction with \\(\\Delta H^\\circ\\) = \\(-41.0\\) kJ/mol and \\(\\Delta S^\\circ\\) = \\(-92.0\\) \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -42597,7 +42597,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 A(g) → 3 B(g), ΔH°f(A) = −20.0 kJ/mol and ΔH°f(B) = −4.00 kJ/mol. Standard molar entropies are S°(A) = 180.0 and S°(B) = 140.0 J/(mol·K). Assume these data are constant. Which statement about K at 400 K and 500 K is correct?"
+        "For \\(2\\,\\mathrm{A}(g) \\rightarrow 3\\,\\mathrm{B}(g)\\), \\(\\Delta H^\\circ_f(\\mathrm{A})\\) = \\(-20.0\\) kJ/mol and \\(\\Delta H^\\circ_f(\\mathrm{B})\\) = \\(-4.00\\) kJ/mol. Standard molar entropies are S°(A) = 180.0 and S°(B) = 140.0 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\). Assume these data are constant. Which statement about K at 400 K and 500 K is correct?"
       ],
       "answer": {
         "blocks": [
@@ -42615,23 +42615,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 68,
       "choices": [
-        "ΔS° = +120 J/(mol·K), and K > 1 below 400 K.",
-        "ΔS° = −120 J/(mol·K), and K > 1 above 400 K.",
-        "ΔS° = −120 J/(mol·K), and K > 1 below 400 K.",
-        "ΔS° = +120 J/(mol·K), and K > 1 above 400 K."
+        "\\(\\Delta S^\\circ\\) = +120 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 below 400 K.",
+        "\\(\\Delta S^\\circ\\) = \\(-120\\) \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 above 400 K.",
+        "\\(\\Delta S^\\circ\\) = \\(-120\\) \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 below 400 K.",
+        "\\(\\Delta S^\\circ\\) = +120 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 above 400 K."
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A plot of ΔG° versus T is linear with slope +0.120 kJ/(mol·K) and intercept −48.0 kJ/mol. Which interpretation is correct?"
+        "A plot of \\(\\Delta G^\\circ\\) versus T is linear with slope +0.120 \\(\\text{kJ}/(\\text{mol}\\cdot \\text{K})\\) and intercept \\(-48.0\\) kJ/mol. Which interpretation is correct?"
       ],
       "answer": {
         "blocks": [
-          "C. ΔS° = −120 J/(mol·K), and K > 1 below 400 K."
+          "C. \\(\\Delta S^\\circ\\) = \\(-120\\) \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 below 400 K."
         ],
-        "text": "C. ΔS° = −120 J/(mol·K), and K > 1 below 400 K."
+        "text": "C. \\(\\Delta S^\\circ\\) = \\(-120\\) \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\), and K > 1 below 400 K."
       }
     },
     {
@@ -42653,7 +42653,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At 298 K, C(s, graphite) + O₂(g) → CO₂(g) has ΔG° = −394.4 kJ as written. The reaction CO(g) + ½ O₂(g) → CO₂(g) has ΔG° = −257.2 kJ as written. Find ΔG°f for CO(g)."
+        "At 298 K, \\(\\mathrm{C}(s,\\,\\text{graphite}) + \\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO_{2}}(g)\\) has \\(\\Delta G^\\circ\\) = \\(-394.4\\) kJ as written. The reaction \\(\\mathrm{CO}(g) + \\tfrac{1}{2}\\,\\mathrm{O_{2}}(g) \\rightarrow \\mathrm{CO_{2}}(g)\\) has \\(\\Delta G^\\circ\\) = \\(-257.2\\) kJ as written. Find \\(\\Delta G^\\circ_f\\) for \\(\\mathrm{CO}(g)\\)."
       ],
       "answer": {
         "blocks": [
@@ -42681,7 +42681,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Find ΔG° for 2 NO(g) + O₂(g) → 2 NO₂(g). The standard free energies of formation are +86.6 kJ/mol for NO(g), +51.3 kJ/mol for NO₂(g), and 0 for O₂(g)."
+        "Find \\(\\Delta G^\\circ\\) for \\(2\\,\\mathrm{NO}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{NO_{2}}(g)\\). The standard free energies of formation are +86.6 kJ/mol for \\(\\mathrm{NO}(g)\\), +51.3 kJ/mol for \\(\\mathrm{NO_{2}}(g)\\), and 0 for \\(\\mathrm{O_{2}}(g)\\)."
       ],
       "answer": {
         "blocks": [
@@ -42709,7 +42709,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 SO₂(g) + O₂(g) → 2 SO₃(g), ΔG° = −141.0 kJ as written. Given ΔG°f[SO₂(g)] = −300.0 kJ/mol and ΔG°f[O₂(g)] = 0, find ΔG°f[SO₃(g)]."
+        "For \\(2\\,\\mathrm{SO_{2}}(g) + \\mathrm{O_{2}}(g) \\rightarrow 2\\,\\mathrm{SO_{3}}(g)\\), \\(\\Delta G^\\circ\\) = \\(-141.0\\) kJ as written. Given \\(\\Delta G^\\circ_f[\\mathrm{SO_{2}(\\mathrm{g})}]\\) = \\(-300.0\\) kJ/mol and \\(\\Delta G^\\circ_f[\\mathrm{O_{2}(\\mathrm{g})}]\\) = 0, find \\(\\Delta G^\\circ_f[\\mathrm{SO_{3}(\\mathrm{g})}]\\)."
       ],
       "answer": {
         "blocks": [
@@ -42737,7 +42737,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A −42.0 kJ standard free-energy change is reported for A(g) + 2 B(g) → 3 C(g) as written. Given ΔG°f(B) = +10.0 kJ/mol and ΔG°f(C) = −8.00 kJ/mol, find ΔG°f(A)."
+        "A \\(-42.0\\) kJ standard free-energy change is reported for \\(\\mathrm{A}(g) + 2\\,\\mathrm{B}(g) \\rightarrow 3\\,\\mathrm{C}(g)\\) as written. Given \\(\\Delta G^\\circ_f(\\mathrm{B})\\) = +10.0 kJ/mol and \\(\\Delta G^\\circ_f(\\mathrm{C})\\) = \\(-8.00\\) kJ/mol, find \\(\\Delta G^\\circ_f(\\mathrm{A})\\)."
       ],
       "answer": {
         "blocks": [
@@ -42765,7 +42765,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 N₂O₅(g) → 4 NO₂(g) + O₂(g), the disappearance rate of N₂O₅ is \\(4.20 \\times 10^{-4}\\) M/s. Find the rate of formation of NO₂. Choices are in units of 10⁻⁴ M/s."
+        "For \\(2\\,\\mathrm{N_{2}O_{5}}(g) \\rightarrow 4\\,\\mathrm{NO_{2}}(g) + \\mathrm{O_{2}}(g)\\), the disappearance rate of \\(\\mathrm{N_{2}O_{5}}\\) is \\(4.20 \\times 10^{-4}\\) M/s. Find the rate of formation of \\(\\mathrm{NO_{2}}\\). Choices are in units of \\(10^{-4}\\text{ M/s}\\)."
       ],
       "answer": {
         "blocks": [
@@ -42793,7 +42793,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 H₂O₂(aq) → 2 H₂O(l) + O₂(g), O₂ is being formed at \\(1.80 \\times 10^{-5}\\) M/s. How fast is H₂O₂ disappearing? Choices are in units of 10⁻⁵ M/s."
+        "For \\(2\\,\\mathrm{H_{2}O_{2}}(aq) \\rightarrow 2\\,\\mathrm{H_{2}O}(l) + \\mathrm{O_{2}}(g)\\), \\(\\mathrm{O_{2}}\\) is being formed at \\(1.80 \\times 10^{-5}\\) M/s. How fast is \\(\\mathrm{H_{2}O_{2}}\\) disappearing? Choices are in units of \\(10^{-5}\\text{ M/s}\\)."
       ],
       "answer": {
         "blocks": [
@@ -42821,7 +42821,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 3 A(aq) → 2 B(aq) + C(aq) in a constant-volume vessel, [B] increases from 0.0400 M to 0.0880 M in 30.0 s. Calculate the average reaction rate normalized to the equation as written. Choices are in units of 10⁻⁴ M/s."
+        "For \\(3\\,\\mathrm{A}(aq) \\rightarrow 2\\,\\mathrm{B}(aq) + \\mathrm{C}(aq)\\) in a constant-volume vessel, \\([\\mathrm{B}]\\) increases from 0.0400 M to 0.0880 M in 30.0 s. Calculate the average reaction rate normalized to the equation as written. Choices are in units of \\(10^{-4}\\text{ M/s}\\)."
       ],
       "answer": {
         "blocks": [
@@ -42849,7 +42849,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 A(aq) + B(aq) → 3 C(aq), the slope of the tangent to the [A] versus time curve at 18.0 s is −0.0240 M/s. Which pair gives the instantaneous disappearance rate of B and the instantaneous formation rate of C?"
+        "For \\(2\\,\\mathrm{A}(aq) + \\mathrm{B}(aq) \\rightarrow 3\\,\\mathrm{C}(aq)\\), the slope of the tangent to the \\([\\mathrm{A}]\\) versus time curve at 18.0 s is \\(-0.0240\\) M/s. Which pair gives the instantaneous disappearance rate of B and the instantaneous formation rate of C?"
       ],
       "answer": {
         "blocks": [
@@ -42877,7 +42877,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A reaction is first order in A and second order in B. At fixed temperature, by what factor does the initial rate change when [A] is tripled and [B] is doubled?"
+        "A reaction is first order in A and second order in B. At fixed temperature, by what factor does the initial rate change when \\([\\mathrm{A}]\\) is tripled and \\([\\mathrm{B}]\\) is doubled?"
       ],
       "answer": {
         "blocks": [
@@ -42895,10 +42895,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 78,
       "choices": [
-        "rate = k[A]²[B]",
-        "rate = k[A]²[B]³",
-        "rate = k[A][B]",
-        "rate = k[A][B]²"
+        "\\(\\text{rate} = k[\\mathrm{A}]^{2}[\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}]^{2}[\\mathrm{B}]^{3}\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}][\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}][\\mathrm{B}]^{2}\\)"
       ],
       "correctChoices": [
         0
@@ -42912,9 +42912,9 @@
       ],
       "answer": {
         "blocks": [
-          "A. rate = k[A]²[B]"
+          "A. \\(\\text{rate} = k[\\mathrm{A}]^{2}[\\mathrm{B}]\\)"
         ],
-        "text": "A. rate = k[A]²[B]"
+        "text": "A. \\(\\text{rate} = k[\\mathrm{A}]^{2}[\\mathrm{B}]\\)"
       }
     },
     {
@@ -42926,10 +42926,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 79,
       "choices": [
-        "Second order; M⁻² s⁻¹",
-        "Second order; M⁻¹ s⁻¹",
-        "Third order; M⁻³ s⁻¹",
-        "Third order; M⁻² s⁻¹"
+        "Second order; \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)",
+        "Second order; \\(\\mathrm{M^{-1}}\\) \\(\\text{s}^{-1}\\)",
+        "Third order; \\(\\mathrm{M^{-3}}\\) \\(\\text{s}^{-1}\\)",
+        "Third order; \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)"
       ],
       "correctChoices": [
         3
@@ -42943,9 +42943,9 @@
       ],
       "answer": {
         "blocks": [
-          "D. Third order; M⁻² s⁻¹"
+          "D. Third order; \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)"
         ],
-        "text": "D. Third order; M⁻² s⁻¹"
+        "text": "D. Third order; \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)"
       }
     },
     {
@@ -42957,10 +42957,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 80,
       "choices": [
-        "20.0 M⁻² s⁻¹",
-        "2.00 M⁻² s⁻¹",
-        "0.200 M⁻² s⁻¹",
-        "2.00 M⁻¹ s⁻¹"
+        "20.0 \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)",
+        "2.00 \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)",
+        "0.200 \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)",
+        "2.00 \\(\\mathrm{M^{-1}}\\) \\(\\text{s}^{-1}\\)"
       ],
       "correctChoices": [
         1
@@ -42974,9 +42974,9 @@
       ],
       "answer": {
         "blocks": [
-          "B. 2.00 M⁻² s⁻¹"
+          "B. 2.00 \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)"
         ],
-        "text": "B. 2.00 M⁻² s⁻¹"
+        "text": "B. 2.00 \\(\\mathrm{M^{-2}}\\) \\(\\text{s}^{-1}\\)"
       }
     },
     {
@@ -43100,23 +43100,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 85,
       "choices": [
-        "[A]² versus time",
-        "1/[A] versus time",
-        "[A] versus time",
-        "ln[A] versus time"
+        "\\([\\mathrm{A}]^{2}\\) versus time",
+        "\\(1/[\\mathrm{A}]\\) versus time",
+        "\\([\\mathrm{A}]\\) versus time",
+        "\\(\\ln[\\mathrm{A}]\\) versus time"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For A → products, the rate law is rate = k[A]². Which plot is linear?"
+        "For \\(\\mathrm{A} \\rightarrow \\text{products}\\), the rate law is \\(\\text{rate} = k[\\mathrm{A}]^{2}\\). Which plot is linear?"
       ],
       "answer": {
         "blocks": [
-          "B. 1/[A] versus time"
+          "B. \\(1/[\\mathrm{A}]\\) versus time"
         ],
-        "text": "B. 1/[A] versus time"
+        "text": "B. \\(1/[\\mathrm{A}]\\) versus time"
       }
     },
     {
@@ -43138,7 +43138,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "An experiment gives a straight line with negative slope when ln[A] is plotted versus time. What is the order in A and what equals k?"
+        "An experiment gives a straight line with negative slope when \\(\\ln[\\mathrm{A}]\\) is plotted versus time. What is the order in A and what equals k?"
       ],
       "answer": {
         "blocks": [
@@ -43166,7 +43166,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For A → products, a plot of 1/[A] versus time is a line with slope +0.240 M⁻¹ s⁻¹ and intercept 5.00 M⁻¹. What is [A] at 25.0 s?"
+        "For \\(\\mathrm{A} \\rightarrow \\text{products}\\), a plot of \\(1/[\\mathrm{A}]\\) versus time is a line with slope +0.240 \\(\\mathrm{M^{-1}}\\) \\(\\text{s}^{-1}\\) and intercept 5.00 \\(\\mathrm{M^{-1}}\\). What is \\([\\mathrm{A}]\\) at 25.0 s?"
       ],
       "answer": {
         "blocks": [
@@ -43184,23 +43184,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 88,
       "choices": [
-        "[A] versus time; 70.0 s",
-        "ln[A] versus time; 72.3 s",
-        "[A] versus time; 80.0 s",
-        "1/[A] versus time; 280 s"
+        "\\([\\mathrm{A}]\\) versus time; 70.0 s",
+        "\\(\\ln[\\mathrm{A}]\\) versus time; 72.3 s",
+        "\\([\\mathrm{A}]\\) versus time; 80.0 s",
+        "\\(1/[\\mathrm{A}]\\) versus time; 280 s"
       ],
       "correctChoices": [
         0
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For A → products, [A] at 0, 20.0, and 40.0 s is 0.240, 0.180, and 0.120 M, respectively. Which plot is linear for the implied order, and when will [A] reach 0.0300 M?"
+        "For \\(\\mathrm{A} \\rightarrow \\text{products}\\), \\([\\mathrm{A}]\\) at 0, 20.0, and 40.0 s is 0.240, 0.180, and 0.120 M, respectively. Which plot is linear for the implied order, and when will \\([\\mathrm{A}]\\) reach 0.0300 M?"
       ],
       "answer": {
         "blocks": [
-          "A. [A] versus time; 70.0 s"
+          "A. \\([\\mathrm{A}]\\) versus time; 70.0 s"
         ],
-        "text": "A. [A] versus time; 70.0 s"
+        "text": "A. \\([\\mathrm{A}]\\) versus time; 70.0 s"
       }
     },
     {
@@ -43212,10 +43212,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 89,
       "choices": [
-        "rate = k[I][B]",
-        "rate = k[A]²[B]",
-        "rate = k[A]",
-        "rate = k[A]²"
+        "\\(\\text{rate} = k[\\mathrm{I}][\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}]^{2}[\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}]\\)",
+        "\\(\\text{rate} = k[\\mathrm{A}]^{2}\\)"
       ],
       "correctChoices": [
         3
@@ -43223,15 +43223,15 @@
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
         "Assume a slow elementary step controls the overall rate.",
-        "Step 1: 2 A → I (slow)",
-        "Step 2: I + B → P (fast)",
+        "Step 1: \\(2\\,\\mathrm{A} \\rightarrow \\mathrm{I}\\) (slow)",
+        "Step 2: \\(\\mathrm{I} + \\mathrm{B} \\rightarrow \\mathrm{P}\\) (fast)",
         "Which rate law follows?"
       ],
       "answer": {
         "blocks": [
-          "D. rate = k[A]²"
+          "D. \\(\\text{rate} = k[\\mathrm{A}]^{2}\\)"
         ],
-        "text": "D. rate = k[A]²"
+        "text": "D. \\(\\text{rate} = k[\\mathrm{A}]^{2}\\)"
       }
     },
     {
@@ -43254,8 +43254,8 @@
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
         "Consider these elementary steps.",
-        "Step 1: A + X → I (slow)",
-        "Step 2: I + B → P + X (fast)",
+        "Step 1: \\(\\mathrm{A} + \\mathrm{X} \\rightarrow \\mathrm{I}\\) (slow)",
+        "Step 2: \\(\\mathrm{I} + \\mathrm{B} \\rightarrow \\mathrm{P} + \\mathrm{X}\\) (fast)",
         "Which species is the catalyst and which is the intermediate?"
       ],
       "answer": {
@@ -43274,10 +43274,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 91,
       "choices": [
-        "rate = k[A₂]²[B]",
-        "rate = k[A₂][B]^(1/2)",
-        "rate = k[A₂][B]",
-        "rate = k[A₂]^(1/2)[B]"
+        "\\(\\text{rate} = k[A_{2}]^{2}[\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[A_{2}][\\mathrm{B}]^(1/2)\\)",
+        "\\(\\text{rate} = k[A_{2}][\\mathrm{B}]\\)",
+        "\\(\\text{rate} = k[A_{2}]^(1/2)[\\mathrm{B}]\\)"
       ],
       "correctChoices": [
         3
@@ -43285,15 +43285,15 @@
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
         "Consider these elementary steps.",
-        "Step 1: A₂ ⇌ 2 A (fast equilibrium)",
-        "Step 2: A + B → P (slow)",
-        "What rate law does the mechanism predict in terms of A₂ and B?"
+        "Step 1: \\(\\mathrm{A_{2}} \\rightleftharpoons 2\\,\\mathrm{A}\\) (fast equilibrium)",
+        "Step 2: \\(\\mathrm{A} + \\mathrm{B} \\rightarrow \\mathrm{P}\\) (slow)",
+        "What rate law does the mechanism predict in terms of \\(\\mathrm{A_{2}}\\) and B?"
       ],
       "answer": {
         "blocks": [
-          "D. rate = k[A₂]^(1/2)[B]"
+          "D. \\(\\text{rate} = k[A_{2}]^(1/2)[\\mathrm{B}]\\)"
         ],
-        "text": "D. rate = k[A₂]^(1/2)[B]"
+        "text": "D. \\(\\text{rate} = k[A_{2}]^(1/2)[\\mathrm{B}]\\)"
       }
     },
     {
@@ -43305,10 +43305,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 92,
       "choices": [
-        "rate = k[X]²; second order",
-        "rate = k[X]²[Y]; third order",
-        "rate = k[X][Y]; second order",
-        "rate = k[X]^(1/2)[Y]; one-and-a-half order"
+        "\\(\\text{rate} = k[\\mathrm{X}]^{2}\\); second order",
+        "\\(\\text{rate} = k[\\mathrm{X}]^{2}[\\mathrm{Y}]\\); third order",
+        "\\(\\text{rate} = k[\\mathrm{X}][\\mathrm{Y}]\\); second order",
+        "\\(\\text{rate} = k[\\mathrm{X}]^(1/2)[\\mathrm{Y}]\\); one-and-a-half order"
       ],
       "correctChoices": [
         1
@@ -43316,15 +43316,15 @@
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
         "Consider these elementary steps.",
-        "Step 1: 2 X ⇌ I (fast equilibrium)",
-        "Step 2: I + Y → P (slow)",
+        "Step 1: \\(2\\,\\mathrm{X} \\rightleftharpoons \\mathrm{I}\\) (fast equilibrium)",
+        "Step 2: \\(\\mathrm{I} + \\mathrm{Y} \\rightarrow \\mathrm{P}\\) (slow)",
         "Which rate law in terms of the overall reactants and overall order follow?"
       ],
       "answer": {
         "blocks": [
-          "B. rate = k[X]²[Y]; third order"
+          "B. \\(\\text{rate} = k[\\mathrm{X}]^{2}[\\mathrm{Y}]\\); third order"
         ],
-        "text": "B. rate = k[X]²[Y]; third order"
+        "text": "B. \\(\\text{rate} = k[\\mathrm{X}]^{2}[\\mathrm{Y}]\\); third order"
       }
     },
     {
@@ -43346,7 +43346,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "The forward activation energy is 92 kJ/mol and ΔH for the forward reaction is +18 kJ/mol. Find the reverse activation energy."
+        "The forward activation energy is 92 kJ/mol and \\(\\Delta H\\) for the forward reaction is +18 kJ/mol. Find the reverse activation energy."
       ],
       "answer": {
         "blocks": [
@@ -43374,7 +43374,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "An exothermic reaction has forward Eₐ = 48 kJ/mol and ΔH = −27 kJ/mol. Find reverse Eₐ."
+        "An exothermic reaction has forward \\(E_a\\) = 48 kJ/mol and \\(\\Delta H\\) = \\(-27\\) kJ/mol. Find reverse \\(E_a\\)."
       ],
       "answer": {
         "blocks": [
@@ -43393,8 +43393,8 @@
       "sourceQuestion": 95,
       "choices": [
         "+28 and 83",
-        "−28 and 83",
-        "−28 and 55",
+        "\\(-28\\) and 83",
+        "\\(-28\\) and 55",
         "+28 and 55"
       ],
       "correctChoices": [
@@ -43402,13 +43402,13 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "An energy profile has reactants at 40 kJ/mol, products at 12 kJ/mol, and a single transition state at 95 kJ/mol on the same energy scale. What are ΔH and Eₐ(reverse), in kJ/mol?"
+        "An energy profile has reactants at 40 kJ/mol, products at 12 kJ/mol, and a single transition state at 95 kJ/mol on the same energy scale. What are \\(\\Delta H\\) and \\(E_a(\\text{reverse})\\), in kJ/mol?"
       ],
       "answer": {
         "blocks": [
-          "B. −28 and 83"
+          "B. \\(-28\\) and 83"
         ],
-        "text": "B. −28 and 83"
+        "text": "B. \\(-28\\) and 83"
       }
     },
     {
@@ -43430,7 +43430,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For an endothermic reaction, ΔH = +24 kJ/mol. A catalyst lowers the forward activation energy from 82 to 51 kJ/mol along an alternate path with one barrier. What is the catalyzed reverse activation energy, and what happens to K at fixed temperature?"
+        "For an endothermic reaction, \\(\\Delta H\\) = +24 kJ/mol. A catalyst lowers the forward activation energy from 82 to 51 kJ/mol along an alternate path with one barrier. What is the catalyzed reverse activation energy, and what happens to K at fixed temperature?"
       ],
       "answer": {
         "blocks": [
@@ -43458,7 +43458,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A reaction has k = 0.0820 s⁻¹ at 290.0 K and k = 0.240 s⁻¹ at 310.0 K. Find its activation energy. Use R = 8.314 J/(mol·K)."
+        "A reaction has k = 0.0820 \\(\\text{s}^{-1}\\) at 290.0 K and k = 0.240 \\(\\text{s}^{-1}\\) at 310.0 K. Find its activation energy. Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -43486,7 +43486,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A reaction's rate constant is 0.610 min⁻¹ at 20.0 °C and 1.83 min⁻¹ at 35.0 °C. Find Eₐ. Use R = 8.314 J/(mol·K)."
+        "A reaction's rate constant is 0.610 \\(\\text{min}^{-1}\\) at \\(20.0\\,^\\circ\\text{C}\\) and 1.83 \\(\\text{min}^{-1}\\) at \\(35.0\\,^\\circ\\text{C}\\). Find \\(E_a\\). Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -43514,7 +43514,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A first-order reaction has a half-life of 160. s at 300. K and 40.0 s at 325 K. What activation energy follows from these data? Use R = 8.314 J/(mol·K)."
+        "A first-order reaction has a half-life of 160. s at 300. K and 40.0 s at 325 K. What activation energy follows from these data? Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -43542,7 +43542,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At a fixed reactant concentration, a reaction is 3.20 times as fast at 320. K as at 300. K. Assume its rate law and Arrhenius parameters apply over 300–340 K. What is k(340 K)/k(320 K)? Use R = 8.314 J/(mol·K)."
+        "At a fixed reactant concentration, a reaction is 3.20 times as fast at 320. K as at 300. K. Assume its rate law and Arrhenius parameters apply over 300–340 K. What is \\(k(340\\text{ K})/k(320\\text{ K})\\)? Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -43570,7 +43570,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 NO(g) + O₂(g) ⇌ 2 NO₂(g), the forward reaction is exothermic. In separate trials, first raise the temperature and then, in a fresh equilibrium sample at the original temperature, increase the container volume. How do K and the equilibrium position respond, respectively?"
+        "For \\(2\\,\\mathrm{NO}(g) + \\mathrm{O_{2}}(g) \\rightleftharpoons 2\\,\\mathrm{NO_{2}}(g)\\), the forward reaction is exothermic. In separate trials, first raise the temperature and then, in a fresh equilibrium sample at the original temperature, increase the container volume. How do K and the equilibrium position respond, respectively?"
       ],
       "answer": {
         "blocks": [
@@ -43598,7 +43598,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), ΔH° > 0. In separate trials, cool the system or compress it at constant temperature. What happens to K on cooling, and which way does compression shift the equilibrium?"
+        "For \\(\\mathrm{PCl_{5}}(g) \\rightleftharpoons \\mathrm{PCl_{3}}(g) + \\mathrm{Cl_{2}}(g)\\), \\(\\Delta H^\\circ\\) > 0. In separate trials, cool the system or compress it at constant temperature. What happens to K on cooling, and which way does compression shift the equilibrium?"
       ],
       "answer": {
         "blocks": [
@@ -43626,7 +43626,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g), the forward reaction is exothermic. Raise the temperature while keeping the vessel volume fixed. Separately, compress the original equilibrium mixture at its original temperature. Which outcomes follow for ideal gases?"
+        "For \\(\\mathrm{CO}(g) + \\mathrm{H_{2}O}(g) \\rightleftharpoons \\mathrm{CO_{2}}(g) + \\mathrm{H_{2}}(g)\\), the forward reaction is exothermic. Raise the temperature while keeping the vessel volume fixed. Separately, compress the original equilibrium mixture at its original temperature. Which outcomes follow for ideal gases?"
       ],
       "answer": {
         "blocks": [
@@ -43644,23 +43644,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 104,
       "choices": [
-        "Immediately after compression Qp = Kp; heating leaves Kp unchanged.",
-        "Immediately after compression Qp = Kp/3; heating increases Kp.",
-        "Immediately after compression Qp = Kp/3; heating decreases Kp.",
-        "Immediately after compression Qp = 3Kp; heating decreases Kp."
+        "Immediately after compression \\(Q_p\\) = \\(K_p\\); heating leaves \\(K_p\\) unchanged.",
+        "Immediately after compression \\(Q_p\\) = \\(K_p\\)/3; heating increases \\(K_p\\).",
+        "Immediately after compression \\(Q_p\\) = \\(K_p\\)/3; heating decreases \\(K_p\\).",
+        "Immediately after compression \\(Q_p\\) = 3\\(K_p\\); heating decreases \\(K_p\\)."
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g), ΔH° < 0. An equilibrium mixture is compressed at constant temperature, and immediately after compression every reacting gas’s partial pressure is three times its old value. In a separate trial at fixed volume, the original mixture is heated. Which statement is correct?"
+        "For \\(2\\,\\mathrm{SO_{2}}(g) + \\mathrm{O_{2}}(g) \\rightleftharpoons 2\\,\\mathrm{SO_{3}}(g)\\), \\(\\Delta H^\\circ\\) < 0. An equilibrium mixture is compressed at constant temperature, and immediately after compression every reacting gas’s partial pressure is three times its old value. In a separate trial at fixed volume, the original mixture is heated. Which statement is correct?"
       ],
       "answer": {
         "blocks": [
-          "C. Immediately after compression Qp = Kp/3; heating decreases Kp."
+          "C. Immediately after compression \\(Q_p\\) = \\(K_p\\)/3; heating decreases \\(K_p\\)."
         ],
-        "text": "C. Immediately after compression Qp = Kp/3; heating decreases Kp."
+        "text": "C. Immediately after compression \\(Q_p\\) = \\(K_p\\)/3; heating decreases \\(K_p\\)."
       }
     },
     {
@@ -43672,7 +43672,7 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 105,
       "choices": [
-        "Remove some H₂.",
+        "Remove some \\(\\mathrm{H_{2}}\\).",
         "Decrease the volume at constant temperature.",
         "Add more HI.",
         "Lower the temperature."
@@ -43682,7 +43682,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which change to an equilibrium mixture of H₂(g) + I₂(g) ⇌ 2 HI(g), ΔH° < 0, causes a net shift toward HI formation?"
+        "Which change to an equilibrium mixture of \\(\\mathrm{H_{2}}(g) + \\mathrm{I_{2}}(g) \\rightleftharpoons 2\\,\\mathrm{HI}(g)\\), \\(\\Delta H^\\circ\\) < 0, causes a net shift toward HI formation?"
       ],
       "answer": {
         "blocks": [
@@ -43701,7 +43701,7 @@
       "sourceQuestion": 106,
       "choices": [
         "Add a catalyst at constant temperature.",
-        "Add more solid CaCO₃ at constant temperature.",
+        "Add more solid \\(\\mathrm{CaCO_{3}}\\) at constant temperature.",
         "Raise the temperature.",
         "Add more solid CaO at constant temperature."
       ],
@@ -43710,7 +43710,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For CaCO₃(s) ⇌ CaO(s) + CO₂(g), ΔH° > 0, both solids are present. Which change increases the equilibrium partial pressure of CO₂?"
+        "For \\(\\mathrm{CaCO_{3}}(s) \\rightleftharpoons \\mathrm{CaO}(s) + \\mathrm{CO_{2}}(g)\\), \\(\\Delta H^\\circ\\) > 0, both solids are present. Which change increases the equilibrium partial pressure of \\(\\mathrm{CO_{2}}\\)?"
       ],
       "answer": {
         "blocks": [
@@ -43728,23 +43728,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 107,
       "choices": [
-        "Qp is unchanged because solid carbon is present; there is no shift.",
-        "Qp rises above Kp; the net reaction consumes CO.",
-        "Qp falls below Kp; the net reaction makes CO.",
-        "Kp increases; the net reaction makes CO."
+        "\\(Q_p\\) is unchanged because solid carbon is present; there is no shift.",
+        "\\(Q_p\\) rises above \\(K_p\\); the net reaction consumes CO.",
+        "\\(Q_p\\) falls below \\(K_p\\); the net reaction makes CO.",
+        "\\(K_p\\) increases; the net reaction makes CO."
       ],
       "correctChoices": [
         2
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For CO₂(g) + C(s) ⇌ 2 CO(g), an equilibrium mixture at fixed temperature and volume receives an injection of CO₂. The solid remains present. What happens immediately and then during reequilibration?"
+        "For \\(\\mathrm{CO_{2}}(g) + \\mathrm{C}(s) \\rightleftharpoons 2\\,\\mathrm{CO}(g)\\), an equilibrium mixture at fixed temperature and volume receives an injection of \\(\\mathrm{CO_{2}}\\). The solid remains present. What happens immediately and then during reequilibration?"
       ],
       "answer": {
         "blocks": [
-          "C. Qp falls below Kp; the net reaction makes CO."
+          "C. \\(Q_p\\) falls below \\(K_p\\); the net reaction makes CO."
         ],
-        "text": "C. Qp falls below Kp; the net reaction makes CO."
+        "text": "C. \\(Q_p\\) falls below \\(K_p\\); the net reaction makes CO."
       }
     },
     {
@@ -43758,21 +43758,21 @@
       "choices": [
         "Add a catalyst; add inert gas at constant volume.",
         "Compress the vessel at constant temperature; add more solid carbon.",
-        "Raise the temperature; remove some O₂ at constant volume.",
-        "Lower the temperature; add O₂ at constant volume."
+        "Raise the temperature; remove some \\(\\mathrm{O_{2}}\\) at constant volume.",
+        "Lower the temperature; add \\(\\mathrm{O_{2}}\\) at constant volume."
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For C(s) + O₂(g) ⇌ CO₂(g), ΔH° < 0, all three substances are present at equilibrium. Which pair of changes both favor making more CO₂, considered separately?"
+        "For \\(\\mathrm{C}(s) + \\mathrm{O_{2}}(g) \\rightleftharpoons \\mathrm{CO_{2}}(g)\\), \\(\\Delta H^\\circ\\) < 0, all three substances are present at equilibrium. Which pair of changes both favor making more \\(\\mathrm{CO_{2}}\\), considered separately?"
       ],
       "answer": {
         "blocks": [
-          "D. Lower the temperature; add O₂ at constant volume."
+          "D. Lower the temperature; add \\(\\mathrm{O_{2}}\\) at constant volume."
         ],
-        "text": "D. Lower the temperature; add O₂ at constant volume."
+        "text": "D. Lower the temperature; add \\(\\mathrm{O_{2}}\\) at constant volume."
       }
     },
     {
@@ -43794,7 +43794,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A rigid vessel at fixed temperature initially contains only N₂O₄(g) at 0.900 atm. When N₂O₄(g) ⇌ 2 NO₂(g) reaches equilibrium, P(NO₂) = 0.480 atm. Find Kp using pressures in atm."
+        "A rigid vessel at fixed temperature initially contains only \\(\\mathrm{N_{2}O_{4}}(g)\\) at 0.900 atm. When \\(\\mathrm{N_{2}O_{4}}(g) \\rightleftharpoons 2\\,\\mathrm{NO_{2}}(g)\\) reaches equilibrium, \\(P(\\mathrm{NO_{2}})\\) = 0.480 atm. Find \\(K_p\\) using pressures in atm."
       ],
       "answer": {
         "blocks": [
@@ -43822,7 +43822,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "In a rigid vessel at fixed temperature, PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Initially, the partial pressures are 0.750 atm PCl₅, 0.100 atm PCl₃, and no Cl₂. At equilibrium P(Cl₂) = 0.210 atm. Find Kp using pressures in atm."
+        "In a rigid vessel at fixed temperature, \\(\\mathrm{PCl_{5}}(g) \\rightleftharpoons \\mathrm{PCl_{3}}(g) + \\mathrm{Cl_{2}}(g)\\). Initially, the partial pressures are 0.750 atm \\(\\mathrm{PCl_{5}}\\), 0.100 atm \\(\\mathrm{PCl_{3}}\\), and no \\(\\mathrm{Cl_{2}}\\). At equilibrium \\(P(\\mathrm{Cl_{2}})\\) = 0.210 atm. Find \\(K_p\\) using pressures in atm."
       ],
       "answer": {
         "blocks": [
@@ -43850,7 +43850,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g) in a rigid vessel at constant temperature, the initial partial pressures are 0.800, 0.500, and 0.200 atm, respectively. The final total pressure is 1.35 atm. Assume ideal gases. Find Kp using pressures in atm."
+        "For \\(2\\,\\mathrm{SO_{2}}(g) + \\mathrm{O_{2}}(g) \\rightleftharpoons 2\\,\\mathrm{SO_{3}}(g)\\) in a rigid vessel at constant temperature, the initial partial pressures are 0.800, 0.500, and 0.200 atm, respectively. The final total pressure is 1.35 atm. Assume ideal gases. Find \\(K_p\\) using pressures in atm."
       ],
       "answer": {
         "blocks": [
@@ -43868,23 +43868,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 112,
       "choices": [
-        "Kp = 0.421; Kc = 13.8",
-        "Kp = 0.373; Kc = 0.0114",
-        "Kp = 0.421; Kc = 0.421",
-        "Kp = 0.421; Kc = 0.0128"
+        "\\(K_p\\) = 0.421; \\(K_c\\) = 13.8",
+        "\\(K_p\\) = 0.373; \\(K_c\\) = 0.0114",
+        "\\(K_p\\) = 0.421; \\(K_c\\) = 0.421",
+        "\\(K_p\\) = 0.421; \\(K_c\\) = 0.0128"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At 400. K in a rigid vessel, 2 NO₂(g) ⇌ 2 NO(g) + O₂(g). Initially P(NO₂) = 0.300, P(NO) = 0.850, and P(O₂) = 0.450 atm. At equilibrium P(NO₂) = 0.540 atm. Find Kp and Kc for the reaction as written. Use R = 0.08206 L·atm/(mol·K)."
+        "At 400. K in a rigid vessel, \\(2\\,\\mathrm{NO_{2}}(g) \\rightleftharpoons 2\\,\\mathrm{NO}(g) + \\mathrm{O_{2}}(g)\\). Initially \\(P(\\mathrm{NO_{2}})\\) = 0.300, \\(P(\\mathrm{NO})\\) = 0.850, and \\(P(\\mathrm{O_{2}})\\) = 0.450 atm. At equilibrium \\(P(\\mathrm{NO_{2}})\\) = 0.540 atm. Find \\(K_p\\) and \\(K_c\\) for the reaction as written. Use R = 0.08206 \\(\\text{L}\\cdot \\text{atm}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
-          "D. Kp = 0.421; Kc = 0.0128"
+          "D. \\(K_p\\) = 0.421; \\(K_c\\) = 0.0128"
         ],
-        "text": "D. Kp = 0.421; Kc = 0.0128"
+        "text": "D. \\(K_p\\) = 0.421; \\(K_c\\) = 0.0128"
       }
     },
     {
@@ -43906,7 +43906,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At 298 K, K = \\(4.00 \\times 10^{-3}\\). Find ΔG° for the balanced reaction as written. Use R = 8.314 J/(mol·K)."
+        "At 298 K, K = \\(4.00 \\times 10^{-3}\\). Find \\(\\Delta G^\\circ\\) for the balanced reaction as written. Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\)."
       ],
       "answer": {
         "blocks": [
@@ -43924,23 +43924,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 114,
       "choices": [
-        "ΔG° = 0; ΔG < 0",
-        "ΔG° < 0; ΔG > 0",
-        "ΔG° > 0; ΔG > 0",
-        "ΔG° > 0; ΔG < 0"
+        "\\(\\Delta G^\\circ\\) = 0; \\(\\Delta G\\) < 0",
+        "\\(\\Delta G^\\circ\\) < 0; \\(\\Delta G\\) > 0",
+        "\\(\\Delta G^\\circ\\) > 0; \\(\\Delta G\\) > 0",
+        "\\(\\Delta G^\\circ\\) > 0; \\(\\Delta G\\) < 0"
       ],
       "correctChoices": [
         3
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For a reaction at a given temperature, K = 0.080 and the current mixture has Q = 0.020. What are the signs of ΔG° and ΔG for the reaction as written?"
+        "For a reaction at a given temperature, K = 0.080 and the current mixture has Q = 0.020. What are the signs of \\(\\Delta G^\\circ\\) and \\(\\Delta G\\) for the reaction as written?"
       ],
       "answer": {
         "blocks": [
-          "D. ΔG° > 0; ΔG < 0"
+          "D. \\(\\Delta G^\\circ\\) > 0; \\(\\Delta G\\) < 0"
         ],
-        "text": "D. ΔG° > 0; ΔG < 0"
+        "text": "D. \\(\\Delta G^\\circ\\) > 0; \\(\\Delta G\\) < 0"
       }
     },
     {
@@ -43962,7 +43962,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "At a fixed temperature, A(g) ⇌ 2 B(g) has K = \\(4.00 \\times 10^{-3}\\) and B(g) ⇌ C(g) has K = \\(2.00 \\times 10^{-2}\\). Find K for 2 C(g) ⇌ A(g)."
+        "At a fixed temperature, \\(\\mathrm{A}(g) \\rightleftharpoons 2\\,\\mathrm{B}(g)\\) has K = \\(4.00 \\times 10^{-3}\\) and \\(\\mathrm{B}(g) \\rightleftharpoons \\mathrm{C}(g)\\) has K = \\(2.00 \\times 10^{-2}\\). Find K for \\(2\\,\\mathrm{C}(g) \\rightleftharpoons \\mathrm{A}(g)\\)."
       ],
       "answer": {
         "blocks": [
@@ -43980,9 +43980,9 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 116,
       "choices": [
-        "−2.56 kJ/mol; forward",
+        "\\(-2.56\\) kJ/mol; forward",
         "+7.98 kJ/mol; reverse",
-        "−5.41 kJ/mol; forward",
+        "\\(-5.41\\) kJ/mol; forward",
         "+2.56 kJ/mol; reverse"
       ],
       "correctChoices": [
@@ -43990,7 +43990,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For A(g) ⇌ 2 B(g) at 298 K, K = 0.0400. The current partial pressures are P(A) = 0.800 atm and P(B) = 0.300 atm. Use R = 8.314 J/(mol·K) and pressures relative to 1 atm. Find ΔG and the net reaction direction."
+        "For \\(\\mathrm{A}(g) \\rightleftharpoons 2\\,\\mathrm{B}(g)\\) at 298 K, K = 0.0400. The current partial pressures are \\(P(\\mathrm{A})\\) = 0.800 atm and \\(P(\\mathrm{B})\\) = 0.300 atm. Use R = 8.314 \\(\\text{J}/(\\text{mol}\\cdot \\text{K})\\) and pressures relative to 1 atm. Find \\(\\Delta G\\) and the net reaction direction."
       ],
       "answer": {
         "blocks": [
@@ -44018,7 +44018,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Which is the strongest weak acid at the same temperature? The constants shown are Ka values."
+        "Which is the strongest weak acid at the same temperature? The constants shown are \\(K_a\\) values."
       ],
       "answer": {
         "blocks": [
@@ -44046,7 +44046,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A 0.250 M solution of a monoprotic weak acid HA has Ka = \\(1.60 \\times 10^{-5}\\). Estimate [H₃O⁺] using the small-x approximation."
+        "A 0.250 M solution of a monoprotic weak acid HA has \\(K_a\\) = \\(1.60 \\times 10^{-5}\\). Estimate \\([\\mathrm{H_{3}O^{+}}]\\) using the small-x approximation."
       ],
       "answer": {
         "blocks": [
@@ -44074,7 +44074,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A 0.0800 M monoprotic weak acid has Ka = \\(2.00 \\times 10^{-3}\\). Find the equilibrium percent ionization without dropping x from the denominator."
+        "A 0.0800 M monoprotic weak acid has \\(K_a\\) = \\(2.00 \\times 10^{-3}\\). Find the equilibrium percent ionization without dropping x from the denominator."
       ],
       "answer": {
         "blocks": [
@@ -44102,7 +44102,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "A 0.0500 M solution of a weak base B has Kb = \\(1.80 \\times 10^{-5}\\) at 25 °C. Estimate [OH⁻] and the pH using the small-x approximation."
+        "A 0.0500 M solution of a weak base B has \\(K_b\\) = \\(1.80 \\times 10^{-5}\\) at \\(25\\,^\\circ\\text{C}\\). Estimate \\([\\mathrm{OH^{-}}]\\) and the pH using the small-x approximation."
       ],
       "answer": {
         "blocks": [
@@ -44120,23 +44120,23 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 121,
       "choices": [
-        "2[Ag⁺][CrO₄²⁻]",
-        "[Ag⁺]²[CrO₄²⁻]",
-        "[Ag⁺]²[CrO₄²⁻]/[Ag₂CrO₄]",
-        "[Ag⁺][CrO₄²⁻]²"
+        "\\(2[\\mathrm{Ag^{+}}][\\mathrm{CrO_{4}^{2-}}]\\)",
+        "\\([\\mathrm{Ag^{+}}]^{2}[\\mathrm{CrO_{4}^{2-}}]\\)",
+        "\\([\\mathrm{Ag^{+}}]^{2}[\\mathrm{CrO_{4}^{2-}}]/[\\mathrm{Ag_{2}CrO_{4}}]\\)",
+        "\\([\\mathrm{Ag^{+}}][\\mathrm{CrO_{4}^{2-}}]^{2}\\)"
       ],
       "correctChoices": [
         1
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "For Ag₂CrO₄(s) ⇌ 2 Ag⁺(aq) + CrO₄²⁻(aq), what is the Ksp expression?"
+        "For \\(\\mathrm{Ag_{2}CrO_{4}}(s) \\rightleftharpoons 2\\,\\mathrm{Ag^{+}}(aq) + \\mathrm{CrO_{4}^{2-}}(aq)\\), what is the \\(K_{\\text{sp}}\\) expression?"
       ],
       "answer": {
         "blocks": [
-          "B. [Ag⁺]²[CrO₄²⁻]"
+          "B. \\([\\mathrm{Ag^{+}}]^{2}[\\mathrm{CrO_{4}^{2-}}]\\)"
         ],
-        "text": "B. [Ag⁺]²[CrO₄²⁻]"
+        "text": "B. \\([\\mathrm{Ag^{+}}]^{2}[\\mathrm{CrO_{4}^{2-}}]\\)"
       }
     },
     {
@@ -44158,7 +44158,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "The Ksp of a hypothetical salt MX₂ is \\(4.00 \\times 10^{-12}\\) at 25 °C. What is its molar solubility in pure water? Assume ideal dissociation and no side reactions."
+        "The \\(K_{\\text{sp}}\\) of a hypothetical salt \\(\\mathrm{MX_{2}}\\) is \\(4.00 \\times 10^{-12}\\) at \\(25\\,^\\circ\\text{C}\\). What is its molar solubility in pure water? Assume ideal dissociation and no side reactions."
       ],
       "answer": {
         "blocks": [
@@ -44176,9 +44176,9 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 123,
       "choices": [
-        "AX is 312.5 times as soluble as BX₂.",
-        "BX₂ is 2.00 times as soluble as AX.",
-        "AX is 2.00 times as soluble as BX₂.",
+        "AX is 312.5 times as soluble as \\(\\mathrm{BX_{2}}\\).",
+        "\\(\\mathrm{BX_{2}}\\) is 2.00 times as soluble as AX.",
+        "AX is 2.00 times as soluble as \\(\\mathrm{BX_{2}}\\).",
         "The molar solubilities are equal."
       ],
       "correctChoices": [
@@ -44186,13 +44186,13 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Compare two hypothetical salts in pure water. AX has Ksp = \\(1.00 \\times 10^{-8}\\) and BX₂ has Ksp = \\(3.20 \\times 10^{-11}\\). Assume ideal dissociation and no side reactions. Which has greater molar solubility, and by what factor?"
+        "Compare two hypothetical salts in pure water. AX has \\(K_{\\text{sp}}\\) = \\(1.00 \\times 10^{-8}\\) and \\(\\mathrm{BX_{2}}\\) has \\(K_{\\text{sp}}\\) = \\(3.20 \\times 10^{-11}\\). Assume ideal dissociation and no side reactions. Which has greater molar solubility, and by what factor?"
       ],
       "answer": {
         "blocks": [
-          "B. BX₂ is 2.00 times as soluble as AX."
+          "B. \\(\\mathrm{BX_{2}}\\) is 2.00 times as soluble as AX."
         ],
-        "text": "B. BX₂ is 2.00 times as soluble as AX."
+        "text": "B. \\(\\mathrm{BX_{2}}\\) is 2.00 times as soluble as AX."
       }
     },
     {
@@ -44214,7 +44214,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "Mix 20.0 mL of \\(2.00 \\times 10^{-4}\\) M AgNO₃ with 30.0 mL of \\(3.00 \\times 10^{-5}\\) M NaCl. Volumes are additive. For AgCl, Ksp = \\(1.80 \\times 10^{-10}\\). What is Qsp immediately after mixing, and is precipitation favored?"
+        "Mix 20.0 mL of \\(2.00 \\times 10^{-4}\\) M \\(\\mathrm{AgNO_{3}}\\) with 30.0 mL of \\(3.00 \\times 10^{-5}\\) M NaCl. Volumes are additive. For AgCl, \\(K_{\\text{sp}}\\) = \\(1.80 \\times 10^{-10}\\). What is \\(Q_{\\text{sp}}\\) immediately after mixing, and is precipitation favored?"
       ],
       "answer": {
         "blocks": [
@@ -44242,7 +44242,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the systematic name of N₂O₄?"
+        "What is the systematic name of \\(\\mathrm{N_{2}O_{4}}\\)?"
       ],
       "answer": {
         "blocks": [
@@ -44270,7 +44270,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the name of HClO₂(aq)?"
+        "What is the name of \\(\\mathrm{HClO_{2}}(aq)\\)?"
       ],
       "answer": {
         "blocks": [
@@ -44288,10 +44288,10 @@
       "source": "Most Missed Practice",
       "sourceQuestion": 127,
       "choices": [
-        "Fe₂(SO₄)₃",
-        "FeSO₄",
-        "Fe₂(SO₃)₃",
-        "Fe₃(SO₄)₂"
+        "\\(\\mathrm{Fe_{2}(SO_{4})_{3}}\\)",
+        "\\(\\mathrm{FeSO_{4}}\\)",
+        "\\(\\mathrm{Fe_{2}(SO_{3})_{3}}\\)",
+        "\\(\\mathrm{Fe_{3}(SO_{4})_{2}}\\)"
       ],
       "correctChoices": [
         0
@@ -44302,9 +44302,9 @@
       ],
       "answer": {
         "blocks": [
-          "A. Fe₂(SO₄)₃"
+          "A. \\(\\mathrm{Fe_{2}(SO_{4})_{3}}\\)"
         ],
-        "text": "A. Fe₂(SO₄)₃"
+        "text": "A. \\(\\mathrm{Fe_{2}(SO_{4})_{3}}\\)"
       }
     },
     {
@@ -44326,7 +44326,7 @@
       ],
       "choiceVersion": "chem-most-missed-2026-12-07",
       "body": [
-        "What is the full name of Cu(NO₃)₂·3H₂O?"
+        "What is the full name of \\(\\mathrm{Cu(NO_{3})_{2}} \\cdot 3\\,\\mathrm{H_{2}O}\\)?"
       ],
       "answer": {
         "blocks": [

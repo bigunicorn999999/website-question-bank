@@ -414,3 +414,5 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 /* Final Review EPIC: why a chosen wrong option is a common trap. */
 .mcq-option .choice-why{display:block;margin-top:6px;font-size:12.5px;font-weight:500;line-height:1.45;color:#642621}
 :root[data-mode="dark"] .mcq-option .choice-why{color:#ffd2d0}
+
+.final-guide-pages{margin:0 0 20px;gap:8px}.final-guide-pages button{font:inherit;text-align:left}.final-guide-pages button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}

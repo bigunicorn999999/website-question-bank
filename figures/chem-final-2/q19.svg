@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="system-ui, Segoe UI, sans-serif">
+<title>Three p orbitals in each row. W has up-down, up-down, up. X has up-up, up, empty. Y has up-down, up, empty. Z has up, up, up.</title>
+<rect x="1" y="1" width="638" height="298" rx="12" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<text x="277" y="44" font-size="17" text-anchor="middle" fill="#4a6171" font-weight="650">Orbital 1</text>
+<text x="375" y="44" font-size="17" text-anchor="middle" fill="#4a6171" font-weight="650">Orbital 2</text>
+<text x="473" y="44" font-size="17" text-anchor="middle" fill="#4a6171" font-weight="650">Orbital 3</text>
+<text x="156" y="80" font-size="20" text-anchor="middle" fill="#172633" font-weight="650">Row W</text>
+<rect x="249" y="53" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 268 86 V 62 M 264 68 L 268 62 L 272 68" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 286 62 V 86 M 282 80 L 286 86 L 290 80" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="53" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 366 86 V 62 M 362 68 L 366 62 L 370 68" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 384 62 V 86 M 380 80 L 384 86 L 388 80" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445" y="53" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 473 86 V 62 M 469 68 L 473 62 L 477 68" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="156" y="140" font-size="20" text-anchor="middle" fill="#172633" font-weight="650">Row X</text>
+<rect x="249" y="113" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 268 146 V 122 M 264 128 L 268 122 L 272 128" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 286 146 V 122 M 282 128 L 286 122 L 290 128" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="113" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 375 146 V 122 M 371 128 L 375 122 L 379 128" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445" y="113" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<text x="156" y="200" font-size="20" text-anchor="middle" fill="#172633" font-weight="650">Row Y</text>
+<rect x="249" y="173" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 268 206 V 182 M 264 188 L 268 182 L 272 188" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 286 182 V 206 M 282 200 L 286 206 L 290 200" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="173" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 375 206 V 182 M 371 188 L 375 182 L 379 188" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445" y="173" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<text x="156" y="260" font-size="20" text-anchor="middle" fill="#172633" font-weight="650">Row Z</text>
+<rect x="249" y="233" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 277 266 V 242 M 273 248 L 277 242 L 281 248" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="233" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 375 266 V 242 M 371 248 L 375 242 L 379 248" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445" y="233" width="56" height="42" rx="4" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 473 266 V 242 M 469 248 L 473 242 L 477 248" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

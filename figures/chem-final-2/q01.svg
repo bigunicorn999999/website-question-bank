@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 244" width="640" height="244" font-family="system-ui, Segoe UI, sans-serif">
+<title>A box contains five X–Y–X molecules and no other particles.</title>
+<rect x="1" y="1" width="638" height="242" rx="12" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<rect x="35" y="24" width="570" height="196" rx="10" fill="#f4f8fa" stroke="#d6e1e8" stroke-width="1.5"/>
+<line x1="119" y1="67" x2="191" y2="67" stroke="#172633" stroke-width="2.5" />
+<circle cx="119" cy="67" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="119" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<circle cx="155" cy="67" r="15" fill="#d7eff1" stroke="#176d77" stroke-width="2"/>
+<text x="155" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">Y</text>
+<circle cx="191" cy="67" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="191" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<line x1="437" y1="67" x2="509" y2="67" stroke="#172633" stroke-width="2.5" />
+<circle cx="437" cy="67" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="437" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<circle cx="473" cy="67" r="15" fill="#d7eff1" stroke="#176d77" stroke-width="2"/>
+<text x="473" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">Y</text>
+<circle cx="509" cy="67" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="509" y="72" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<line x1="284" y1="120" x2="356" y2="120" stroke="#172633" stroke-width="2.5" />
+<circle cx="284" cy="120" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="284" y="125" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<circle cx="320" cy="120" r="15" fill="#d7eff1" stroke="#176d77" stroke-width="2"/>
+<text x="320" y="125" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">Y</text>
+<circle cx="356" cy="120" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="356" y="125" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<line x1="119" y1="175" x2="191" y2="175" stroke="#172633" stroke-width="2.5" />
+<circle cx="119" cy="175" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="119" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<circle cx="155" cy="175" r="15" fill="#d7eff1" stroke="#176d77" stroke-width="2"/>
+<text x="155" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">Y</text>
+<circle cx="191" cy="175" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="191" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<line x1="437" y1="175" x2="509" y2="175" stroke="#172633" stroke-width="2.5" />
+<circle cx="437" cy="175" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="437" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+<circle cx="473" cy="175" r="15" fill="#d7eff1" stroke="#176d77" stroke-width="2"/>
+<text x="473" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">Y</text>
+<circle cx="509" cy="175" r="15" fill="#eef2f6" stroke="#176d77" stroke-width="2"/>
+<text x="509" y="180" font-size="15" text-anchor="middle" fill="#172633" font-weight="650">X</text>
+</svg>

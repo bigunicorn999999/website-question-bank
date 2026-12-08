@@ -44462,6 +44462,1448 @@
         ],
         "text": "C. Copper(II) nitrate trihydrate With two \\(\\mathrm{NO_3^-}\\) ions, copper has charge \\(+2\\) (copper(II) nitrate) and three waters of hydration give trihydrate."
       }
+    },
+    {
+      "id": "CHEM-F2-01",
+      "review": "chem-final-2",
+      "section": "CHEM 1",
+      "title": "Classifying a gas sample",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 1,
+      "body": [
+        "The box represents a gas sample. Each letter is an atom, and a line is a bond. X and Y are different elements. Every particle in the box is shown.",
+        "How should the gas sample be classified?"
+      ],
+      "choices": [
+        "Pure element",
+        "Heterogeneous mixture",
+        "Pure compound",
+        "Homogeneous mixture of two elements"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "figure": "figures/chem-final-2/q01.svg",
+      "figureAlt": "A box contains five X–Y–X molecules and no other particles.",
+      "answer": {
+        "blocks": [
+          "C. Pure compound",
+          "Every particle is the same X–Y–X molecule. Each molecule contains two different elements chemically bonded together, so the sample is a pure compound."
+        ],
+        "text": "C. Pure compound\n\nEvery particle is the same X–Y–X molecule. Each molecule contains two different elements chemically bonded together, so the sample is a pure compound."
+      }
+    },
+    {
+      "id": "CHEM-F2-02",
+      "review": "chem-final-2",
+      "section": "CHEM 2",
+      "title": "Particles in a bromide ion",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 2,
+      "body": [
+        "A bromide ion formed from bromine-81 has charge −1. Bromine has atomic number 35. How many protons, neutrons, and electrons does the ion contain, respectively?"
+      ],
+      "choices": [
+        "35, 46, 36",
+        "35, 81, 36",
+        "35, 46, 34",
+        "36, 45, 35"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 35, 46, 36",
+          "The atomic number gives 35 protons. The mass number gives 81 − 35 = 46 neutrons. A −1 charge adds one electron to the neutral count, giving 36 electrons."
+        ],
+        "text": "A. 35, 46, 36\n\nThe atomic number gives 35 protons. The mass number gives 81 − 35 = 46 neutrons. A −1 charge adds one electron to the neutral count, giving 36 electrons."
+      }
+    },
+    {
+      "id": "CHEM-F2-03",
+      "review": "chem-final-2",
+      "section": "CHEM 2",
+      "title": "Isotope mass from a weighted average",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 3,
+      "body": [
+        "Element X has two naturally occurring isotopes. One has a mass of 63.200 u and an abundance of 68.0%. The average atomic mass is 63.760 u. Find the mass of the other isotope."
+      ],
+      "choices": [
+        "64.32 u",
+        "64.02 u",
+        "61.45 u",
+        "64.95 u"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 64.95 u",
+          "The other isotope has abundance 1.000 − 0.680 = 0.320. Solve 63.760 = 0.680(63.200) + 0.320m to get m = 64.95 u."
+        ],
+        "text": "D. 64.95 u\n\nThe other isotope has abundance 1.000 − 0.680 = 0.320. Solve 63.760 = 0.680(63.200) + 0.320m to get m = 64.95 u."
+      }
+    },
+    {
+      "id": "CHEM-F2-04",
+      "review": "chem-final-2",
+      "section": "CHEM 2",
+      "title": "Naming a copper oxide",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 4,
+      "body": [
+        "Which name correctly identifies Cu₂O?"
+      ],
+      "choices": [
+        "Copper(II) oxide",
+        "Copper(I) oxide",
+        "Copper(II) peroxide",
+        "Copper(I) peroxide"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Copper(I) oxide",
+          "Oxide has charge −2. Two Cu ions must provide +2 in total, so each Cu is +1 and the name is copper(I) oxide."
+        ],
+        "text": "B. Copper(I) oxide\n\nOxide has charge −2. Two Cu ions must provide +2 in total, so each Cu is +1 and the name is copper(I) oxide."
+      }
+    },
+    {
+      "id": "CHEM-F2-05",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Comparing numbers of oxygen atoms",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 5,
+      "body": [
+        "Which sample contains the most oxygen atoms? Compare the actual numbers of oxygen atoms in the samples."
+      ],
+      "choices": [
+        "0.960 mol of O₂ molecules",
+        "0.850 mol of CO₂ molecules",
+        "0.180 mol of Al₂(SO₄)₃ formula units",
+        "0.475 mol of Na₂CO₃ formula units"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.180 mol of Al₂(SO₄)₃ formula units",
+          "Multiply moles of each substance by its oxygen subscript. The four choices in order have 1.92, 1.70, 2.16, and 1.43 mol of O atoms. Al₂(SO₄)₃ contributes 12 O atoms per formula unit, giving the largest amount."
+        ],
+        "text": "C. 0.180 mol of Al₂(SO₄)₃ formula units\n\nMultiply moles of each substance by its oxygen subscript. The four choices in order have 1.92, 1.70, 2.16, and 1.43 mol of O atoms. Al₂(SO₄)₃ contributes 12 O atoms per formula unit, giving the largest amount."
+      }
+    },
+    {
+      "id": "CHEM-F2-06",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Empirical formula from percent composition",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 6,
+      "body": [
+        "A compound contains 43.64% phosphorus and 56.36% oxygen by mass. Find its empirical formula. Use P = 30.97 g/mol and O = 16.00 g/mol."
+      ],
+      "choices": [
+        "P₄O₁₀",
+        "P₅O₂",
+        "PO₂",
+        "P₂O₅"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. P₂O₅",
+          "A 100 g sample gives 43.64/30.97 = 1.409 mol P and 56.36/16.00 = 3.523 mol O. Divide by 1.409 to get 1:2.50, then double both numbers to get P₂O₅."
+        ],
+        "text": "D. P₂O₅\n\nA 100 g sample gives 43.64/30.97 = 1.409 mol P and 56.36/16.00 = 3.523 mol O. Divide by 1.409 to get 1:2.50, then double both numbers to get P₂O₅."
+      }
+    },
+    {
+      "id": "CHEM-F2-07",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Balancing a precipitation reaction",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 7,
+      "body": [
+        "Balance the precipitation reaction below using the smallest whole-number coefficients. What is the coefficient of NaCl?",
+        "Na₃PO₄(aq) + MgCl₂(aq) → Mg₃(PO₄)₂(s) + NaCl(aq)"
+      ],
+      "choices": [
+        "2",
+        "6",
+        "3",
+        "12"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 6",
+          "Mg₃(PO₄)₂ requires three Mg and two phosphate groups. Use 2 Na₃PO₄ and 3 MgCl₂, leaving six Na and six Cl to form 6 NaCl."
+        ],
+        "text": "B. 6\n\nMg₃(PO₄)₂ requires three Mg and two phosphate groups. Use 2 Na₃PO₄ and 3 MgCl₂, leaving six Na and six Cl to form 6 NaCl."
+      }
+    },
+    {
+      "id": "CHEM-F2-08",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Predicting a precipitate",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 8,
+      "body": [
+        "Which mixture forms a precipitate? Assume sodium, potassium, ammonium, and nitrate salts are soluble. AgCl is insoluble."
+      ],
+      "choices": [
+        "AgNO₃(aq) and KCl(aq)",
+        "NH₄NO₃(aq) and NaCl(aq)",
+        "NaCl(aq) and KNO₃(aq)",
+        "KCl(aq) and NaNO₃(aq)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. AgNO₃(aq) and KCl(aq)",
+          "Mixing AgNO₃ and KCl brings Ag⁺ and Cl⁻ together to form solid AgCl. K⁺ and NO₃⁻ remain in solution."
+        ],
+        "text": "A. AgNO₃(aq) and KCl(aq)\n\nMixing AgNO₃ and KCl brings Ag⁺ and Cl⁻ together to form solid AgCl. K⁺ and NO₃⁻ remain in solution."
+      }
+    },
+    {
+      "id": "CHEM-F2-09",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Writing a net ionic equation",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 9,
+      "body": [
+        "Aqueous calcium nitrate and sodium fluoride react to form solid calcium fluoride. Nitrates and sodium salts are soluble. What is the net ionic equation?"
+      ],
+      "choices": [
+        "Ca²⁺(aq) + 2 NO₃⁻(aq) → Ca(NO₃)₂(s)",
+        "Ca(NO₃)₂(aq) + 2 NaF(aq) → CaF₂(s) + 2 NaNO₃(aq)",
+        "Ca²⁺(aq) + 2 F⁻(aq) → CaF₂(s)",
+        "Ca²⁺(aq) + F⁻(aq) → CaF₂(s)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. Ca²⁺(aq) + 2 F⁻(aq) → CaF₂(s)",
+          "Split the soluble salts into ions and cancel Na⁺ and NO₃⁻. One Ca²⁺ combines with two F⁻ to make neutral CaF₂(s), balancing atoms and charge."
+        ],
+        "text": "C. Ca²⁺(aq) + 2 F⁻(aq) → CaF₂(s)\n\nSplit the soluble salts into ions and cancel Na⁺ and NO₃⁻. One Ca²⁺ combines with two F⁻ to make neutral CaF₂(s), balancing atoms and charge."
+      }
+    },
+    {
+      "id": "CHEM-F2-10",
+      "review": "chem-final-2",
+      "section": "CHEM 3",
+      "title": "Chloride concentration after mixing",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 10,
+      "body": [
+        "A student combines 30.0 mL of 0.200 M FeCl₃(aq) with 20.0 mL of 0.150 M KCl(aq). Assume the volumes add and the salts dissociate fully. Find [Cl⁻] after mixing."
+      ],
+      "choices": [
+        "0.700 M",
+        "0.420 M",
+        "0.180 M",
+        "0.360 M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 0.420 M",
+          "FeCl₃ supplies 3(0.0300 L)(0.200 M) = 0.0180 mol Cl⁻. KCl adds 0.00300 mol. Divide 0.0210 mol by the final 0.0500 L to get 0.420 M."
+        ],
+        "text": "B. 0.420 M\n\nFeCl₃ supplies 3(0.0300 L)(0.200 M) = 0.0180 mol Cl⁻. KCl adds 0.00300 mol. Divide 0.0210 mol by the final 0.0500 L to get 0.420 M."
+      }
+    },
+    {
+      "id": "CHEM-F2-11",
+      "review": "chem-final-2",
+      "section": "CHEM 4",
+      "title": "Limiting reactant and theoretical yield",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 11,
+      "body": [
+        "A sample of 5.40 g of Al reacts with 9.60 g of O₂. The balanced equation is 4 Al(s) + 3 O₂(g) → 2 Al₂O₃(s). What is the theoretical yield of Al₂O₃? Use molar masses Al = 26.98, O₂ = 32.00, Al₂O₃ = 101.96 g/mol."
+      ],
+      "choices": [
+        "10.2 g",
+        "20.4 g",
+        "15.0 g",
+        "7.65 g"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 10.2 g",
+          "The reactants provide 5.40/26.98 = 0.200 mol Al and 9.60/32.00 = 0.300 mol O₂. The Al requires only 0.150 mol O₂, so Al limits the yield to (0.200)(2/4)(101.96) ≈ 10.2 g Al₂O₃."
+        ],
+        "text": "A. 10.2 g\n\nThe reactants provide 5.40/26.98 = 0.200 mol Al and 9.60/32.00 = 0.300 mol O₂. The Al requires only 0.150 mol O₂, so Al limits the yield to (0.200)(2/4)(101.96) ≈ 10.2 g Al₂O₃."
+      }
+    },
+    {
+      "id": "CHEM-F2-12",
+      "review": "chem-final-2",
+      "section": "CHEM 4",
+      "title": "Percent yield from a particle diagram",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 12,
+      "body": [
+        "A particle diagram shows the starting mixture and the carbon dioxide collected. The balanced reaction is 2 CO(g) + O₂(g) → 2 CO₂(g). Each boxed label represents one molecule.",
+        "Based on the particle counts, what is the percent yield of CO₂?"
+      ],
+      "choices": [
+        "75.0%",
+        "100%",
+        "50.0%",
+        "66.7%"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "figure": "figures/chem-final-2/q12.svg",
+      "figureAlt": "Before reaction there are eight CO molecules and three O₂ molecules. The collected sample contains four CO₂ molecules.",
+      "answer": {
+        "blocks": [
+          "D. 66.7%",
+          "Three O₂ molecules can react with six of the eight CO molecules, giving a theoretical yield of six CO₂ molecules. The diagram shows four collected, so percent yield is (4/6) × 100 = 66.7%."
+        ],
+        "text": "D. 66.7%\n\nThree O₂ molecules can react with six of the eight CO molecules, giving a theoretical yield of six CO₂ molecules. The diagram shows four collected, so percent yield is (4/6) × 100 = 66.7%."
+      }
+    },
+    {
+      "id": "CHEM-F2-13",
+      "review": "chem-final-2",
+      "section": "CHEM 4",
+      "title": "Diprotic acid titration",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 13,
+      "body": [
+        "A 26.40 mL sample of H₂SO₄ is titrated to complete neutralization with 33.20 mL of 0.1600 M NaOH. Find the molarity of the acid."
+      ],
+      "choices": [
+        "0.2012 M",
+        "0.0636 M",
+        "0.1006 M",
+        "0.4024 M"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 0.1006 M",
+          "The titration uses (0.03320 L)(0.1600 M) = 0.005312 mol NaOH. Divide by two for moles of H₂SO₄, then divide by 0.02640 L to get 0.1006 M."
+        ],
+        "text": "C. 0.1006 M\n\nThe titration uses (0.03320 L)(0.1600 M) = 0.005312 mol NaOH. Divide by two for moles of H₂SO₄, then divide by 0.02640 L to get 0.1006 M."
+      }
+    },
+    {
+      "id": "CHEM-F2-14",
+      "review": "chem-final-2",
+      "section": "CHEM 5",
+      "title": "Identifying a gas from its molar mass",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 14,
+      "body": [
+        "At 298 K and 0.960 atm, a 1.25 L sample of an unknown ideal gas has a mass of 2.16 g. Which gas is the best match? Use R = 0.08206 L·atm/(mol·K)."
+      ],
+      "choices": [
+        "CO₂ (44.01 g/mol)",
+        "N₂ (28.02 g/mol)",
+        "Ne (20.18 g/mol)",
+        "O₂ (32.00 g/mol)"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. CO₂ (44.01 g/mol)",
+          "Use n = PV/(RT) = (0.960)(1.25)/[(0.08206)(298)] = 0.0491 mol. The molar mass is 2.16 g/0.0491 mol ≈ 44.0 g/mol, which matches CO₂."
+        ],
+        "text": "A. CO₂ (44.01 g/mol)\n\nUse n = PV/(RT) = (0.960)(1.25)/[(0.08206)(298)] = 0.0491 mol. The molar mass is 2.16 g/0.0491 mol ≈ 44.0 g/mol, which matches CO₂."
+      }
+    },
+    {
+      "id": "CHEM-F2-15",
+      "review": "chem-final-2",
+      "section": "CHEM 5",
+      "title": "Gas volume from reaction stoichiometry",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 15,
+      "body": [
+        "Potassium chlorate decomposes according to 2 KClO₃(s) → 2 KCl(s) + 3 O₂(g). What volume of dry O₂ is produced from 9.80 g of KClO₃ at 310 K and 0.985 atm? Use M(KClO₃) = 122.55 g/mol and R = 0.082057 L·atm/(mol·K)."
+      ],
+      "choices": [
+        "1.38 L",
+        "3.10 L",
+        "6.20 L",
+        "2.07 L"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 3.10 L",
+          "The reaction produces (9.80/122.55)(3/2) = 0.120 mol O₂. Substituting into V = nRT/P gives 3.10 L."
+        ],
+        "text": "B. 3.10 L\n\nThe reaction produces (9.80/122.55)(3/2) = 0.120 mol O₂. Substituting into V = nRT/P gives 3.10 L."
+      }
+    },
+    {
+      "id": "CHEM-F2-16",
+      "review": "chem-final-2",
+      "section": "CHEM 5",
+      "title": "Particle count and speed in ideal gases",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 16,
+      "body": [
+        "Equal-volume sealed bulbs of ideal He and Ar are at the same pressure and temperature. Which statement is correct?"
+      ],
+      "choices": [
+        "The He bulb contains more atoms, and the Ar atoms have greater average translational kinetic energy.",
+        "The Ar bulb contains more atoms, and the gases have the same root-mean-square speed.",
+        "The bulbs contain equal masses, and the He atoms have a greater root-mean-square speed.",
+        "The bulbs contain equal numbers of atoms, and the He atoms have a greater root-mean-square speed."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. The bulbs contain equal numbers of atoms, and the He atoms have a greater root-mean-square speed.",
+          "Equal P, V, and T give equal moles by PV = nRT. The gases are monatomic, so their atom counts match. At the same temperature, root-mean-square speed varies as 1/√M, so He is faster."
+        ],
+        "text": "D. The bulbs contain equal numbers of atoms, and the He atoms have a greater root-mean-square speed.\n\nEqual P, V, and T give equal moles by PV = nRT. The gases are monatomic, so their atom counts match. At the same temperature, root-mean-square speed varies as 1/√M, so He is faster."
+      }
+    },
+    {
+      "id": "CHEM-F2-17",
+      "review": "chem-final-2",
+      "section": "CHEM 6",
+      "title": "Wavelength from photon energy",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 17,
+      "body": [
+        "An excited hydrogen atom emits a photon with energy 4.09 × 10⁻¹⁹ J. Find the wavelength of the photon. Use h = 6.626 × 10⁻³⁴ J·s and c = 2.998 × 10⁸ m/s."
+      ],
+      "choices": [
+        "486 nm",
+        "617 nm",
+        "243 nm",
+        "49 nm"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 486 nm",
+          "Use λ = hc/E. Inserting the data gives [(6.626 × 10⁻³⁴)(2.998 × 10⁸)]/(4.09 × 10⁻¹⁹) = 4.86 × 10⁻⁷ m, or 486 nm."
+        ],
+        "text": "A. 486 nm\n\nUse λ = hc/E. Inserting the data gives [(6.626 × 10⁻³⁴)(2.998 × 10⁸)]/(4.09 × 10⁻¹⁹) = 4.86 × 10⁻⁷ m, or 486 nm."
+      }
+    },
+    {
+      "id": "CHEM-F2-18",
+      "review": "chem-final-2",
+      "section": "CHEM 6",
+      "title": "Valence-electron quantum numbers",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 18,
+      "body": [
+        "Ground-state phosphorus (Z = 15) has configuration [Ne] 3s² 3p³. Which tuple (n, ℓ, mℓ, mₛ) could describe an electron in the highest-energy occupied subshell? Use the orbital diagram convention that singly occupied orbitals are shown spin-up."
+      ],
+      "choices": [
+        "(3, 1, +2, +½)",
+        "(2, 1, 0, −½)",
+        "(3, 1, −1, +½)",
+        "(3, 0, 0, +½)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. (3, 1, −1, +½)",
+          "The highest-energy occupied subshell is 3p, so n = 3 and ℓ = 1. The three singly occupied 3p orbitals have mℓ = −1, 0, or +1 and spin +½ in the stated convention."
+        ],
+        "text": "C. (3, 1, −1, +½)\n\nThe highest-energy occupied subshell is 3p, so n = 3 and ℓ = 1. The three singly occupied 3p orbitals have mℓ = −1, 0, or +1 and spin +½ in the stated convention."
+      }
+    },
+    {
+      "id": "CHEM-F2-19",
+      "review": "chem-final-2",
+      "section": "CHEM 6",
+      "title": "Pauli exclusion in orbital diagrams",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 19,
+      "body": [
+        "The three boxes in each row are the three orbitals of a p subshell. Which row violates the Pauli exclusion principle?"
+      ],
+      "choices": [
+        "Row Y",
+        "Row X",
+        "Row Z",
+        "Row W"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final-2/q19.svg",
+      "figureAlt": "Three p orbitals in each row. W has up-down, up-down, up. X has up-up, up, empty. Y has up-down, up, empty. Z has up, up, up.",
+      "answer": {
+        "blocks": [
+          "B. Row X",
+          "Row X places two spin-up electrons in the same orbital. Electrons sharing an orbital have the same n, ℓ, and mℓ, so they must have opposite spin."
+        ],
+        "text": "B. Row X\n\nRow X places two spin-up electrons in the same orbital. Electrons sharing an orbital have the same n, ℓ, and mℓ, so they must have opposite spin."
+      }
+    },
+    {
+      "id": "CHEM-F2-20",
+      "review": "chem-final-2",
+      "section": "CHEM 6",
+      "title": "Counting occupied d electrons",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 20,
+      "body": [
+        "In ground-state iron (Z = 26), how many occupied electrons have ℓ = 2? Include all occupied subshells."
+      ],
+      "choices": [
+        "8",
+        "3",
+        "14",
+        "6"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 6",
+          "The value ℓ = 2 indicates a d subshell. Ground-state Fe is [Ar] 3d⁶ 4s², so six electrons have ℓ = 2."
+        ],
+        "text": "D. 6\n\nThe value ℓ = 2 indicates a d subshell. Ground-state Fe is [Ar] 3d⁶ 4s², so six electrons have ℓ = 2."
+      }
+    },
+    {
+      "id": "CHEM-F2-21",
+      "review": "chem-final-2",
+      "section": "CHEM 6",
+      "title": "Successive ionization energy",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 21,
+      "body": [
+        "Three elements from Period 2 have the first three ionization energies shown below (in kJ/mol). Which sample is beryllium?",
+        {
+          "math": "\\begin{array}{c|rrr}\n\\text{Sample}& IE_1 & IE_2 & IE_3\\\\\n\\hline J&520&7298&11815\\\\ K&801&2427&3660\\\\ L&900&1757&14849\n\\end{array}"
+        }
+      ],
+      "choices": [
+        "Sample K",
+        "Sample J",
+        "Sample L",
+        "The data cannot distinguish the samples"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. Sample L",
+          "Beryllium has two valence electrons. Sample L has a large jump from IE₂ to IE₃, when the next electron comes from the core."
+        ],
+        "text": "C. Sample L\n\nBeryllium has two valence electrons. Sample L has a large jump from IE₂ to IE₃, when the next electron comes from the core."
+      }
+    },
+    {
+      "id": "CHEM-F2-22",
+      "review": "chem-final-2",
+      "section": "CHEM 7",
+      "title": "Comparing single-bond lengths",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 22,
+      "body": [
+        "Which single bond is expected to be shortest?"
+      ],
+      "choices": [
+        "C–F",
+        "C–Br",
+        "C–Cl",
+        "C–I"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. C–F",
+          "F is the smallest halogen in the choices. With carbon and bond order held fixed, the smaller bonded atom gives the shortest bond, C–F."
+        ],
+        "text": "A. C–F\n\nF is the smallest halogen in the choices. With carbon and bond order held fixed, the smaller bonded atom gives the shortest bond, C–F."
+      }
+    },
+    {
+      "id": "CHEM-F2-23",
+      "review": "chem-final-2",
+      "section": "CHEM 7",
+      "title": "Formal charge in thiocyanate",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 23,
+      "body": [
+        "The diagram gives one Lewis contributor for the thiocyanate ion. All three atoms have octets. The groups of dots on S and N represent lone pairs.",
+        "Which atom carries the negative formal charge in this contributor?"
+      ],
+      "choices": [
+        "Sulfur and nitrogen each carry a formal charge of −1",
+        "Carbon",
+        "Nitrogen",
+        "Sulfur"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "figure": "figures/chem-final-2/q23.svg",
+      "figureAlt": "Thiocyanate resonance contributor with a single S–C bond and a triple C–N bond. S has three lone pairs and N has one lone pair. The bracketed structure has charge −1.",
+      "answer": {
+        "blocks": [
+          "D. Sulfur",
+          "Sulfur has six valence electrons, six nonbonding electrons, and one bond. Its formal charge is 6 − 6 − 1 = −1. Carbon and nitrogen each have formal charge zero in this contributor."
+        ],
+        "text": "D. Sulfur\n\nSulfur has six valence electrons, six nonbonding electrons, and one bond. Its formal charge is 6 − 6 − 1 = −1. Carbon and nitrogen each have formal charge zero in this contributor."
+      }
+    },
+    {
+      "id": "CHEM-F2-24",
+      "review": "chem-final-2",
+      "section": "CHEM 7",
+      "title": "Electron geometry and molecular shape",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 24,
+      "body": [
+        "What are the electron-domain geometry and the molecular shape, respectively, of BrF₅?"
+      ],
+      "choices": [
+        "Octahedral and square planar",
+        "Octahedral and square pyramidal",
+        "Trigonal bipyramidal and seesaw",
+        "Square pyramidal and octahedral"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Octahedral and square pyramidal",
+          "BrF₅ has five bonding domains and one lone pair on Br. Six domains give octahedral electron geometry, and the five F positions form a square pyramid."
+        ],
+        "text": "B. Octahedral and square pyramidal\n\nBrF₅ has five bonding domains and one lone pair on Br. Six domains give octahedral electron geometry, and the five F positions form a square pyramid."
+      }
+    },
+    {
+      "id": "CHEM-F2-25",
+      "review": "chem-final-2",
+      "section": "CHEM 7",
+      "title": "Hybridization and molecular polarity",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 25,
+      "body": [
+        "Which molecule has an sp³-hybridized central atom and zero net molecular dipole? Use the standard Lewis structures and VSEPR geometries."
+      ],
+      "choices": [
+        "NH₃",
+        "CH₂Cl₂",
+        "CF₄",
+        "SO₂"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. CF₄",
+          "CF₄ has four bonding domains around carbon, giving sp³ hybridization. The identical C–F bond dipoles cancel in the symmetric tetrahedral geometry."
+        ],
+        "text": "C. CF₄\n\nCF₄ has four bonding domains around carbon, giving sp³ hybridization. The identical C–F bond dipoles cancel in the symmetric tetrahedral geometry."
+      }
+    },
+    {
+      "id": "CHEM-F2-26",
+      "review": "chem-final-2",
+      "section": "CHEM 8",
+      "title": "Intermolecular forces and vapor pressure",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 26,
+      "body": [
+        "Which of these substances has the lowest equilibrium vapor pressure over its pure liquid at 25 °C?"
+      ],
+      "choices": [
+        "Ethylene glycol, HOCH₂CH₂OH",
+        "Dimethyl ether, CH₃OCH₃",
+        "Propane, CH₃CH₂CH₃",
+        "Ethanol, CH₃CH₂OH"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. Ethylene glycol, HOCH₂CH₂OH",
+          "Ethylene glycol has two OH groups per molecule and can form an extensive hydrogen-bonding network. Its strong attractions make molecules least likely to escape into the vapor at 25 °C."
+        ],
+        "text": "A. Ethylene glycol, HOCH₂CH₂OH\n\nEthylene glycol has two OH groups per molecule and can form an extensive hydrogen-bonding network. Its strong attractions make molecules least likely to escape into the vapor at 25 °C."
+      }
+    },
+    {
+      "id": "CHEM-F2-27",
+      "review": "chem-final-2",
+      "section": "CHEM 8",
+      "title": "Pressure and the melting point",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 27,
+      "body": [
+        "The diagram shows the solid–liquid boundary of a pure substance. Each marked point is on the boundary.",
+        "A sample starts at the melting point at 1 atm. Pressure increases to 5 atm while temperature is held at that original melting point. What happens?"
+      ],
+      "choices": [
+        "The melting point is unchanged, and solid and liquid remain in equilibrium.",
+        "The melting point falls, and the solid phase is favored at the original temperature.",
+        "The melting point rises, and the liquid phase is favored at the original temperature.",
+        "The melting point rises, and the solid phase is favored at the original temperature."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "figure": "figures/chem-final-2/q27.svg",
+      "figureAlt": "Pressure versus temperature. A rising solid–liquid boundary meets the 1 atm line at a lower temperature than the 5 atm line. The solid region is on its left and liquid on its right.",
+      "answer": {
+        "blocks": [
+          "D. The melting point rises, and the solid phase is favored at the original temperature.",
+          "The 5 atm intersection lies at a higher temperature than the 1 atm intersection. Keeping the original temperature places the sample on the solid side of the boundary at 5 atm."
+        ],
+        "text": "D. The melting point rises, and the solid phase is favored at the original temperature.\n\nThe 5 atm intersection lies at a higher temperature than the 1 atm intersection. Keeping the original temperature places the sample on the solid side of the boundary at 5 atm."
+      }
+    },
+    {
+      "id": "CHEM-F2-28",
+      "review": "chem-final-2",
+      "section": "CHEM 8",
+      "title": "Boiling point at lower pressure",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 28,
+      "body": [
+        "At 760 torr, a solvent boils at 78.40 °C. At a field station, pressure is 555 torr. Use ΔHvap = 38.60 kJ/mol, assumed constant, and R = 8.314 J/(mol·K). What is the solvent's boiling temperature at the station?"
+      ],
+      "choices": [
+        "343.4 °C",
+        "70.2 °C",
+        "87.0 °C",
+        "78.4 °C"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 70.2 °C",
+          "Set T₁ = 351.55 K and use 1/T₂ = 1/T₁ − (8.314/38600)ln(555/760). This gives T₂ ≈ 343.4 K, or 70.2 °C."
+        ],
+        "text": "B. 70.2 °C\n\nSet T₁ = 351.55 K and use 1/T₂ = 1/T₁ − (8.314/38600)ln(555/760). This gives T₂ ≈ 343.4 K, or 70.2 °C."
+      }
+    },
+    {
+      "id": "CHEM-F2-29",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Heat and work in the first law",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 29,
+      "body": [
+        "During compression, the surroundings do 145 J of work on a gas. The internal energy of the gas increases by 95 J. What is q for the gas?"
+      ],
+      "choices": [
+        "-50 J",
+        "-240 J",
+        "50 J",
+        "240 J"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. -50 J",
+          "Compression does positive work on the gas, so w = +145 J. From ΔE = q + w, q = 95 − 145 = −50 J."
+        ],
+        "text": "A. -50 J\n\nCompression does positive work on the gas, so w = +145 J. From ΔE = q + w, q = 95 − 145 = −50 J."
+      }
+    },
+    {
+      "id": "CHEM-F2-30",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Heat capacity of the calorimeter",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 30,
+      "body": [
+        "Water and a calorimeter both start at 19.00 °C. A 65.0 g aluminum sample at 88.0 °C is placed in the calorimeter with 80.0 g water. The final temperature is 25.00 °C. Find the calorimeter heat capacity. Use c(Al) = 0.897 J/(g·°C) and c(water) = 4.184 J/(g·°C). Ignore heat exchange with the room."
+      ],
+      "choices": [
+        "947 J/°C",
+        "612 J/°C",
+        "277 J/°C",
+        "335 J/°C"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 277 J/°C",
+          "The aluminum loses (65.0)(0.897)(63.0) = 3673 J, and the water gains (80.0)(4.184)(6.00) = 2008 J. The remaining 1665 J warms the calorimeter by 6.00 °C, giving about 277 J/°C."
+        ],
+        "text": "C. 277 J/°C\n\nThe aluminum loses (65.0)(0.897)(63.0) = 3673 J, and the water gains (80.0)(4.184)(6.00) = 2008 J. The remaining 1665 J warms the calorimeter by 6.00 °C, giving about 277 J/°C."
+      }
+    },
+    {
+      "id": "CHEM-F2-31",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Reading the slope of a heating curve",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 31,
+      "body": [
+        "The graph shows a fixed mass of a pure substance heated at constant pressure, starting as a solid below its melting point.",
+        "Which property can you find from the slope of segment E if the sample mass is known?"
+      ],
+      "choices": [
+        "Enthalpy of fusion per gram",
+        "Specific heat capacity of the gas",
+        "Specific heat capacity of the liquid",
+        "Enthalpy of vaporization per gram"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final-2/q31.svg",
+      "figureAlt": "Heating curve of temperature against heat added. Segment A rises, B is a plateau, C rises, D is a second plateau, and E rises after the second plateau.",
+      "answer": {
+        "blocks": [
+          "B. Specific heat capacity of the gas",
+          "Segment E follows the vaporization plateau, so it describes heating the gas. Since q = mcΔT, the slope ΔT/Δq is 1/(mc). With the mass, you can find c for the gas."
+        ],
+        "text": "B. Specific heat capacity of the gas\n\nSegment E follows the vaporization plateau, so it describes heating the gas. Since q = mcΔT, the slope ΔT/Δq is 1/(mc). With the mass, you can find c for the gas."
+      }
+    },
+    {
+      "id": "CHEM-F2-32",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Heat transfer from water to ice",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 32,
+      "body": [
+        "In an insulated cup, mix 28.0 g ice at −12.0 °C with 95.0 g liquid water at 61.0 °C. Assume negligible cup heat capacity. All of the ice melts. Find the final temperature. Use c(ice) = 2.09 J/(g·°C), c(water) = 4.184 J/(g·°C), and ΔHfus = 333.5 J/g."
+      ],
+      "choices": [
+        "35.7 °C",
+        "29.0 °C",
+        "45.7 °C",
+        "27.6 °C"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 27.6 °C",
+          "Use 95.0(4.184)(61.0 − T) = 28.0(2.09)(12.0) + 28.0(333.5) + 28.0(4.184)T. The three terms on the right warm the ice, melt it, and warm the resulting liquid. Solving gives T = 27.6 °C."
+        ],
+        "text": "D. 27.6 °C\n\nUse 95.0(4.184)(61.0 − T) = 28.0(2.09)(12.0) + 28.0(333.5) + 28.0(4.184)T. The three terms on the right warm the ice, melt it, and warm the resulting liquid. Solving gives T = 27.6 °C."
+      }
+    },
+    {
+      "id": "CHEM-F2-33",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Hess’s law for carbonate formation",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 33,
+      "body": [
+        "Find ΔH for Ca(s) + C(s, graphite) + 3/2 O₂(g) → CaCO₃(s).",
+        "Ca(s) + 1/2 O₂(g) → CaO(s), ΔH = −635.1 kJ.",
+        "C(s, graphite) + O₂(g) → CO₂(g), ΔH = −393.5 kJ.",
+        "CaCO₃(s) → CaO(s) + CO₂(g), ΔH = +178.3 kJ."
+      ],
+      "choices": [
+        "-419.9 kJ",
+        "-1206.9 kJ",
+        "1206.9 kJ",
+        "-850.3 kJ"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. -1206.9 kJ",
+          "Add the first two equations and reverse the carbonate decomposition equation so CaO and CO₂ cancel. The enthalpy is −635.1 − 393.5 − 178.3 = −1206.9 kJ."
+        ],
+        "text": "B. -1206.9 kJ\n\nAdd the first two equations and reverse the carbonate decomposition equation so CaO and CO₂ cancel. The enthalpy is −635.1 − 393.5 − 178.3 = −1206.9 kJ."
+      }
+    },
+    {
+      "id": "CHEM-F2-34",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Enthalpy from bond energies",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 34,
+      "body": [
+        "Use average bond enthalpies to estimate ΔH for H₂(g) + Br₂(g) → 2 HBr(g). Use H–H = 436, Br–Br = 193, and H–Br = 366 kJ/mol."
+      ],
+      "choices": [
+        "-103 kJ",
+        "1361 kJ",
+        "103 kJ",
+        "263 kJ"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. -103 kJ",
+          "Break one H–H and one Br–Br bond and form two H–Br bonds. The sum broken minus the sum formed is 436 + 193 − 2(366) = −103 kJ."
+        ],
+        "text": "A. -103 kJ\n\nBreak one H–H and one Br–Br bond and form two H–Br bonds. The sum broken minus the sum formed is 436 + 193 − 2(366) = −103 kJ."
+      }
+    },
+    {
+      "id": "CHEM-F2-35",
+      "review": "chem-final-2",
+      "section": "CHEM 9",
+      "title": "Enthalpy from formation data",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 35,
+      "body": [
+        "Find ΔH° for CH₃OH(l) + 3/2 O₂(g) → CO₂(g) + 2 H₂O(l) as written. Standard enthalpies of formation are CH₃OH(l) −238.7, CO₂(g) −393.5, H₂O(l) −285.8, and O₂(g) 0 kJ/mol."
+      ],
+      "choices": [
+        "-1203.8 kJ",
+        "-440.6 kJ",
+        "-726.4 kJ",
+        "-638.4 kJ"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. -726.4 kJ",
+          "Take the product sum minus the reactant sum, with coefficients. ΔH° = [−393.5 + 2(−285.8)] − [−238.7 + (3/2)(0)] = −726.4 kJ."
+        ],
+        "text": "C. -726.4 kJ\n\nTake the product sum minus the reactant sum, with coefficients. ΔH° = [−393.5 + 2(−285.8)] − [−238.7 + (3/2)(0)] = −726.4 kJ."
+      }
+    },
+    {
+      "id": "CHEM-F2-36",
+      "review": "chem-final-2",
+      "section": "CHEM 10",
+      "title": "Standard reaction entropy",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 36,
+      "body": [
+        "Find ΔS° for 2 NO(g) + O₂(g) → 2 NO₂(g) as written. Standard molar entropies are NO(g) 210.8, O₂(g) 205.2, and NO₂(g) 240.1 J/(mol·K)."
+      ],
+      "choices": [
+        "-175.9 J/K",
+        "-146.6 J/K",
+        "58.6 J/K",
+        "146.6 J/K"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. -146.6 J/K",
+          "Multiply each standard molar entropy by its balanced coefficient, then subtract the reactant sum from the product sum. ΔS° = 2(240.1) − [2(210.8) + 205.2] = −146.6 J/K."
+        ],
+        "text": "B. -146.6 J/K\n\nMultiply each standard molar entropy by its balanced coefficient, then subtract the reactant sum from the product sum. ΔS° = 2(240.1) − [2(210.8) + 205.2] = −146.6 J/K."
+      }
+    },
+    {
+      "id": "CHEM-F2-37",
+      "review": "chem-final-2",
+      "section": "CHEM 10",
+      "title": "Gibbs free energy versus temperature",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 37,
+      "body": [
+        "The graph shows a straight line for standard Gibbs free energy versus temperature. The line crosses ΔG° = 0 at 350 K.",
+        "Which statement is correct for the temperature range shown?"
+      ],
+      "choices": [
+        "ΔH° < 0 and ΔS° > 0; the forward reaction is spontaneous under standard conditions below 350 K.",
+        "ΔH° > 0 and ΔS° < 0; the forward reaction is spontaneous under standard conditions above 350 K.",
+        "ΔH° > 0 and ΔS° > 0; the forward reaction is spontaneous under standard conditions above 350 K.",
+        "ΔH° < 0 and ΔS° < 0; the forward reaction is spontaneous under standard conditions below 350 K."
+      ],
+      "correctChoices": [
+        3
+      ],
+      "figure": "figures/chem-final-2/q37.svg",
+      "figureAlt": "Standard Gibbs energy versus temperature climbs along a straight line with a negative vertical intercept and crosses zero at 350 K.",
+      "answer": {
+        "blocks": [
+          "D. ΔH° < 0 and ΔS° < 0; the forward reaction is spontaneous under standard conditions below 350 K.",
+          "The line has a positive slope, so −ΔS° > 0 and ΔS° < 0. Its extrapolated vertical intercept is negative, so ΔH° < 0. The line is below ΔG° = 0 at temperatures below 350 K."
+        ],
+        "text": "D. ΔH° < 0 and ΔS° < 0; the forward reaction is spontaneous under standard conditions below 350 K.\n\nThe line has a positive slope, so −ΔS° > 0 and ΔS° < 0. Its extrapolated vertical intercept is negative, so ΔH° < 0. The line is below ΔG° = 0 at temperatures below 350 K."
+      }
+    },
+    {
+      "id": "CHEM-F2-38",
+      "review": "chem-final-2",
+      "section": "CHEM 10",
+      "title": "Finding a free energy of formation",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 38,
+      "body": [
+        "For 2 NO₂(g) → N₂O₄(g), ΔG° = −4.80 kJ as written. The standard Gibbs free energy of formation of N₂O₄(g) is +97.8 kJ/mol. Find ΔG°f for NO₂(g)."
+      ],
+      "choices": [
+        "-51.3 kJ/mol",
+        "46.5 kJ/mol",
+        "51.3 kJ/mol",
+        "102.6 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 51.3 kJ/mol",
+          "The reaction free energy is the product formation value minus twice the reactant formation value. Write −4.80 = 97.8 − 2ΔG°f(NO₂) and solve to get ΔG°f(NO₂) = 51.3 kJ/mol."
+        ],
+        "text": "C. 51.3 kJ/mol\n\nThe reaction free energy is the product formation value minus twice the reactant formation value. Write −4.80 = 97.8 − 2ΔG°f(NO₂) and solve to get ΔG°f(NO₂) = 51.3 kJ/mol."
+      }
+    },
+    {
+      "id": "CHEM-F2-39",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Relating rates through stoichiometry",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 39,
+      "body": [
+        "For 2 SO₂(g) + O₂(g) → 2 SO₃(g), oxygen is disappearing at 2.75 × 10⁻³ M/s. What is the rate of formation of SO₃?"
+      ],
+      "choices": [
+        "5.50 × 10⁻³ M/s",
+        "2.75 × 10⁻³ M/s",
+        "1.38 × 10⁻³ M/s",
+        "8.25 × 10⁻³ M/s"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 5.50 × 10⁻³ M/s",
+          "One mole of O₂ is consumed for every two moles of SO₃ produced. Multiply the O₂ disappearance rate by 2 to get 5.50 × 10⁻³ M/s."
+        ],
+        "text": "A. 5.50 × 10⁻³ M/s\n\nOne mole of O₂ is consumed for every two moles of SO₃ produced. Multiply the O₂ disappearance rate by 2 to get 5.50 × 10⁻³ M/s."
+      }
+    },
+    {
+      "id": "CHEM-F2-40",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Rate law from initial rates",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 40,
+      "body": [
+        "Use the initial-rate measurements to determine the rate law.",
+        {
+          "math": "\\begin{array}{c|ccc}\n\\text{Trial}&[\\mathrm A]\\;(\\mathrm M)&[\\mathrm B]\\;(\\mathrm M)&\\text{Rate}\\;(\\mathrm{M/s})\\\\\n\\hline\n1&0.120&0.150&0.00360\\\\\n2&0.240&0.150&0.00360\\\\\n3&0.120&0.300&0.0144\n\\end{array}"
+        }
+      ],
+      "choices": [
+        "Rate = k[B]",
+        "Rate = k[B]²",
+        "Rate = k[A][B]",
+        "Rate = k[A][B]²"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. Rate = k[B]²",
+          "From trials 1 and 2, doubling [A] leaves the rate unchanged, so the order in A is zero. From trials 1 and 3, doubling [B] quadruples the rate, so the order in B is two."
+        ],
+        "text": "B. Rate = k[B]²\n\nFrom trials 1 and 2, doubling [A] leaves the rate unchanged, so the order in A is zero. From trials 1 and 3, doubling [B] quadruples the rate, so the order in B is two."
+      }
+    },
+    {
+      "id": "CHEM-F2-41",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Reverse activation energy from a diagram",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 41,
+      "body": [
+        "The diagram shows an energy profile with one transition state. The three labeled energies are on the same scale.",
+        "What is the reverse activation energy?"
+      ],
+      "choices": [
+        "91 kJ/mol",
+        "59 kJ/mol",
+        "42 kJ/mol",
+        "17 kJ/mol"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "figure": "figures/chem-final-2/q41.svg",
+      "figureAlt": "A single-barrier energy profile. Reactants are at 32 kJ/mol, the transition state peaks at 91 kJ/mol, and products are at 49 kJ/mol.",
+      "answer": {
+        "blocks": [
+          "C. 42 kJ/mol",
+          "The reverse reaction starts at the products at 49 kJ/mol and climbs to the transition state at 91 kJ/mol. The barrier is 91 − 49 = 42 kJ/mol."
+        ],
+        "text": "C. 42 kJ/mol\n\nThe reverse reaction starts at the products at 49 kJ/mol and climbs to the transition state at 91 kJ/mol. The barrier is 91 − 49 = 42 kJ/mol."
+      }
+    },
+    {
+      "id": "CHEM-F2-42",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Rate law from a fast equilibrium",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 42,
+      "body": [
+        "The reaction follows the proposed mechanism below. Which overall rate law in terms of stable reactants does the mechanism predict?",
+        "Step 1: A + B ⇌ I (fast equilibrium)",
+        "Step 2: I + A → P (slow)"
+      ],
+      "choices": [
+        "Rate = k[A][B]²",
+        "Rate = k[A]²",
+        "Rate = k[A][B]",
+        "Rate = k[A]²[B]"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. Rate = k[A]²[B]",
+          "The slow step gives rate = k₂[I][A]. The fast equilibrium gives [I] = K[A][B]. Substituting puts both factors of [A] into the observed rate law, rate = k[A]²[B]."
+        ],
+        "text": "D. Rate = k[A]²[B]\n\nThe slow step gives rate = k₂[I][A]. The fast equilibrium gives [I] = K[A][B]. Substituting puts both factors of [A] into the observed rate law, rate = k[A]²[B]."
+      }
+    },
+    {
+      "id": "CHEM-F2-43",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Activation energy from rate constants",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 43,
+      "body": [
+        "The rate constant rises from 0.125 s⁻¹ at 300.0 K to 0.500 s⁻¹ at 322.0 K. Find the activation energy. Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "50.6 kJ/mol",
+        "506.1 kJ/mol",
+        "22.0 kJ/mol",
+        "-50.6 kJ/mol"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 50.6 kJ/mol",
+          "Use Eₐ = R ln(k₂/k₁)/(1/T₁ − 1/T₂). Substituting 8.314 ln(4)/(1/300.0 − 1/322.0) gives 5.06 × 10⁴ J/mol, or 50.6 kJ/mol."
+        ],
+        "text": "A. 50.6 kJ/mol\n\nUse Eₐ = R ln(k₂/k₁)/(1/T₁ − 1/T₂). Substituting 8.314 ln(4)/(1/300.0 − 1/322.0) gives 5.06 × 10⁴ J/mol, or 50.6 kJ/mol."
+      }
+    },
+    {
+      "id": "CHEM-F2-44",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "First-order half-life",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 44,
+      "body": [
+        "After 20.0 hours, 6.25% of the original amount of a reactant remains. The reaction is first order. What is the half-life?"
+      ],
+      "choices": [
+        "2.50 h",
+        "6.67 h",
+        "5.00 h",
+        "10.00 h"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "answer": {
+        "blocks": [
+          "C. 5.00 h",
+          "A fraction of 0.0625 equals 1/16 = (1/2)⁴, so 20.0 h spans four half-lives. Each half-life is 5.00 h."
+        ],
+        "text": "C. 5.00 h\n\nA fraction of 0.0625 equals 1/16 = (1/2)⁴, so 20.0 h spans four half-lives. Each half-life is 5.00 h."
+      }
+    },
+    {
+      "id": "CHEM-F2-45",
+      "review": "chem-final-2",
+      "section": "CHEM 11",
+      "title": "Reading an integrated rate plot",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 45,
+      "body": [
+        "The plot of ln([A]/1 M) versus time is a straight line through the three labeled points for the reaction A → products.",
+        "   -1.2 | *",
+        "   -1.8 |        *",
+        "   -2.4 |               *",
+        "What is the reaction order in A, and what is the rate constant?"
+      ],
+      "choices": [
+        "Second order; 0.030 M⁻¹ s⁻¹",
+        "First order; 0.030 s⁻¹",
+        "First order; 0.060 s⁻¹",
+        "Zero order; 0.030 M/s"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "figure": "figures/chem-final-2/q45.svg",
+      "figureAlt": "A straight line of log concentration versus time through the points (0 s, −1.2), (20 s, −1.8), and (40 s, −2.4).",
+      "answer": {
+        "blocks": [
+          "B. First order; 0.030 s⁻¹",
+          "A linear ln([A]/1 M) plot indicates first-order decay. Its slope is −k = [−2.4 − (−1.2)]/(40 − 0) = −0.030 s⁻¹, so k = 0.030 s⁻¹."
+        ],
+        "text": "B. First order; 0.030 s⁻¹\n\nA linear ln([A]/1 M) plot indicates first-order decay. Its slope is −k = [−2.4 − (−1.2)]/(40 − 0) = −0.030 s⁻¹, so k = 0.030 s⁻¹."
+      }
+    },
+    {
+      "id": "CHEM-F2-46",
+      "review": "chem-final-2",
+      "section": "CHEM 12",
+      "title": "Ranking salts by molar solubility",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 46,
+      "body": [
+        "The following hypothetical salts dissolve ideally in pure water with no side reactions. Which has the highest molar solubility?"
+      ],
+      "choices": [
+        "WP, Ksp = 2.50 × 10⁻⁹",
+        "MX, Ksp = 3.60 × 10⁻⁸",
+        "DZ₃, Ksp = 2.70 × 10⁻¹⁶",
+        "AY₂, Ksp = 1.08 × 10⁻¹⁰"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. AY₂, Ksp = 1.08 × 10⁻¹⁰",
+          "For MX and WP, Ksp = s², giving 1.90 × 10⁻⁴ M and 5.00 × 10⁻⁵ M. For AY₂, Ksp = 4s³ gives 3.00 × 10⁻⁴ M. For DZ₃, Ksp = 27s⁴ gives 5.62 × 10⁻⁵ M. AY₂ has the largest s."
+        ],
+        "text": "D. AY₂, Ksp = 1.08 × 10⁻¹⁰\n\nFor MX and WP, Ksp = s², giving 1.90 × 10⁻⁴ M and 5.00 × 10⁻⁵ M. For AY₂, Ksp = 4s³ gives 3.00 × 10⁻⁴ M. For DZ₃, Ksp = 27s⁴ gives 5.62 × 10⁻⁵ M. AY₂ has the largest s."
+      }
+    },
+    {
+      "id": "CHEM-F2-47",
+      "review": "chem-final-2",
+      "section": "CHEM 12",
+      "title": "A temperature shift in equilibrium",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 47,
+      "body": [
+        "In the equilibrium below, the hexaaquacobalt(II) ion is pink and the tetrachlorocobaltate(II) ion is blue. The forward reaction is endothermic. Which change favors formation of the blue ion?",
+        "[Co(H₂O)₆]²⁺(aq) + 4 Cl⁻(aq) ⇌ [CoCl₄]²⁻(aq) + 6 H₂O(l)"
+      ],
+      "choices": [
+        "Heat the mixture.",
+        "Cool the mixture.",
+        "Add a catalyst at constant temperature.",
+        "Remove some chloride at constant temperature and volume."
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. Heat the mixture.",
+          "The forward reaction absorbs heat and produces the blue ion. Heating favors that endothermic direction and increases the equilibrium amount of the blue ion."
+        ],
+        "text": "A. Heat the mixture.\n\nThe forward reaction absorbs heat and produces the blue ion. Heating favors that endothermic direction and increases the equilibrium amount of the blue ion."
+      }
+    },
+    {
+      "id": "CHEM-F2-48",
+      "review": "chem-final-2",
+      "section": "CHEM 12",
+      "title": "Hydronium concentration of a weak acid",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 48,
+      "body": [
+        "Estimate [H₃O⁺] at equilibrium for 0.360 M acetic acid (Ka = 1.80 × 10⁻⁵). The small-x approximation is valid here."
+      ],
+      "choices": [
+        "6.48 × 10⁻⁶ M",
+        "2.55 × 10⁻³ M",
+        "6.48 × 10⁻³ M",
+        "1.80 × 10⁻⁵ M"
+      ],
+      "correctChoices": [
+        1
+      ],
+      "answer": {
+        "blocks": [
+          "B. 2.55 × 10⁻³ M",
+          "Set x = [H₃O⁺] = [CH₃COO⁻]. Then Ka = x²/(0.360 − x) ≈ x²/0.360, so x ≈ √[(0.360)(1.80 × 10⁻⁵)] = 2.55 × 10⁻³ M."
+        ],
+        "text": "B. 2.55 × 10⁻³ M\n\nSet x = [H₃O⁺] = [CH₃COO⁻]. Then Ka = x²/(0.360 − x) ≈ x²/0.360, so x ≈ √[(0.360)(1.80 × 10⁻⁵)] = 2.55 × 10⁻³ M."
+      }
+    },
+    {
+      "id": "CHEM-F2-49",
+      "review": "chem-final-2",
+      "section": "CHEM 12",
+      "title": "Gibbs free energy from K",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 49,
+      "body": [
+        "For a reaction at 313 K, K = 1.60 × 10⁻². What is the standard Gibbs free energy change for the reaction as written? Use R = 8.314 J/(mol·K)."
+      ],
+      "choices": [
+        "-10.8 kJ/mol",
+        "0.0 kJ/mol",
+        "4.7 kJ/mol",
+        "10.8 kJ/mol"
+      ],
+      "correctChoices": [
+        3
+      ],
+      "answer": {
+        "blocks": [
+          "D. 10.8 kJ/mol",
+          "Use ΔG° = −RT ln K = −(8.314)(313)ln(0.0160) = +1.08 × 10⁴ J/mol, or +10.8 kJ/mol. The sign is positive because K < 1."
+        ],
+        "text": "D. 10.8 kJ/mol\n\nUse ΔG° = −RT ln K = −(8.314)(313)ln(0.0160) = +1.08 × 10⁴ J/mol, or +10.8 kJ/mol. The sign is positive because K < 1."
+      }
+    },
+    {
+      "id": "CHEM-F2-50",
+      "review": "chem-final-2",
+      "section": "CHEM 12",
+      "title": "Equilibrium constant from partial pressures",
+      "kind": "mcq",
+      "source": "Final Review 2",
+      "sourceQuestion": 50,
+      "body": [
+        "A rigid vessel at constant temperature initially contains 0.625 atm SO₂Cl₂, 0.110 atm SO₂, and no Cl₂. At equilibrium P(Cl₂) = 0.230 atm. For SO₂Cl₂(g) ⇌ SO₂(g) + Cl₂(g), find Kp using pressures relative to 1 atm."
+      ],
+      "choices": [
+        "0.198",
+        "0.064",
+        "0.134",
+        "0.125"
+      ],
+      "correctChoices": [
+        0
+      ],
+      "answer": {
+        "blocks": [
+          "A. 0.198",
+          "The 0.230 atm increase in Cl₂ also increases SO₂ by 0.230 atm and decreases SO₂Cl₂ by 0.230 atm. Use the equilibrium values to get Kp = (0.340)(0.230)/0.395 = 0.198."
+        ],
+        "text": "A. 0.198\n\nThe 0.230 atm increase in Cl₂ also increases SO₂ by 0.230 atm and decreases SO₂Cl₂ by 0.230 atm. Use the equilibrium values to get Kp = (0.340)(0.230)/0.395 = 0.198."
+      }
     }
   ],
   "guides": [
@@ -46601,6 +48043,12 @@
         "CHEM-MF-44",
         "CHEM-MF-45"
       ]
+    },
+    {
+      "id": "chem-final-2",
+      "title": "Final Review 2",
+      "course": "CHEM 107",
+      "sortTopics": true
     },
     {
       "id": "chem-final-hard",

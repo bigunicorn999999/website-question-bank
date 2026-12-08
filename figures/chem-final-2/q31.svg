@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 334" width="640" height="334" font-family="system-ui, Segoe UI, sans-serif">
+<title>Heating curve of temperature against heat added. Segment A rises, B is a plateau, C rises, D is a second plateau, and E rises after the second plateau.</title>
+<rect x="1" y="1" width="638" height="332" rx="12" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 62 42 V 278 H 596" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="28" font-size="18" text-anchor="start" fill="#172633" font-weight="500">Temperature</text>
+<text x="540" y="308" font-size="18" text-anchor="middle" fill="#172633" font-weight="500">Heat added</text>
+<path d="M 92 252 L 155 194 H 248 L 322 132 H 450 L 542 55" fill="none" stroke="#176d77" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="112" y="215" font-size="19" text-anchor="middle" fill="#172633" font-weight="500">A</text>
+<text x="200" y="180" font-size="19" text-anchor="middle" fill="#172633" font-weight="500">B</text>
+<text x="271" y="151" font-size="19" text-anchor="middle" fill="#172633" font-weight="500">C</text>
+<text x="382" y="118" font-size="19" text-anchor="middle" fill="#172633" font-weight="500">D</text>
+<text x="478" y="83" font-size="19" text-anchor="middle" fill="#172633" font-weight="500">E</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 312" width="640" height="312" font-family="system-ui, Segoe UI, sans-serif">
+<title>Pressure versus temperature. A rising solid–liquid boundary meets the 1 atm line at a lower temperature than the 5 atm line. The solid region is on its left and liquid on its right.</title>
+<rect x="1" y="1" width="638" height="310" rx="12" fill="#fff" stroke="#d6e1e8" stroke-width="1.5"/>
+<path d="M 82 37 V 252 H 585" fill="none" stroke="#172633" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82" y="26" font-size="18" text-anchor="start" fill="#172633" font-weight="500">Pressure (atm)</text>
+<text x="504" y="282" font-size="18" text-anchor="middle" fill="#172633" font-weight="500">Temperature</text>
+<line x1="82" y1="95" x2="578" y2="95" stroke="#7894a5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="82" y1="198" x2="578" y2="198" stroke="#7894a5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="67" y="101" font-size="18" text-anchor="end" fill="#172633" font-weight="500">5</text>
+<text x="67" y="204" font-size="18" text-anchor="end" fill="#172633" font-weight="500">1</text>
+<path d="M 217 237 L 378 50" fill="none" stroke="#176d77" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="251" cy="198" r="5" fill="#176d77" stroke="none" stroke-width="2"/>
+<circle cx="339" cy="95" r="5" fill="#176d77" stroke="none" stroke-width="2"/>
+<text x="169" y="145" font-size="23" text-anchor="middle" fill="#172633" font-weight="500">Solid</text>
+<text x="459" y="145" font-size="23" text-anchor="middle" fill="#172633" font-weight="500">Liquid</text>
+</svg>

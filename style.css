@@ -176,6 +176,18 @@ body:not(.periodic-open) #practice-tools label{width:auto}.hero:has(#practice-to
 body.test-blind [data-tab="answers"]{opacity:.45;cursor:not-allowed}
 :root[data-mode="dark"] .test-footer{background:hsl(var(--theme-hue) 18% 16%)}
 :root[data-mode="dark"] #submit-test,:root[data-mode="dark"] .test-footer button.test-footer-submit,:root[data-mode="dark"] #test-wrong-only[aria-pressed="true"],:root[data-mode="dark"] .test-footer button[aria-pressed="true"]{background:var(--theme-accent);color:#11151c;border-color:var(--theme-accent)}
+.mcq-row{display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.mcq-row .mcq-option{flex:1;min-width:0;margin:0}
+.choice-strike{flex:0 0 34px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff);color:var(--muted);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.choice-strike:hover{color:var(--ink);border-color:var(--ui-b7c8b0);background:var(--ui-f4f7ef)}
+.choice-strike[aria-pressed="true"]{background:var(--ui-eef3e7);color:var(--ink);border-color:var(--theme-accent,#2563eb)}
+body:not(.hide-strike-controls) .mcq-row.crossed .mcq-option{opacity:.52;background:var(--ui-f8f9f5)}
+body:not(.hide-strike-controls) .mcq-row.crossed .mcq-option>span,body:not(.hide-strike-controls) .mcq-row.crossed .mcq-option .choice-content{text-decoration:line-through;text-decoration-thickness:1.5px}
+body.hide-strike-controls .choice-strike{display:none}
+:root[data-mode="dark"] .choice-strike{background:var(--surface);border-color:var(--line);color:var(--muted)}
+:root[data-mode="dark"] .choice-strike:hover{color:var(--ink);background:hsl(var(--theme-hue) 18% 20%)}
+:root[data-mode="dark"] .choice-strike[aria-pressed="true"]{background:hsl(var(--theme-hue) 25% 23%);color:var(--ink);border-color:var(--theme-accent)}
+:root[data-mode="dark"] body:not(.hide-strike-controls) .mcq-row.crossed .mcq-option{background:hsl(var(--theme-hue) 14% 14%)}
 .multi-menu{width:330px;min-width:0;box-sizing:border-box;padding:7px}
 .controls .multi-menu label{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:9px;width:100%;min-width:0;padding:8px;margin:0;text-align:left;white-space:normal;font-size:13px;line-height:1.5;box-sizing:border-box}
 .controls .multi-menu input[type="checkbox"]{appearance:auto;display:block;flex:0 0 16px;width:16px;height:16px;min-width:16px;max-width:16px;margin:2px 0 0;padding:0}

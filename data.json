@@ -83,8 +83,7 @@
     "CHEM-MM-thermo": "Thermochemistry & thermodynamics",
     "CHEM-MM-kinetics": "Kinetics",
     "CHEM-MM-equilibrium": "Equilibrium, acids & solubility",
-    "CHEM-MM-nomenclature": "Chemical nomenclature",
-    "Method Guide": "Method guide & index"
+    "CHEM-MM-nomenclature": "Chemical nomenclature"
   },
   "questions": [
     {
@@ -28098,6 +28097,1269 @@
       "practiceSet": "final-hard-practice"
     },
     {
+      "id": "FR-051",
+      "review": "final-review",
+      "section": "16.1",
+      "title": "Direction of steepest increase",
+      "body": [
+        "At \\((-1,1,1)\\), which unit vector points in the direction of steepest increase of \\(f(x,y,z)=x^2+3y^2-2z^2\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\frac{\\langle-1,3,-2\\rangle}{\\sqrt{14}}\\)",
+          "The gradient at the point is \\(\\langle-2,6,-4\\rangle\\). Its length is \\(2\\sqrt{14}\\), so divide by that length to get the unit direction."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Direction of steepest increase",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\frac{\\langle1,-3,2\\rangle}{\\sqrt{14}}\\)",
+        "\\(\\frac{\\langle-1,3,-2\\rangle}{\\sqrt{14}}\\)",
+        "\\(\\frac{\\langle-1,3,2\\rangle}{\\sqrt{14}}\\)",
+        "\\(\\frac{\\langle-1,1,1\\rangle}{\\sqrt3}\\)",
+        "\\(\\langle-2,6,-4\\rangle\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-052",
+      "review": "final-review",
+      "section": "16.1",
+      "title": "Reading a planar vector field",
+      "body": [
+        "Which description fits \\(\\mathbf F(x,y)=\\langle 2y,-2x\\rangle\\) away from the origin?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. It is tangent to circles about the origin, points clockwise, and gets stronger farther out.",
+          "The dot product with \\(\\langle x,y\\rangle\\) is zero, so the vectors are tangent. At \\((1,0)\\) the field points down, so it goes clockwise. Its magnitude is \\(2\\sqrt{x^2+y^2}\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Reading a planar vector field",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "It points directly outward and gets stronger farther from the origin.",
+        "It is tangent to circles about the origin, points counterclockwise, and gets stronger farther out.",
+        "It is tangent to circles about the origin, points clockwise, and has constant magnitude.",
+        "It is tangent to circles about the origin, points clockwise, and gets stronger farther out.",
+        "It points directly inward and gets weaker farther out."
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-053",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Scalar integral on a semicircle",
+      "body": [
+        "Evaluate \\(\\int_C x\\,ds\\) on the left half of \\(x^2+y^2=9\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(-18\\)",
+          "Use \\(x=3\\cos t\\), \\(ds=3\\,dt\\), and \\(\\pi/2\\le t\\le3\\pi/2\\). The integral is \\(9[\\sin t]_{\\pi/2}^{3\\pi/2}=-18\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Scalar integral on a semicircle",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(-18\\)",
+        "\\(18\\)",
+        "\\(-9\\)",
+        "\\(0\\)",
+        "\\(-9\\pi\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-054",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Scalar integral along a helix",
+      "body": [
+        "Evaluate \\(\\int_C(x^2+y^2)\\,ds\\) for \\(\\mathbf r(t)=\\langle2\\cos t,2\\sin t,3t\\rangle\\), \\(0\\le t\\le\\pi\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(4\\pi\\sqrt{13}\\)",
+          "On the helix, \\(x^2+y^2=4\\) and \\(\\|\\mathbf r'(t)\\|=\\sqrt{4+9}=\\sqrt{13}\\). Both factors are constant."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Scalar integral along a helix",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(4\\pi\\)",
+        "\\(8\\pi\\)",
+        "\\(13\\pi\\)",
+        "\\(2\\pi\\sqrt{13}\\)",
+        "\\(4\\pi\\sqrt{13}\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-055",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Coordinate differentials on a segment",
+      "body": [
+        "Evaluate \\(\\int_C z\\,dx+x\\,dy\\), where \\(C\\) is the line segment from \\((0,1,2)\\) to \\((2,4,0)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(5\\)",
+          "On the segment \\(x=2t,\\ y=1+3t,\\ z=2-2t\\) for \\(0\\le t\\le1\\), the integrand becomes \\(2(2-2t)+3(2t)=4+2t\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Coordinate differentials on a segment",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(3\\)",
+        "\\(4\\)",
+        "\\(5\\)",
+        "\\(-5\\)",
+        "\\(10\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-056",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Affine scalar integrand along a segment",
+      "body": [
+        "Find \\(\\int_C(x+2z)\\,ds\\) over the line segment from \\((-1,2,0)\\) to \\((2,2,4)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(\\frac{45}{2}\\)",
+          "The segment has length \\(5\\). The scalar varies linearly from \\(-1\\) to \\(10\\), so its average along the segment is \\(9/2\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Affine scalar integrand along a segment",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\frac{9}{2}\\)",
+        "\\(\\frac{55}{2}\\)",
+        "\\(\\frac{15}{2}\\)",
+        "\\(\\frac{45}{2}\\)",
+        "\\(45\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-057",
+      "review": "final-review",
+      "section": "16.3",
+      "title": "Value of a normalized potential",
+      "body": [
+        "Suppose \\(\\nabla f=\\langle 4xy+3,\\,2x^2+6y\\rangle\\) and \\(f(0,0)=0\\). What is \\(f(1,2)\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(19\\)",
+          "Integrate the first component to get \\(2x^2y+3x+g(y)\\), then match the second to get \\(g(y)=3y^2+C\\). The normalization gives \\(C=0\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Value of a normalized potential",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(7\\)",
+        "\\(12\\)",
+        "\\(19\\)",
+        "\\(22\\)",
+        "\\(31\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-058",
+      "review": "final-review",
+      "section": "16.3",
+      "title": "Endpoint order in three dimensions",
+      "body": [
+        "Evaluate the work of \\(\\mathbf F=\\langle yz,xz,xy+2z\\rangle\\) along the path \\(\\mathbf r(t)=\\langle 2-t,1-t,3-t^2\\rangle\\), \\(0\\le t\\le1\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(-11\\)",
+          "A potential is \\(f=xyz+z^2\\). The endpoints are \\((2,1,3)\\) and \\((1,0,2)\\), so the work is \\(4-15=-11\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Endpoint order in three dimensions",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(-11\\)",
+        "\\(-6\\)",
+        "\\(-5\\)",
+        "\\(5\\)",
+        "\\(11\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-059",
+      "review": "final-review",
+      "section": "16.3",
+      "title": "Circulation around a missing point",
+      "body": [
+        "The field \\(\\mathbf F=\\frac{3}{x^2+y^2}\\langle-y,x\\rangle\\) has zero scalar curl away from the origin. What is its circulation along \\(x^2+y^2=4\\), counterclockwise?"
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(6\\pi\\)",
+          "The disk contains the excluded origin. On \\(\\mathbf r(t)=\\langle 2\\cos t,2\\sin t\\rangle\\), the dot product \\(\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\) is \\(3\\), giving \\(6\\pi\\) over one turn."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Circulation around a missing point",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(0\\)",
+        "\\(2\\pi\\)",
+        "\\(-6\\pi\\)",
+        "\\(12\\pi\\)",
+        "\\(6\\pi\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-060",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Green circulation on a clockwise rectangle",
+      "body": [
+        "Find \\(\\oint_C 2y^2\\,dx+(xy+2x)\\,dy\\), where \\(C\\) is the clockwise boundary of \\([0,3]\\times[0,2]\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(6\\)",
+          "Green's counterclockwise integrand is \\(Q_x-P_y=2-3y\\). The double integral is \\(3(4-6)=-6\\), and the clockwise direction reverses the sign."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Green circulation on a clockwise rectangle",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(-12\\)",
+        "\\(-6\\)",
+        "\\(6\\)",
+        "\\(12\\)",
+        "\\(0\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-061",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Outward flux through a triangle boundary",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle2x-y,3y\\rangle\\) through the boundary of the triangle with vertices \\((0,0),(4,0),(0,3)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(30\\)",
+          "The flux form of Green's theorem integrates \\(P_x+Q_y=5\\) over the triangle. Its area is \\(6\\), so the flux is \\(30\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Outward flux through a triangle boundary",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(6\\)",
+        "\\(30\\)",
+        "\\(12\\)",
+        "\\(18\\)",
+        "\\(0\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-062",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Green circulation with an inner boundary",
+      "body": [
+        "Let \\(C\\) be the full positively oriented boundary of the annulus \\(1\\le x^2+y^2\\le9\\). Evaluate \\(\\oint_C(-2y\\,dx+2x\\,dy)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(32\\pi\\)",
+          "The region lies on the left of the outer counterclockwise circle and the inner clockwise circle. Green's integrand is \\(4\\), and the annulus has area \\(8\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Green circulation with an inner boundary",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(36\\pi\\)",
+        "\\(40\\pi\\)",
+        "\\(16\\pi\\)",
+        "\\(32\\pi\\)",
+        "\\(-32\\pi\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-063",
+      "review": "final-review",
+      "section": "16.5",
+      "title": "Curl at a point",
+      "body": [
+        "For \\(\\mathbf F=\\langle y^2+z,x^2,xy\\rangle\\), compute \\(\\nabla\\times\\mathbf F\\) at \\((2,1,3)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\langle2,0,2\\rangle\\)",
+          "The curl is \\(\\langle x,1-y,2x-2y\\rangle\\). Substitute \\(x=2\\) and \\(y=1\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Curl at a point",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\langle2,0,2\\rangle\\)",
+        "\\(\\langle2,1,2\\rangle\\)",
+        "\\(\\langle0,2,2\\rangle\\)",
+        "\\(\\langle-2,0,-2\\rangle\\)",
+        "\\(\\langle2,0,6\\rangle\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-064",
+      "review": "final-review",
+      "section": "16.5",
+      "title": "Divergence with mixed variables",
+      "body": [
+        "For \\(\\mathbf F=\\langle x^2z,ye^x,z^2y\\rangle\\), find \\(\\nabla\\cdot\\mathbf F\\) at \\((1,2,1)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(6+e\\)",
+          "The matching derivatives are \\(2xz\\), \\(e^x\\), and \\(2zy\\). Their values at the point are \\(2\\), \\(e\\), and \\(4\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Divergence with mixed variables",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(2+2e\\)",
+        "\\(6+2e\\)",
+        "\\(4+e\\)",
+        "\\(2+e\\)",
+        "\\(6+e\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-065",
+      "review": "final-review",
+      "section": "16.5",
+      "title": "Divergence of a curl",
+      "body": [
+        "If the components of \\(\\mathbf F\\) have continuous second partial derivatives, which expression is identically zero?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(\\nabla\\cdot(\\nabla\\times\\mathbf F)\\)",
+          "Every term in the divergence of the curl cancels with a mixed partial in the opposite order."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Divergence of a curl",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\nabla\\cdot\\mathbf F\\)",
+        "\\(\\nabla\\times\\mathbf F\\)",
+        "\\(\\nabla\\cdot(\\nabla\\times\\mathbf F)\\)",
+        "\\(\\nabla\\times(\\nabla\\times\\mathbf F)\\)",
+        "\\(\\nabla(\\nabla\\cdot\\mathbf F)\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-066",
+      "review": "final-review",
+      "section": "16.6",
+      "title": "Area of a parameterized parallelogram",
+      "body": [
+        "Find the area of \\(\\mathbf r(u,v)=\\langle u+2v,u-v,3v\\rangle\\) for \\(0\\le u\\le2\\) and \\(-1\\le v\\le1\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(12\\sqrt3\\)",
+          "The cross product of \\(\\langle1,1,0\\rangle\\) and \\(\\langle2,-1,3\\rangle\\) is \\(\\langle3,-3,-3\\rangle\\), with magnitude \\(3\\sqrt3\\). The parameter rectangle has area \\(4\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Area of a parameterized parallelogram",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(3\\sqrt3\\)",
+        "\\(6\\sqrt3\\)",
+        "\\(12\\)",
+        "\\(12\\sqrt3\\)",
+        "\\(36\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-067",
+      "review": "final-review",
+      "section": "16.6",
+      "title": "Surface area with a yz-plane projection",
+      "body": [
+        "Find the area of the part of \\(x=2y+z+1\\) above the triangle in the \\(yz\\)-plane described by \\(y\\ge0,\\ z\\ge0,\\ 2y+3z\\le6\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(3\\sqrt6\\)",
+          "The projected triangle has intercepts \\(3\\) and \\(2\\) and area \\(3\\). Since \\(x_y=2\\) and \\(x_z=1\\), the area factor is \\(\\sqrt{1+4+1}\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Surface area with a yz-plane projection",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(3\\)",
+        "\\(3\\sqrt5\\)",
+        "\\(3\\sqrt6\\)",
+        "\\(6\\sqrt6\\)",
+        "\\(18\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-068",
+      "review": "final-review",
+      "section": "16.6",
+      "title": "Area of a saddle above a disk",
+      "body": [
+        "Find the area of the graph \\(z=3xy\\) inside the cylinder \\(x^2+y^2=1\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(\\frac{2\\pi}{27}(10\\sqrt{10}-1)\\)",
+          "The graph factor is \\(\\sqrt{1+9x^2+9y^2}\\). In polar coordinates, the area is \\(2\\pi\\int_0^1 r\\sqrt{1+9r^2}\\,dr\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Area of a saddle above a disk",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\frac{2\\pi}{27}(10\\sqrt{10}-1)\\)",
+        "\\(\\frac{\\pi}{27}(10\\sqrt{10}-1)\\)",
+        "\\(\\frac{2\\pi}{9}(\\sqrt{10}-1)\\)",
+        "\\(\\pi\\sqrt{10}\\)",
+        "\\(\\frac{2\\pi}{27}(\\sqrt{10}-1)\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-069",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar surface integral over a spherical cap",
+      "body": [
+        "Evaluate \\(\\iint_S z\\,dS\\), where \\(S\\) is the part of the sphere \\(x^2+y^2+z^2=9\\) with \\(z\\ge3/2\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(\\frac{81\\pi}{4}\\)",
+          "The cap has \\(0\\le\\phi\\le\\pi/3\\), and \\(z\\,dS=27\\cos\\phi\\sin\\phi\\,d\\phi\\,d\\theta\\). Integrate in \\(\\phi\\), then multiply by \\(2\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Scalar surface integral over a spherical cap",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(9\\pi\\)",
+        "\\(\\frac{27\\pi}{4}\\)",
+        "\\(\\frac{27\\pi}{2}\\)",
+        "\\(27\\pi\\)",
+        "\\(\\frac{81\\pi}{4}\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-070",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Downward flux across a graph",
+      "body": [
+        "Find the downward flux of \\(\\mathbf F=\\langle3,-1,2\\rangle\\) across \\(z=2(x^2+y^2)\\) over \\(x^2+y^2\\le4\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(-8\\pi\\)",
+          "The downward area vector is \\(\\langle4x,4y,-1\\rangle\\,dA\\). Its dot product with the field is \\(12x-4y-2\\). The odd terms vanish over the centered disk."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Downward flux across a graph",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(-16\\pi\\)",
+        "\\(-8\\pi\\)",
+        "\\(0\\)",
+        "\\(8\\pi\\)",
+        "\\(16\\pi\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-071",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar integral on a cylinder about the x-axis",
+      "body": [
+        "Evaluate \\(\\iint_S yz\\,dS\\) over the part of \\(y^2+z^2=9\\) with \\(1\\le x\\le3\\), \\(y\\ge0\\), and \\(z\\ge0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(27\\)",
+          "Use \\(y=3\\cos\\theta,\\ z=3\\sin\\theta\\) with \\(0\\le\\theta\\le\\pi/2\\) and \\(dS=3\\,dx\\,d\\theta\\). The integral is \\(27(3-1)(1/2)=27\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Scalar integral on a cylinder about the x-axis",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(9\\)",
+        "\\(\\frac{27}{2}\\)",
+        "\\(18\\)",
+        "\\(27\\)",
+        "\\(54\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-072",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Stokes on a slanted disk",
+      "body": [
+        "Let \\(C\\) be the intersection of \\(z=5+2y\\) with \\(x^2+y^2=4\\), counterclockwise when viewed from above. Find \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle0,0,3x+2y\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(24\\pi\\)",
+          "The curl is \\(\\langle2,-3,0\\rangle\\). Dot it with the upward area vector \\(\\langle0,-2,1\\rangle\\,dA\\) to get \\(6\\,dA\\). The projected disk has area \\(4\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Stokes on a slanted disk",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(0\\)",
+        "\\(12\\pi\\)",
+        "\\(24\\pi\\)",
+        "\\(-24\\pi\\)",
+        "\\(24\\pi\\sqrt5\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-073",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Flux of curl over an open hemisphere",
+      "body": [
+        "Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\) for the upper hemisphere of radius \\(4\\) with outward orientation, where \\(\\mathbf F=\\langle-2y,3x,z^7\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(80\\pi\\)",
+          "The hemisphere and the upward equatorial disk induce the same counterclockwise boundary. On the disk, the vertical component of the curl is \\(5\\), and the area is \\(16\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Flux of curl over an open hemisphere",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(80\\pi\\)",
+        "\\(-80\\pi\\)",
+        "\\(160\\pi\\)",
+        "\\(0\\)",
+        "\\(48\\pi\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-074",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Constant divergence on a closed cylinder",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle3x+\\sin y,-y+e^z,4z+x^2\\rangle\\) through the closed cylinder \\(x^2+y^2\\le4,\\ 1\\le z\\le4\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(72\\pi\\)",
+          "The divergence is \\(3-1+4=6\\). The cylinder has volume \\(4\\pi(4-1)=12\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Constant divergence on a closed cylinder",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(12\\pi\\)",
+        "\\(36\\pi\\)",
+        "\\(48\\pi\\)",
+        "\\(60\\pi\\)",
+        "\\(72\\pi\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-075",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Flux integral setup for a tetrahedron",
+      "body": [
+        "Which integral gives the outward flux of \\(\\mathbf F=\\langle x^2,2y,3z\\rangle\\) through the tetrahedron in the first octant bounded by \\(2x+y+z=4\\) and the coordinate planes?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y}(2x+5)\\,dz\\,dy\\,dx\\)",
+          "Use divergence \\(2x+5\\). The ceiling for \\(z\\) is \\(4-2x-y\\), and demanding a nonnegative ceiling gives the triangular projection."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Flux integral setup for a tetrahedron",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y}(2x+3)\\,dz\\,dy\\,dx\\)",
+        "\\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y}(2x+5)\\,dz\\,dy\\,dx\\)",
+        "\\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x}(2x+5)\\,dz\\,dy\\,dx\\)",
+        "\\(\\int_0^4\\int_0^{4-x}\\int_0^{4-x-y}(2x+5)\\,dz\\,dy\\,dx\\)",
+        "\\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y}(x^2+2y+3z)\\,dz\\,dy\\,dx\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-076",
+      "review": "final-review",
+      "section": "14.7",
+      "title": "Checking both branches of the gradient equations",
+      "body": [
+        "Find all critical points of \\(f(x,y)=(x-2)y^2+\\frac{x^3}{3}-3x\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\((\\sqrt3,0),\\,(-\\sqrt3,0)\\)",
+          "From \\(f_y=2(x-2)y=0\\), check \\(y=0\\) and \\(x=2\\). With \\(y=0\\), \\(f_x=x^2-3=0\\). With \\(x=2\\), \\(f_x=y^2+1\\), which has no real zero."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Checking both branches of the gradient equations",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\((2,0)\\)",
+        "\\((\\sqrt3,0)\\)",
+        "\\((\\sqrt3,0),\\,(-\\sqrt3,0),\\,(2,0)\\)",
+        "\\((\\sqrt3,0),\\,(-\\sqrt3,0)\\)",
+        "\\((0,\\sqrt3),\\,(0,-\\sqrt3)\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-077",
+      "review": "final-review",
+      "section": "14.7",
+      "title": "Hessian classification with a mixed term",
+      "body": [
+        "Classify \\((0,0)\\) for \\(f(x,y)=2x^2+5xy+2y^2\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. Saddle point",
+          "Both first partials vanish there. The Hessian determinant is \\(4\\cdot4-5^2=-9\\), so the quadratic takes both signs near the origin."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Hessian classification with a mixed term",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "Strict local minimum",
+        "Strict local maximum",
+        "Saddle point",
+        "The second derivative test is inconclusive.",
+        "The point is not critical."
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-078",
+      "review": "final-review",
+      "section": "14.8",
+      "title": "Global extrema on a compact ellipse",
+      "body": [
+        "What are the global minimum and maximum, in that order, of \\(f=x^2+y^2\\) on \\(4x^2+y^2=16\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\((4,16)\\)",
+          "The ellipse gives \\(f=16-3x^2\\) and \\(0\\le x^2\\le4\\). The endpoints of that range give \\(16\\) at \\(x=0\\) and \\(4\\) at \\(x=\\pm2\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Global extrema on a compact ellipse",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "\\((4,16)\\)",
+        "\\((2,4)\\)",
+        "\\((0,16)\\)",
+        "\\((4,8)\\)",
+        "\\((16,16)\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-079",
+      "review": "final-review",
+      "section": "14.8",
+      "title": "Extrema on an unbounded hyperbola",
+      "body": [
+        "Which statement is true for \\(f=x^2+y^2\\) subject to \\(xy=-9\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "E. The minimum is 18 and there is no maximum.",
+          "Since \\(x^2+y^2=(x+y)^2+18\\), the minimum is \\(18\\), attained when \\(y=-x\\) at \\((3,-3)\\) and \\((-3,3)\\). Letting \\(x\\to\\infty\\) along \\(y=-9/x\\) makes \\(f\\) unbounded above."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Extrema on an unbounded hyperbola",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "The minimum is 9 and there is no maximum.",
+        "The minimum is 18 and the maximum is 36.",
+        "There is no minimum and the maximum is 18.",
+        "There is neither a minimum nor a maximum.",
+        "The minimum is 18 and there is no maximum."
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-080",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Flux when the field is singular inside",
+      "body": [
+        "Let \\(\\mathbf F=\\frac{\\langle x,y,z\\rangle}{(x^2+y^2+z^2)^{3/2}}\\) on the outward sphere \\(x^2+y^2+z^2=4\\). The divergence is zero away from the origin. Which conclusion is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. The flux is \\(4\\pi\\) by direct calculation, and the field is undefined at the origin.",
+          "On the sphere the outward normal component is \\(1/4\\), so the flux is \\((1/4)(16\\pi)=4\\pi\\). The field is smooth on the sphere, but it is undefined inside at the origin."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "mcq",
+      "concept": "Flux when the field is singular inside",
+      "practiceSet": "calc-final-expansion",
+      "choices": [
+        "The flux is \\(0\\) by applying the divergence theorem on the whole ball.",
+        "The flux is \\(4\\pi\\) by direct calculation, and the field is undefined at the origin.",
+        "The flux is \\(16\\pi\\) because the normal component is \\(1\\).",
+        "The flux is \\(-4\\pi\\) because the sphere is outward oriented.",
+        "The flux is undefined because the field is undefined on the sphere."
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-081",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Work along one segment and two segments",
+      "body": [
+        "Let \\(\\mathbf F=\\langle y,2x\\rangle\\), \\(A=(0,0)\\), and \\(B=(2,3)\\).",
+        "(a) Find the work along the straight segment \\(A\\to B\\).",
+        "(b) Find the work along \\(A\\to(2,0)\\to B\\). What do the two values tell you about path independence?"
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(9\\). Using \\(\\mathbf r(t)=\\langle 2t,3t\\rangle\\) on \\([0,1]\\) gives \\(\\int_0^1 (6t+12t)\\,dt\\).",
+          "(b) \\(12\\). On the horizontal piece, \\(y=0\\) and \\(dy=0\\). On the vertical piece, \\(dx=0\\) and \\(2x=4\\), so its contribution is \\(\\int_0^3 4\\,dy\\). The unequal values for the same endpoints show path dependence."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Work along one segment and two segments",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-082",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Setup for an arc followed by a line",
+      "body": [
+        "Set up but do not evaluate \\(\\int_C xy\\,dx+y^2\\,dy\\). The curve follows \\(y=\\sqrt x\\) from \\((0,0)\\) to \\((4,2)\\), then follows a straight segment to \\((2,0)\\). Give one definite integral per piece."
+      ],
+      "answer": {
+        "blocks": [
+          "For the arc, use \\((x,y)=(t^2,t)\\) on \\(0\\le t\\le2\\). Its integral is \\(\\int_0^2(2t^4+t^2)\\,dt\\).",
+          "For the segment, use \\((x,y)=(4-2t,2-2t)\\) on \\(0\\le t\\le1\\). Add \\(\\int_0^1[-2(4-2t)(2-2t)-2(2-2t)^2]\\,dt\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Setup for an arc followed by a line",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-083",
+      "review": "final-review",
+      "section": "16.2",
+      "title": "Orienting a substitution on a parabola",
+      "body": [
+        "Find the work of \\(\\mathbf F=\\langle x\\sin y,y\\rangle\\) along \\(y=2x^2\\) from \\((-2,8)\\) to \\((-1,2)\\). Use the relationship between \\(dy\\) and \\(dx\\) to simplify the integral."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\frac{\\cos 8-\\cos 2}{4}-30\\). Along the curve \\(dy=4x\\,dx\\), so the work is \\(\\int_8^2(\\sin y/4+y)\\,dy\\). The \\(y\\)-coordinate decreases in the given direction."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Orienting a substitution on a parabola",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-084",
+      "review": "final-review",
+      "section": "16.3",
+      "title": "Potential and endpoint work in space",
+      "body": [
+        "Let \\(\\mathbf F=\\langle 2xy+z,x^2+2y,x+2z\\rangle\\) and \\(\\mathbf r(t)=\\langle t,1-t,t^2\\rangle\\) for \\(0\\le t\\le2\\).",
+        "(a) Find a potential \\(f\\) with \\(f(0,0,0)=0\\).",
+        "(b) Find the work along \\(\\mathbf r\\) using that potential."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(f=x^2y+xz+y^2+z^2\\). Integrate the first component in \\(x\\), then match the \\(y\\) and \\(z\\) partials.",
+          "(b) \\(20\\). Subtract \\(f(0,1,0)=1\\) from \\(f(2,-1,4)=21\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Potential and endpoint work in space",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-085",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Green circulation on a lens between parabolas",
+      "body": [
+        "Let \\(C\\) be the clockwise boundary of the bounded region between \\(y=x^2/3\\) and \\(x=y^2/3\\). Use Green's theorem to evaluate \\(\\oint_C (y+\\cos x)\\,dx+(4x+\\sin y)\\,dy\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(-9\\). The curves intersect at \\((0,0)\\) and \\((3,3)\\), and the region has \\(0\\le x\\le3,\\ x^2/3\\le y\\le\\sqrt{3x}\\). Since \\(Q_x-P_y=3\\), the clockwise integral is \\(-3\\int_0^3(\\sqrt{3x}-x^2/3)\\,dx=-9\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Green circulation on a lens between parabolas",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-086",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Close an open path and subtract the added edge",
+      "body": [
+        "Use Green's theorem to find the work of \\(\\mathbf F=\\langle x+y,3x+2y\\rangle\\) along the two segments \\((0,0)\\to(2,0)\\to(0,2)\\). State the contribution of the segment you add to close the curve."
+      ],
+      "answer": {
+        "blocks": [
+          "The added segment goes down the \\(y\\)-axis from \\((0,2)\\) to \\((0,0)\\), so its contribution is \\(\\int_2^0 2y\\,dy=-4\\).",
+          "The resulting triangle is counterclockwise, has area \\(2\\), and \\(Q_x-P_y=2\\). The closed integral is \\(4\\). The requested work is \\(4-(-4)=8\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Close an open path and subtract the added edge",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-087",
+      "review": "final-review",
+      "section": "16.5",
+      "title": "Choose coefficients for a conservative field",
+      "body": [
+        "Consider \\(\\mathbf F=\\langle axy+z,x^2+bz,x+2y\\rangle\\) on \\(\\mathbb R^3\\).",
+        "(a) Find \\(a,b\\) for which \\(\\mathbf F\\) is conservative.",
+        "(b) Find a potential for those values."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(a=2,\\ b=2\\). The curl is \\(\\langle2-b,\\,0,\\,(2-a)x\\rangle\\), which must vanish throughout \\(\\mathbb R^3\\).",
+          "(b) \\(f=x^2y+xz+2yz+C\\). Its gradient matches all three components."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Choose coefficients for a conservative field",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-088",
+      "review": "final-review",
+      "section": "16.6",
+      "title": "Area in a specified projection order",
+      "body": [
+        "Consider the part of the plane \\(2x+3y+6z=12\\) in the first octant.",
+        "(a) Set up its surface area as an iterated integral in the order \\(dz\\,dy\\).",
+        "(b) Find the surface area."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(\\displaystyle\\int_0^4\\int_0^{2-y/2}\\frac72\\,dz\\,dy\\). Solve for \\(x=6-\\frac32y-3z\\). The area factor is \\(\\sqrt{1+(3/2)^2+3^2}=7/2\\).",
+          "(b) \\(14\\). The \\(yz\\)-projection is a triangle of area \\(4\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Area in a specified projection order",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-089",
+      "review": "final-review",
+      "section": "16.6",
+      "title": "Parameterize a cylinder with one cap",
+      "body": [
+        "Let \\(S\\) consist of the wall of \\(x^2+z^2=9\\) for \\(-1\\le y\\le2\\), together with the disk at \\(y=-1\\).",
+        "(a) Give parameterizations and bounds for both pieces.",
+        "(b) Find the total area of \\(S\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) Wall: \\(\\langle3\\cos\\theta,y,3\\sin\\theta\\rangle\\) with \\(-1\\le y\\le2,\\ 0\\le\\theta\\le2\\pi\\). Disk: \\(\\langle r\\cos\\theta,-1,r\\sin\\theta\\rangle\\) with \\(0\\le r\\le3,\\ 0\\le\\theta\\le2\\pi\\).",
+          "(b) \\(27\\pi\\), the sum of the wall area \\(18\\pi\\) and the listed disk area \\(9\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Parameterize a cylinder with one cap",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-090",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar surface integral on a truncated sphere",
+      "body": [
+        "Set up and evaluate \\(\\iint_S(x^2+y^2)\\,dS\\) for the part of the sphere \\(x^2+y^2+z^2=4\\) with \\(z\\ge1\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\displaystyle\\int_0^{2\\pi}\\int_0^{\\pi/3}16\\sin^3\\phi\\,d\\phi\\,d\\theta=\\frac{20\\pi}{3}\\). The cap condition is \\(2\\cos\\phi\\ge1\\), and the two factors are \\(x^2+y^2=4\\sin^2\\phi\\) and \\(dS=4\\sin\\phi\\,d\\phi\\,d\\theta\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Scalar surface integral on a truncated sphere",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-091",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Direct downward flux across a saddle",
+      "body": [
+        "Let \\(S\\) be \\(z=xy+1\\) over \\([0,2]\\times[0,1]\\), oriented downward. Use \\(\\mathbf F=\\langle x,y,2z\\rangle\\).",
+        "(a) Give the oriented area vector in \\(x,y\\) coordinates.",
+        "(b) Find the flux."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(d\\mathbf S=\\langle y,x,-1\\rangle\\,dx\\,dy\\).",
+          "(b) \\(-4\\). Substitute \\(z=xy+1\\) before taking the dot product. The flux integrand becomes \\(xy+xy-2(xy+1)=-2\\), which integrates over the rectangle of area \\(2\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Direct downward flux across a saddle",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-092",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Close a paraboloid and subtract the base flux",
+      "body": [
+        "Use the divergence theorem and a disk to find the upward flux of \\(\\mathbf F=\\langle x,0,z+1\\rangle\\) across \\(z=4-x^2-y^2\\) above \\(z=0\\). Include the sign of the added disk's outward flux."
+      ],
+      "answer": {
+        "blocks": [
+          "The closed volume is \\(2\\pi\\int_0^2(4-r^2)r\\,dr=8\\pi\\). The divergence is \\(2\\), so the total outward flux is \\(16\\pi\\).",
+          "On the added disk the outward normal is \\(-\\mathbf k\\), and \\(\\mathbf F\\cdot(-\\mathbf k)=-1\\). Its flux is \\(-4\\pi\\). The requested curved surface flux is \\(16\\pi-(-4\\pi)=20\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Close a paraboloid and subtract the base flux",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-093",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Stokes setup on a clockwise triangle",
+      "body": [
+        "Use Stokes' theorem to set up, but do not evaluate, the circulation of \\(\\mathbf F=\\langle y^2,z,xz\\rangle\\) around the boundary of the first-octant part of \\(x+2y+z=4\\). The curve is clockwise when viewed from above. Use order \\(dy\\,dx\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "The curl is \\(\\langle-1,-z,-2y\\rangle\\). Clockwise as viewed from above requires downward orientation, so the area vector is \\(\\langle-1,-2,-1\\rangle\\,dx\\,dy\\).",
+          "Use \\(z=4-x-2y\\) in \\(1+2z+2y\\). The setup is \\(\\displaystyle\\int_0^4\\int_0^{2-x/2}(9-2x-2y)\\,dy\\,dx\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Stokes setup on a clockwise triangle",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-094",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Replace a paraboloid by a disk with the same rim",
+      "body": [
+        "Let \\(S\\) be the part of \\(z=6-x^2-y^2\\) above \\(z=2\\), oriented upward, and let \\(\\mathbf F=\\langle y\\sin z,x+z^2,3y\\rangle\\).",
+        "(a) Give a parameterization of the boundary in the induced direction.",
+        "(b) Use Stokes' theorem to find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(\\mathbf r(t)=\\langle2\\cos t,2\\sin t,2\\rangle\\), \\(0\\le t\\le2\\pi\\). This is counterclockwise as viewed from above.",
+          "(b) \\(4\\pi(1-\\sin 2)\\). The disk at \\(z=2\\) has the same oriented boundary. On that disk the vertical curl component is \\(Q_x-P_y=1-\\sin2\\), and the disk has area \\(4\\pi\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Replace a paraboloid by a disk with the same rim",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-095",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Use symmetry on a tilted spanning surface",
+      "body": [
+        "Use Stokes' theorem to evaluate \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle yz,x^2,3x\\rangle\\). The curve \\(C\\) is the intersection of \\(z=3-y\\) and \\(x^2+y^2=4\\), counterclockwise when viewed from above."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(-24\\pi\\). The upward vector area factor is \\(\\langle0,1,1\\rangle\\), and the curl is \\(\\langle0,y-3,2x-z\\rangle\\).",
+          "The dot product at \\(z=3-y\\) is \\(2x+2y-6\\). The linear terms integrate to zero over the centered projected disk, leaving \\(-6(4\\pi)\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Use symmetry on a tilted spanning surface",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-096",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Cylinder between two oblique planes",
+      "body": [
+        "Use the divergence theorem to set up but do not evaluate an outward flux integral for \\(\\mathbf F=\\langle x,y+e^z,z^2\\rangle\\). The closed solid is inside \\(x^2+y^2=4\\) between \\(z=1+y\\) and \\(z=5+x\\). Use cylindrical coordinates."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\displaystyle\\int_0^{2\\pi}\\int_0^2\\int_{1+r\\sin\\theta}^{5+r\\cos\\theta}(2+2z)r\\,dz\\,dr\\,d\\theta\\).",
+          "The divergence is \\(2+2z\\). The second plane stays higher on the disk since \\(4+x-y\\ge4-2\\sqrt2>0\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Cylinder between two oblique planes",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-097",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Competing ceilings in two integration orders",
+      "body": [
+        "Let \\(E=\\{(x,y,z):y\\ge0,\\ 0\\le z\\le1-x^2,\\ y+z\\le3\\}\\) and \\(\\mathbf F=\\langle xy,y^2,0\\rangle\\). Set up the outward flux in both orders without evaluating.",
+        "(a) Use \\(dy\\,dz\\,dx\\).",
+        "(b) Use \\(dz\\,dy\\,dx\\) and split the projected region at the curve where the ceilings tie."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(\\displaystyle\\int_{-1}^1\\int_0^{1-x^2}\\int_0^{3-z}3y\\,dy\\,dz\\,dx\\).",
+          "(b) The ceilings \\(1-x^2\\) and \\(3-y\\) tie at \\(y=2+x^2\\). Use \\(\\displaystyle\\int_{-1}^1\\int_0^{2+x^2}\\int_0^{1-x^2}3y\\,dz\\,dy\\,dx\\) plus \\(\\displaystyle\\int_{-1}^1\\int_{2+x^2}^{3}\\int_0^{3-y}3y\\,dz\\,dy\\,dx\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Competing ceilings in two integration orders",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-098",
+      "review": "final-review",
+      "section": "16.9",
+      "title": "Evaluate the flux of a tetrahedron",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle x^2,2xy,3xz\\rangle\\) through the tetrahedron bounded by the coordinate planes and \\(x+y+z=3\\) in the first octant. Show the divergence theorem integral."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\displaystyle\\int_0^3\\int_0^{3-x}\\int_0^{3-x-y}7x\\,dz\\,dy\\,dx=\\frac{189}{8}\\).",
+          "For fixed \\(x\\), the \\(yz\\)-section has area \\((3-x)^2/2\\), so the remaining integral is \\(\\frac72\\int_0^3 x(3-x)^2\\,dx\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Evaluate the flux of a tetrahedron",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-099",
+      "review": "final-review",
+      "section": "14.7",
+      "title": "Classify four critical points and report extrema values",
+      "body": [
+        "Find and classify all critical points of \\(f(x,y)=x^3-3x+y^3-12y\\). Give the function value at each local extremum."
+      ],
+      "answer": {
+        "blocks": [
+          "The critical points have \\(x=\\pm1\\) and \\(y=\\pm2\\). The Hessian is diagonal with entries \\(6x,6y\\).",
+          "Local minimum: \\((1,2)\\), value \\(-18\\). Local maximum: \\((-1,-2)\\), value \\(18\\). Saddles: \\((1,-2)\\) and \\((-1,2)\\)."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Classify four critical points and report extrema values",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-100",
+      "review": "final-review",
+      "section": "14.8",
+      "title": "Closest points on a cone, including the tip check",
+      "body": [
+        "Use Lagrange multipliers to find all points on \\(z^2=3(x^2+y^2)\\) closest to \\((4,0,0)\\). Give the minimum distance and check the cone's tip."
+      ],
+      "answer": {
+        "blocks": [
+          "The closest points are \\((1,0,\\pm\\sqrt3)\\), at distance \\(2\\sqrt3\\). For \\(g=3x^2+3y^2-z^2\\), the equations are \\(x-4=3\\lambda x,\\ y=3\\lambda y,\\ z=-\\lambda z\\). With \\(z\\ne0\\), \\(\\lambda=-1\\) gives the two points.",
+          "At \\(z=0\\) the cone contains only its tip, where the distance is \\(4\\). Substituting the constraint into the squared distance gives \\(4(x-1)^2+4y^2+12\\), verifying the global minimum."
+        ]
+      },
+      "source": "Final Review Expansion",
+      "kind": "frq",
+      "concept": "Closest points on a cone, including the tip check",
+      "practiceSet": "calc-final-expansion"
+    },
+    {
       "id": "CHEM-E1-03",
       "review": "chem-1-5",
       "section": "CHEM 1",
@@ -47920,648 +49182,6 @@
             "Ka = [H₃O⁺][A⁻]/[HA]. A larger Ka means a stronger acid and a weaker conjugate base. Kb = [BH⁺][OH⁻]/[B].",
             "Weak acid: x = [H₃O⁺] ≈ √(Ka·C); percent ionization = x/C × 100.",
             "Ksp: AB → s²; AB₂ or A₂B → 4s³. Compare solubilities through s, not Ksp, when the ion ratios differ."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-overview",
-      "review": "final-review",
-      "section": "Method Guide",
-      "title": "Final exam study guide · Overview & Source Index",
-      "body": [
-        "Sections 14.7–14.8 and 16.1–16.9. Start here to choose a method, then use the worked examples to practice the setup. The examples change numbers from the two review packets and retain the decisions that make the originals tricky."
-      ],
-      "sections": [
-        {
-          "title": "Choose a method from the notation",
-          "body": [
-            "Curve + \\(ds\\). Substitute the path and multiply by its speed.",
-            "Curve + \\(\\mathbf{F}\\cdot d\\mathbf{r}\\) or \\(P\\,dx + Q\\,dy + R\\,dz\\). Try endpoint evaluation if you can find a potential. Otherwise use direct substitution for an open path, Green for a closed planar path, or Stokes for a closed space curve with an easy spanning surface.",
-            "Surface + \\(dS\\). For area, integrate \\(1\\). For a scalar integral, multiply the scalar by the magnitude of the cross product.",
-            "Surface + \\(\\mathbf{F}\\cdot d\\mathbf{S}\\). For ordinary flux, use an oriented area vector directly. If the surface is closed, check divergence first. For an open patch, a simple cap may help. If the field being integrated is \\(\\operatorname{curl}\\mathbf{F}\\), look for its boundary and use Stokes.",
-            "Optimization. For unconstrained local extrema, solve the critical-point equations and classify. For a constraint, find Lagrange candidates, then check singular points and whether global extrema exist."
-          ]
-        },
-        {
-          "title": "Find a topic",
-          "body": [
-            "02 Vector fields, curl and divergence (16.1 & 16.5)",
-            "03 Arc length and line integrals on one path (16.2)",
-            "04 Piecewise paths, orientation and substitutions (16.2)",
-            "05 Conservative fields and the endpoint method (16.3)",
-            "06 Green’s theorem, closed paths and plane bounds (16.4)",
-            "07 Parameterizations and surface area (16.6)",
-            "08 Scalar surface integrals on spheres and cylinders (16.6 & 16.7)",
-            "09 Direct flux, orientation and adding a cap (16.7)",
-            "10 Stokes’ theorem from a curve to a surface (16.8)",
-            "11 Stokes’ theorem from a surface to its boundary (16.8)",
-            "12 Divergence theorem on closed solids (16.9)",
-            "13 Competing bounds and all six integration orders (16.9)",
-            "14 Critical points, local extrema and saddles (14.7)",
-            "15 Lagrange multipliers and global extrema (14.8)",
-            "16 More Lagrange cases from the lecture notes (14.8)",
-            "17 Review problem index and answer-key corrections",
-            "Sources: Final Exam Review, Final Practice Exam, syllabus, and lecture slides for 14.7–14.8 and 16.1–16.9."
-          ]
-        },
-        {
-          "title": "Where each review problem fits",
-          "body": [
-            "“Review” refers to the 20-problem Final Exam Review. “Practice” refers to the 24-problem Final Practice Exam. Page numbers below refer to this guide.",
-            "Line integrals and potentials. Review #1, #4 → p. 3 (16.2). Review #5, #6, #8 → p. 4 (16.2). Review #3 → p. 5 (16.3). Practice #1, #6, #12, #17 → p. 3 (16.2). Practice #7, #10, #11, #14 → p. 5 (16.3).",
-            "Green’s theorem. Review #2, #7 and Practice #16, #20 → p. 6 (16.4).",
-            "Surfaces and flux. Review #9, #10 and Practice #8, #9, #13 → p. 7 (16.6). Review #11, #12 and Practice #18, #19 → p. 8 (16.7). Review #13, #14 and Practice #2, #15 → p. 9 (16.7).",
-            "Stokes and divergence. Review #15 and Practice #4, #22 → p. 10 (16.8). Review #16 and Practice #24 → p. 11 (16.8). Review #17 and Practice #3, #21 → p. 12 (16.9). Review #18 → p. 13 (16.9).",
-            "Optimization. Review #19 and Practice #5 → p. 14 (14.7). Review #20 and Practice #23 → p. 15 (14.8). Additional lecture examples → pp. 14–16 (14.7–14.8)."
-          ]
-        },
-        {
-          "title": "Answer-key details worth checking",
-          "body": [
-            "Review #18. The printed bounds omit the slanted ceiling \\(y+z\\le 2\\). The divergence \\(3y\\) is correct. With the original constants, a valid setup is",
-            {
-              "math": "\\int_{-1}^{1}\\int_{0}^{1-x^2}\\int_{0}^{2-z} 3y\\,dy\\,dz\\,dx"
-            },
-            "Review #6 and #16. The parameter interval in #6 follows the stated endpoints, so use \\(1\\le t\\le 2\\) when \\(t=x\\). The rim in #16 is a full circle, so use \\(0\\le t\\le 2\\pi\\). Both keys’ displayed integrals use the intended intervals.",
-            "Review #2. The line of intermediate algebra has an extra negative sign. The derivative difference is \\(y-2y=-y\\), so the keyed final answer \\(-6\\) is correct.",
-            "Practice #5 and #10. The original #5’s \\(x=-1\\) branch gives \\(y=\\pm\\sqrt{2}\\), despite the repeated positive root in the printed option. #10’s value \\(4\\) presumes the additive constant is zero.",
-            "Practice #15. The keyed \\(5\\pi\\) uses upward orientation. Downward gives \\(-5\\pi\\). Practice #21. As printed, the third component is \\(3xyx\\), independent of \\(z\\). Its contribution to divergence is zero. A third component of \\(3xyz\\) would contribute \\(3xy\\).",
-            "Before evaluating: Check what is being integrated, which variables are free, every boundary inequality, the direction of traversal or normal, and whether your speed, cross product, or coordinate Jacobian is already included."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.5",
-      "review": "final-review",
-      "section": "16.5",
-      "title": "Vector fields, curl and divergence (16.1 & 16.5)",
-      "body": [
-        "A vector field assigns a vector to a point. To sketch a field, evaluate at several points, find where its components vanish, and determine signs by quadrant. The gradient field \\(\\nabla f\\) points toward the fastest increase of \\(f\\) and is normal to level sets where \\(\\nabla f\\) is nonzero.",
-        {
-          "math": "\\nabla f = \\langle f_x,\\, f_y,\\, f_z \\rangle"
-        },
-        "For \\(f = x^2 + 2y^2\\), the arrows are \\(\\langle 2x, 4y\\rangle\\). At \\((1,-1)\\) the vector \\(\\langle 2,-4\\rangle\\) is perpendicular to the tangent of the ellipse \\(f=3\\). Compare this outward-pointing pattern with \\(\\langle -y, x\\rangle\\), whose arrows are tangent to circles since \\(\\langle -y,x\\rangle\\cdot\\langle x,y\\rangle = 0\\)."
-      ],
-      "sections": [
-        {
-          "title": "Match the derivative to the question",
-          "body": [
-            "Divergence is a scalar. For \\(\\mathbf{F} = \\langle P,Q,R\\rangle\\), differentiate each component with respect to its matching coordinate. Positive divergence means net local outflow per unit volume.",
-            {
-              "math": "\\operatorname{div}\\mathbf{F} = P_x + Q_y + R_z"
-            },
-            "Curl is a vector. Its direction gives the rotation axis by the right-hand rule. For a planar field \\(\\langle P,Q,0\\rangle\\) independent of \\(z\\), the only possible nonzero component is \\(Q_x - P_y\\).",
-            {
-              "math": "\\operatorname{curl}\\mathbf{F} = \\langle R_y - Q_z,\\, P_z - R_x,\\, Q_x - P_y \\rangle"
-            }
-          ]
-        },
-        {
-          "title": "Spot which terms disappear",
-          "body": [
-            "For \\(\\mathbf{F} = \\langle xy, 5z, 8y\\rangle\\), \\(\\operatorname{div}\\mathbf{F} = y + 0 + 0 = y\\). For curl, compute the pairs \\((8-5, 0-0, 0-x)\\), giving \\(\\langle 3, 0, -x\\rangle\\). The term \\(8y\\) contributes to curl and disappears from divergence.",
-            "Adapted from Practice #22. See pages 10 and 12 (sections 16.8 and 16.9) for how those derivatives enter integrals."
-          ]
-        },
-        {
-          "title": "Conservative tests and domain",
-          "body": [
-            "For a continuously differentiable field on a simply connected open domain, \\(\\operatorname{curl}\\mathbf{F} = \\mathbf{0}\\) implies a potential exists. In 2D the check is \\(P_y = Q_x\\). A mismatch anywhere rules out a potential on the domain. Finding an explicit potential or a nonzero closed-loop integral also settles the question.",
-            "Hole example from the lecture. The field \\(\\left\\langle \\frac{-y}{x^2+y^2},\\, \\frac{x}{x^2+y^2}\\right\\rangle\\) has zero planar curl away from the origin. On a CCW circle \\(\\mathbf{r}(t) = \\langle a\\cos t, a\\sin t\\rangle\\), its dot product with \\(\\mathbf{r}'(t)\\) is \\(1\\), so circulation is \\(2\\pi\\). The disk contains the singularity, which prevents a direct application of Green’s theorem.",
-            "Derivative checks. With adequate smoothness, \\(\\operatorname{curl}(\\nabla f) = \\mathbf{0}\\) and \\(\\operatorname{div}(\\operatorname{curl}\\mathbf{F}) = 0\\) by cancellation of mixed partials. A zero total flux on one surface tells you the net balance on that surface."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.2",
-      "review": "final-review",
-      "section": "16.2",
-      "title": "Line integrals: one-path & piecewise",
-      "body": [
-        "Line integrals over a curve \\(C\\) split into scalar integrals (with \\(ds\\)) and vector/coordinate-differential integrals (with \\(\\mathbf{F}\\cdot d\\mathbf{r}\\) or \\(P\\,dx+Q\\,dy+R\\,dz\\)), either on one smooth path or split across piecewise segments."
-      ],
-      "sections": [
-        {
-          "title": "The differential determines the multiplier",
-          "body": [
-            "Since \\(\\Delta\\mathbf{r} \\approx \\mathbf{r}'(t)\\Delta t\\), its small length is \\(\\|\\mathbf{r}'(t)\\|\\Delta t\\). Work over the same displacement is approximately \\(\\mathbf{F}\\cdot\\mathbf{r}'(t)\\Delta t\\). Taking limits gives",
-            {
-              "math": "\\int_C f\\,ds = \\int_a^b f(\\mathbf{r}(t))\\|\\mathbf{r}'(t)\\|\\,dt"
-            },
-            {
-              "math": "\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt"
-            },
-            "For coordinate differentials use \\(dx = x'\\,dt\\), \\(dy = y'\\,dt\\), \\(dz = z'\\,dt\\). Constant coordinates make their own differentials zero."
-          ]
-        },
-        {
-          "title": "Same segment, two different questions",
-          "body": [
-            "From \\(A=(-2,1,0)\\) to \\(B=(2,3,0)\\), use \\(\\mathbf{r} = A + t(B-A) = \\langle -2+4t, 1+2t, 0\\rangle\\), with \\(0\\le t\\le 1\\). Then \\(xy = -2+8t^2\\), \\(dy = 2\\,dt\\), \\(dx = 4\\,dt\\), and \\(ds = 2\\sqrt{5}\\,dt\\).",
-            {
-              "math": "\\int_C z\\,dx + xy\\,dy = 2\\int_0^1 (-2+8t^2)\\,dt = \\frac{4}{3}"
-            },
-            {
-              "math": "\\int_C (z+xy)\\,ds = 2\\sqrt{5}\\int_0^1 (-2+8t^2)\\,dt = \\frac{4\\sqrt{5}}{3}"
-            },
-            "For an affine scalar \\(f\\) on a line segment, \\(f(\\mathbf{r}(t))\\) is linear in \\(t\\) and the speed is constant. The shortcut is \\(\\|B-A\\|\\frac{f(A)+f(B)}{2}\\). For \\(f = x+y-z\\) from \\((1,2,2)\\) to \\((3,1,0)\\), this gives \\(3\\cdot\\frac{1+4}{2} = \\frac{15}{2}\\).",
-            "Adapted from Practice #1 and #17 and Review #4."
-          ]
-        },
-        {
-          "title": "Circular arcs and helices",
-          "body": [
-            "On the right half of \\(x^2+y^2=9\\), use \\(\\mathbf{r}(t) = \\langle 3\\cos t, 3\\sin t\\rangle\\) for \\(-\\pi/2\\le t\\le\\pi/2\\). The inequality \\(\\cos t\\ge 0\\) identifies the arc. Since \\(ds = 3\\,dt\\), \\(\\int_C x\\,ds = 9[\\sin t]_{-\\pi/2}^{\\pi/2} = 18\\).",
-            "For \\(\\mathbf{r}(t) = \\langle t, 2\\cos(3t), 2\\sin(3t)\\rangle\\), \\(0\\le t\\le\\pi\\), speed is \\(\\sqrt{37}\\) and \\(x^2+y^2+z^2 = t^2+4\\). Thus \\(\\int_C (x^2+y^2+z^2)\\,ds = \\sqrt{37}\\left(\\frac{\\pi^3}{3}+4\\pi\\right)\\). For \\(\\mathbf{r}(t) = \\langle 2\\cos t, 2\\sin t, t\\rangle\\) over one turn, \\(y\\sin z = 2\\sin^2 t\\) and \\(ds = \\sqrt{5}\\,dt\\), so \\(\\int_C y\\sin z\\,ds = 2\\pi\\sqrt{5}\\).",
-            "Adapted from Practice #6 and #12 and Review #1.",
-            "Reverse the path and every \\(dx, dy, dz\\) contribution changes sign. A \\(ds\\) integral keeps the same value. A scalar line integral can be negative if the scalar is negative along enough of the path."
-          ]
-        },
-        {
-          "title": "Split where the geometry changes",
-          "body": [
-            "Set up \\(\\int_C xy\\,dx + 3y\\,dy\\) along \\(y=\\sqrt{x}\\) from \\((0,0)\\) to \\((4,2)\\), then the segment to \\((1,0)\\). Split at \\((4,2)\\) because each piece has its own position and tangent.",
-            "Arc. Use \\(y\\) as the parameter. Then \\(\\mathbf{r}_1(t) = \\langle t^2, t\\rangle\\) for \\(0\\le t\\le 2\\), with \\(dx = 2t\\,dt\\), \\(dy = dt\\). This keeps the parameterization differentiable at the origin.",
-            "Segment. Use \\(\\mathbf{r}_2(t) = \\langle 4-3t, 2-2t\\rangle\\) for \\(0\\le t\\le 1\\), with \\(dx = -3\\,dt\\), \\(dy = -2\\,dt\\). Both signs come from the prescribed traversal.",
-            {
-              "math": "\\int_0^2 (2t^4+3t)\\,dt + \\int_0^1 [-3(4-3t)(2-2t) - 6(2-2t)]\\,dt"
-            },
-            "For two straight pieces, use \\(\\mathbf{r}_1 = A+t(B-A)\\) and \\(\\mathbf{r}_2 = B+t(D-B)\\), each on \\([0,1]\\). Sum the contributions. If a coordinate is fixed on one segment, drop its differential on that segment. The same splitting rule applies to \\(ds\\) integrals.",
-            "Adapted from Review #5.",
-            "Compare the same endpoints. For \\(\\mathbf{F} = \\langle y, x^2\\rangle\\) along \\((0,0)\\to(2,0)\\to(2,3)\\), the horizontal piece contributes zero and the vertical piece gives \\(\\int_0^3 4\\,dy = 12\\). For the single segment with the same endpoints, use \\(\\mathbf{r}(t) = \\langle 2t, 3t\\rangle\\) on \\([0,1]\\). It gives \\(\\int_0^1 (6t+12t^2)\\,dt = 7\\)."
-          ]
-        },
-        {
-          "title": "Reorder terms by their differentials",
-          "body": [
-            "For \\(\\int_C x\\,dz + y\\,dx + xz\\,dy\\) along \\(\\mathbf{r}(t) = \\langle t^2, t^3, 3t\\rangle\\), \\(0\\le t\\le 1\\), the vector field is \\(\\langle y, xz, x\\rangle\\). Substituting coordinate by coordinate gives",
-            {
-              "math": "\\int_0^1 (3t^2 + 2t^4 + 9t^5)\\,dt = 1 + \\frac{2}{5} + \\frac{3}{2} = \\frac{29}{10}"
-            },
-            "Adapted from Review #8."
-          ]
-        },
-        {
-          "title": "Use the curve equation as a substitution",
-          "body": [
-            "Find work for \\(\\mathbf{F} = \\langle x\\cos y, y\\rangle\\) on \\(y=3x^2\\) from \\((1,3)\\) to \\((2,12)\\). Here \\(P_y = -x\\sin y\\) and \\(Q_x = 0\\), so use the specified path. With \\(t=x\\), the endpoints give \\(1\\le t\\le 2\\).",
-            {
-              "math": "W = \\int_1^2 [t\\cos(3t^2) + 18t^3]\\,dt"
-            },
-            {
-              "math": "W = \\left[\\frac{\\sin(3t^2)}{6} + \\frac{9}{2}t^4\\right]_1^2 = \\frac{\\sin 12 - \\sin 3}{6} + \\frac{135}{2}"
-            },
-            "An alternative is to take \\(y=u\\). Along this curve \\(dy = 6x\\,dx\\), so \\(x\\,dx = dy/6\\), and the same work is \\(\\int_3^{12}\\left(\\frac{\\cos y}{6}+y\\right)dy\\). Look for the curve relation that absorbs the hardest term.",
-            "Adapted from Review #6.",
-            "Setup-only checkpoint. Include an integrand in the chosen parameter, bounds in the travel direction, and the correct speed or coordinate derivatives. Stop at the definite integral when asked."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.3",
-      "review": "final-review",
-      "section": "16.3",
-      "title": "Conservative fields and endpoints",
-      "body": [
-        "When \\(\\mathbf{F} = \\nabla f\\) along a curve, line integrals reduce to subtracting potential values at the endpoints."
-      ],
-      "sections": [
-        {
-          "title": "Derive the shortcut from the chain rule",
-          "body": [
-            "If \\(\\mathbf{F} = \\nabla f\\) along the path, then \\(\\frac{d}{dt}[f(\\mathbf{r}(t))] = \\nabla f(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\). The ordinary Fundamental Theorem of Calculus gives",
-            {
-              "math": "\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = f(\\mathbf{r}(b)) - f(\\mathbf{r}(a))"
-            },
-            "The endpoint order gives the sign. A closed path returns to its start, so the value is zero. On a piecewise curve, interior endpoint values telescope."
-          ]
-        },
-        {
-          "title": "Find a potential by matching components",
-          "body": [
-            "Start from \\(f_x = P\\) and write \\(f = \\int P\\,dx + g(y,z)\\). Use \\(f_y = Q\\) to solve for \\(g\\) up to a function of \\(z\\), then use \\(f_z = R\\). Choose the component easiest to integrate. In 2D there is one remaining function of one variable.",
-            "For \\(\\mathbf{F} = \\langle 6xe^z, 2\\cos y, 3x^2e^z\\rangle\\), integrating \\(P\\) gives \\(3x^2e^z + g(y,z)\\). Matching \\(Q\\) gives \\(g = 2\\sin y + h(z)\\), and \\(R\\) gives \\(h' = 0\\). For \\(\\mathbf{r}(t) = \\langle 2\\sin t, t, \\cos t\\rangle\\), \\(0\\le t\\le\\pi/2\\), the endpoints are \\((0,0,1)\\) and \\((2,\\pi/2,0)\\). The work is \\(12+2 = 14\\).",
-            "Adapted from Review #3."
-          ]
-        },
-        {
-          "title": "Three versions of the endpoint problem",
-          "body": [
-            "A graph. \\(\\mathbf{F} = \\langle 2x^2, 3y^2\\rangle\\) has \\(f = \\frac{2x^3}{3}+y^3\\). On \\(y=x^2\\) from \\((-2,4)\\) to \\((1,1)\\), work is \\(\\frac{5}{3}-\\frac{176}{3} = -57\\).",
-            "A parameterized curve. \\(\\mathbf{F} = \\langle 4+2xy^2, 2x^2y\\rangle\\) has \\(f = 4x+x^2y^2\\). For \\(\\mathbf{r}(t) = \\langle t, t^2\\rangle\\), \\(-2\\le t\\le 2\\), the \\(x^2y^2\\) contributions cancel, giving \\(16\\).",
-            "A closed polygon with coordinate-only terms. \\(\\mathbf{F} = \\langle 5y+e^{\\sqrt{x}}, 5x+\\cos(y^2)\\rangle\\) on \\(x\\ge 0\\) has a potential equal to \\(5xy\\) plus a primitive of each coordinate-only term. Those primitives exist by continuity. Every closed polygon in the half-plane gives zero, even when it touches \\(x=0\\).",
-            "Adapted from Practice #7, #11 and #14."
-          ]
-        },
-        {
-          "title": "A potential value needs a normalization",
-          "body": [
-            "For \\(\\mathbf{F} = \\langle 4xy-2y+6, 2x^2-2x\\rangle\\), all potentials have the form \\(2x^2y-2xy+6x+C\\). Hence \\(f(1,3) = 6+C\\). Given \\(f(0,0)=0\\), the requested value is \\(6\\). Endpoint differences have a unique value because \\(C\\) cancels.",
-            "Adapted from Practice #10, whose key implicitly chooses \\(C = 0\\)."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.4",
-      "review": "final-review",
-      "section": "16.4",
-      "title": "Green’s theorem",
-      "body": [
-        "For a CCW outer boundary \\(C\\) and a smooth planar field on a neighborhood of its region \\(D\\), use Green’s circulation form. One way to see the signs is to split a simple region into slices. On the top and bottom boundaries, the \\(P\\,dx\\) terms differ by the integral of \\(-P_y\\). The right and left boundaries give \\(Q_x\\) from \\(Q\\,dy\\).",
-        {
-          "math": "\\oint_C P\\,dx + Q\\,dy = \\iint_D (Q_x - P_y)\\,dA"
-        },
-        "The outward flux form instead uses \\(\\oint_C P\\,dy - Q\\,dx = \\iint_D (P_x + Q_y)\\,dA\\). On a CCW curve, \\(\\langle dy,-dx\\rangle\\) points outward. For a region with a hole, traverse the outer boundary CCW and the inner boundary clockwise so the region stays on your left."
-      ],
-      "sections": [
-        {
-          "title": "Rectangle and clockwise triangle",
-          "body": [
-            "Rectangle. For \\(\\mathbf{F} = \\langle 2y^2, xy\\rangle\\) around \\([0,4]\\times[0,3]\\) CCW, \\(Q_x - P_y = -3y\\). The result is \\(4\\int_0^3 -3y\\,dy = -54\\).",
-            "Triangle. The path \\((0,0)\\to(2,3)\\to(4,0)\\to(0,0)\\) is clockwise. Its signed turn is negative since the determinant of the first two edge vectors is \\(-12\\). For \\(\\mathbf{F} = \\langle x+1, y-3x\\rangle\\), curl’s \\(k\\)-component is \\(-3\\) and the area is \\(6\\). The given orientation gives \\(-(-3)(6) = 18\\).",
-            "Adapted from Review #2 and #7."
-          ]
-        },
-        {
-          "title": "A diameter and an arc can make one closed curve",
-          "body": [
-            "Go from \\((-2,0)\\) to \\((2,0)\\) along the \\(x\\)-axis and return via the upper semicircle. The region is on your left along the diameter, so use the positive sign. For \\(\\mathbf{F} = \\langle 2x, x^3+3xy^2\\rangle\\), the derivative difference is \\(3(x^2+y^2) = 3r^2\\).",
-            {
-              "math": "\\int_0^\\pi\\int_0^2 3r^3\\,dr\\,d\\theta = 12\\pi"
-            },
-            "Adapted from Practice #16."
-          ]
-        },
-        {
-          "title": "A lens bounded by two parabolas",
-          "body": [
-            "Between \\(y=x^2/2\\) and \\(x=y^2/2\\), the relevant branch is \\(y=\\sqrt{2x}\\) in the first quadrant. The intersections are \\((0,0)\\) and \\((2,2)\\). For \\(P = y+e^{\\sqrt{x}}\\), \\(Q = 5x+\\cos(y^2)\\), the coordinate-only terms integrate to zero on the closed curve by their primitives, including at \\(x=0\\). Apply Green to the smooth remaining field \\(\\langle y, 5x\\rangle\\).",
-            {
-              "math": "4\\int_0^2 [\\sqrt{2x} - x^2/2]\\,dx = \\frac{16}{3}"
-            },
-            "Adapted from Practice #20.",
-            "Open curve with an easy closing segment. Add the segment to create a loop, apply Green with the loop’s orientation, then subtract the added segment’s integral. For area alone, choose \\(P=-y/2\\), \\(Q=x/2\\), giving \\(A = \\frac{1}{2}\\oint(x\\,dy - y\\,dx)\\) for positive orientation."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.6",
-      "review": "final-review",
-      "section": "16.6",
-      "title": "Parameterizations and surface area",
-      "body": [
-        "For \\(\\mathbf{r}(u,v)\\), the two partial derivatives are tangent vectors. The small parallelogram they span has area \\(\\|\\mathbf{r}_u\\times\\mathbf{r}_v\\|\\,du\\,dv\\). For scalar area integrate that magnitude. For a graph \\(z=g(x,y)\\), the tangents \\(\\langle 1,0,g_x\\rangle\\) and \\(\\langle 0,1,g_y\\rangle\\) give",
-        {
-          "math": "\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle -g_x, -g_y, 1\\rangle,\\qquad dS = \\sqrt{1 + g_x^2 + g_y^2}\\,dx\\,dy"
-        }
-      ],
-      "sections": [
-        {
-          "title": "Given two parameters and a rectangle",
-          "body": [
-            "For \\(\\mathbf{r}(u,v) = \\langle 1+u-v, 2u+v, -u+2v\\rangle\\), with \\(-1\\le u\\le 2\\), \\(0\\le v\\le 4\\), the tangent vectors are constant. Their cross product is \\(\\langle 5,-1,3\\rangle\\), so the area is \\(\\sqrt{35}\\cdot(3)(4) = 12\\sqrt{35}\\).",
-            "Adapted from Practice #8."
-          ]
-        },
-        {
-          "title": "The requested differentials determine the projection",
-          "body": [
-            "Set up the first-octant area of \\(4x+2y+6z=12\\) in order \\(dz\\,dx\\). Solve for the omitted coordinate, \\(y = 6-2x-3z\\). The condition \\(y\\ge 0\\) gives \\(0\\le z\\le 2-2x/3\\) and then \\(0\\le x\\le 3\\). Use \\(\\mathbf{r}(x,z) = \\langle x, 6-2x-3z, z\\rangle\\).",
-            {
-              "math": "A = \\int_0^3\\int_0^{2-2x/3}\\sqrt{14}\\,dz\\,dx"
-            },
-            "For a graph over \\(xz\\) or \\(yz\\), the area factor still uses the derivatives of the dependent coordinate with respect to the two free coordinates. The sign of the cross product drops out of the magnitude.",
-            "Adapted from Review #9."
-          ]
-        },
-        {
-          "title": "Round projection, including when the axis is x",
-          "body": [
-            "For \\(x = 2(y^2+z^2)\\) inside \\(y^2+z^2=4\\), project onto the \\(yz\\)-plane. Use \\(y=r\\cos\\theta\\), \\(z=r\\sin\\theta\\). The graph’s area factor is \\(\\sqrt{1+16r^2}\\). The planar polar Jacobian is \\(r\\).",
-            {
-              "math": "A = 2\\pi\\int_0^2 r\\sqrt{1+16r^2}\\,dr = \\frac{\\pi}{24}(65\\sqrt{65}-1)"
-            },
-            "For \\(z=2xy\\) over the unit disk, the partials are \\(2y, 2x\\). Even though the graph is a saddle, the area factor is radial. Thus \\(A = 2\\pi\\int_0^1 r\\sqrt{1+4r^2}\\,dr = \\frac{\\pi}{6}(5\\sqrt{5}-1)\\).",
-            "Adapted from Review #10 and Practice #9 and #13.",
-            "You can parameterize using Cartesian variables and then convert the projection to polar, or start with polar parameters and compute their cross product. In the second method the cross product already includes the radial factor."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.7",
-      "review": "final-review",
-      "section": "16.7",
-      "title": "Scalar surface integrals, direct flux & adding a cap (16.6 & 16.7)",
-      "body": [
-        "For a scalar integral, use \\(\\iint_S f\\,dS = \\iint_D f(\\mathbf{r}(u,v))\\|\\mathbf{r}_u\\times\\mathbf{r}_v\\|\\,du\\,dv\\) (normals have no sign role). For flux, use the oriented area vector \\(d\\mathbf{S} = (\\mathbf{r}_u\\times\\mathbf{r}_v)\\,du\\,dv\\). For \\(z=g(x,y)\\), the upward version is \\(\\langle -g_x, -g_y, 1\\rangle\\,dx\\,dy\\); reverse it for downward orientation."
-      ],
-      "sections": [
-        {
-          "title": "A cylinder wall and just one disk",
-          "body": [
-            "For \\(y^2+z^2=4\\), \\(0\\le x\\le 3\\), including the disk \\(x=3\\), use two charts. The free coordinate on the wall is \\(x\\), the axis coordinate.",
-            "Wall: \\(\\mathbf{r}(x,\\theta) = \\langle x, 2\\cos\\theta, 2\\sin\\theta\\rangle\\), \\(0\\le x\\le 3\\), \\(0\\le\\theta\\le 2\\pi\\).",
-            "Disk: \\(\\mathbf{r}(r,\\theta) = \\langle 3, r\\cos\\theta, r\\sin\\theta\\rangle\\), \\(0\\le r\\le 2\\), \\(0\\le\\theta\\le 2\\pi\\).",
-            "The wall has \\(dS = 2\\,dx\\,d\\theta\\) and the disk has \\(dS = r\\,dr\\,d\\theta\\). Their areas are \\(12\\pi\\) and \\(4\\pi\\). The prompt lists one disk, so the union is open at \\(x=0\\).",
-            "Adapted from Review #11."
-          ]
-        },
-        {
-          "title": "A first-octant cylinder about the y-axis",
-          "body": [
-            "Set up \\(\\iint_S xyz\\,dS\\) for \\(x^2+z^2=4\\), \\(2\\le y\\le 5\\) in the first octant. Use \\(\\mathbf{r}(\\theta,y) = \\langle 2\\cos\\theta, y, 2\\sin\\theta\\rangle\\). Both \\(x\\) and \\(z\\) must be nonnegative, so use \\(0\\le\\theta\\le\\pi/2\\). The wall’s area factor is \\(2\\).",
-            {
-              "math": "\\iint_S xyz\\,dS = \\int_0^{\\pi/2}\\int_2^5 8y\\cos\\theta\\sin\\theta\\,dy\\,d\\theta"
-            },
-            "Adapted from Practice #19."
-          ]
-        },
-        {
-          "title": "Sphere caps and hemispheres",
-          "body": [
-            "On a sphere of radius \\(a\\), use \\(\\mathbf{r}(\\varphi,\\theta) = a\\langle\\sin\\varphi\\cos\\theta, \\sin\\varphi\\sin\\theta, \\cos\\varphi\\rangle\\). The tangent vectors are orthogonal with lengths \\(a\\) and \\(a\\sin\\varphi\\), giving \\(dS = a^2\\sin\\varphi\\,d\\varphi\\,d\\theta\\). The radius \\(a\\) stays fixed. For a cap above \\(z=h\\), solve \\(a\\cos\\varphi\\ge h\\), so \\(0\\le\\varphi\\le\\arccos(h/a)\\).",
-            "Cap example. For radius \\(5\\) above \\(z=3\\), integrate \\(z\\) by substituting \\(z=5\\cos\\varphi\\).",
-            {
-              "math": "2\\pi\\int_0^{\\arccos(3/5)} 125\\cos\\varphi\\sin\\varphi\\,d\\varphi = 80\\pi"
-            },
-            "Hemisphere example. For radius \\(3\\) in \\(z\\ge 0\\), \\(x^2+y^2 = 9\\sin^2\\varphi\\). Multiplication by \\(dS\\) gives \\(81\\sin^3\\varphi\\) on \\(0\\le\\varphi\\le\\pi/2\\), \\(0\\le\\theta\\le 2\\pi\\). The integral is \\(108\\pi\\).",
-            "Adapted from Review #12 and Practice #18.",
-            "A tube with an axis parallel to \\(y\\) uses a circle in \\(xz\\). A surface integral on a sphere uses two angles. A volume integral in a sphere adds a radial variable and uses \\(dV = \\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta\\)."
-          ]
-        },
-        {
-          "title": "Substitute the surface before integrating",
-          "body": [
-            "Take \\(\\mathbf{F} = \\langle xy, 3x^2, yz\\rangle\\) on \\(z = 2xe^y\\), \\(0\\le x\\le 2\\), \\(0\\le y\\le\\ln 2\\), upward. The oriented area vector is \\(\\langle -2e^y, -2xe^y, 1\\rangle\\,dx\\,dy\\). After substitution, the first and third contributions cancel.",
-            {
-              "math": "\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} = \\int_0^2\\int_0^{\\ln 2} -6x^3e^y\\,dy\\,dx = -24"
-            },
-            "Adapted from Review #13."
-          ]
-        },
-        {
-          "title": "Use projection symmetry after taking the dot product",
-          "body": [
-            "For \\(z = x^2+y^2+2\\le 6\\), upward, and \\(\\mathbf{F} = \\langle z-2, 2x, y\\rangle\\), the projection is the disk of radius \\(2\\). The integrand in \\(dx\\,dy\\) is \\(-2x(x^2+y^2)-4xy+y\\). Converting \\(x\\) and \\(y\\) to polar gives the setup",
-            {
-              "math": "\\int_0^{2\\pi}\\int_0^2 (-2r^3\\cos\\theta - 4r^2\\cos\\theta\\sin\\theta + r\\sin\\theta)\\,r\\,dr\\,d\\theta"
-            },
-            "If asked to evaluate, each term is odd in \\(x\\) or \\(y\\) on the disk, so the flux is zero.",
-            "For the constant field \\(\\mathbf{F} = \\langle 3,-2,4\\rangle\\) on \\(z=x^2+y^2\\) over that disk, the dot product is \\(-6x+4y+4\\) upward. The first two terms cancel by symmetry, leaving \\(4\\cdot 4\\pi = 16\\pi\\). Downward gives \\(-16\\pi\\).",
-            "Adapted from Review #14 and Practice #15."
-          ]
-        },
-        {
-          "title": "Two methods for a paraboloid above a plane",
-          "body": [
-            "Find upward flux for \\(\\mathbf{F} = \\langle x, y, 9-z\\rangle\\) on \\(z = 9-x^2-y^2\\ge 0\\). Direct. Upward gives \\(\\langle 2x, 2y, 1\\rangle\\). After substitution the dot product is \\(3r^2\\), so \\(2\\pi\\int_0^3 3r^3\\,dr = \\frac{243\\pi}{2}\\).",
-            "Close and subtract. Add the disk \\(z=0\\), radius \\(3\\). On the upper paraboloid, outward is upward. On the disk, outward is downward and its flux is \\(-9\\cdot 9\\pi = -81\\pi\\). The divergence is \\(1\\) and the solid’s volume is \\(2\\pi\\int_0^3 (9-r^2)r\\,dr = \\frac{81\\pi}{2}\\). So the cap-free flux is \\(\\frac{81\\pi}{2} - (-81\\pi) = \\frac{243\\pi}{2}\\).",
-            "Adapted from Practice #2.",
-            "Normal check. A graph’s unnormalized area vector already contains the surface scaling. In polar coordinates, add the planar Jacobian \\(r\\) exactly once if you start with Cartesian \\(dA\\)."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.8",
-      "review": "final-review",
-      "section": "16.8",
-      "title": "Stokes’ theorem: curve to surface & surface to boundary",
-      "body": [
-        "Stokes applies when \\(\\mathbf{F}\\) is continuously differentiable on a neighborhood of the chosen oriented spanning surface \\(S\\) with induced boundary \\(C = \\partial S\\):",
-        {
-          "math": "\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_S (\\operatorname{curl}\\mathbf{F})\\cdot d\\mathbf{S},\\qquad C = \\partial S"
-        },
-        "Choose the orientation by the right-hand rule. Counterclockwise from above pairs with an upward normal for a graph over \\(xy\\). You may replace the spanning surface if \\(\\mathbf{F}\\) is smooth on the replacement and the induced boundary orientation matches. In the \\(xy\\)-plane with upward normal, Stokes becomes Green’s circulation theorem."
-      ],
-      "sections": [
-        {
-          "title": "Slanted plane cut by a vertical cylinder",
-          "body": [
-            "Use \\(\\mathbf{F} = \\langle 3xz, 2x^2, 4y^2\\rangle\\) and CCW from above around \\(z=2x+3\\), \\(x^2+y^2=9\\). Fill the curve with the inclined planar disk. Its projected domain is \\(x^2+y^2\\le 9\\) and its vector area factor is \\(\\langle -2,0,1\\rangle\\).",
-            "\\(\\operatorname{curl}\\mathbf{F} = \\langle 8y, 3x, 4x\\rangle\\), \\((\\operatorname{curl}\\mathbf{F})\\cdot\\langle -2,0,1\\rangle = -16y+4x\\).",
-            "The integral in polar form includes the projected Jacobian \\(r\\).",
-            {
-              "math": "\\int_0^{2\\pi}\\int_0^3 r^2(4\\cos\\theta - 16\\sin\\theta)\\,dr\\,d\\theta = 0"
-            },
-            "Once the projection is known to be centered, you can also use odd symmetry in \\(x\\) and \\(y\\). The choice of the correct setup still matters when several incorrect options also evaluate to zero.",
-            "Adapted from Practice #4. For the slope-in-\\(y\\) variation in Practice #22, use \\(\\mathbf{F} = \\langle xy, 4z, 8y\\rangle\\) and \\(z=5-2y\\) over a centered disk. The normal factor is \\(\\langle 0,2,1\\rangle\\), curl is \\(\\langle 4,0,-x\\rangle\\), and the dot product is \\(-x\\). The integral is again zero by symmetry."
-          ]
-        },
-        {
-          "title": "A first-octant triangle",
-          "body": [
-            "Set up the CCW circulation of \\(\\mathbf{F} = \\langle yz, 3xy, 2xz\\rangle\\) around the first-octant patch of \\(2x+y+z=4\\). Solve for \\(z\\) to get the surface and use \\(z\\ge 0\\) for its projection.",
-            {
-              "math": "z = 4 - 2x - y,\\qquad 0\\le x\\le 2,\\qquad 0\\le y\\le 4 - 2x"
-            },
-            "Take the dot product of \\(\\operatorname{curl}\\mathbf{F} = \\langle 0, y-2z, 3y-z\\rangle\\) with \\(\\langle 2,1,1\\rangle\\). Substitute \\(z\\) in the resulting expression \\(4y-3z\\).",
-            {
-              "math": "\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_0^2\\int_0^{4-2x} (6x+7y-12)\\,dy\\,dx"
-            },
-            "Adapted from Review #15.",
-            "Slanted versus horizontal. A horizontal disk at a constant \\(z\\) does not span an inclined boundary curve. You can use the \\(xy\\) disk as a coordinate domain for an inclined patch and still keep the patch’s \\(z\\)-value and normal."
-          ]
-        },
-        {
-          "title": "A paraboloid rim where terms disappear",
-          "body": [
-            "When asked for \\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S}\\), intersect the surfaces defining the rim, translate the normal into travel direction, and substitute the boundary into \\(\\mathbf{F}\\) (along a horizontal circle \\(z=c\\), \\(dz=0\\)).",
-            "Take upward \\(z = 8-x^2-y^2\\ge 4\\), with \\(\\mathbf{F} = \\langle x^2\\sin(z-4), 2y^2, xy\\rangle\\). The rim satisfies \\(z=4\\), \\(x^2+y^2=4\\) and is CCW from above. There \\(P=0\\) and \\(dz=0\\), leaving only \\(2y^2\\,dy\\).",
-            {
-              "math": "\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S} = \\oint_C 2y^2\\,dy = \\oint_C d\\left(\\frac{2y^3}{3}\\right) = 0"
-            },
-            "You can also replace the paraboloid with the upward disk at \\(z=4\\). The \\(k\\)-component of curl is \\(Q_x - P_y = 0\\), so the conclusion follows directly from the disk.",
-            "Adapted from Review #16."
-          ]
-        },
-        {
-          "title": "Curved patch with nonzero circulation",
-          "body": [
-            "For the upward hemisphere of radius \\(2\\), take \\(\\mathbf{F} = \\langle 5y\\cos z, \\sin z, 2x\\rangle\\). The equator is \\(\\mathbf{r}(t) = \\langle 2\\cos t, 2\\sin t, 0\\rangle\\) with \\(0\\le t\\le 2\\pi\\). Along it \\(\\mathbf{F} = \\langle 10\\sin t, 0, 4\\cos t\\rangle\\), so \\(\\mathbf{F}\\cdot\\mathbf{r}' = -20\\sin^2 t\\).",
-            {
-              "math": "\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S} = -20\\int_0^{2\\pi} \\sin^2 t\\,dt = -20\\pi"
-            },
-            "For the disk method, choose \\(z=0\\) and upward orientation to match the equator. The \\(k\\)-component of curl is \\(-5\\cos z\\), which equals \\(-5\\) there, so the flux is \\(-5\\cdot 4\\pi = -20\\pi\\). Downward flips the result.",
-            "Adapted from Practice #24."
-          ]
-        },
-        {
-          "title": "Which boundary survives?",
-          "body": [
-            "If an oriented surface has several boundary curves, add the integrals with their induced orientations. For an upward annulus, the outer rim is CCW and the inner rim is clockwise. Edges between consistently oriented patches cancel because the two patches traverse a shared edge in opposite directions.",
-            "For a closed oriented surface and a smooth \\(\\mathbf{F}\\) on a neighborhood of it, Stokes gives zero total flux of \\(\\operatorname{curl}\\mathbf{F}\\) since there is no boundary curve. When \\(\\mathbf{F}\\) is smooth on the entire enclosed solid as well, the divergence theorem gives the same result via \\(\\operatorname{div}(\\operatorname{curl}\\mathbf{F}) = 0\\).",
-            "Generalized Stokes, in exam terms. Fundamental theorem for line integrals pairs a path with endpoints. Green and Stokes pair surfaces with boundary curves. Divergence pairs a solid with its boundary surface. In each case, the integral of the derivative over the region equals the corresponding integral over its oriented boundary."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-16.9",
-      "review": "final-review",
-      "section": "16.9",
-      "title": "Divergence theorem & competing bounds",
-      "body": [
-        "When \\(S\\) is the full boundary of a solid \\(E\\) with outward orientation and \\(\\mathbf{F}\\) is continuously differentiable throughout a neighborhood of \\(E\\), use",
-        {
-          "math": "\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} = \\iiint_E \\operatorname{div}\\mathbf{F}\\,dV"
-        },
-        "The volume sum cancels the flux through shared interior faces, leaving the outward boundary flux. For inward orientation, negate the result. If there is a missing boundary patch, add and subtract it with its outward sign. A field undefined inside the solid blocks the direct theorem."
-      ],
-      "sections": [
-        {
-          "title": "Constant divergence and an ordinary cylinder",
-          "body": [
-            "For \\(\\mathbf{F} = \\langle x, e^{\\sin(3z)}, (2+y^{12})^5\\rangle\\) on the closed cylinder \\(x^2+y^2\\le 9\\), \\(0\\le z\\le 4\\), only \\(P_x = 1\\) survives. The flux is exactly the volume, \\(\\pi(3^2)(4) = 36\\pi\\). Even the most complicated terms may vanish by differentiation.",
-            "Adapted from Practice #3."
-          ]
-        },
-        {
-          "title": "A slanted roof over a cylinder",
-          "body": [
-            "Use \\(\\mathbf{F} = \\langle ye^{z^2}, ze^x, 3z+2\\rangle\\) inside \\(x^2+y^2\\le 4\\), between \\(z=1\\) and \\(z=6-x\\). The minimum roof height on the disk is \\(4\\), so the roof is above the floor everywhere. Convert the disk to polar and leave \\(z\\) as an inner variable.",
-            {
-              "math": "\\text{Flux} = \\int_0^{2\\pi}\\int_0^2\\int_1^{6-r\\cos\\theta} 3r\\,dz\\,dr\\,d\\theta"
-            },
-            "If asked to evaluate, the mean height is \\(5\\) because the integral of \\(x\\) over the disk is zero. The result is \\(3\\cdot 5\\cdot 4\\pi = 60\\pi\\). Generally, if a roof dips below the floor, keep only the projected points where \\(\\text{roof}\\ge\\text{floor}\\).",
-            "Adapted from Review #17."
-          ]
-        },
-        {
-          "title": "Tetrahedron with coordinate-plane walls",
-          "body": [
-            "Use \\(\\mathbf{F} = \\langle x^2y, xy^2, 5x^2y\\rangle\\) and \\(3x+2y+z=6\\) in the first octant. For order \\(dz\\,dy\\,dx\\), isolate \\(z\\) first. Its upper bound must be nonnegative. Solve that inequality for \\(y\\) and require \\(y\\)’s upper bound to be nonnegative to get the \\(x\\) range. The third component has no \\(z\\), so \\(\\operatorname{div}\\mathbf{F} = 4xy\\).",
-            {
-              "math": "\\text{Flux} = \\int_0^2\\int_0^{3-3x/2}\\int_0^{6-3x-2y} 4xy\\,dz\\,dy\\,dx"
-            },
-            "Adapted from Practice #21. If the third component is instead \\(5xyz\\), its \\(z\\) derivative contributes \\(5xy\\) and the divergence becomes \\(9xy\\). The bounds stay the same.",
-            "Coordinate choice. Use Cartesian coordinates for a tetrahedron or a parabolic cylinder in one coordinate. Use cylindrical coordinates when a circular base gives simple radial bounds. A sphere or cone through the origin can simplify in spherical coordinates once the angular inequalities are solved."
-          ]
-        },
-        {
-          "title": "Competing bounds and all six orders",
-          "body": [
-            "Use \\(\\mathbf{F} = \\langle 2xy, y^2+e^{xz^2}, \\sin(xy)\\rangle\\) on the closed solid bounded by \\(z=4-x^2\\), \\(z=0\\), \\(y=0\\), \\(y+z=5\\). The divergence is \\(4y\\). The last plane restricts \\(y\\) and \\(z\\) together: \\(E: z\\ge 0,\\ y\\ge 0,\\ z\\le 4-x^2,\\ y+z\\le 5\\).",
-            "Pick an inner variable with a single ceiling. With order \\(dy\\,dz\\,dx\\), the \\(y\\)-range is \\(0\\le y\\le 5-z\\). For its projection onto \\(xz\\), \\(0\\le z\\le 4-x^2\\), \\(-2\\le x\\le 2\\). The clean setup is",
-            {
-              "math": "\\int_{-2}^2\\int_0^{4-x^2}\\int_0^{5-z} 4y\\,dy\\,dz\\,dx"
-            },
-            "If \\(z\\) must be inner, both ceilings apply. For fixed \\(x\\) and \\(y\\), use \\(0\\le z\\le\\min(4-x^2, 5-y)\\). The ceilings tie at \\(y=1+x^2\\). For order \\(dz\\,dy\\,dx\\), the bounds split at that \\(y\\)-value:",
-            {
-              "math": "\\int_{-2}^2\\int_0^{1+x^2}\\int_0^{4-x^2} 4y\\,dz\\,dy\\,dx + \\int_{-2}^2\\int_{1+x^2}^5\\int_0^{5-y} 4y\\,dz\\,dy\\,dx"
-            },
-            "All orders for the modified solid (outer range, then middle range, then inner range):",
-            "\\(dy\\,dz\\,dx\\): \\(x\\in[-2,2]\\), \\(z\\in[0,4-x^2]\\), \\(y\\in[0,5-z]\\).",
-            "\\(dy\\,dx\\,dz\\): \\(z\\in[0,4]\\), \\(x\\in[-\\sqrt{4-z},\\sqrt{4-z}]\\), \\(y\\in[0,5-z]\\).",
-            "\\(dx\\,dy\\,dz\\): \\(z\\in[0,4]\\), \\(y\\in[0,5-z]\\), \\(x\\in[-\\sqrt{4-z},\\sqrt{4-z}]\\).",
-            "\\(dx\\,dz\\,dy\\): \\(y\\in[0,5]\\), \\(z\\in[0,\\min(4,5-y)]\\), \\(x\\in[-\\sqrt{4-z},\\sqrt{4-z}]\\). Split the outer \\(y\\)-range at \\(y=1\\) if needed.",
-            "\\(dz\\,dy\\,dx\\): \\(x\\in[-2,2]\\), \\(y\\in[0,5]\\), \\(z\\in[0,\\min(4-x^2,5-y)]\\). The split is shown above.",
-            "\\(dz\\,dx\\,dy\\): \\(y\\in[0,5]\\), \\(x\\in[-2,2]\\), \\(z\\in[0,\\min(4-x^2,5-y)]\\). For \\(y\\le 1\\), the parabola is the ceiling everywhere. For \\(y>1\\), the plane is lower on \\(|x|\\le\\sqrt{y-1}\\) and the parabola is lower on the two outside intervals.",
-            {
-              "figure": "figures/final-review-slice-x1.svg",
-              "figureAlt": "Slice at x = 1 showing z = 3 and z = 5 - y meeting at y = 2, with the shaded region underneath up to y = 5."
-            },
-            "Slice at \\(x=1\\). The upper bound changes at \\(y=2\\). The shaded region satisfies both ceiling inequalities.",
-            "Check a point near a corner. In the modified problem, \\((x,y,z)=(0,5,2)\\) satisfies \\(z\\le 4-x^2\\) and the separate outer bounds, but violates \\(y+z\\le 5\\). If your setup includes that point, one bound is missing.",
-            "Adapted from Review #18. For the original constants, see the corrected integral in Answer-key details worth checking."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-14.7",
-      "review": "final-review",
-      "section": "14.7",
-      "title": "Critical points and extrema",
-      "body": [
-        "At a differentiable interior local extremum, the directional derivative along every line through the point vanishes, so \\(\\nabla f = \\mathbf{0}\\). To find candidates, solve both partial equations and check domain points where a derivative fails to exist. At a smooth critical point, the Hessian describes the quadratic part of the local change.",
-        {
-          "math": "D = f_{xx}f_{yy} - (f_{xy})^2"
-        },
-        "\\(D>0\\) gives a minimum if \\(f_{xx}>0\\) and a maximum if \\(f_{xx}<0\\). \\(D<0\\) gives a saddle because the quadratic change takes both signs. \\(D=0\\) is inconclusive. For example, both \\(x^4+y^4\\) and \\(x^4-y^4\\) have \\(D=0\\) at the origin. The first is nonnegative everywhere, while for the second the two axes give opposite signs."
-      ],
-      "sections": [
-        {
-          "title": "Factoring produces branches",
-          "body": [
-            "For \\(f=(x-1)y^2+x^4/4-2x^2\\), \\(f_x=y^2+x^3-4x\\) and \\(f_y=2(x-1)y\\). Solve the product equation by keeping both branches.",
-            "\\(y=0\\). Solve \\(x(x-2)(x+2)=0\\), giving \\((-2,0),(0,0),(2,0)\\).",
-            "\\(x=1\\). Solve \\(y^2-3=0\\), giving \\((1,\\sqrt{3})\\) and \\((1,-\\sqrt{3})\\). Dividing by \\(y\\) at the start would drop three points. When the question asks for critical points only, this is the stopping point.",
-            "Adapted from Practice #5."
-          ]
-        },
-        {
-          "title": "Separable derivatives produce combinations",
-          "body": [
-            "For \\(f=y^3-3y^2-x^3+3x^2\\), the equations \\(-3x(x-2)=0\\) and \\(3y(y-2)=0\\) give each combination of \\(x\\) and \\(y\\) in \\(\\{0,2\\}\\). Here \\(f_{xy}=0\\), \\(f_{xx}=6-6x\\), and \\(f_{yy}=6y-6\\).",
-            "The signs match positive at \\((0,2)\\), giving a local minimum value \\(-4\\), and match negative at \\((2,0)\\), giving a local maximum value \\(4\\). They differ at \\((0,0)\\) and \\((2,2)\\), giving two saddles.",
-            "Adapted from Review #19."
-          ]
-        },
-        {
-          "title": "Absolute extrema on a closed, bounded region",
-          "body": [
-            "A continuous \\(f\\) attains both extrema. Compare interior candidates, stationary points of the restriction to each smooth edge, and corner or endpoint values. For \\(f=x^2+y^2-2x\\) on the triangle with vertices \\((4,0),(0,4),(0,-4)\\), the interior point \\((1,0)\\) has value \\(-1\\). On \\(x=0\\), the boundary function is \\(y^2\\). On the two slanted sides, use \\(y=\\pm(4-x)\\) to obtain \\(2x^2-10x+16\\), with a stationary value \\(7/2\\) at \\(x=5/2\\). The vertices give \\(8, 16, 16\\). The global minimum is \\(-1\\) at \\((1,0)\\) and the global maximum is \\(16\\) at \\((0,\\pm 4)\\).",
-            "Adapted from the Section 14.7 slides, Example 6."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide-fr-14.8",
-      "review": "final-review",
-      "section": "14.8",
-      "title": "Lagrange multipliers and global extrema",
-      "body": [
-        "At a regular extremum along \\(g=k\\), every tangent direction has zero directional derivative of \\(f\\). Both gradients are normal to the constraint tangent space, so",
-        {
-          "math": "\\nabla f = \\lambda\\nabla g,\\qquad g = k\\quad (\\text{where } \\nabla g \\ne \\mathbf{0})"
-        },
-        "Keep factor-zero cases before dividing. Compare candidates with feasible points where \\(\\nabla g=\\mathbf{0}\\) and any endpoints from extra inequalities. For unbounded constraints, prove existence or check what happens as points go to infinity."
-      ],
-      "sections": [
-        {
-          "title": "Hyperbola with a minimum and no maximum",
-          "body": [
-            "Optimize \\(f=3(x^2+y^2)\\) given \\(xy=4\\). Lagrange gives \\(6x=\\lambda y\\) and \\(6y=\\lambda x\\). Multiply the first by \\(x\\) and the second by \\(y\\) to get \\(x^2=y^2\\). Since \\(xy\\) is positive, \\(x=y\\), so the candidates are \\((2,2)\\) and \\((-2,-2)\\).",
-            "To verify globally, write \\(x^2+y^2=(x-y)^2+2xy\\ge 8\\). Thus the minimum is \\(24\\) at both points. Along \\(y=4/x\\), the objective grows without bound as \\(x\\to\\infty\\), so there is no maximum. Substitution also reduces the problem directly to one variable.",
-            "Adapted from Review #20. The substitution approach is also illustrated in the Section 14.8 slides."
-          ]
-        },
-        {
-          "title": "Closest points on a double cone",
-          "body": [
-            "Find the points of \\(x^2+y^2=z^2\\) closest to \\((-2,4,0)\\). Minimize the squared distance \\(f=(x+2)^2+(y-4)^2+z^2\\) because square root is increasing. For \\(g=x^2+y^2-z^2\\), the equations are",
-            {
-              "math": "x+2 = \\lambda x,\\quad y-4 = \\lambda y,\\quad z = -\\lambda z,\\quad x^2+y^2 = z^2"
-            },
-            "\\(z=0\\). The constraint forces the cone tip \\((0,0,0)\\). Check it separately because \\(\\nabla g=\\mathbf{0}\\) there. Its squared distance is \\(20\\).",
-            "\\(z\\ne 0\\). Then \\(\\lambda=-1\\), giving \\(x=-1\\), \\(y=2\\) and both \\(z=\\pm\\sqrt{5}\\). Each squared distance is \\(10\\). To verify a global minimum, substitute \\(z^2=x^2+y^2\\) into \\(f\\). It becomes \\(2(x+1)^2+2(y-2)^2+10\\), with equality at both points.",
-            "Adapted from Practice #23."
-          ]
-        },
-        {
-          "title": "Compact constraint with zero-coordinate branches",
-          "body": [
-            "For \\(f=x^2+2y^2\\) on \\(x^2+y^2=9\\), the equations are \\(x(1-\\lambda)=0\\), \\(y(2-\\lambda)=0\\). If both variables are nonzero, \\(\\lambda\\) would have to be \\(1\\) and \\(2\\). Thus only axis points survive. Compare \\(f\\) at \\((\\pm 3,0)\\) and \\((0,\\pm 3)\\) to get minimum \\(9\\) and maximum \\(18\\). Equivalently, on the circle \\(f=9+y^2\\).",
-            "Adapted from the Section 14.8 slides, Example 1."
-          ]
-        },
-        {
-          "title": "Additional constraint patterns (Section 14.8 lecture notes)",
-          "body": [
-            "Several zero-coordinate cases without listing permutations. Optimize \\(f=x^2+y^2+z^2\\) on \\(x^4+y^4+z^4=16\\). For each coordinate \\(u\\), the multiplier equation is \\(2u=4\\lambda u^3\\), so either \\(u=0\\) or all nonzero coordinates share the same squared value. With \\(m\\) nonzero coordinates, \\(m u^4=16\\) and \\(f=4\\sqrt{m}\\). Compare \\(m=1,2,3\\). The minimum is \\(4\\) when only one coordinate is nonzero. The maximum is \\(4\\sqrt{3}\\) when all three are nonzero and equal in magnitude. The constraint is compact. (Example 2)",
-            "Nearest and farthest points on a sphere. On a centered sphere of radius \\(3\\), the squared distance to \\(\\mathbf{p}=(2,-3,6)\\) is \\(9+49-2\\mathbf{r}\\cdot\\mathbf{p}\\). Since \\(\\|\\mathbf{p}\\|=7\\), Cauchy–Schwarz gives the closest point \\(\\mathbf{r}=3\\mathbf{p}/7\\) and the farthest \\(\\mathbf{r}=-3\\mathbf{p}/7\\), with distances \\(4\\) and \\(10\\). Lagrange gives the same alignment because the gradient equation makes \\(\\mathbf{r}\\) parallel to \\(\\mathbf{p}\\). (Example 3)",
-            "An inequality constraint with a monotone objective. For \\(f=e^{-3xy}\\) on \\(4x^2+y^2\\le 4\\), optimize \\(xy\\) first because the exponential is monotone. With \\(a=2x\\), \\(b=y\\), the inequality \\(2|ab|\\le a^2+b^2\\le 4\\) gives \\(|xy|\\le 1\\). Equality requires \\(|a|=|b|=\\sqrt{2}\\) on the boundary. The maximum is \\(e^3\\) at \\(xy=-1\\) and the minimum is \\(e^{-3}\\) at \\(xy=1\\). For a generic disk or ellipse problem, check interior critical points before using Lagrange on the boundary equality. (Example 4)",
-            "Largest box in a first-octant plane. For a box reaching \\(x+2y+4z=12\\), maximize \\(V=xyz\\) with \\(x,y,z\\ge 0\\). If any coordinate is zero, \\(V=0\\). In the interior, the equations \\(yz=\\lambda\\), \\(xz=2\\lambda\\), \\(xy=4\\lambda\\) imply \\(x=2y=4z\\) after multiplication by \\(x\\), \\(y\\) and \\(z\\) respectively. The constraint yields \\((4,2,1)\\). Its volume \\(8\\) is maximal by compactness and comparison with the boundary. (Example 5)",
-            "Two simultaneous equality constraints. When the two constraint gradients are linearly independent, use \\(\\nabla f=\\lambda\\nabla g_1+\\mu\\nabla g_2\\) with both equations. Test any point where the constraint gradients are dependent separately. Find extrema of \\(f=xyz\\) on \\(x^2+y^2+z^2=4\\) and \\(x+y+z=2\\). The equations begin with \\(yz=2\\lambda x+\\mu\\), \\(xz=2\\lambda y+\\mu\\), \\(xy=2\\lambda z+\\mu\\). Subtracting pairs gives equations such as \\((y-x)(z+2\\lambda)=0\\). Three distinct coordinates would force all three to equal \\(-2\\lambda\\), so at least two are equal. Set \\(x=y=a\\), \\(z=2-2a\\). Then \\(2a^2+(2-2a)^2=4\\), giving \\(a=0\\) or \\(4/3\\). Evaluate these points and their permutations. The maximum is \\(0\\) at permutations of \\((0,0,2)\\) and the minimum is \\(-32/27\\) at permutations of \\((4/3,4/3,-2/3)\\). (Example 6)"
           ]
         }
       ]

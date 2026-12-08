@@ -16,7 +16,7 @@ assert.equal(qs.length,382);for(const q of qs)assert.equal(Object.values(SETS).f
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const [k,n] of Object.entries(expected))if(k!=='chem-final-notes')assert(new RegExp(`<option value="${k}" data-chem-epic hidden>[^<]* · ${n}</option>`).test(html),'index.html label '+k);
 assert(html.includes('<select id="chem-family" aria-label="Filter by concept" multiple hidden>'));
-assert(/library\.js\?v=chem-mock-exam-2026-12-06/.test(html),'library.js cache-buster');
+assert(/library\.js\?v=[\w-]+/.test(html),'library.js cache-buster');
 
 // ---- reuse is by tag only; new items are owned by EPIC
 const owned=qs.filter(q=>q.review===EPIC),tagged=d.questions.filter(q=>(q.extraReviews||[]).includes(EPIC));

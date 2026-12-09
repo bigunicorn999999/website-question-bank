@@ -27004,7 +27004,7 @@
       "section": "16.8",
       "title": "Question 4",
       "body": [
-        "Which of the following integrals is the result of using Stokes' Theorem to find \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r}\\) where \\(\\mathbf{F}(x,y,z) = \\langle 2xz, 4x^2, 5y^2\\rangle\\) and \\(C\\) is the curve of intersection of the plane \\(z = x+4\\) and the cylinder \\(x^2+y^2=4\\), oriented counterclockwise when viewed from above?"
+        "Let \\(\\mathbf F=\\langle 2xz,4x^2,5y^2\\rangle\\). The curve \\(C\\) is the intersection of \\(z=x+4\\) with \\(x^2+y^2=4\\), counterclockwise as seen from above. To set up the circulation as a double integral on the plane patch bounded by \\(C\\), which expression has the correct integrand and limits in standard \\(xy\\)-polar coordinates?"
       ],
       "answer": {
         "blocks": [
@@ -27364,7 +27364,7 @@
       "section": "16.4",
       "title": "Question 16",
       "body": [
-        "A particle starts at the point \\((-3,0)\\), moves along the \\(x\\)-axis to the point \\((3,0)\\), then along the top half of the circle \\(x^2+y^2=9\\). Using Green's Theorem, find the work done on this particle by the force field \\(\\mathbf{F} = \\langle 3x,\\; x^3+3xy^2\\rangle\\)."
+        "A particle starts at the point \\((-3,0)\\), moves along the \\(x\\)-axis to the point \\((3,0)\\), then along the top half of the circle \\(x^2+y^2=9\\). Find the work done on this particle by the force field \\(\\mathbf{F} = \\langle 3x,\\; x^3+3xy^2\\rangle\\)."
       ],
       "answer": {
         "blocks": [
@@ -27514,7 +27514,7 @@
       "section": "16.8",
       "title": "Question 22",
       "body": [
-        "Use Stokes' Theorem to evaluate \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r}\\) where \\(\\mathbf{F} = \\langle xy, 5z, 7y\\rangle\\) and \\(C\\) is the curve of intersection of the plane \\(y+z=9\\) and the cylinder \\(x^2+y^2=81\\). Orient \\(C\\) to be counterclockwise when looking from above."
+        "Evaluate \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r}\\) where \\(\\mathbf{F} = \\langle xy, 5z, 7y\\rangle\\) and \\(C\\) is the curve of intersection of the plane \\(y+z=9\\) and the cylinder \\(x^2+y^2=81\\). Orient \\(C\\) to be counterclockwise when looking from above."
       ],
       "answer": {
         "blocks": [
@@ -27554,7 +27554,7 @@
       "section": "16.8",
       "title": "Question 24",
       "body": [
-        "Use Stokes' Theorem to find \\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S}\\) where \\(\\mathbf{F} = \\langle 6y\\cos z,\\; \\sin z,\\; x\\rangle\\) and \\(S\\) is the part of the hemisphere \\(x^2+y^2+z^2=9,\\; z\\ge 0\\), oriented upward."
+        "Find \\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S}\\) where \\(\\mathbf{F} = \\langle 6y\\cos z,\\; \\sin z,\\; x\\rangle\\) and \\(S\\) is the part of the hemisphere \\(x^2+y^2+z^2=9,\\; z\\ge 0\\), oriented upward."
       ],
       "answer": {
         "blocks": [
@@ -27852,7 +27852,7 @@
       "section": "16.8",
       "title": "Problem 15",
       "body": [
-        "Use Stokes' Theorem to set up but not evaluate \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r}\\), where \\(\\mathbf{F} = \\langle yz, 2xy, 4xz\\rangle\\), and where \\(C\\) is the boundary curve of the part of the plane \\(3x+y+z=3\\) in the first octant, oriented counterclockwise when looking from above."
+        "Set up, as a double integral over the plane patch, but do not evaluate \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r}\\), where \\(\\mathbf{F} = \\langle yz, 2xy, 4xz\\rangle\\), and where \\(C\\) is the boundary curve of the part of the plane \\(3x+y+z=3\\) in the first octant, oriented counterclockwise when looking from above."
       ],
       "answer": {
         "blocks": [
@@ -27872,7 +27872,7 @@
       "section": "16.8",
       "title": "Problem 16",
       "body": [
-        "Use Stokes' Theorem to evaluate \\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S}\\), where \\(\\mathbf{F} = \\langle x^2\\sin(z-3),\\; y^2,\\; xy\\rangle\\) and \\(S\\) is the part of the paraboloid \\(z = 9-x^2-y^2\\) that lies above the plane \\(z=3\\), oriented upward."
+        "Evaluate \\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S}\\), where \\(\\mathbf{F} = \\langle x^2\\sin(z-3),\\; y^2,\\; xy\\rangle\\) and \\(S\\) is the part of the paraboloid \\(z = 9-x^2-y^2\\) that lies above the plane \\(z=3\\), oriented upward."
       ],
       "answer": {
         "blocks": [
@@ -28016,7 +28016,7 @@
       "section": "16.4",
       "title": "Hard Problem 3",
       "body": [
-        "Use Green's Theorem to find the work done by \\(\\mathbf{F}(x,y) = \\langle y^2,\\; x^2y + x^3\\rangle\\) along the parabola \\(y = 4 - x^2\\) from \\((2,0)\\) to \\((-2,0)\\). Close the path with the segment along the \\(x\\)-axis and account for the work along that segment."
+        "Find the work done by \\(\\mathbf F(x,y)=\\langle y^2,x^2y+x^3\\rangle\\) along the parabola \\(y=4-x^2\\) from \\((2,0)\\) to \\((-2,0)\\)."
       ],
       "answer": {
         "blocks": [
@@ -28060,7 +28060,7 @@
       "section": "16.8",
       "title": "Hard Problem 5",
       "body": [
-        "Use Stokes' Theorem to evaluate \\(\\oint_C \\mathbf{F}\\cdot d\\mathbf{r}\\) for \\(\\mathbf{F}(x,y,z) = \\langle yz,\\; x^3,\\; xy^2\\rangle\\), where \\(C\\) is the intersection of the plane \\(z = 2x - y + 3\\) with the cylinder \\((x-1)^2 + y^2 = 4\\). Orient \\(C\\) counterclockwise as viewed from above."
+        "Evaluate \\(\\oint_C \\mathbf{F}\\cdot d\\mathbf{r}\\) for \\(\\mathbf{F}(x,y,z) = \\langle yz,\\; x^3,\\; xy^2\\rangle\\), where \\(C\\) is the intersection of the plane \\(z = 2x - y + 3\\) with the cylinder \\((x-1)^2 + y^2 = 4\\). Orient \\(C\\) counterclockwise as viewed from above."
       ],
       "answer": {
         "blocks": [
@@ -28362,7 +28362,7 @@
       "id": "FR-060",
       "review": "final-review",
       "section": "16.4",
-      "title": "Green circulation on a clockwise rectangle",
+      "title": "Circulation on a clockwise rectangle",
       "body": [
         "Find \\(\\oint_C 2y^2\\,dx+(xy+2x)\\,dy\\), where \\(C\\) is the clockwise boundary of \\([0,3]\\times[0,2]\\)."
       ],
@@ -28374,7 +28374,7 @@
       },
       "source": "Final Review Expansion",
       "kind": "mcq",
-      "concept": "Green circulation on a clockwise rectangle",
+      "concept": "Circulation on a clockwise rectangle",
       "practiceSet": "calc-final-expansion",
       "choices": [
         "\\(-12\\)",
@@ -28420,7 +28420,7 @@
       "id": "FR-062",
       "review": "final-review",
       "section": "16.4",
-      "title": "Green circulation with an inner boundary",
+      "title": "Circulation with an inner boundary",
       "body": [
         "Let \\(C\\) be the full positively oriented boundary of the annulus \\(1\\le x^2+y^2\\le9\\). Evaluate \\(\\oint_C(-2y\\,dx+2x\\,dy)\\)."
       ],
@@ -28432,7 +28432,7 @@
       },
       "source": "Final Review Expansion",
       "kind": "mcq",
-      "concept": "Green circulation with an inner boundary",
+      "concept": "Circulation with an inner boundary",
       "practiceSet": "calc-final-expansion",
       "choices": [
         "\\(36\\pi\\)",
@@ -28710,7 +28710,7 @@
       "id": "FR-072",
       "review": "final-review",
       "section": "16.8",
-      "title": "Stokes on a slanted disk",
+      "title": "Circulation around a tilted rim",
       "body": [
         "Let \\(C\\) be the intersection of \\(z=5+2y\\) with \\(x^2+y^2=4\\), counterclockwise when viewed from above. Find \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle0,0,3x+2y\\rangle\\)."
       ],
@@ -28722,7 +28722,7 @@
       },
       "source": "Final Review Expansion",
       "kind": "mcq",
-      "concept": "Stokes on a slanted disk",
+      "concept": "Circulation around a tilted rim",
       "practiceSet": "calc-final-expansion",
       "choices": [
         "\\(0\\)",
@@ -29050,9 +29050,9 @@
       "id": "FR-085",
       "review": "final-review",
       "section": "16.4",
-      "title": "Green circulation on a lens between parabolas",
+      "title": "Circulation around a lens between parabolas",
       "body": [
-        "Let \\(C\\) be the clockwise boundary of the bounded region between \\(y=x^2/3\\) and \\(x=y^2/3\\). Use Green's theorem to evaluate \\(\\oint_C (y+\\cos x)\\,dx+(4x+\\sin y)\\,dy\\)."
+        "Let \\(C\\) be the clockwise boundary of the bounded region between \\(y=x^2/3\\) and \\(x=y^2/3\\). Evaluate \\(\\oint_C (y+\\cos x)\\,dx+(4x+\\sin y)\\,dy\\)."
       ],
       "answer": {
         "blocks": [
@@ -29061,16 +29061,16 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Green circulation on a lens between parabolas",
+      "concept": "Circulation around a lens between parabolas",
       "practiceSet": "calc-final-expansion"
     },
     {
       "id": "FR-086",
       "review": "final-review",
       "section": "16.4",
-      "title": "Close an open path and subtract the added edge",
+      "title": "Work along two sides of a triangle",
       "body": [
-        "Use Green's theorem to find the work of \\(\\mathbf F=\\langle x+y,3x+2y\\rangle\\) along the two segments \\((0,0)\\to(2,0)\\to(0,2)\\). State the contribution of the segment you add to close the curve."
+        "Find the work of \\(\\mathbf F=\\langle x+y,3x+2y\\rangle\\) along the two segments \\((0,0)\\to(2,0)\\to(0,2)\\)."
       ],
       "answer": {
         "blocks": [
@@ -29080,7 +29080,7 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Close an open path and subtract the added edge",
+      "concept": "Work along two sides of a triangle",
       "practiceSet": "calc-final-expansion"
     },
     {
@@ -29168,7 +29168,7 @@
       "id": "FR-091",
       "review": "final-review",
       "section": "16.7",
-      "title": "Direct downward flux across a saddle",
+      "title": "Downward flux across a saddle",
       "body": [
         "Let \\(S\\) be \\(z=xy+1\\) over \\([0,2]\\times[0,1]\\), oriented downward. Use \\(\\mathbf F=\\langle x,y,2z\\rangle\\).",
         "(a) Give the oriented area vector in \\(x,y\\) coordinates.",
@@ -29182,16 +29182,16 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Direct downward flux across a saddle",
+      "concept": "Downward flux across a saddle",
       "practiceSet": "calc-final-expansion"
     },
     {
       "id": "FR-092",
       "review": "final-review",
       "section": "16.7",
-      "title": "Close a paraboloid and subtract the base flux",
+      "title": "Upward flux on a paraboloid",
       "body": [
-        "Use the divergence theorem and a disk to find the upward flux of \\(\\mathbf F=\\langle x,0,z+1\\rangle\\) across \\(z=4-x^2-y^2\\) above \\(z=0\\). Include the sign of the added disk's outward flux."
+        "Find the upward flux of \\(\\mathbf F=\\langle x,0,z+1\\rangle\\) across the curved part of \\(z=4-x^2-y^2\\) above \\(z=0\\)."
       ],
       "answer": {
         "blocks": [
@@ -29201,16 +29201,16 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Close a paraboloid and subtract the base flux",
+      "concept": "Upward flux on a paraboloid",
       "practiceSet": "calc-final-expansion"
     },
     {
       "id": "FR-093",
       "review": "final-review",
       "section": "16.8",
-      "title": "Stokes setup on a clockwise triangle",
+      "title": "Circulation setup on a clockwise triangle",
       "body": [
-        "Use Stokes' theorem to set up, but do not evaluate, the circulation of \\(\\mathbf F=\\langle y^2,z,xz\\rangle\\) around the boundary of the first-octant part of \\(x+2y+z=4\\). The curve is clockwise when viewed from above. Use order \\(dy\\,dx\\)."
+        "Set up the circulation of \\(\\mathbf F=\\langle y^2,z,xz\\rangle\\) around the boundary of the first-octant part of \\(x+2y+z=4\\). The curve is clockwise when viewed from above. Give the setup as a double integral in order \\(dy\\,dx\\), without evaluating it."
       ],
       "answer": {
         "blocks": [
@@ -29220,18 +29220,18 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Stokes setup on a clockwise triangle",
+      "concept": "Circulation setup on a clockwise triangle",
       "practiceSet": "calc-final-expansion"
     },
     {
       "id": "FR-094",
       "review": "final-review",
       "section": "16.8",
-      "title": "Replace a paraboloid by a disk with the same rim",
+      "title": "Rim and curl flux for a paraboloid",
       "body": [
         "Let \\(S\\) be the part of \\(z=6-x^2-y^2\\) above \\(z=2\\), oriented upward, and let \\(\\mathbf F=\\langle y\\sin z,x+z^2,3y\\rangle\\).",
         "(a) Give a parameterization of the boundary in the induced direction.",
-        "(b) Use Stokes' theorem to find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\)."
+        "(b) Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\)."
       ],
       "answer": {
         "blocks": [
@@ -29241,16 +29241,16 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Replace a paraboloid by a disk with the same rim",
+      "concept": "Rim and curl flux for a paraboloid",
       "practiceSet": "calc-final-expansion"
     },
     {
       "id": "FR-095",
       "review": "final-review",
       "section": "16.8",
-      "title": "Use symmetry on a tilted spanning surface",
+      "title": "Circulation around an inclined curve",
       "body": [
-        "Use Stokes' theorem to evaluate \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle yz,x^2,3x\\rangle\\). The curve \\(C\\) is the intersection of \\(z=3-y\\) and \\(x^2+y^2=4\\), counterclockwise when viewed from above."
+        "Evaluate \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle yz,x^2,3x\\rangle\\). The curve \\(C\\) is the intersection of \\(z=3-y\\) and \\(x^2+y^2=4\\), counterclockwise when viewed from above."
       ],
       "answer": {
         "blocks": [
@@ -29260,7 +29260,7 @@
       },
       "source": "Final Review Expansion",
       "kind": "frq",
-      "concept": "Use symmetry on a tilted spanning surface",
+      "concept": "Circulation around an inclined curve",
       "practiceSet": "calc-final-expansion"
     },
     {
@@ -29359,6 +29359,863 @@
       "kind": "frq",
       "concept": "Closest points on a cone, including the tip check",
       "practiceSet": "calc-final-expansion"
+    },
+    {
+      "id": "FR-101",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation around a right triangle",
+      "body": [
+        "Find the circulation of \\(\\mathbf F=\\langle0,x^2\\rangle\\) around the triangle with vertices \\((0,0),(4,0),(0,2)\\), traversed in that order."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(32/3\\)",
+          "Green's theorem gives the integral of \\(Q_x-P_y=2x\\) over the triangle. Its height is \\(2-x/2\\), giving \\(\\int_0^4 2x(2-x/2)\\,dx=32/3\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Circulation around a right triangle",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(8\\)",
+        "\\(16/3\\)",
+        "\\(32/3\\)",
+        "\\(-32/3\\)",
+        "\\(16\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-102",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar integral over an inclined graph",
+      "body": [
+        "Find \\(\\iint_S z\\,dS\\), where \\(S\\) is \\(z=2x+y\\) above \\(0\\le x\\le1,\\ 0\\le y\\le2\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(4\\sqrt6\\)",
+          "The area factor is \\(\\sqrt{1+2^2+1^2}=\\sqrt6\\). On the projection the integral of \\(2x+y\\) is \\(4\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Scalar integral over an inclined graph",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(2\\sqrt6\\)",
+        "\\(4\\sqrt6\\)",
+        "\\(4\\)",
+        "\\(8\\sqrt6\\)",
+        "\\(4\\sqrt5\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-103",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Circulation around a tilted ellipse",
+      "body": [
+        "Let \\(C\\) be the intersection of \\(z=1+x\\) and \\(x^2/9+y^2/4=1\\), counterclockwise as seen from above. Find \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle-y,x,2x+3y\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(-6\\pi\\)",
+          "Stokes' theorem gives the flux of the curl \\(\\langle3,-2,2\\rangle\\) across the tilted patch. Its upward area vector is \\(\\langle-1,0,1\\rangle\\,dx\\,dy\\), giving the constant \\(-1\\) over the projected ellipse of area \\(6\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Circulation around a tilted ellipse",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(6\\pi\\)",
+        "\\(12\\pi\\)",
+        "\\(-6\\pi\\)",
+        "\\(0\\)",
+        "\\(-6\\pi\\sqrt2\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-104",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation around both rims of an annulus",
+      "body": [
+        "Let \\(C\\) be the positively oriented full boundary of \\(1\\le x^2+y^2\\le4\\). Find the circulation of \\(\\mathbf F=\\langle-y(x^2+y^2),\\,x(x^2+y^2)\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(30\\pi\\)",
+          "The outer boundary is counterclockwise and the inner boundary is clockwise. The scalar curl is \\(4r^2\\), so Green's theorem gives \\(2\\pi\\int_1^2 4r^3\\,dr=30\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Circulation around both rims of an annulus",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(32\\pi\\)",
+        "\\(15\\pi\\)",
+        "\\(-30\\pi\\)",
+        "\\(30\\pi\\)",
+        "\\(34\\pi\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-105",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Flux through a graph facing the positive x-axis",
+      "body": [
+        "Find the flux of \\(\\mathbf F=\\langle x,y,z\\rangle\\) across \\(x=1+y^2+z^2\\) over \\(y^2+z^2\\le4\\), oriented toward positive \\(x\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(-4\\pi\\)",
+          "Use \\(d\\mathbf S=\\langle1,-2y,-2z\\rangle\\,dy\\,dz\\). The dot product on the graph is \\(1-y^2-z^2\\), giving \\(2\\pi\\int_0^2(1-r^2)r\\,dr=-4\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Flux through a graph facing the positive x-axis",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(4\\pi\\)",
+        "\\(-8\\pi\\)",
+        "\\(0\\)",
+        "\\(8\\pi\\)",
+        "\\(-4\\pi\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-106",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Curl across an inward-oriented hemisphere",
+      "body": [
+        "Evaluate \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\), where \\(\\mathbf F=\\langle-y,2x,\\cos z\\rangle\\) and \\(S\\) is the upper hemisphere of radius \\(3\\), centered at the origin with the inward normal."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(-27\\pi\\)",
+          "The inward hemisphere induces clockwise traversal of its equator as seen from above. The downward equatorial disk has the same boundary orientation, so Stokes' theorem gives the disk flux \\(-3(9\\pi)\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Curl across an inward-oriented hemisphere",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(27\\pi\\)",
+        "\\(-27\\pi\\)",
+        "\\(-54\\pi\\)",
+        "\\(0\\)",
+        "\\(-9\\pi\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-107",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Clockwise circulation around a semicircular region",
+      "body": [
+        "Evaluate \\(\\oint_C -y^2\\,dx\\), where \\(C\\) is the clockwise boundary of the upper half-disk \\(x^2+y^2\\le9,\\ y\\ge0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(-36\\)",
+          "The counterclockwise integrand is \\(2y\\). In polar coordinates it becomes \\(2r^2\\sin\\theta\\). Integrating over \\(0\\le r\\le3,\\ 0\\le\\theta\\le\\pi\\) gives \\(36\\) before reversing the sign."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Clockwise circulation around a semicircular region",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(-18\\)",
+        "\\(-36\\)",
+        "\\(0\\)",
+        "\\(18\\)",
+        "\\(36\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-108",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Downward flux across a first-octant plane",
+      "body": [
+        "Find the downward flux of \\(\\mathbf F=\\langle1,2,3\\rangle\\) through the part of \\(x+2y+z=4\\) in the first octant."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(-32\\)",
+          "The downward vector area factor is \\(\\langle-1,-2,-1\\rangle\\), so the dot product is \\(-8\\). The projected triangle in the \\(xy\\)-plane has area \\((4)(2)/2=4\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Downward flux across a first-octant plane",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(-32\\)",
+        "\\(-16\\)",
+        "\\(32\\)",
+        "\\(-8\\)",
+        "\\(16\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-109",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Clockwise circulation on a triangle in space",
+      "body": [
+        "Let \\(C\\) be the boundary of the first-octant patch of \\(x+y+z=2\\), clockwise as seen from above. Evaluate \\(\\oint_C 2z\\,dx\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(-4\\)",
+          "The curl of \\(\\langle2z,0,0\\rangle\\) is \\(\\langle0,2,0\\rangle\\). Dot it with the downward area factor \\(\\langle-1,-1,-1\\rangle\\) to get \\(-2\\) over the triangle in the \\(xy\\)-plane of area \\(2\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Clockwise circulation on a triangle in space",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(4\\)",
+        "\\(-2\\)",
+        "\\(-4\\sqrt3\\)",
+        "\\(0\\)",
+        "\\(-4\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-110",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Net outward flow through a square",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle x^3+\\sin y,2y\\rangle\\) through the boundary of \\([-1,1]\\times[-1,1]\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "E. \\(12\\)",
+          "The flux form of Green's theorem integrates \\(P_x+Q_y=3x^2+2\\). Over the square, the two terms contribute \\(4\\) and \\(8\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Net outward flow through a square",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(4\\)",
+        "\\(8\\)",
+        "\\(10\\)",
+        "\\(20\\)",
+        "\\(12\\)"
+      ],
+      "correctChoices": [
+        4
+      ]
+    },
+    {
+      "id": "FR-111",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Radial flux through a sideways cylinder",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle x,0,z\\rangle\\) across the curved wall \\(x^2+z^2=4,\\ 0\\le y\\le3\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(24\\pi\\)",
+          "On the wall, \\(\\mathbf F\\) has a constant outward normal component of \\(2\\). The wall area is circumference \\(4\\pi\\) times length \\(3\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Radial flux through a sideways cylinder",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(12\\pi\\)",
+        "\\(48\\pi\\)",
+        "\\(24\\pi\\)",
+        "\\(0\\)",
+        "\\(6\\pi\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-112",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Curl across a cone between two levels",
+      "body": [
+        "Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\) for \\(\\mathbf F=\\langle-y,x,0\\rangle\\), where \\(S\\) is \\(z=\\sqrt{x^2+y^2}\\) between \\(z=1\\) and \\(z=2\\), oriented upward."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(6\\pi\\)",
+          "The curl is \\(\\langle0,0,2\\rangle\\). The upward vector area element has \\(z\\)-component \\(dx\\,dy\\), and the projection is an annulus of area \\(3\\pi\\). The two rim contributions would be \\(8\\pi-2\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Curl across a cone between two levels",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(6\\pi\\)",
+        "\\(8\\pi\\)",
+        "\\(-6\\pi\\)",
+        "\\(10\\pi\\)",
+        "\\(6\\pi\\sqrt2\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-113",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "A line integral around an ellipse",
+      "body": [
+        "Evaluate \\(\\oint_C(x\\,dy-y\\,dx)\\), where \\(C\\) is the counterclockwise ellipse \\(x^2/9+y^2/4=1\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "A. \\(12\\pi\\)",
+          "The integrand in Green's theorem is \\(1-(-1)=2\\). The ellipse has area \\(\\pi(3)(2)=6\\pi\\), so the result is \\(12\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "A line integral around an ellipse",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(12\\pi\\)",
+        "\\(-12\\pi\\)",
+        "\\(6\\pi\\)",
+        "\\(24\\pi\\)",
+        "\\(0\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "FR-114",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar integral on a lower hemisphere",
+      "body": [
+        "Evaluate \\(\\iint_S z\\,dS\\) on \\(x^2+y^2+z^2=9,\\ z\\le0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(-27\\pi\\)",
+          "Use \\(z=3\\cos\\phi\\), \\(dS=9\\sin\\phi\\,d\\phi\\,d\\theta\\), and \\(\\pi/2\\le\\phi\\le\\pi\\). The result is \\(54\\pi[\\sin^2\\phi/2]_{\\pi/2}^{\\pi}=-27\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Scalar integral on a lower hemisphere",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(27\\pi\\)",
+        "\\(-9\\pi\\)",
+        "\\(0\\)",
+        "\\(-27\\pi\\)",
+        "\\(-54\\pi\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-115",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Circulation seen from below",
+      "body": [
+        "Let \\(C\\) be the boundary of \\(z=4,\\ 0\\le x\\le2,\\ 0\\le y\\le3\\), counterclockwise as viewed from below. Find \\(\\oint_C (y^2\\,dx+x\\,dy)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "C. \\(12\\)",
+          "Viewing from below gives a downward normal. The dot product of the curl with this normal is \\(2y-1\\), so the integral is \\(2\\int_0^3(2y-1)\\,dy=12\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Circulation seen from below",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(-12\\)",
+        "\\(-6\\)",
+        "\\(12\\)",
+        "\\(24\\)",
+        "\\(6\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "FR-116",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Work along only the upper arc",
+      "body": [
+        "Find the work of \\(\\mathbf F=\\langle x+2,3x\\rangle\\) from \\((3,0)\\) to \\((-3,0)\\) along the upper half of \\(x^2+y^2=9\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(27\\pi/2-12\\)",
+          "The diameter from \\((-3,0)\\) to \\((3,0)\\) closes the path counterclockwise and contributes \\(12\\). The closed integral is \\(3(9\\pi/2)\\) by Green's theorem. Subtract the diameter's contribution."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Work along only the upper arc",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(27\\pi/2\\)",
+        "\\(27\\pi/2+12\\)",
+        "\\(12-27\\pi/2\\)",
+        "\\(27\\pi/2-12\\)",
+        "\\(9\\pi/2-12\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-117",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar integral over a cone wall",
+      "body": [
+        "Evaluate \\(\\iint_S z\\,dS\\), where \\(S\\) is the conical surface \\(z=2\\sqrt{x^2+y^2}\\) with \\(0\\le z\\le4\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "B. \\(\\tfrac{32\\pi\\sqrt5}{3}\\)",
+          "The graph factor is \\(\\sqrt5\\) away from the tip and \\(z=2r\\). The disk projection has \\(0\\le r\\le2\\). The integral is \\(2\\pi\\int_0^2 2r^2\\sqrt5\\,dr\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Scalar integral over a cone wall",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(\\tfrac{16\\pi\\sqrt5}{3}\\)",
+        "\\(\\tfrac{32\\pi\\sqrt5}{3}\\)",
+        "\\(\\tfrac{32\\pi}{3}\\)",
+        "\\(16\\pi\\sqrt5\\)",
+        "\\(8\\pi\\sqrt5\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "FR-118",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Curl flux through the complete cube",
+      "body": [
+        "Let \\(S\\) consist of all six faces of the cube \\([0,2]^3\\) with outward orientation. Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\) for \\(\\mathbf F=\\langle yz^2,x^2z,xy\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "D. \\(0\\)",
+          "The field is smooth everywhere. The closed surface has no boundary, so Stokes' theorem gives \\(0\\). The divergence theorem gives the same result since the divergence of a curl is zero."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "mcq",
+      "concept": "Curl flux through the complete cube",
+      "practiceSet": "calc-final-vector-practice",
+      "choices": [
+        "\\(8\\)",
+        "\\(16\\)",
+        "\\(24\\)",
+        "\\(0\\)",
+        "\\(-8\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "FR-119",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation around a line–parabola lens",
+      "body": [
+        "Evaluate \\(\\oint_C(y\\,dx+3x\\,dy)\\), where \\(C\\) bounds the finite region between \\(y=x\\) and \\(y=x^2/2\\), counterclockwise."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\frac43\\). The curves intersect at \\(x=0,2\\), and \\(x^2/2\\le y\\le x\\) between them. Green's theorem gives \\(2\\int_0^2(x-x^2/2)\\,dx=4/3\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation around a line–parabola lens",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-120",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Scalar integral in the supplied parameters",
+      "body": [
+        "The surface \\(S\\) is parameterized by \\(\\mathbf r(u,v)=\\langle u,v,uv\\rangle\\) on \\(0\\le u\\le1,\\ 0\\le v\\le2\\). Set up and evaluate \\(\\iint_S (1+x^2+y^2)^{-1/2}\\,dS\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\int_0^1\\int_0^2 1\\,dv\\,du=2\\). The cross product is \\(\\langle-v,-u,1\\rangle\\), so its magnitude cancels the denominator after substitution."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Scalar integral in the supplied parameters",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-121",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Circulation along a nonplanar rim",
+      "body": [
+        "The curve \\(C\\) is the rim of \\(z=xy+2\\) above \\(x^2+y^2\\le1\\), counterclockwise when projected onto the \\(xy\\)-plane and viewed from above. Find the circulation of \\(\\mathbf F=\\langle0,x,yz\\rangle\\) around \\(C\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\pi\\). Use the curved graph itself in Stokes' theorem. The curl is \\(\\langle z,0,1\\rangle\\), and the upward vector area factor is \\(\\langle-y,-x,1\\rangle\\).",
+          "The dot product becomes \\(1-xy^2-2y\\) over the unit disk. The last two terms integrate to zero by symmetry."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation along a nonplanar rim",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-122",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation around a triangle with a changing upper edge",
+      "body": [
+        "Let \\(C\\) follow \\((0,0)\\to(1,2)\\to(3,1)\\to(0,0)\\) along straight segments. Express \\(\\oint_C(-y\\,dx+xy\\,dy)\\) as an iterated integral in the order \\(dy\\,dx\\), then evaluate."
+      ],
+      "answer": {
+        "blocks": [
+          "The vertices run clockwise. Green's integrand for the counterclockwise direction is \\(y+1\\), so the required setup is \\(\\displaystyle-\\int_0^1\\int_{x/3}^{2x}(y+1)\\,dy\\,dx-\\int_1^3\\int_{x/3}^{(5-x)/2}(y+1)\\,dy\\,dx\\).",
+          "The circulation is \\(-5\\). The triangle has area \\(5/2\\), and its average \\(y\\)-coordinate is the centroid's \\(y\\)-coordinate, \\(1\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation around a triangle with a changing upper edge",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-123",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Flux projected onto the xz-plane",
+      "body": [
+        "Find the flux of \\(\\mathbf F=\\langle1,z,1\\rangle\\) through the first-octant patch \\(y=3-x-2z\\), oriented toward positive \\(y\\). Write the iterated integral in order \\(dz\\,dx\\) and evaluate it."
+      ],
+      "answer": {
+        "blocks": [
+          "The oriented area vector is \\(\\langle1,1,2\\rangle\\,dx\\,dz\\). The flux is \\(\\displaystyle\\int_0^3\\int_0^{(3-x)/2}(3+z)\\,dz\\,dx=\\frac{63}{8}\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Flux projected onto the xz-plane",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-124",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "An iterated integral for circulation on a plane",
+      "body": [
+        "Let \\(C\\) be the boundary of the first-octant patch of \\(x+2y+z=6\\), counterclockwise as seen from above. For \\(\\mathbf F=\\langle0,xz,y^2\\rangle\\), set up the circulation as a double integral in the order \\(dy\\,dx\\), without evaluating it."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(\\displaystyle\\int_0^6\\int_0^{3-x/2}(6-2x)\\,dy\\,dx\\). The curl is \\(\\langle2y-x,0,z\\rangle\\). Its dot product with \\(\\langle1,2,1\\rangle\\) is \\(2y-x+z\\), which becomes \\(6-2x\\) on the plane."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "An iterated integral for circulation on a plane",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-125",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Work along an open parabolic arc",
+      "body": [
+        "Find the work of \\(\\mathbf F=\\langle2+y,3x\\rangle\\) along \\(y=4-x^2\\) from \\((-2,0)\\) to \\((2,0)\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(-40/3\\). The straight return along the \\(x\\)-axis contributes \\(-8\\). The resulting loop is clockwise and encloses area \\(\\int_{-2}^2 (4-x^2)\\,dx=32/3\\). The scalar curl is \\(2\\), so the closed work is \\(-64/3\\) and the arc work is \\(-64/3-(-8)\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Work along an open parabolic arc",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-126",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Upward flux on a truncated paraboloid",
+      "body": [
+        "Find the upward flux of \\(\\mathbf F=\\langle x,2y,z+1\\rangle\\) through \\(z=5-x^2-y^2\\) above \\(z=1\\). The surface consists only of the curved part."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(40\\pi\\). Direct substitution with the upward area vector \\(\\langle 2x,2y,1\\rangle\\,dA\\) gives \\(x^2+3y^2+6\\) over the radius-\\(2\\) disk. The three contributions are \\(4\\pi,12\\pi,24\\pi\\).",
+          "Alternatively, close the surface with the disk at \\(z=1\\). The divergence theorem gives \\(4(8\\pi)=32\\pi\\) for the closed surface, and the disk contributes \\(-8\\pi\\), so the curved flux is \\(40\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Upward flux on a truncated paraboloid",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-127",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Rim and curl flux for a spherical cap",
+      "body": [
+        "Let \\(S\\) be the outward spherical cap \\(x^2+y^2+z^2=5,\\ z\\ge1\\), and let \\(\\mathbf F=\\langle-2y,x^2+3x,e^z\\rangle\\).",
+        "(a) Parameterize the rim in the induced direction. (b) Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(\\mathbf r(t)=\\langle2\\cos t,2\\sin t,1\\rangle\\), \\(0\\le t\\le2\\pi\\), counterclockwise from above.",
+          "(b) \\(20\\pi\\). Use the upward disk at \\(z=1\\) with the same rim. The vertical curl component is \\(2x+5\\), and the \\(2x\\) term integrates to zero."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Rim and curl flux for a spherical cap",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-128",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Outward flux through the inner and outer walls",
+      "body": [
+        "For \\(\\mathbf F=\\langle x^3,y^3\\rangle\\), find the outward flux for the annulus \\(1\\le x^2+y^2\\le9\\). Give the contributions from the two circles and the net flux."
+      ],
+      "answer": {
+        "blocks": [
+          "Outer circle: \\(243\\pi/2\\). Inner circle: \\(-3\\pi/2\\). Net: \\(120\\pi\\).",
+          "The outward disk flux at radius \\(R\\) is \\(\\int_0^{2\\pi}\\int_0^R 3r^3\\,dr\\,d\\theta=3\\pi R^4/2\\). The inner circle's outward normal for the annulus points toward the origin, so its flux is the negative of its outward disk flux."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Outward flux through the inner and outer walls",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-129",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "A cylinder wall with an oblique upper edge",
+      "body": [
+        "Set up, but do not evaluate, \\(\\iint_S xy\\,dS\\). Here \\(S\\) is the wall of \\(x^2+z^2=9\\) in the first octant between \\(y=0\\) and \\(y=2-x/3\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Use \\(\\mathbf r(\\theta,y)=\\langle3\\cos\\theta,y,3\\sin\\theta\\rangle\\), \\(0\\le\\theta\\le\\pi/2\\). The upper edge is \\(y=2-\\cos\\theta\\) and \\(dS=3\\,dy\\,d\\theta\\).",
+          "\\(\\displaystyle\\int_0^{\\pi/2}\\int_0^{2-\\cos\\theta}9y\\cos\\theta\\,dy\\,d\\theta\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "A cylinder wall with an oblique upper edge",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-130",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Circulation around a triangle in a vertical plane",
+      "body": [
+        "The path \\(C\\) follows the straight segments \\((2,0,0)\\to(2,3,0)\\to(2,0,2)\\to(2,0,0)\\). Evaluate \\(\\oint_C\\mathbf F\\cdot d\\mathbf r\\) for \\(\\mathbf F=\\langle yz,-z,2y\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(9\\). In the \\(yz\\)-plane the path is counterclockwise as viewed from the positive \\(x\\)-direction, so the normal is \\(\\mathbf i\\). The \\(x\\)-component of curl is \\(R_y-Q_z=3\\), and the triangular area is \\(3\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation around a triangle in a vertical plane",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-131",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation on an annulus around a singularity",
+      "body": [
+        "Let \\(\\mathbf F=\\frac{\\langle-y,x\\rangle}{x^2+y^2}+\\langle0,x\\rangle\\). Find the counterclockwise circulation on each circle of radius \\(1\\) and \\(3\\) centered at the origin, then find the circulation along the full positively oriented boundary between the two circles."
+      ],
+      "answer": {
+        "blocks": [
+          "The counterclockwise values are \\(3\\pi\\) and \\(11\\pi\\), respectively. On a radius-\\(R\\) circle the first field contributes \\(2\\pi\\), while the second contributes \\(\\pi R^2\\).",
+          "The full boundary gives \\(11\\pi-3\\pi=8\\pi\\) because the inner circle runs clockwise. Green's theorem gives the same result on the annulus, where the field is defined and the scalar curl is \\(1\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation on an annulus around a singularity",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-132",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Outward flux through a spherical band",
+      "body": [
+        "Find the outward flux of \\(\\mathbf F=\\langle x,y,z\\rangle\\) on the spherical patch \\(x^2+y^2+z^2=16,\\ 0\\le z\\le2\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(64\\pi\\). The normal component is \\(4\\). The polar angle satisfies \\(\\pi/3\\le\\phi\\le\\pi/2\\), so the flux is \\(\\displaystyle\\int_0^{2\\pi}\\int_{\\pi/3}^{\\pi/2}64\\sin\\phi\\,d\\phi\\,d\\theta=64\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Outward flux through a spherical band",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-133",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Curl flux through four faces of a pyramid",
+      "body": [
+        "Let \\(S\\) be the four triangular faces connecting \\((0,0,2)\\) to the edges of the square \\([-1,1]\\times[-1,1]\\) in the plane \\(z=0\\). Orient each face upward. Find \\(\\iint_S(\\nabla\\times\\mathbf F)\\cdot d\\mathbf S\\) for \\(\\mathbf F=\\langle-yz-2y,xz+x,12xy\\rangle\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "\\(12\\). Shared face edges cancel in the oriented boundary. The remaining boundary is the square, counterclockwise from above. Replace the four faces with the upward base square in Stokes' theorem. There the vertical curl component \\(2z+3\\) is \\(3\\), and the area is \\(4\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Curl flux through four faces of a pyramid",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-134",
+      "review": "final-review",
+      "section": "16.4",
+      "title": "Circulation and outward flux on the same ellipse",
+      "body": [
+        "Let \\(\\mathbf F=\\langle2x-3y,x+y\\rangle\\) and \\(C\\) be the counterclockwise boundary of \\(x^2/4+y^2/9\\le1\\). Find (a) the circulation and (b) the outward flux across \\(C\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "(a) \\(24\\pi\\). The scalar curl \\(Q_x-P_y=4\\) integrates over the ellipse of area \\(6\\pi\\).",
+          "(b) \\(18\\pi\\). The divergence \\(P_x+Q_y=3\\) integrates over the same area."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation and outward flux on the same ellipse",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-135",
+      "review": "final-review",
+      "section": "16.7",
+      "title": "Flux across a cylinder wall and just one disk",
+      "body": [
+        "Let \\(S\\) consist of the curved wall \\(x^2+y^2=4,\\ 0\\le z\\le3\\) together with the top disk at \\(z=3\\). Find the flux of \\(\\mathbf F=\\langle x+y,0,z+1\\rangle\\) using the outward normals of the cylinder. Give the contribution of each included piece."
+      ],
+      "answer": {
+        "blocks": [
+          "Wall: \\(12\\pi\\). With \\(\\mathbf n=\\langle\\cos\\theta,\\sin\\theta,0\\rangle\\) and \\(dS=2\\,d\\theta\\,dz\\), integrate \\(4(\\cos^2\\theta+\\sin\\theta\\cos\\theta)\\).",
+          "Top disk: \\(16\\pi\\), since \\(\\mathbf F\\cdot\\mathbf n=4\\) there. The total is \\(28\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Flux across a cylinder wall and just one disk",
+      "practiceSet": "calc-final-vector-practice"
+    },
+    {
+      "id": "FR-136",
+      "review": "final-review",
+      "section": "16.8",
+      "title": "Circulation around an arc and diameter in a tilted plane",
+      "body": [
+        "In the plane \\(z=3+x\\), a closed curve follows the line from \\((-2,0,1)\\) to \\((2,0,5)\\), then returns along the part of \\(x^2+y^2=4\\) with \\(y\\ge0\\) in that plane. Describe the projected region and evaluate \\(\\oint_C y\\,dz\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "The projection is the upper half-disk \\(x^2+y^2\\le4,\\ y\\ge0\\). Its boundary is traversed counterclockwise from above since the diameter is traversed left to right.",
+          "The circulation is \\(-2\\pi\\). The curl of \\(\\langle0,0,y\\rangle\\) is \\(\\langle1,0,0\\rangle\\). Its dot product with the upward plane area factor \\(\\langle-1,0,1\\rangle\\) is \\(-1\\) over the half-disk of area \\(2\\pi\\)."
+        ]
+      },
+      "source": "Vector Calculus Practice",
+      "kind": "frq",
+      "concept": "Circulation around an arc and diameter in a tilted plane",
+      "practiceSet": "calc-final-vector-practice"
     },
     {
       "id": "CHEM-E1-03",

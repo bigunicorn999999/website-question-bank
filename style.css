@@ -416,3 +416,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 :root[data-mode="dark"] .mcq-option .choice-why{color:#ffd2d0}
 
 .final-guide-pages{margin:0 0 20px;gap:8px}.final-guide-pages button{font:inherit;text-align:left}.final-guide-pages button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+
+#settings-dialog .question-display-setting{grid-template-columns:18px 1fr}
+#settings-dialog .question-display-setting input{width:16px;height:16px;padding:0;margin:0;accent-color:var(--ink)}
+.hide-question-labels .chapter>.card-top>.tag,
+.hide-question-labels .integral>.card-top>.tag,
+.hide-question-labels .chapter>.chapter-body>h3,
+.hide-question-labels .integral>.integral-body>h3,
+.hide-question-labels .chapter .chemistry-path,
+.hide-question-labels .chapter>.answer>.tag,
+.hide-question-labels .key-card>.card-top,
+.hide-question-labels .hint-attribution{display:none}
+.hide-question-labels .card-actions{margin-left:auto}

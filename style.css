@@ -430,3 +430,5 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;bac
 .hide-question-labels .card-actions{margin-left:auto}
 
 .question-label-toggle{display:flex;align-items:center;gap:8px;padding:14px 24px 0;font-size:12px;color:var(--muted);width:fit-content;cursor:pointer}.question-label-toggle input{width:16px;height:16px;padding:0;margin:0;accent-color:var(--ink)}
+
+#reset-page-progress{margin-top:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px}#reset-page-progress:disabled{opacity:.5;cursor:default}

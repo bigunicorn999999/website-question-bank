@@ -26919,7 +26919,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\frac{1}{6}\\).",
-          "Parameterize \\(\\mathbf{r}(t)=\\langle -1+2t, 1+t, 0\\rangle\\) for \\(0\\le t\\le 1\\). Since \\(z=0\\), the integral is \\(\\int_0^1 (-1+2t)(1+t)\\,dt = \\int_0^1 (2t^2+t-1)\\,dt = \\frac{1}{6}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle -1+2t,\\; 1+t,\\; 0 \\rangle, \\quad 0 \\le t \\le 1 \\\\\nd\\mathbf{r} &= \\langle 2, 1, 0 \\rangle\\,dt \\\\\n\\int_C z\\,dx + xy\\,dy &= \\int_0^1 \\big[0(2) + (-1+2t)(1+t)(1)\\big]\\,dt \\\\\n&= \\int_0^1 (2t^2 + t - 1)\\,dt = \\left[\\frac{2}{3}t^3 + \\frac{1}{2}t^2 - t\\right]_0^1 \\\\\n&= \\frac{1}{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -26949,7 +26951,9 @@
       "answer": {
         "blocks": [
           "E. None of these (the flux is \\(24\\pi\\)).",
-          "With upward normal \\(\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle 2x, 2y, 1\\rangle\\), \\(\\mathbf{F}\\cdot(\\mathbf{r}_x\\times\\mathbf{r}_y) = 2x^2+2y^2 + (4-(4-x^2-y^2)) = 3(x^2+y^2)\\). Over \\(x^2+y^2\\le 4\\), \\(\\int_0^{2\\pi}\\int_0^2 3r^3\\,dr\\,d\\theta = 24\\pi\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 4 - x^2 - y^2 \\implies d\\mathbf{S} = \\langle -g_x, -g_y, 1 \\rangle\\,dA \\\\\n&= \\langle 2x, 2y, 1 \\rangle\\,dA \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\big(2x^2 + 2y^2 + 4 - (4 - x^2 - y^2)\\big)\\,dA \\\\\n&= 3(x^2 + y^2)\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 (3r^2)\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{3}{4}r^4\\right]_0^2 = 24\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -26979,7 +26983,9 @@
       "answer": {
         "blocks": [
           "A. \\(20\\pi\\).",
-          "\\(\\operatorname{div}\\mathbf{F} = 1 + 0 + 0 = 1\\), so the flux equals the volume of the cylinder of radius \\(2\\) and height \\(5\\): \\(\\pi(2^2)(5) = 20\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 1 + 0 + 0 = 1 \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2\\int_0^5 (1)\\,r\\,dz\\,dr\\,d\\theta \\\\\n&= 2\\pi(5)\\left[\\frac{r^2}{2}\\right]_0^2 = 20\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27009,7 +27015,9 @@
       "answer": {
         "blocks": [
           "C. \\(\\int_0^{2\\pi}\\int_0^2 (-10r^2\\sin(\\theta) + 8r^2\\cos(\\theta))\\,dr\\,d\\theta\\).",
-          "\\(\\operatorname{curl}\\mathbf{F} = \\langle 10y, 2x, 8x\\rangle\\) and upward \\(d\\mathbf{S} = \\langle -1, 0, 1\\rangle\\,dA\\), giving \\((-10y+8x)\\,dA = (-10r\\sin\\theta + 8r\\cos\\theta)r\\,dr\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 10y,\\; 2x,\\; 8x \\rangle \\\\\nz &= x+4 \\implies d\\mathbf{S}_{\\text{up}} = \\langle -1, 0, 1 \\rangle\\,dA \\\\\n(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= (-10y + 8x)\\,dA \\\\\n&= (-10r\\sin\\theta + 8r\\cos\\theta)r\\,dr\\,d\\theta \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_0^2 \\big(-10r^2\\sin(\\theta) + 8r^2\\cos(\\theta)\\big)\\,dr\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27038,8 +27046,10 @@
       ],
       "answer": {
         "blocks": [
-          "B. \\((0,0),\\; (-2,0),\\; (1,0),\\; (-1,\\sqrt{2}),\\; (-1,-\\sqrt{2})\\) (note: the original PDF had a sign typo printing \\((-1,\\sqrt{2})\\) twice).",
-          "\\(f_y = 2y(x+1)=0\\) gives \\(y=0\\) or \\(x=-1\\). For \\(y=0\\), \\(f_x = x^4+x^3-2x^2 = x^2(x+2)(x-1)=0 \\Rightarrow x=0,-2,1\\). For \\(x=-1\\), \\(f_x = y^2-2=0 \\Rightarrow y=\\pm\\sqrt{2}\\)."
+          "B. \\((0,0),\\; (-2,0),\\; (1,0),\\; (-1,\\sqrt{2}),\\; (-1,-\\sqrt{2})\\)",
+          {
+            "math": "\\begin{aligned}\n\\nabla f(x,y) &= \\langle f_x, f_y \\rangle = \\langle 0, 0 \\rangle \\\\\nf_y &= 2y(x+1) = 0 \\implies y = 0 \\;\\text{ or }\\; x = -1 \\\\\ny = 0:\\quad f_x &= x^4 + x^3 - 2x^2 = x^2(x+2)(x-1) = 0 \\implies x \\in \\{0, -2, 1\\} \\\\\nx = -1:\\quad f_x &= y^2 + 1 - 1 - 2 = y^2 - 2 = 0 \\implies y = \\pm\\sqrt{2} \\\\\n\\text{Critical points:}&\\quad (0,0),\\; (-2,0),\\; (1,0),\\; (-1,\\sqrt{2}),\\; (-1,-\\sqrt{2})\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27069,7 +27079,9 @@
       "answer": {
         "blocks": [
           "E. \\(8\\).",
-          "Parameterize \\(x=2\\cos t,\\; y=2\\sin t\\) for \\(-\\frac{\\pi}{2}\\le t\\le \\frac{\\pi}{2}\\) with \\(ds=2\\,dt\\). Then \\(\\int_{-\\pi/2}^{\\pi/2} 4\\cos t\\,dt = 8\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle 2\\cos t,\\; 2\\sin t \\rangle, \\quad -\\frac{\\pi}{2} \\le t \\le \\frac{\\pi}{2} \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{4\\sin^2 t + 4\\cos^2 t} = 2 \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_{-\\pi/2}^{\\pi/2} (2\\cos t)(2)\\,dt = \\big[4\\sin t\\big]_{-\\pi/2}^{\\pi/2} = 8\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27099,7 +27111,9 @@
       "answer": {
         "blocks": [
           "B. \\(24\\).",
-          "\\(\\mathbf{F} = \\nabla\\left(\\frac{x^3}{3}+\\frac{y^3}{3}\\right)\\) is conservative, so \\(W = f(2,4)-f(-1,1) = \\frac{8+64}{3}-\\frac{-1+1}{3} = 24\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle t,\\; t^2 \\rangle, \\quad -1 \\le t \\le 2 \\\\\n\\mathbf{r}'(t) &= \\langle 1, 2t \\rangle \\\\\nW = \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt &= \\int_{-1}^2 \\langle t^2, t^4 \\rangle \\cdot \\langle 1, 2t \\rangle\\,dt \\\\\n&= \\int_{-1}^2 (t^2 + 2t^5)\\,dt = \\left[\\frac{t^3}{3} + \\frac{t^6}{3}\\right]_{-1}^2 = 24\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27129,7 +27143,9 @@
       "answer": {
         "blocks": [
           "A. \\(50\\sqrt{6}\\).",
-          "\\(\\mathbf{r}_u \\times \\mathbf{r}_v = \\langle 1,2,-4\\rangle \\times \\langle -2,1,3\\rangle = \\langle 10,5,5\\rangle\\), so \\(|\\mathbf{r}_u\\times\\mathbf{r}_v| = 5\\sqrt{6}\\). Area \\(= 5\\sqrt{6}\\cdot 2\\cdot 5 = 50\\sqrt{6}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}_u &= \\langle 1, 2, -4 \\rangle, \\qquad \\mathbf{r}_v = \\langle -2, 1, 3 \\rangle \\\\\n\\mathbf{r}_u \\times \\mathbf{r}_v &= \\langle 10, 5, 5 \\rangle \\\\\n\\|\\mathbf{r}_u \\times \\mathbf{r}_v\\| &= \\sqrt{10^2 + 5^2 + 5^2} = 5\\sqrt{6} \\\\\nA(S) &= \\iint_D \\|\\mathbf{r}_u \\times \\mathbf{r}_v\\|\\,du\\,dv \\\\\n&= \\int_0^5\\int_{-1}^1 5\\sqrt{6}\\,du\\,dv = 5\\sqrt{6}(2)(5) = 50\\sqrt{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27159,7 +27175,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\frac{\\pi}{6}(37\\sqrt{37}-1)\\).",
-          "\\(\\iint_{y^2+z^2\\le 9} \\sqrt{1+4y^2+4z^2}\\,dA = \\int_0^{2\\pi}\\int_0^3 \\sqrt{1+4r^2}\\,r\\,dr\\,d\\theta = \\frac{\\pi}{6}(37\\sqrt{37}-1)\\)."
+          {
+            "math": "\\begin{aligned}\nx = g(y,z) &= y^2 + z^2 \\implies dS = \\sqrt{1 + g_y^2 + g_z^2}\\,dA \\\\\n&= \\sqrt{1 + 4y^2 + 4z^2}\\,dA \\\\\nA(S) &= \\iint_{y^2+z^2\\le 9} \\sqrt{1 + 4(y^2+z^2)}\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^3 \\sqrt{1 + 4r^2}\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{1}{12}(1+4r^2)^{3/2}\\right]_0^3 = \\frac{\\pi}{6}(37\\sqrt{37}-1)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27189,7 +27207,9 @@
       "answer": {
         "blocks": [
           "B. \\(4\\).",
-          "\\(Q_x = 2x-1 = P_y\\), so \\(\\mathbf{F}\\) is conservative with \\(f(x,y) = x^2y - xy + 4x\\), giving \\(f(1,2) = 2 - 2 + 4 = 4\\)."
+          {
+            "math": "\\begin{aligned}\nP_y &= 2x - 1 = Q_x \\implies \\mathbf{F} \\text{ is conservative on } \\mathbb{R}^2 \\\\\nf(x,y) &= \\int P\\,dx = \\int (2xy - y + 4)\\,dx = x^2y - xy + 4x + g(y) \\\\\nf_y &= x^2 - x + g'(y) = Q = x^2 - x \\implies g'(y) = 0 \\implies f(x,y) \\\\\n&= x^2y - xy + 4x \\;\\;(C=0) \\\\\nf(1,2) &= (1)^2(2) - (1)(2) + 4(1) = 4\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27219,7 +27239,9 @@
       "answer": {
         "blocks": [
           "A. \\(6\\).",
-          "\\(\\mathbf{F} = \\nabla(3x+x^2y^2)\\), so \\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = f(1,1)-f(-1,1) = 4 - (-2) = 6\\)."
+          {
+            "math": "\\begin{aligned}\nP_y &= 4xy = Q_x \\implies \\mathbf{F} = \\nabla f \\text{ on } \\mathbb{R}^2 \\\\\nf(x,y) &= \\int (3 + 2xy^2)\\,dx = 3x + x^2y^2 + g(y),\\quad f_y = 2x^2y + g'(y) = 2x^2y \\\\\n&\\implies f(x,y) = 3x + x^2y^2 \\\\\n\\int_C \\mathbf{F}\\cdot d\\mathbf{r} &= f(\\mathbf{r}(1)) - f(\\mathbf{r}(-1)) \\\\\n&= f(1,1) - f(-1,1) = (3+1) - (-3+1) = 6\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27249,7 +27271,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\pi\\sqrt{2}\\).",
-          "\\(|\\mathbf{r}'(t)| = \\sqrt{\\sin^2 t + \\cos^2 t + 1} = \\sqrt{2}\\), so \\(\\int_0^{2\\pi} \\sqrt{2}\\sin^2 t\\,dt = \\pi\\sqrt{2}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle \\cos t, \\sin t, t \\rangle, \\quad 0 \\le t \\le 2\\pi \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{(-\\sin t)^2 + \\cos^2 t + 1^2} = \\sqrt{2} \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^{2\\pi} \\sin^2 t\\sqrt{2}\\,dt = \\sqrt{2}\\int_0^{2\\pi} \\frac{1-\\cos 2t}{2}\\,dt \\\\\n&= \\pi\\sqrt{2}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27279,7 +27303,9 @@
       "answer": {
         "blocks": [
           "D. \\(\\frac{2\\pi}{3}(2\\sqrt{2}-1)\\).",
-          "\\(\\iint_{x^2+y^2\\le 1}\\sqrt{1+y^2+x^2}\\,dA = \\int_0^{2\\pi}\\int_0^1 r\\sqrt{1+r^2}\\,dr\\,d\\theta = \\frac{2\\pi}{3}(2\\sqrt{2}-1)\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= xy \\implies dS = \\sqrt{1 + g_x^2 + g_y^2}\\,dA = \\sqrt{1 + y^2 + x^2}\\,dA \\\\\nA(S) &= \\iint_{x^2+y^2\\le 1} \\sqrt{1 + x^2 + y^2}\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^1 \\sqrt{1 + r^2}\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{1}{3}(1+r^2)^{3/2}\\right]_0^1 = \\frac{2\\pi}{3}(2\\sqrt{2}-1)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27309,7 +27335,9 @@
       "answer": {
         "blocks": [
           "C. \\(0\\).",
-          "By Green's Theorem, \\(Q_x - P_y = 8 - 8 = 0\\), so the closed-loop work is \\(0\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\pm\\iint_D (Q_x - P_y)\\,dA \\\\\nQ_x - P_y &= \\frac{\\partial}{\\partial x}\\big(8x + 9\\cos(y^2)\\big) - \\frac{\\partial}{\\partial y}\\big(8y + 7e^{\\sqrt{x}}\\big) \\\\\n&= 8 - 8 = 0 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\pm\\iint_D 0\\,dA = 0\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27339,7 +27367,9 @@
       "answer": {
         "blocks": [
           "A. \\(5\\pi\\).",
-          "\\(\\iint_{x^2+y^2\\le 1} \\langle 4,-3,5\\rangle\\cdot\\langle -2x,-2y,1\\rangle\\,dA = \\iint_{x^2+y^2\\le 1} (-8x+6y+5)\\,dA = 5\\pi\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= x^2 + y^2 \\implies d\\mathbf{S} = \\langle -g_x, -g_y, 1 \\rangle\\,dA \\\\\n&= \\langle -2x, -2y, 1 \\rangle\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\iint_{x^2+y^2\\le 1} \\langle 4, -3, 5 \\rangle\\cdot\\langle -2x, -2y, 1 \\rangle\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^1 (-8r\\cos\\theta + 6r\\sin\\theta + 5)r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\left[-\\frac{8}{3}\\cos\\theta + 2\\sin\\theta + \\frac{5}{2}\\right]d\\theta \\\\\n&= 5\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27369,7 +27399,9 @@
       "answer": {
         "blocks": [
           "A. \\(\\frac{243\\pi}{4}\\).",
-          "\\(Q_x - P_y = 3x^2+3y^2 = 3r^2\\) over the upper half-disk \\(0\\le r\\le 3,\\; 0\\le\\theta\\le\\pi\\): \\(\\int_0^\\pi\\int_0^3 3r^3\\,dr\\,d\\theta = \\frac{243\\pi}{4}\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= (3x^2 + 3y^2) - 0 = 3r^2 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^\\pi\\int_0^3 (3r^2)\\,r\\,dr\\,d\\theta \\\\\n&= \\pi\\left[\\frac{3}{4}r^4\\right]_0^3 = \\frac{243\\pi}{4}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27399,7 +27431,9 @@
       "answer": {
         "blocks": [
           "C. \\(\\frac{\\sqrt{5}}{6}\\).",
-          "With \\(\\mathbf{r}(t) = \\langle -1+2t, 1+t, 0\\rangle\\), \\(|\\mathbf{r}'(t)| = \\sqrt{5}\\), so \\(\\int_0^1 (2t^2+t-1)\\sqrt{5}\\,dt = \\frac{\\sqrt{5}}{6}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle -1+2t,\\; 1+t,\\; 0 \\rangle, \\quad 0 \\le t \\le 1 \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{2^2 + 1^2 + 0^2} = \\sqrt{5} \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^1 \\big(0 + (-1+2t)(1+t)\\big)\\sqrt{5}\\,dt = \\sqrt{5}\\int_0^1 (2t^2+t-1)\\,dt \\\\\n&= \\frac{\\sqrt{5}}{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27429,7 +27463,9 @@
       "answer": {
         "blocks": [
           "E. \\(\\int_0^{2\\pi}\\int_0^{\\pi/2} (16\\sin^3\\phi)\\,d\\phi\\,d\\theta\\).",
-          "On \\(\\rho=2\\), \\(x^2+y^2 = 4\\sin^2\\phi\\) and \\(dS = 4\\sin\\phi\\,d\\phi\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 2\\sin\\phi\\cos\\theta,\\; 2\\sin\\phi\\sin\\theta,\\; 2\\cos\\phi \\rangle \\\\\n&\\; 0 \\le \\phi \\le \\frac{\\pi}{2},\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\|\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta\\| &= 4\\sin\\phi,\\qquad x^2 + y^2 = 4\\sin^2\\phi \\\\\n\\iint_S (x^2+y^2)\\,dS &= \\int_0^{2\\pi}\\int_0^{\\pi/2} (4\\sin^2\\phi)(4\\sin\\phi)\\,d\\phi\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_0^{\\pi/2} 16\\sin^3\\phi\\,d\\phi\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27458,8 +27494,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\mathbf{r}(\\theta, y) = \\langle 3\\cos\\theta,\\; y,\\; 3\\sin\\theta\\rangle\\), \\(0 \\le \\theta \\le \\frac{\\pi}{2},\\; 1 \\le y \\le 4\\), with \\(|\\mathbf{r}_\\theta \\times \\mathbf{r}_y| = 3\\).",
-          "\\(\\iint_S xyz\\,dS = 27\\int_0^{\\pi/2}\\int_1^4 y\\sin\\theta\\cos\\theta\\,dy\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\theta,y) &= \\langle 3\\cos\\theta,\\; y,\\; 3\\sin\\theta \\rangle \\\\\n&\\; 0 \\le \\theta \\le \\frac{\\pi}{2},\\; 1 \\le y \\le 4 \\\\\n\\|\\mathbf{r}_\\theta \\times \\mathbf{r}_y\\| &= \\|\\langle 3\\cos\\theta, 0, 3\\sin\\theta \\rangle\\| \\\\\n&= 3 \\\\\n\\iint_S xyz\\,dS &= \\int_0^{\\pi/2}\\int_1^4 (3\\cos\\theta)(y)(3\\sin\\theta)(3)\\,dy\\,d\\theta \\\\\n&= 27\\int_0^{\\pi/2}\\int_1^4 y\\sin\\theta\\cos\\theta\\,dy\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27478,8 +27515,9 @@
       ],
       "answer": {
         "blocks": [
-          "By Green's Theorem on \\(D = \\{(x,y)\\mid x^2 \\le y \\le \\sqrt{x},\\; 0 \\le x \\le 1\\}\\), \\(Q_x - P_y = 4 - 1 = 3\\).",
-          "\\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = 3\\int_0^1\\int_{x^2}^{\\sqrt{x}} dy\\,dx = 1\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= 4 - 1 = 3 \\\\\nx^2 = \\sqrt{x} &\\implies x = 0,\\, 1 \\implies D = \\{(x,y)\\mid 0 \\le x \\le 1,\\; x^2 \\le y \\le \\sqrt{x}\\} \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^1\\int_{x^2}^{\\sqrt{x}} 3\\,dy\\,dx \\\\\n&= 3\\int_0^1 (\\sqrt{x} - x^2)\\,dx = 3\\left[\\frac{2}{3}x^{3/2} - \\frac{1}{3}x^3\\right]_0^1 \\\\\n&= 1\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27498,8 +27536,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\operatorname{div}\\mathbf{F} = 2xy + 2xy + 0 = 4xy\\) on \\(E = \\{(x,y,z): 0\\le x\\le 2,\\; 0\\le y\\le 4-2x,\\; 0\\le z\\le 12-6x-3y\\}\\).",
-          "Flux \\(= \\int_0^2\\int_0^{4-2x}\\int_0^{12-6x-3y} 4xy\\,dz\\,dy\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 2xy + 2xy + 0 = 4xy \\\\\n6x + 3y + z = 12 &\\implies 0 \\le z \\le 12 - 6x - 3y,\\qquad 0 \\le y \\le 4 - 2x \\\\\n&\\; 0 \\le x \\le 2 \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^2\\int_0^{4-2x}\\int_0^{12-6x-3y} 4xy\\,dz\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27518,8 +27557,9 @@
       ],
       "answer": {
         "blocks": [
-          "On \\(\\mathbf{r}(x,y) = \\langle x, y, 9-y\\rangle\\) for \\(x^2+y^2\\le 81\\), \\(\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle 0, 1, 1\\rangle\\) and \\(\\operatorname{curl}\\mathbf{F} = \\langle 2, 0, -x\\rangle\\).",
-          "\\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S} = \\iint_{x^2+y^2\\le 81} (-x)\\,dA = -\\int_0^{2\\pi}\\int_0^9 r^2\\cos\\theta\\,dr\\,d\\theta = 0\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 7 - 5,\\; 0 - 0,\\; 0 - x \\rangle = \\langle 2, 0, -x \\rangle \\\\\nz &= 9 - y \\implies d\\mathbf{S}_{\\text{up}} = \\langle 0, 1, 1 \\rangle\\,dA \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{x^2+y^2\\le 81} (-x)\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^9 (-r\\cos\\theta)\\,r\\,dr\\,d\\theta = 0\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27538,8 +27578,9 @@
       ],
       "answer": {
         "blocks": [
-          "Minimize \\(f(x,y,z) = (x+1)^2+(y-2)^2+z^2\\) subject to \\(g(x,y,z) = x^2+y^2-z^2 = 0\\). Setting \\(\\nabla f = \\lambda\\nabla g\\) yields \\(x+1=\\lambda x\\), \\(y-2=\\lambda y\\), \\(z=-\\lambda z\\).",
-          "Closest points: \\(\\left(-\\frac{1}{2},\\; 1,\\; \\pm\\frac{\\sqrt{5}}{2}\\right)\\)."
+          {
+            "math": "\\begin{aligned}\nf(x,y,z) &= (x+1)^2 + (y-2)^2 + z^2, \\qquad g(x,y,z) = x^2 + y^2 - z^2 = 0 \\\\\n\\nabla f &= \\lambda\\nabla g \\implies 2(x+1) = 2\\lambda x,\\quad 2(y-2) = 2\\lambda y,\\quad 2z \\\\\n&= -2\\lambda z \\\\\nz(1+\\lambda) = 0 &\\implies \\lambda = -1 \\;\\text{ or }\\; z = 0 \\\\\n\\lambda = -1:\\; x+1 &= -x \\implies x = -\\frac{1}{2},\\quad y-2 = -y \\implies y = 1,\\quad z^2 \\\\\n&= \\frac{1}{4}+1 = \\frac{5}{4} \\\\\nz = 0 \\implies x^2+y^2 &= 0 \\implies (0,0,0),\\; f(0,0,0) \\\\\n&= 5 > f\\!\\left(-\\frac{1}{2},1,\\pm\\frac{\\sqrt{5}}{2}\\right) = \\frac{5}{2} \\\\\n\\text{Closest points:}&\\quad \\left(-\\frac{1}{2},\\; 1,\\; \\pm\\frac{\\sqrt{5}}{2}\\right)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27558,8 +27599,9 @@
       ],
       "answer": {
         "blocks": [
-          "Boundary \\(C\\) is \\(\\mathbf{r}(t) = \\langle 3\\cos t, 3\\sin t, 0\\rangle\\) for \\(0\\le t\\le 2\\pi\\), so \\(\\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t) = -54\\sin^2 t\\).",
-          "\\(\\iint_S \\operatorname{curl}\\mathbf{F}\\cdot d\\mathbf{S} = -54\\int_0^{2\\pi} \\sin^2 t\\,dt = -54\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r} \\\\\n&= \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt \\\\\n\\partial S:\\; \\mathbf{r}(t) &= \\langle 3\\cos t,\\; 3\\sin t,\\; 0 \\rangle,\\; 0 \\le t \\le 2\\pi \\\\\n\\mathbf{r}'(t) &= \\langle -3\\sin t,\\; 3\\cos t,\\; 0 \\rangle \\\\\n\\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t) &= \\langle 18\\sin t,\\; 0,\\; 3\\cos t \\rangle\\cdot\\langle -3\\sin t,\\; 3\\cos t,\\; 0 \\rangle \\\\\n&= -54\\sin^2 t \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_0^{2\\pi} (-54\\sin^2 t)\\,dt \\\\\n&= -54\\int_0^{2\\pi} \\frac{1-\\cos 2t}{2}\\,dt = -54\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Practice Exam",
@@ -27578,8 +27620,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(|\\mathbf{r}'(t)| = \\sqrt{1 + 4\\sin^2 2t + 4\\cos^2 2t} = \\sqrt{5}\\).",
-          "\\(\\int_0^{2\\pi} (t^2+1)\\sqrt{5}\\,dt = \\sqrt{5}\\left(\\frac{8\\pi^3}{3}+2\\pi\\right)\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle t,\\; \\cos 2t,\\; \\sin 2t \\rangle, \\quad 0 \\le t \\le 2\\pi \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{1^2 + (-2\\sin 2t)^2 + (2\\cos 2t)^2} = \\sqrt{5} \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^{2\\pi} (t^2 + \\cos^2 2t + \\sin^2 2t)\\sqrt{5}\\,dt \\\\\n&= \\sqrt{5}\\left[\\frac{t^3}{3} + t\\right]_0^{2\\pi} \\\\\n&= \\sqrt{5}\\left(\\frac{8\\pi^3}{3} + 2\\pi\\right)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27598,8 +27641,9 @@
       ],
       "answer": {
         "blocks": [
-          "By Green's Theorem on \\(D = [0,3]\\times[0,2]\\), \\(Q_x - P_y = y - 2y = -y\\).",
-          "\\(\\int_0^3\\int_0^2 (-y)\\,dy\\,dx = -6\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= \\frac{\\partial}{\\partial x}(xy) - \\frac{\\partial}{\\partial y}(y^2) = y - 2y \\\\\n&= -y \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^3\\int_0^2 (-y)\\,dy\\,dx \\\\\n&= \\int_0^3 \\left[-\\frac{y^2}{2}\\right]_0^2 dx = \\int_0^3 (-2)\\,dx = -6\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27618,8 +27662,9 @@
       ],
       "answer": {
         "blocks": [
-          "Since \\(\\operatorname{curl}\\mathbf{F} = \\mathbf{0}\\), \\(\\mathbf{F}\\) is conservative with potential \\(f(x,y,z) = 2x^2e^z + \\sin y\\).",
-          "By FTLI, \\(f\\!\\left(1, \\frac{\\pi}{2}, 0\\right) - f(0,0,1) = 3 - 0 = 3\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\times\\mathbf{F} &= \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle \\\\\n&= \\langle 0-0,\\; 4xe^z-4xe^z,\\; 0-0 \\rangle = \\mathbf{0} \\implies \\mathbf{F} = \\nabla f \\\\\nf(x,y,z) &= \\int 4xe^z\\,dx = 2x^2e^z + g(y,z),\\quad f_y = g_y = \\cos y,\\quad f_z \\\\\n&= 2x^2e^z + g_z = 2x^2e^z \\\\\n\\implies f(x,y,z) &= 2x^2e^z + \\sin y \\\\\n\\int_C \\mathbf{F}\\cdot d\\mathbf{r} &= f\\!\\left(\\mathbf{r}\\!\\left(\\frac{\\pi}{2}\\right)\\right) - f(\\mathbf{r}(0)) \\\\\n&= f\\!\\left(1,\\frac{\\pi}{2},0\\right) - f(0,0,1) = (2+1) - (0+0) = 3\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27638,8 +27683,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\mathbf{r}(t) = \\langle 2+t,\\; 1-2t,\\; 1-t\\rangle\\) for \\(0\\le t\\le 1\\), with \\(|\\mathbf{r}'(t)| = \\sqrt{6}\\).",
-          "\\(\\int_0^1 (2+t - (1-t) + 1-2t)\\sqrt{6}\\,dt = 2\\sqrt{6}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle 2+t,\\; 1-2t,\\; 1-t \\rangle, \\quad 0 \\le t \\le 1 \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{1^2 + (-2)^2 + (-1)^2} = \\sqrt{6} \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^1 \\big((2+t) - (1-t) + (1-2t)\\big)\\sqrt{6}\\,dt = \\int_0^1 2\\sqrt{6}\\,dt \\\\\n&= 2\\sqrt{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27658,8 +27704,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(C_1: x=t,\\; y=\\sqrt{t}\\; (0\\le t\\le 9)\\) and \\(C_2: \\mathbf{r}(t) = \\langle 9-3t,\\; 3-3t\\rangle\\; (0\\le t\\le 1)\\).",
-          "\\(\\int_0^9 (t\\sqrt{t}+1)\\,dt + \\int_0^1 \\big[(9-3t)(3-3t)(-3) + 2(3-3t)(-3)\\big]\\,dt\\)."
+          {
+            "math": "\\begin{aligned}\nC_1:\\; \\mathbf{r}_1(t) &= \\langle t,\\; \\sqrt{t} \\rangle, \\quad 0 \\le t \\le 9 \\\\\n\\mathbf{r}_1'(t) &= \\left\\langle 1,\\; \\frac{1}{2\\sqrt{t}} \\right\\rangle \\\\\nC_2:\\; \\mathbf{r}_2(t) &= \\langle 9-3t,\\; 3-3t \\rangle, \\quad 0 \\le t \\le 1 \\\\\n\\mathbf{r}_2'(t) &= \\langle -3, -3 \\rangle \\\\\n\\int_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_{C_1} \\mathbf{F}\\cdot d\\mathbf{r} + \\int_{C_2} \\mathbf{F}\\cdot d\\mathbf{r} \\\\\n&= \\int_0^9 \\left(t\\sqrt{t}(1) + 2\\sqrt{t}\\cdot\\frac{1}{2\\sqrt{t}}\\right)dt + \\int_0^1 \\big[(9-3t)(3-3t)(-3) + 2(3-3t)(-3)\\big]\\,dt \\\\\n&= \\int_0^9 \\big(t\\sqrt{t}+1\\big)\\,dt + \\int_0^1 \\big[-3(9-3t)(3-3t) - 6(3-3t)\\big]\\,dt\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27678,8 +27725,9 @@
       ],
       "answer": {
         "blocks": [
-          "Parameterize \\(x=t,\\; y=2t^2\\) for \\(1 \\le t \\le 2\\).",
-          "\\(W = \\int_1^2 \\big(t\\cos(2t^2) + 8t^3\\big)\\,dt = \\frac{1}{4}\\sin(8) - \\frac{1}{4}\\sin(2) + 30\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle t,\\; 2t^2 \\rangle, \\quad 1 \\le t \\le 2 \\\\\n\\mathbf{r}'(t) &= \\langle 1,\\; 4t \\rangle \\\\\nW = \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt &= \\int_1^2 \\langle t\\cos(2t^2),\\; 2t^2 \\rangle \\cdot \\langle 1,\\; 4t \\rangle\\,dt \\\\\n&= \\int_1^2 \\big(t\\cos(2t^2) + 8t^3\\big)\\,dt \\\\\n&= \\left[\\frac{1}{4}\\sin(2t^2) + 2t^4\\right]_1^2 \\\\\n&= \\frac{1}{4}\\sin(8) - \\frac{1}{4}\\sin(2) + 30\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27698,7 +27746,9 @@
       ],
       "answer": {
         "blocks": [
-          "The path is clockwise around \\(D = \\{(x,y)\\mid 1\\le y\\le 2,\\; y\\le x\\le 4-y\\}\\). By Green's Theorem with negative orientation, \\(W = -\\iint_D (Q_x - P_y)\\,dA = -\\int_1^2\\int_y^{4-y} (-2)\\,dx\\,dy = 2\\)."
+          {
+            "math": "\\begin{aligned}\n(1,1) \\to (2,2) \\to (3,1) \\to (1,1) &\\text{ is CW} \\implies W = -\\iint_D (Q_x - P_y)\\,dA \\\\\nQ_x - P_y &= -2 - 0 = -2, \\qquad D = \\{(x,y)\\mid 1 \\le y \\le 2,\\; y \\le x \\le 4-y\\} \\\\\nW &= -\\int_1^2\\int_y^{4-y} (-2)\\,dx\\,dy = 2\\int_1^2 (4-2y)\\,dy = 2\\big[4y - y^2\\big]_1^2 = 2\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27717,7 +27767,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\int_0^1 \\big(t^2(2) + t^3(2t) + (t^2)(2t)(3t^2)\\big)\\,dt = \\int_0^1 (2t^2 + 2t^4 + 6t^5)\\,dt = \\frac{31}{15}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle t^2,\\; t^3,\\; 2t \\rangle, \\quad 0 \\le t \\le 1 \\\\\nd\\mathbf{r} &= \\langle 2t,\\; 3t^2,\\; 2 \\rangle\\,dt \\\\\n\\int_C y\\,dx + xz\\,dy + x\\,dz &= \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt \\\\\n&= \\int_0^1 \\big[t^3(2t) + (t^2)(2t)(3t^2) + t^2(2)\\big]\\,dt \\\\\n&= \\int_0^1 (2t^2 + 2t^4 + 6t^5)\\,dt \\\\\n&= \\left[\\frac{2}{3}t^3 + \\frac{2}{5}t^5 + t^6\\right]_0^1 = \\frac{31}{15}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27736,8 +27788,9 @@
       ],
       "answer": {
         "blocks": [
-          "Write \\(y = 12 - 4z - 3x\\) over \\(D = \\{(x,z)\\mid 0\\le x\\le 4,\\; 0\\le z\\le (12-3x)/4\\}\\). Since \\(\\sqrt{1+y_x^2+y_z^2} = \\sqrt{1+9+16} = \\sqrt{26}\\):",
-          "\\(A(S) = \\int_0^4\\int_0^{(12-3x)/4} \\sqrt{26}\\,dz\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\ny = g(x,z) &= 12 - 3x - 4z \\implies dS = \\sqrt{1 + g_x^2 + g_z^2}\\,dA \\\\\n&= \\sqrt{1 + (-3)^2 + (-4)^2}\\,dz\\,dx = \\sqrt{26}\\,dz\\,dx \\\\\nD &= \\left\\{(x,z)\\;\\middle|\\; 0 \\le x \\le 4,\\; 0 \\le z \\le \\frac{12-3x}{4}\\right\\} \\\\\nA(S) &= \\iint_D dS = \\int_0^4\\int_0^{(12-3x)/4} \\sqrt{26}\\,dz\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27756,7 +27809,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(A(S) = \\iint_{y^2+z^2\\le 64}\\sqrt{1+64y^2+64z^2}\\,dA = \\int_0^{2\\pi}\\int_0^8 \\sqrt{1+64r^2}\\,r\\,dr\\,d\\theta = \\frac{\\pi}{96}\\left(4097^{3/2}-1\\right)\\)."
+          {
+            "math": "\\begin{aligned}\nx = g(y,z) &= 4y^2 + 4z^2 \\implies dS = \\sqrt{1 + g_y^2 + g_z^2}\\,dA \\\\\n&= \\sqrt{1 + 64y^2 + 64z^2}\\,dA \\\\\nA(S) &= \\iint_{y^2+z^2\\le 64} \\sqrt{1 + 64(y^2+z^2)}\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^8 \\sqrt{1 + 64r^2}\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{1}{192}(1+64r^2)^{3/2}\\right]_0^8 \\\\\n&= \\frac{\\pi}{96}\\left(4097^{3/2}-1\\right)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27775,9 +27830,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(S = S_1 \\cup S_2\\) where:",
-          "\\(S_1: \\mathbf{r}(x,\\theta) = \\langle x,\\; 3\\cos\\theta,\\; 3\\sin\\theta\\rangle\\), \\(0\\le x\\le 2,\\; 0\\le\\theta\\le 2\\pi\\).",
-          "\\(S_2: \\mathbf{r}(r,\\theta) = \\langle 2,\\; r\\cos\\theta,\\; r\\sin\\theta\\rangle\\), \\(0\\le r\\le 3,\\; 0\\le\\theta\\le 2\\pi\\) (or \\(\\mathbf{r}(y,z) = \\langle 2,y,z\\rangle,\\; y^2+z^2\\le 9\\))."
+          {
+            "math": "\\begin{aligned}\nS &= S_1 \\cup S_2 \\\\\nS_1\\text{ (cylinder)}:\\quad \\mathbf{r}_1(x,\\theta) &= \\langle x,\\; 3\\cos\\theta,\\; 3\\sin\\theta \\rangle \\\\\n&\\; 0 \\le x \\le 2,\\; 0 \\le \\theta \\le 2\\pi \\\\\nS_2\\text{ (disk)}:\\quad \\mathbf{r}_2(r,\\theta) &= \\langle 2,\\; r\\cos\\theta,\\; r\\sin\\theta \\rangle \\\\\n&\\; 0 \\le r \\le 3,\\; 0 \\le \\theta \\le 2\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27796,8 +27851,9 @@
       ],
       "answer": {
         "blocks": [
-          "With \\(\\rho = 4\\) and \\(4\\cos\\phi = 2 \\Rightarrow \\phi = \\frac{\\pi}{3}\\), \\(dS = 16\\sin\\phi\\,d\\phi\\,d\\theta\\).",
-          "\\(\\iint_S z\\,dS = \\int_0^{2\\pi}\\int_0^{\\pi/3} (4\\cos\\phi)(16\\sin\\phi)\\,d\\phi\\,d\\theta = 48\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 4\\sin\\phi\\cos\\theta,\\; 4\\sin\\phi\\sin\\theta,\\; 4\\cos\\phi \\rangle \\\\\n4\\cos\\phi \\ge 2 &\\implies 0 \\le \\phi \\le \\frac{\\pi}{3},\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\|\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta\\| &= 16\\sin\\phi \\\\\n\\iint_S z\\,dS &= \\int_0^{2\\pi}\\int_0^{\\pi/3} (4\\cos\\phi)(16\\sin\\phi)\\,d\\phi\\,d\\theta \\\\\n&= 2\\pi\\big[32\\sin^2\\phi\\big]_0^{\\pi/3} = 48\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27816,8 +27872,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle -e^y, -xe^y, 1\\rangle\\), so \\(\\mathbf{F}\\cdot(\\mathbf{r}_x\\times\\mathbf{r}_y) = -4x^3e^y\\).",
-          "\\(\\int_0^1\\int_0^1 (-4x^3e^y)\\,dy\\,dx = 1 - e\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= xe^y \\implies d\\mathbf{S} = \\langle -g_x, -g_y, 1 \\rangle\\,dx\\,dy \\\\\n&= \\langle -e^y, -xe^y, 1 \\rangle\\,dx\\,dy \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\langle xy,\\; 4x^2,\\; y(xe^y) \\rangle\\cdot\\langle -e^y,\\; -xe^y,\\; 1 \\rangle\\,dx\\,dy \\\\\n&= (-xye^y - 4x^3e^y + xye^y)\\,dx\\,dy = -4x^3e^y\\,dx\\,dy \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^1\\int_0^1 (-4x^3e^y)\\,dy\\,dx \\\\\n&= \\big[-x^4\\big]_0^1\\big[e^y\\big]_0^1 = 1 - e\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27836,8 +27893,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle -2x, -2y, 1\\rangle\\) over \\(x^2+y^2\\le 6\\).",
-          "\\(\\text{Flux} = \\int_0^{2\\pi}\\int_0^{\\sqrt{6}} \\big(-2r^3\\cos\\theta - 2r^2\\cos\\theta\\sin\\theta + r\\sin\\theta\\big)r\\,dr\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= x^2 + y^2 + 3 \\implies d\\mathbf{S} = \\langle -2x, -2y, 1 \\rangle\\,dA \\\\\nx^2 + y^2 + 3 \\le 9 &\\implies x^2 + y^2 \\le 6 \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\langle x^2 + y^2,\\; x,\\; y \\rangle\\cdot\\langle -2x, -2y, 1 \\rangle\\,dA \\\\\n&= (-2x(x^2+y^2) - 2xy + y)\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^{\\sqrt{6}} \\big(-2r^3\\cos\\theta - 2r^2\\cos\\theta\\sin\\theta + r\\sin\\theta\\big)\\,r\\,dr\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27856,8 +27914,9 @@
       ],
       "answer": {
         "blocks": [
-          "On \\(\\mathbf{r}(x,y) = \\langle x, y, 3-3x-y\\rangle\\), \\(\\mathbf{r}_x\\times\\mathbf{r}_y = \\langle 3,1,1\\rangle\\) and \\(\\operatorname{curl}\\mathbf{F}\\cdot\\langle 3,1,1\\rangle = -15+15x+8y\\).",
-          "\\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_0^1\\int_0^{3-3x} (-15+15x+8y)\\,dy\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0 - 0,\\; y - 4z,\\; 2y - z \\rangle \\\\\nz &= 3 - 3x - y \\implies d\\mathbf{S}_{\\text{up}} = \\langle 3, 1, 1 \\rangle\\,dy\\,dx \\\\\n(\\nabla\\times\\mathbf{F})\\cdot\\langle 3, 1, 1 \\rangle &= 0 + (y - 4z) + (2y - z) \\\\\n&= 3y - 5(3 - 3x - y) = -15 + 15x + 8y \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^1\\int_0^{3-3x} (-15 + 15x + 8y)\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27876,8 +27935,9 @@
       ],
       "answer": {
         "blocks": [
-          "Boundary \\(C\\) is \\(\\mathbf{r}(t) = \\langle \\sqrt{6}\\cos t,\\; \\sqrt{6}\\sin t,\\; 3\\rangle\\) for \\(0\\le t\\le 2\\pi\\).",
-          "\\(\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = 6\\sqrt{6}\\int_0^{2\\pi} \\sin^2\\theta\\cos\\theta\\,d\\theta = 0\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r} \\\\\n\\partial S:\\; \\mathbf{r}(t) &= \\langle \\sqrt{6}\\cos t,\\; \\sqrt{6}\\sin t,\\; 3 \\rangle,\\; 0 \\le t \\le 2\\pi \\\\\n\\mathbf{r}'(t) &= \\langle -\\sqrt{6}\\sin t,\\; \\sqrt{6}\\cos t,\\; 0 \\rangle \\\\\n\\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi} \\langle 0,\\; 6\\sin^2 t,\\; 6\\cos t\\sin t \\rangle\\cdot\\langle -\\sqrt{6}\\sin t,\\; \\sqrt{6}\\cos t,\\; 0 \\rangle\\,dt \\\\\n&= 6\\sqrt{6}\\int_0^{2\\pi} \\sin^2 t\\cos t\\,dt \\\\\n&= 6\\sqrt{6}\\left[\\frac{\\sin^3 t}{3}\\right]_0^{2\\pi} = 0\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27896,8 +27956,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\operatorname{div}\\mathbf{F} = 2\\) on \\(E = \\{(r,\\theta,z)\\mid 0\\le r\\le 3,\\; 0\\le\\theta\\le 2\\pi,\\; 1\\le z\\le 7-r\\cos\\theta\\}\\).",
-          "Flux \\(= \\int_0^3\\int_0^{2\\pi}\\int_1^{7-r\\cos\\theta} 2r\\,dz\\,d\\theta\\,dr\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 0 + 0 + 2 = 2 \\\\\nE &= \\{(r,\\theta,z)\\mid 0 \\le r \\le 3,\\; 0 \\le \\theta \\le 2\\pi,\\; 1 \\le z \\le 7 - r\\cos\\theta\\} \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^3\\int_0^{2\\pi}\\int_1^{7-r\\cos\\theta} 2r\\,dz\\,d\\theta\\,dr\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27916,8 +27977,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\operatorname{div}\\mathbf{F} = y + 2y = 3y\\).",
-          "In the order \\(dy\\,dz\\,dx\\) (exact for \\(y+z=2\\)): \\(\\int_{-1}^1\\int_0^{1-x^2}\\int_0^{2-z} 3y\\,dy\\,dz\\,dx\\). (Note: the review PDF key wrote \\(\\int_{-1}^1\\int_0^2\\int_0^{1-x^2} 3y\\,dz\\,dy\\,dx\\), which omits the slanted plane \\(y+z=2\\).)"
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = y + 2y + 0 = 3y \\\\\nE &= \\{(x,y,z)\\mid -1 \\le x \\le 1,\\; 0 \\le z \\le 1-x^2,\\; 0 \\le y \\le 2-z\\} \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_{-1}^1\\int_0^{1-x^2}\\int_0^{2-z} 3y\\,dy\\,dz\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27936,8 +27998,9 @@
       ],
       "answer": {
         "blocks": [
-          "Critical points: \\((-4,0),\\; (-4,4),\\; (2,0),\\; (2,4)\\), with \\(D = (-12x-12)(6y-12)\\).",
-          "Saddle points at \\((-4,0)\\) and \\((2,4)\\); local minimum \\(f(-4,4) = -172\\); local maximum \\(f(2,0) = 76\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\langle -6x^2 - 12x + 48,\\; 3y^2 - 12y \\rangle = \\langle 0, 0 \\rangle \\\\\n-6(x+4)(x-2) &= 0 \\implies x = -4,\\, 2, \\qquad 3y(y-4) = 0 \\implies y = 0,\\, 4 \\\\\nD(x,y) &= f_{xx}f_{yy} - (f_{xy})^2 = (-12x-12)(6y-12) - 0^2 \\\\\n(-4,0):\\; D &= (36)(-12) = -432 < 0 \\implies \\text{saddle point} \\\\\n(2,4):\\; D &= (-36)(12) = -432 < 0 \\implies \\text{saddle point} \\\\\n(-4,4):\\; D &= (36)(12) = 432 > 0,\\; f_{xx} = 36 > 0 \\implies \\text{local min } f(-4,4) \\\\\n&= -172 \\\\\n(2,0):\\; D &= (-36)(-12) = 432 > 0,\\; f_{xx} = -36 < 0 \\implies \\text{local max } f(2,0) \\\\\n&= 76\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27956,8 +28019,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\nabla f = \\lambda\\nabla g\\) gives \\(4x=\\lambda y,\\; 4y=\\lambda x,\\; xy=1 \\Rightarrow (x,y) = (1,1)\\) and \\((-1,-1)\\).",
-          "Minimum value is \\(f(1,1) = f(-1,-1) = 4\\); there is no maximum on \\(xy=1\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\lambda\\nabla g,\\; g=1 \\implies \\langle 4x, 4y \\rangle \\\\\n&= \\lambda\\langle y, x \\rangle,\\quad xy = 1 \\\\\n\\lambda &= \\frac{4x}{y} = \\frac{4y}{x} \\implies x^2 = y^2,\\; xy = 1 \\implies (x,y) \\\\\n&= (1,1),\\; (-1,-1) \\\\\nf(1,1) &= f(-1,-1) = 4 \\\\\n\\lim_{x\\to\\infty} f\\!\\left(x,\\frac{1}{x}\\right) &= \\lim_{x\\to\\infty}\\left(2x^2+\\frac{2}{x^2}\\right) \\\\\n&= \\infty \\\\\n\\text{Minimum:}&\\quad 4, \\qquad \\text{Maximum: none}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Exam Review",
@@ -27976,9 +28040,9 @@
       ],
       "answer": {
         "blocks": [
-          "Critical points: \\((0,0)\\), \\((2,0)\\), and \\((-2,0)\\), with \\(D = (3x^2-4)(2x) - 4y^2\\).",
-          "\\((2,0)\\) is a local minimum (\\(D = 32 > 0,\\; f_{xx} = 8 > 0\\)); \\((-2,0)\\) is a saddle point (\\(D = -32 < 0\\)).",
-          "At \\((0,0)\\), \\(D = 0\\) (inconclusive), but it is a saddle point: along \\(y = 0\\), \\(f(x,0) = x^2\\!\\left(\\frac{x^2}{4} - 2\\right) < 0\\) near the origin for \\(x \\ne 0\\); along \\(x = \\frac{y^2}{4}\\) (or \\((x,y)=(\\varepsilon,\\sqrt{3\\varepsilon})\\) for \\(\\varepsilon > 0\\)), \\(f > 0\\) near the origin."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\langle x^3 - 4x + y^2,\\; 2xy \\rangle = \\langle 0, 0 \\rangle \\\\\nf_y = 2xy = 0 &\\implies x = 0 \\;\\text{ or }\\; y = 0 \\\\\nx = 0:\\; y^2 = 0 &\\implies (0,0) \\\\\ny &= 0:\\; x(x^2-4) = 0 \\implies (0,0),\\; (2,0),\\; (-2,0) \\\\\nD(x,y) &= f_{xx}f_{yy} - (f_{xy})^2 = (3x^2-4)(2x) - (2y)^2 \\\\\n(2,0):\\; D &= (8)(4) - 0 = 32 > 0,\\; f_{xx} = 8 > 0 \\implies \\text{local min} \\\\\n(-2,0):\\; D &= (8)(-4) - 0 = -32 < 0 \\implies \\text{saddle point} \\\\\n(0,0):\\; D &= 0 \\implies \\text{test } f(x,y)-f(0,0) \\text{ along curves through } (0,0): \\\\\nf(x,0) &= x^2\\!\\left(\\frac{x^2}{4}-2\\right) < 0 \\quad (0<|x|<2\\sqrt{2}) \\\\\nf\\!\\left(\\varepsilon,\\sqrt{3\\varepsilon}\\right) &= \\frac{\\varepsilon^4}{4}+\\varepsilon^2 > 0 \\quad (\\varepsilon > 0) \\\\\n&\\implies (0,0) \\text{ is a saddle point}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -27998,9 +28062,9 @@
       ],
       "answer": {
         "blocks": [
-          "Closest point: \\((\\sqrt{6}, 0, 0)\\) at distance \\(\\sqrt{6} - 2\\). Farthest point: \\((-\\sqrt{6}, 0, 0)\\) at distance \\(\\sqrt{6} + 2\\).",
-          "The Lagrange equations \\(x-2 = \\lambda x\\), \\(y = 2\\lambda y\\), \\(z = \\lambda z\\) force \\(z = 0\\) (since \\(z \\ne 0 \\Rightarrow \\lambda = 1\\), contradicting \\(x-2=\\lambda x\\)) and \\(y = 0\\) (since \\(y \\ne 0 \\Rightarrow \\lambda = \\frac{1}{2} \\Rightarrow x = 4\\), impossible on the ellipsoid).",
-          "Because the ellipsoid is compact (closed and bounded) and distance is continuous, absolute extrema exist and must occur among these two candidates."
+          {
+            "math": "\\begin{aligned}\nf(x,y,z) &= (x-2)^2 + y^2 + z^2, \\qquad g(x,y,z) = x^2 + 2y^2 + z^2 = 6 \\\\\n\\nabla f &= \\lambda\\nabla g \\implies x-2 = \\lambda x,\\quad y = 2\\lambda y,\\quad z \\\\\n&= \\lambda z \\\\\nz(1-\\lambda) = 0:\\; \\lambda = 1 &\\implies -2 = 0 \\text{ (impossible)} \\implies z = 0 \\\\\ny(1-2\\lambda) = 0:\\; \\lambda = \\frac{1}{2} &\\implies x = 4 \\implies 16 + 2y^2 = 6 \\text{ (impossible)} \\implies y = 0 \\\\\ny = z = 0 \\implies x^2 &= 6 \\\\\n&\\implies (\\pm\\sqrt{6}, 0, 0) \\quad (g=6 \\text{ compact} \\implies \\text{abs. extrema exist}) \\\\\n\\text{Closest: } (\\sqrt{6},0,0),\\; d_{\\min} &= \\sqrt{6}-2 \\\\\n\\text{Farthest: } (-\\sqrt{6},0,0),\\; d_{\\max} &= \\sqrt{6}+2\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -28020,9 +28084,9 @@
       ],
       "answer": {
         "blocks": [
-          "Work along the parabola: \\(-\\frac{128}{15}\\).",
-          "Closing with the segment from \\((-2,0)\\) to \\((2,0)\\) forms a counterclockwise loop, on which \\(\\oint \\mathbf{F}\\cdot d\\mathbf{r} = \\int_{-2}^{2}\\int_0^{4-x^2} (2xy + 3x^2 - 2y)\\,dy\\,dx = -\\frac{128}{15}\\).",
-          "Along the \\(x\\)-axis segment, \\(y = 0\\) and \\(dy = 0\\), so its work is \\(0\\)."
+          {
+            "math": "\\begin{aligned}\nC_2:\\; \\mathbf{r}_2(x) &= \\langle x, 0 \\rangle,\\; -2 \\le x \\le 2 \\text{ closes } C_1 \\text{ CCW} \\\\\n&\\implies \\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D (Q_x - P_y)\\,dA - \\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r} \\\\\n\\int_{C_2} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_{-2}^2 \\langle 0, x^3 \\rangle \\cdot \\langle 1, 0 \\rangle\\,dx \\\\\n&= 0 \\\\\n\\iint_D (Q_x - P_y)\\,dA &= \\int_{-2}^2\\int_0^{4-x^2} (2xy + 3x^2 - 2y)\\,dy\\,dx \\\\\n&= \\int_{-2}^2 \\Big[xy^2 + 3x^2y - y^2\\Big]_0^{4-x^2} dx \\\\\n&= \\int_{-2}^2 \\big(x(4-x^2)^2 - 4x^4 + 20x^2 - 16\\big)\\,dx \\\\\n&= 2\\left[-\\frac{4}{5}x^5 + \\frac{20}{3}x^3 - 16x\\right]_0^2 = -\\frac{128}{15} \\\\\n\\int_{C_1} \\mathbf{F}\\cdot d\\mathbf{r} &= -\\frac{128}{15} - 0 = -\\frac{128}{15}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -28042,9 +28106,9 @@
       ],
       "answer": {
         "blocks": [
-          "Parametrization: \\(\\mathbf{r}(r,\\theta) = \\langle r\\cos\\theta,\\; r\\sin\\theta,\\; 9-r^2\\rangle\\) with \\(2 \\le r \\le 3\\) and \\(0 \\le \\theta \\le 2\\pi\\).",
-          "Surface area: \\(\\int_0^{2\\pi}\\int_2^3 r\\sqrt{1+4r^2}\\,dr\\,d\\theta = \\frac{\\pi}{6}\\left(37\\sqrt{37} - 17\\sqrt{17}\\right)\\).",
-          "Upward flux: \\(\\int_0^{2\\pi}\\int_2^3 (9 + r^2)r\\,dr\\,d\\theta = \\frac{155\\pi}{2}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(r,\\theta) &= \\langle r\\cos\\theta,\\; r\\sin\\theta,\\; 9-r^2 \\rangle \\\\\n0 \\le 9-r^2 \\le 5 &\\implies 2 \\le r \\le 3,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_r \\times \\mathbf{r}_\\theta &= \\langle 2r^2\\cos\\theta,\\; 2r^2\\sin\\theta,\\; r \\rangle \\quad (z\\text{-comp } r>0 \\implies \\text{upward}) \\\\\n\\|\\mathbf{r}_r\\times\\mathbf{r}_\\theta\\| &= r\\sqrt{1+4r^2} \\\\\nA(S) &= \\int_0^{2\\pi}\\int_2^3 r\\sqrt{1+4r^2}\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{1}{12}(1+4r^2)^{3/2}\\right]_2^3 \\\\\n&= \\frac{\\pi}{6}\\left(37\\sqrt{37} - 17\\sqrt{17}\\right) \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_2^3 \\langle r\\cos\\theta, r\\sin\\theta, 9-r^2 \\rangle\\cdot\\langle 2r^2\\cos\\theta, 2r^2\\sin\\theta, r \\rangle\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_2^3 (9r + r^3)\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{9}{2}r^2 + \\frac{1}{4}r^4\\right]_2^3 = \\frac{155\\pi}{2}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -28064,9 +28128,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = 0\\).",
-          "With upward normal \\(\\langle -2, 1, 1\\rangle\\) and \\(\\operatorname{curl}\\mathbf{F} = \\langle 2xy,\\; y-y^2,\\; 3x^2-z\\rangle\\), the integrand over \\((x-1)^2 + y^2 \\le 4\\) is \\(3x^2 - 4xy - y^2 - 2x + 2y - 3\\).",
-          "Shifting \\(u = x-1,\\; v = y\\) gives \\(3u^2 - v^2 - 2 - 4uv - 2v + 4u\\), whose integral over the disk \\(u^2+v^2\\le 4\\) is \\(12\\pi - 4\\pi - 8\\pi = 0\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 2xy - 0,\\; y - y^2,\\; 3x^2 - z \\rangle \\\\\nz &= 2x - y + 3 \\implies d\\mathbf{S}_{\\text{up}} = \\langle -2, 1, 1 \\rangle\\,dA \\\\\n(\\nabla\\times\\mathbf{F})\\cdot\\langle -2, 1, 1 \\rangle &= -4xy + y - y^2 + 3x^2 - (2x - y + 3) \\\\\n&= 3x^2 - 4xy - y^2 - 2x + 2y - 3 \\\\\nx = 1 + r\\cos\\theta,\\; y &= r\\sin\\theta \\implies \\text{integrand } \\\\\n&= 3r^2\\cos^2\\theta - r^2\\sin^2\\theta - 4r^2\\sin\\theta\\cos\\theta + 4r\\cos\\theta - 2r\\sin\\theta - 2 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_0^2 \\big(3r^2\\cos^2\\theta - r^2\\sin^2\\theta - 4r^2\\sin\\theta\\cos\\theta + 4r\\cos\\theta - 2r\\sin\\theta - 2\\big)r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\big(12\\cos^2\\theta - 4\\sin^2\\theta - 4\\big)\\,d\\theta = 12\\pi - 4\\pi - 8\\pi \\\\\n&= 0\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -28086,8 +28150,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\operatorname{div}\\mathbf{F} = 2xy + 2yz + 2xz\\).",
-          "Flux \\(= \\int_{\\frac{-1-\\sqrt{17}}{2}}^{\\frac{-1+\\sqrt{17}}{2}}\\int_0^{\\sqrt{4-x-x^2}}\\int_{x^2+y^2}^{4-x} (2xy + 2yz + 2xz)\\,dz\\,dy\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 2xy + 2yz + 2xz \\\\\nx^2 + y^2 &= 4 - x \\implies y = \\sqrt{4 - x - x^2}\\; (y\\ge 0) \\\\\nx^2 + x - 4 &= 0 \\implies x = \\frac{-1\\pm\\sqrt{17}}{2} \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_{\\frac{-1-\\sqrt{17}}{2}}^{\\frac{-1+\\sqrt{17}}{2}}\\int_0^{\\sqrt{4-x-x^2}}\\int_{x^2+y^2}^{4-x} (2xy + 2yz + 2xz)\\,dz\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Hard Practice Set",
@@ -28108,7 +28173,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\frac{\\langle-1,3,-2\\rangle}{\\sqrt{14}}\\)",
-          "The gradient at the point is \\(\\langle-2,6,-4\\rangle\\). Its length is \\(2\\sqrt{14}\\), so divide by that length to get the unit direction."
+          {
+            "math": "\\begin{aligned}\n\\nabla f(x,y,z) &= \\langle f_x, f_y, f_z \\rangle = \\langle 2x, 6y, -4z \\rangle \\\\\n\\nabla f(-1,1,1) &= \\langle -2, 6, -4 \\rangle \\\\\n\\|\\nabla f(-1,1,1)\\| &= \\sqrt{(-2)^2 + 6^2 + (-4)^2} = 2\\sqrt{14} \\\\\n\\mathbf{u} &= \\frac{\\nabla f(-1,1,1)}{\\|\\nabla f(-1,1,1)\\|} \\\\\n&= \\frac{\\langle -2, 6, -4 \\rangle}{2\\sqrt{14}} \\\\\n&= \\frac{\\langle -1, 3, -2 \\rangle}{\\sqrt{14}}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28137,7 +28204,9 @@
       "answer": {
         "blocks": [
           "D. It is tangent to circles about the origin, points clockwise, and gets stronger farther out.",
-          "The dot product with \\(\\langle x,y\\rangle\\) is zero, so the vectors are tangent. At \\((1,0)\\) the field points down, so it goes clockwise. Its magnitude is \\(2\\sqrt{x^2+y^2}\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{F}(x,y)\\cdot\\mathbf{r}(x,y) &= \\langle 2y, -2x \\rangle \\cdot \\langle x, y \\rangle \\\\\n&= 0 \\implies \\mathbf{F} \\perp \\mathbf{r} \\text{ (tangent to } x^2+y^2=R^2\\text{)} \\\\\n\\mathbf{F}(1,0) &= \\langle 0, -2 \\rangle \\implies \\text{clockwise orientation} \\\\\n\\|\\mathbf{F}(x,y)\\| &= \\sqrt{(2y)^2 + (-2x)^2} \\\\\n&= 2\\sqrt{x^2+y^2} \\;\\text{(increases with radius)}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28166,7 +28235,9 @@
       "answer": {
         "blocks": [
           "A. \\(-18\\)",
-          "Use \\(x=3\\cos t\\), \\(ds=3\\,dt\\), and \\(\\pi/2\\le t\\le3\\pi/2\\). The integral is \\(9[\\sin t]_{\\pi/2}^{3\\pi/2}=-18\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle 3\\cos t,\\; 3\\sin t \\rangle, \\quad \\frac{\\pi}{2} \\le t \\le \\frac{3\\pi}{2} \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{9\\sin^2 t + 9\\cos^2 t} = 3 \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_{\\pi/2}^{3\\pi/2} (3\\cos t)(3)\\,dt = \\big[9\\sin t\\big]_{\\pi/2}^{3\\pi/2} = -18\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28195,7 +28266,9 @@
       "answer": {
         "blocks": [
           "E. \\(4\\pi\\sqrt{13}\\)",
-          "On the helix, \\(x^2+y^2=4\\) and \\(\\|\\mathbf r'(t)\\|=\\sqrt{4+9}=\\sqrt{13}\\). Both factors are constant."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}'(t) &= \\langle -2\\sin t,\\; 2\\cos t,\\; 3 \\rangle \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{4\\sin^2 t + 4\\cos^2 t + 9} = \\sqrt{13} \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^\\pi (4\\cos^2 t + 4\\sin^2 t)\\sqrt{13}\\,dt = \\int_0^\\pi 4\\sqrt{13}\\,dt \\\\\n&= 4\\pi\\sqrt{13}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28224,7 +28297,9 @@
       "answer": {
         "blocks": [
           "C. \\(5\\)",
-          "On the segment \\(x=2t,\\ y=1+3t,\\ z=2-2t\\) for \\(0\\le t\\le1\\), the integrand becomes \\(2(2-2t)+3(2t)=4+2t\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle 2t,\\; 1+3t,\\; 2-2t \\rangle, \\quad 0 \\le t \\le 1 \\\\\nd\\mathbf{r} &= \\langle 2,\\; 3,\\; -2 \\rangle\\,dt \\\\\n\\int_C z\\,dx + x\\,dy &= \\int_0^1 \\big[(2-2t)(2) + (2t)(3)\\big]\\,dt = \\int_0^1 (4 + 2t)\\,dt \\\\\n&= \\big[4t + t^2\\big]_0^1 = 5\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28253,7 +28328,9 @@
       "answer": {
         "blocks": [
           "D. \\(\\frac{45}{2}\\)",
-          "The segment has length \\(5\\). The scalar varies linearly from \\(-1\\) to \\(10\\), so its average along the segment is \\(9/2\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(t) &= \\langle -1+3t,\\; 2,\\; 4t \\rangle, \\quad 0 \\le t \\le 1 \\\\\n\\|\\mathbf{r}'(t)\\| &= \\sqrt{3^2 + 0^2 + 4^2} = 5 \\\\\n\\int_C f\\,ds &= \\int_a^b f(\\mathbf{r}(t))\\,\\|\\mathbf{r}'(t)\\|\\,dt \\\\\n&= \\int_0^1 \\big((-1+3t) + 2(4t)\\big)(5)\\,dt = 5\\int_0^1 (-1+11t)\\,dt \\\\\n&= 5\\left[-t + \\frac{11}{2}t^2\\right]_0^1 = \\frac{45}{2}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28282,7 +28359,9 @@
       "answer": {
         "blocks": [
           "C. \\(19\\)",
-          "Integrate the first component to get \\(2x^2y+3x+g(y)\\), then match the second to get \\(g(y)=3y^2+C\\). The normalization gives \\(C=0\\)."
+          {
+            "math": "\\begin{aligned}\nf(x,y) &= \\int f_x\\,dx = \\int (4xy+3)\\,dx = 2x^2y + 3x + g(y) \\\\\nf_y &= 2x^2 + g'(y) = 2x^2 + 6y \\implies g'(y) = 6y \\implies g(y) = 3y^2 + C \\\\\nf(0,0) &= 0 \\implies C = 0 \\implies f(x,y) = 2x^2y + 3x + 3y^2 \\\\\nf(1,2) &= 2(1)^2(2) + 3(1) + 3(2)^2 = 19\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28311,7 +28390,9 @@
       "answer": {
         "blocks": [
           "A. \\(-11\\)",
-          "A potential is \\(f=xyz+z^2\\). The endpoints are \\((2,1,3)\\) and \\((1,0,2)\\), so the work is \\(4-15=-11\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\times\\mathbf{F} &= \\langle x-x,\\; y-y,\\; z-z \\rangle = \\mathbf{0} \\implies \\mathbf{F} \\\\\n&= \\nabla f \\\\\nf(x,y,z) &= \\int yz\\,dx = xyz + g(y,z),\\quad f_y = xz + g_y = xz,\\quad f_z = xy + g_z \\\\\n&= xy + 2z \\\\\n\\implies f(x,y,z) &= xyz + z^2 \\\\\n\\int_C \\mathbf{F}\\cdot d\\mathbf{r} &= f(\\mathbf{r}(1)) - f(\\mathbf{r}(0)) \\\\\n&= f(1,0,2) - f(2,1,3) = (0+4) - (6+9) = -11\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28340,7 +28421,9 @@
       "answer": {
         "blocks": [
           "E. \\(6\\pi\\)",
-          "The disk contains the excluded origin. On \\(\\mathbf r(t)=\\langle 2\\cos t,2\\sin t\\rangle\\), the dot product \\(\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\) is \\(3\\), giving \\(6\\pi\\) over one turn."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{0} &\\notin D = \\mathbb{R}^2\\setminus\\{(0,0)\\} \\text{ (not simply connected; FTLI does not apply)} \\\\\n\\mathbf{r}(t) &= \\langle 2\\cos t,\\; 2\\sin t \\rangle,\\; 0 \\le t \\le 2\\pi \\\\\n\\mathbf{r}'(t) &= \\langle -2\\sin t,\\; 2\\cos t \\rangle \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi} \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt \\\\\n&= \\int_0^{2\\pi} \\frac{3}{4}\\langle -2\\sin t, 2\\cos t \\rangle\\cdot\\langle -2\\sin t, 2\\cos t \\rangle\\,dt \\\\\n&= \\int_0^{2\\pi} 3\\,dt = 6\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28369,7 +28452,9 @@
       "answer": {
         "blocks": [
           "C. \\(6\\)",
-          "Green's counterclockwise integrand is \\(Q_x-P_y=2-3y\\). The double integral is \\(3(4-6)=-6\\), and the clockwise direction reverses the sign."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= -\\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CW}) \\\\\nQ_x - P_y &= (y+2) - 4y = 2 - 3y \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= -\\int_0^3\\int_0^2 (2-3y)\\,dy\\,dx \\\\\n&= -\\int_0^3 \\left[2y - \\frac{3}{2}y^2\\right]_0^2 dx = -\\int_0^3 (-2)\\,dx = 6\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28398,7 +28483,9 @@
       "answer": {
         "blocks": [
           "B. \\(30\\)",
-          "The flux form of Green's theorem integrates \\(P_x+Q_y=5\\) over the triangle. Its area is \\(6\\), so the flux is \\(30\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds &= \\iint_D (P_x + Q_y)\\,dA \\\\\nP_x + Q_y &= 2 + 3 = 5 \\\\\n\\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds &= \\int_0^4\\int_0^{3-\\frac{3}{4}x} 5\\,dy\\,dx \\\\\n&= 5\\int_0^4 \\left(3 - \\frac{3}{4}x\\right)dx = 5\\left[3x - \\frac{3}{8}x^2\\right]_0^4 = 30\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28427,7 +28514,9 @@
       "answer": {
         "blocks": [
           "D. \\(32\\pi\\)",
-          "The region lies on the left of the outer counterclockwise circle and the inner clockwise circle. Green's integrand is \\(4\\), and the annulus has area \\(8\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\\\\nQ_x - P_y &= 2 - (-2) = 4 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_1^3 4\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\big[2r^2\\big]_1^3 = 32\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28456,7 +28545,9 @@
       "answer": {
         "blocks": [
           "A. \\(\\langle2,0,2\\rangle\\)",
-          "The curl is \\(\\langle x,1-y,2x-2y\\rangle\\). Substitute \\(x=2\\) and \\(y=1\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\times\\mathbf{F} &= \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle \\\\\n&= \\langle x - 0,\\; 1 - y,\\; 2x - 2y \\rangle \\\\\n(\\nabla\\times\\mathbf{F})(2,1,3) &= \\langle 2,\\; 1-1,\\; 4-2 \\rangle = \\langle 2, 0, 2 \\rangle\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28485,7 +28576,9 @@
       "answer": {
         "blocks": [
           "E. \\(6+e\\)",
-          "The matching derivatives are \\(2xz\\), \\(e^x\\), and \\(2zy\\). Their values at the point are \\(2\\), \\(e\\), and \\(4\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 2xz + e^x + 2yz \\\\\n(\\nabla\\cdot\\mathbf{F})(1,2,1) &= 2(1)(1) + e^1 + 2(2)(1) = 6 + e\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28514,7 +28607,9 @@
       "answer": {
         "blocks": [
           "C. \\(\\nabla\\cdot(\\nabla\\times\\mathbf F)\\)",
-          "Every term in the divergence of the curl cancels with a mixed partial in the opposite order."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\cdot(\\nabla\\times\\mathbf{F}) &= \\frac{\\partial}{\\partial x}(R_y - Q_z) + \\frac{\\partial}{\\partial y}(P_z - R_x) + \\frac{\\partial}{\\partial z}(Q_x - P_y) \\\\\n&= (R_{yx} - R_{xy}) + (P_{zy} - P_{yz}) + (Q_{xz} - Q_{zx}) = 0\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28543,7 +28638,9 @@
       "answer": {
         "blocks": [
           "D. \\(12\\sqrt3\\)",
-          "The cross product of \\(\\langle1,1,0\\rangle\\) and \\(\\langle2,-1,3\\rangle\\) is \\(\\langle3,-3,-3\\rangle\\), with magnitude \\(3\\sqrt3\\). The parameter rectangle has area \\(4\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}_u &= \\langle 1, 1, 0 \\rangle,\\qquad \\mathbf{r}_v = \\langle 2, -1, 3 \\rangle \\\\\n\\mathbf{r}_u \\times \\mathbf{r}_v &= \\langle 3, -3, -3 \\rangle \\\\\n\\|\\mathbf{r}_u \\times \\mathbf{r}_v\\| &= \\sqrt{3^2 + (-3)^2 + (-3)^2} = 3\\sqrt{3} \\\\\nA(S) &= \\iint_D \\|\\mathbf{r}_u \\times \\mathbf{r}_v\\|\\,du\\,dv \\\\\n&= \\int_{-1}^1\\int_0^2 3\\sqrt{3}\\,du\\,dv = 3\\sqrt{3}(2)(2) = 12\\sqrt{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28572,7 +28669,9 @@
       "answer": {
         "blocks": [
           "C. \\(3\\sqrt6\\)",
-          "The projected triangle has intercepts \\(3\\) and \\(2\\) and area \\(3\\). Since \\(x_y=2\\) and \\(x_z=1\\), the area factor is \\(\\sqrt{1+4+1}\\)."
+          {
+            "math": "\\begin{aligned}\nx = g(y,z) &= 2y + z + 1 \\implies dS = \\sqrt{1 + x_y^2 + x_z^2}\\,dz\\,dy \\\\\n&= \\sqrt{1 + 2^2 + 1^2}\\,dz\\,dy = \\sqrt{6}\\,dz\\,dy \\\\\nA(S) &= \\int_0^3\\int_0^{2-2y/3} \\sqrt{6}\\,dz\\,dy \\\\\n&= \\sqrt{6}\\int_0^3 \\left(2 - \\frac{2}{3}y\\right)dy \\\\\n&= \\sqrt{6}\\left[2y - \\frac{y^2}{3}\\right]_0^3 = 3\\sqrt{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28601,7 +28700,9 @@
       "answer": {
         "blocks": [
           "A. \\(\\frac{2\\pi}{27}(10\\sqrt{10}-1)\\)",
-          "The graph factor is \\(\\sqrt{1+9x^2+9y^2}\\). In polar coordinates, the area is \\(2\\pi\\int_0^1 r\\sqrt{1+9r^2}\\,dr\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 3xy \\implies dS = \\sqrt{1 + z_x^2 + z_y^2}\\,dA = \\sqrt{1 + 9y^2 + 9x^2}\\,dA \\\\\nA(S) &= \\iint_{x^2+y^2\\le 1} \\sqrt{1 + 9(x^2+y^2)}\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^1 \\sqrt{1 + 9r^2}\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{1}{27}(1+9r^2)^{3/2}\\right]_0^1 \\\\\n&= \\frac{2\\pi}{27}\\left(10\\sqrt{10}-1\\right)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28630,7 +28731,9 @@
       "answer": {
         "blocks": [
           "E. \\(\\frac{81\\pi}{4}\\)",
-          "The cap has \\(0\\le\\phi\\le\\pi/3\\), and \\(z\\,dS=27\\cos\\phi\\sin\\phi\\,d\\phi\\,d\\theta\\). Integrate in \\(\\phi\\), then multiply by \\(2\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 3\\sin\\phi\\cos\\theta,\\; 3\\sin\\phi\\sin\\theta,\\; 3\\cos\\phi \\rangle \\\\\n3\\cos\\phi \\ge \\frac{3}{2} &\\implies 0 \\le \\phi \\le \\frac{\\pi}{3},\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\|\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta\\| &= 9\\sin\\phi \\\\\n\\iint_S z\\,dS &= \\int_0^{2\\pi}\\int_0^{\\pi/3} (3\\cos\\phi)(9\\sin\\phi)\\,d\\phi\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{27}{2}\\sin^2\\phi\\right]_0^{\\pi/3} = \\frac{81\\pi}{4}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28659,7 +28762,9 @@
       "answer": {
         "blocks": [
           "B. \\(-8\\pi\\)",
-          "The downward area vector is \\(\\langle4x,4y,-1\\rangle\\,dA\\). Its dot product with the field is \\(12x-4y-2\\). The odd terms vanish over the centered disk."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 2x^2 + 2y^2 \\implies d\\mathbf{S}_{\\text{down}} \\\\\n&= \\langle g_x, g_y, -1 \\rangle\\,dA = \\langle 4x, 4y, -1 \\rangle\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\iint_{x^2+y^2\\le 4} \\langle 3, -1, 2 \\rangle\\cdot\\langle 4x, 4y, -1 \\rangle\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^2 (12r\\cos\\theta - 4r\\sin\\theta - 2)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\big[32\\cos\\theta - \\tfrac{32}{3}\\sin\\theta - 4\\big]\\,d\\theta = -8\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28688,7 +28793,9 @@
       "answer": {
         "blocks": [
           "D. \\(27\\)",
-          "Use \\(y=3\\cos\\theta,\\ z=3\\sin\\theta\\) with \\(0\\le\\theta\\le\\pi/2\\) and \\(dS=3\\,dx\\,d\\theta\\). The integral is \\(27(3-1)(1/2)=27\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(x,\\theta) &= \\langle x,\\; 3\\cos\\theta,\\; 3\\sin\\theta \\rangle \\\\\n1 \\le x \\le 3,\\; 0 \\le \\theta \\le \\frac{\\pi}{2} \\\\\n\\|\\mathbf{r}_x \\times \\mathbf{r}_\\theta\\| &= 3 \\\\\n\\iint_S yz\\,dS &= \\int_0^{\\pi/2}\\int_1^3 (3\\cos\\theta)(3\\sin\\theta)(3)\\,dx\\,d\\theta \\\\\n&= 27(3-1)\\left[\\frac{\\sin^2\\theta}{2}\\right]_0^{\\pi/2} = 27\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28717,7 +28824,9 @@
       "answer": {
         "blocks": [
           "C. \\(24\\pi\\)",
-          "The curl is \\(\\langle2,-3,0\\rangle\\). Dot it with the upward area vector \\(\\langle0,-2,1\\rangle\\,dA\\) to get \\(6\\,dA\\). The projected disk has area \\(4\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 2, -3, 0 \\rangle \\\\\nz &= 5 + 2y \\implies d\\mathbf{S}_{\\text{up}} = \\langle 0, -2, 1 \\rangle\\,dA \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_{x^2+y^2\\le 4} \\langle 2, -3, 0 \\rangle\\cdot\\langle 0, -2, 1 \\rangle\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^2 6r\\,dr\\,d\\theta = 2\\pi\\big[3r^2\\big]_0^2 = 24\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28746,7 +28855,9 @@
       "answer": {
         "blocks": [
           "A. \\(80\\pi\\)",
-          "The hemisphere and the upward equatorial disk induce the same counterclockwise boundary. On the disk, the vertical component of the curl is \\(5\\), and the area is \\(16\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{S_0} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\qquad (S_0:\\; z=0,\\; x^2+y^2\\le 16,\\; d\\mathbf{S}=\\langle 0,0,1 \\rangle\\,dA) \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0, 0, 3 - (-2) \\rangle = \\langle 0, 0, 5 \\rangle \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^4 \\langle 0, 0, 5 \\rangle\\cdot\\langle 0, 0, 1 \\rangle\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_0^4 5r\\,dr\\,d\\theta = 2\\pi\\left[\\frac{5}{2}r^2\\right]_0^4 = 80\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28775,7 +28886,9 @@
       "answer": {
         "blocks": [
           "E. \\(72\\pi\\)",
-          "The divergence is \\(3-1+4=6\\). The cylinder has volume \\(4\\pi(4-1)=12\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 3 - 1 + 4 = 6 \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2\\int_1^4 6r\\,dz\\,dr\\,d\\theta \\\\\n&= 2\\pi(3)\\big[3r^2\\big]_0^2 = 72\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28804,7 +28917,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y}(2x+5)\\,dz\\,dy\\,dx\\)",
-          "Use divergence \\(2x+5\\). The ceiling for \\(z\\) is \\(4-2x-y\\), and demanding a nonnegative ceiling gives the triangular projection."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 2x + 2 + 3 = 2x + 5 \\\\\n2x + y + z = 4 &\\implies 0 \\le z \\le 4 - 2x - y,\\qquad 0 \\le y \\le 4 - 2x \\\\\n&\\; 0 \\le x \\le 2 \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^2\\int_0^{4-2x}\\int_0^{4-2x-y} (2x+5)\\,dz\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28833,7 +28948,9 @@
       "answer": {
         "blocks": [
           "D. \\((\\sqrt3,0),\\,(-\\sqrt3,0)\\)",
-          "From \\(f_y=2(x-2)y=0\\), check \\(y=0\\) and \\(x=2\\). With \\(y=0\\), \\(f_x=x^2-3=0\\). With \\(x=2\\), \\(f_x=y^2+1\\), which has no real zero."
+          {
+            "math": "\\begin{aligned}\n\\nabla f(x,y) &= \\langle f_x, f_y \\rangle = \\langle y^2 + x^2 - 3,\\; 2y(x-2) \\rangle \\\\\n&= \\langle 0, 0 \\rangle \\\\\nf_y = 0 &\\implies y = 0 \\;\\text{ or }\\; x = 2 \\\\\ny = 0:\\; x^2 - 3 = 0 &\\implies x = \\pm\\sqrt{3} \\implies (\\sqrt{3},0),\\; (-\\sqrt{3},0) \\\\\nx = 2:\\; y^2 + 1 = 0 &\\implies \\text{no real solution}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28862,7 +28979,9 @@
       "answer": {
         "blocks": [
           "C. Saddle point",
-          "Both first partials vanish there. The Hessian determinant is \\(4\\cdot4-5^2=-9\\), so the quadratic takes both signs near the origin."
+          {
+            "math": "\\begin{aligned}\n\\nabla f(0,0) &= \\langle 4x+5y,\\; 5x+4y \\rangle\\big|_{(0,0)} = \\langle 0, 0 \\rangle \\\\\nD(0,0) &= f_{xx}f_{yy} - (f_{xy})^2 = (4)(4) - 5^2 = -9 < 0 \\\\\n&\\implies (0,0) \\text{ is a saddle point}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28891,7 +29010,9 @@
       "answer": {
         "blocks": [
           "A. \\((4,16)\\)",
-          "The ellipse gives \\(f=16-3x^2\\) and \\(0\\le x^2\\le4\\). The endpoints of that range give \\(16\\) at \\(x=0\\) and \\(4\\) at \\(x=\\pm2\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\lambda\\nabla g,\\; g=16 \\implies \\langle 2x, 2y \\rangle \\\\\n&= \\lambda\\langle 8x, 2y \\rangle,\\quad 4x^2 + y^2 = 16 \\\\\n2x(1-4\\lambda) &= 0,\\quad 2y(1-\\lambda) = 0 \\\\\nx = 0 \\implies y &= \\pm 4 \\implies f(0,\\pm 4) = 16 \\\\\nx \\ne 0 \\implies \\lambda &= \\frac{1}{4} \\implies y = 0 \\implies x = \\pm 2 \\\\\n&\\implies f(\\pm 2, 0) = 4 \\\\\n\\min f &= 4,\\qquad \\max f = 16 \\qquad (g=16 \\text{ is compact})\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28920,7 +29041,9 @@
       "answer": {
         "blocks": [
           "E. The minimum is 18 and there is no maximum.",
-          "Since \\(x^2+y^2=(x+y)^2+18\\), the minimum is \\(18\\), attained when \\(y=-x\\) at \\((3,-3)\\) and \\((-3,3)\\). Letting \\(x\\to\\infty\\) along \\(y=-9/x\\) makes \\(f\\) unbounded above."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\lambda\\nabla g,\\; g=-9 \\implies \\langle 2x, 2y \\rangle \\\\\n&= \\lambda\\langle y, x \\rangle,\\quad xy = -9 \\\\\n\\lambda &= \\frac{2x}{y} = \\frac{2y}{x} \\implies x^2 = y^2,\\; xy = -9 \\implies (x,y) \\\\\n&= (3,-3),\\; (-3,3) \\\\\nf(3,-3) &= f(-3,3) = 18 \\\\\n\\lim_{x\\to\\infty} f\\!\\left(x,-\\frac{9}{x}\\right) &= \\lim_{x\\to\\infty}\\left(x^2 + \\frac{81}{x^2}\\right) \\\\\n&= \\infty \\\\\n\\min f &= 18, \\qquad \\max f \\text{ does not exist}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28949,7 +29072,9 @@
       "answer": {
         "blocks": [
           "B. The flux is \\(4\\pi\\) by direct calculation, and the field is undefined at the origin.",
-          "On the sphere the outward normal component is \\(1/4\\), so the flux is \\((1/4)(16\\pi)=4\\pi\\). The field is smooth on the sphere, but it is undefined inside at the origin."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{0} &\\in E \\implies \\mathbf{F} \\text{ is undefined at } (0,0,0) \\implies \\text{Divergence Theorem does not apply} \\\\\n\\mathbf{r}(\\phi,\\theta) &= \\langle 2\\sin\\phi\\cos\\theta,\\; 2\\sin\\phi\\sin\\theta,\\; 2\\cos\\phi \\rangle \\\\\n&\\; 0 \\le \\phi \\le \\pi,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta &= 4\\sin\\phi\\langle \\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi \\rangle \\quad (\\text{outward}) \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^\\pi \\frac{\\langle 2\\sin\\phi\\cos\\theta, 2\\sin\\phi\\sin\\theta, 2\\cos\\phi \\rangle}{8}\\cdot 4\\sin\\phi\\langle \\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi \\rangle\\,d\\phi\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_0^\\pi \\sin\\phi\\,d\\phi\\,d\\theta = 2\\pi\\big[-\\cos\\phi\\big]_0^\\pi = 4\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28979,8 +29104,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(9\\). Using \\(\\mathbf r(t)=\\langle 2t,3t\\rangle\\) on \\([0,1]\\) gives \\(\\int_0^1 (6t+12t)\\,dt\\).",
-          "(b) \\(12\\). On the horizontal piece, \\(y=0\\) and \\(dy=0\\). On the vertical piece, \\(dx=0\\) and \\(2x=4\\), so its contribution is \\(\\int_0^3 4\\,dy\\). The unequal values for the same endpoints show path dependence."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad \\mathbf{r}(t) &= \\langle 2t,\\; 3t \\rangle,\\; 0 \\le t \\le 1,\\; \\mathbf{r}'(t) \\\\\n&= \\langle 2, 3 \\rangle \\\\\nW &= \\int_0^1 \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt \\\\\n&= \\int_0^1 \\langle 3t, 4t \\rangle \\cdot \\langle 2, 3 \\rangle\\,dt = \\int_0^1 18t\\,dt = 9 \\\\\n\\textbf{(b)}\\quad C_1:\\; \\mathbf{r}_1(x) &= \\langle x, 0 \\rangle,\\; 0\\le x\\le 2 \\\\\nC_2:\\; \\mathbf{r}_2(y) &= \\langle 2, y \\rangle,\\; 0\\le y\\le 3 \\\\\nW &= \\int_0^2 \\langle 0, 2x \\rangle\\cdot\\langle 1, 0 \\rangle\\,dx + \\int_0^3 \\langle y, 4 \\rangle\\cdot\\langle 0, 1 \\rangle\\,dy \\\\\n&= 0 + \\int_0^3 4\\,dy = 12 \\\\\nW_{(a)} = 9 &\\ne 12 = W_{(b)} \\implies \\int_C \\mathbf{F}\\cdot d\\mathbf{r} \\text{ is path-dependent (and } Q_x - P_y = 2 - 1 = 1 \\ne 0\\text{)}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -28998,8 +29124,9 @@
       ],
       "answer": {
         "blocks": [
-          "For the arc, use \\((x,y)=(t^2,t)\\) on \\(0\\le t\\le2\\). Its integral is \\(\\int_0^2(2t^4+t^2)\\,dt\\).",
-          "For the segment, use \\((x,y)=(4-2t,2-2t)\\) on \\(0\\le t\\le1\\). Add \\(\\int_0^1[-2(4-2t)(2-2t)-2(2-2t)^2]\\,dt\\)."
+          {
+            "math": "\\begin{aligned}\nC_1:\\; \\mathbf{r}_1(t) &= \\langle t^2,\\; t \\rangle,\\; 0 \\le t \\le 2,\\; \\mathbf{r}_1'(t) \\\\\n&= \\langle 2t, 1 \\rangle \\\\\nC_2:\\; \\mathbf{r}_2(t) &= \\langle 4-2t,\\; 2-2t \\rangle,\\; 0 \\le t \\le 1,\\; \\mathbf{r}_2'(t) \\\\\n&= \\langle -2, -2 \\rangle \\\\\n\\int_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^2 \\big[(t^2)(t)(2t) + t^2(1)\\big]\\,dt + \\int_0^1 \\big[(4-2t)(2-2t)(-2) + (2-2t)^2(-2)\\big]\\,dt \\\\\n&= \\int_0^2 (2t^4 + t^2)\\,dt + \\int_0^1 \\big[-2(4-2t)(2-2t) - 2(2-2t)^2\\big]\\,dt\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29017,7 +29144,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\frac{\\cos 8-\\cos 2}{4}-30\\). Along the curve \\(dy=4x\\,dx\\), so the work is \\(\\int_8^2(\\sin y/4+y)\\,dy\\). The \\(y\\)-coordinate decreases in the given direction."
+          {
+            "math": "\\begin{aligned}\nW &= \\int_C P\\,dx + Q\\,dy \\\\\ny &= 2x^2 \\implies dy = 4x\\,dx \\implies x\\,dx = \\frac{1}{4}\\,dy \\\\\n(-2,8) \\to (-1,2) &\\implies y \\text{ goes from } 8 \\text{ to } 2 \\\\\nW &= \\int_C x\\sin y\\,dx + y\\,dy = \\int_8^2 \\left(\\frac{1}{4}\\sin y + y\\right)dy \\\\\n&= \\left[-\\frac{1}{4}\\cos y + \\frac{y^2}{2}\\right]_8^2 = \\frac{\\cos 8 - \\cos 2}{4} - 30\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29037,8 +29166,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(f=x^2y+xz+y^2+z^2\\). Integrate the first component in \\(x\\), then match the \\(y\\) and \\(z\\) partials.",
-          "(b) \\(20\\). Subtract \\(f(0,1,0)=1\\) from \\(f(2,-1,4)=21\\)."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad \\nabla\\times\\mathbf{F} &= \\langle 0-0,\\; 1-1,\\; 2x-2x \\rangle \\\\\n&= \\mathbf{0} \\implies \\mathbf{F} = \\nabla f \\\\\nf(x,y,z) &= \\int (2xy+z)\\,dx = x^2y + xz + g(y,z) \\\\\nf_y &= x^2 + g_y = x^2 + 2y,\\quad f_z = x + g_z = x + 2z \\implies g(y,z) = y^2 + z^2 + C \\\\\nf(0,0,0) &= 0 \\implies C = 0 \\implies f(x,y,z) = x^2y + xz + y^2 + z^2 \\\\\n\\textbf{(b)}\\quad W &= \\int_C \\mathbf{F}\\cdot d\\mathbf{r} \\\\\n&= f(\\mathbf{r}(2)) - f(\\mathbf{r}(0)) = f(2,-1,4) - f(0,1,0) = ( -4+8+1+16 ) - 1 = 20\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29056,7 +29186,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(-9\\). The curves intersect at \\((0,0)\\) and \\((3,3)\\), and the region has \\(0\\le x\\le3,\\ x^2/3\\le y\\le\\sqrt{3x}\\). Since \\(Q_x-P_y=3\\), the clockwise integral is \\(-3\\int_0^3(\\sqrt{3x}-x^2/3)\\,dx=-9\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= -\\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CW}) \\\\\nQ_x - P_y &= 4 - 1 = 3 \\\\\n\\frac{x^2}{3} &= \\sqrt{3x} \\implies x = 0,\\, 3 \\implies D \\\\\n&= \\left\\{(x,y)\\;\\middle|\\; 0 \\le x \\le 3,\\; \\frac{x^2}{3} \\le y \\le \\sqrt{3x}\\right\\} \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= -\\int_0^3\\int_{x^2/3}^{\\sqrt{3x}} 3\\,dy\\,dx \\\\\n&= -3\\int_0^3 \\left(\\sqrt{3}x^{1/2} - \\frac{x^2}{3}\\right)dx \\\\\n&= -3\\left[\\frac{2\\sqrt{3}}{3}x^{3/2} - \\frac{x^3}{9}\\right]_0^3 = -9\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29074,8 +29206,9 @@
       ],
       "answer": {
         "blocks": [
-          "The added segment goes down the \\(y\\)-axis from \\((0,2)\\) to \\((0,0)\\), so its contribution is \\(\\int_2^0 2y\\,dy=-4\\).",
-          "The resulting triangle is counterclockwise, has area \\(2\\), and \\(Q_x-P_y=2\\). The closed integral is \\(4\\). The requested work is \\(4-(-4)=8\\)."
+          {
+            "math": "\\begin{aligned}\nC_2:\\; \\mathbf{r}_2(y) &= \\langle 0, y \\rangle,\\; 2 \\ge y \\ge 0 \\text{ closes } C_1 \\text{ CCW} \\\\\n&\\implies \\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D (Q_x - P_y)\\,dA - \\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r} \\\\\n\\int_{C_2} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_2^0 \\langle y, 2y \\rangle \\cdot \\langle 0, 1 \\rangle\\,dy \\\\\n&= \\int_2^0 2y\\,dy = \\big[y^2\\big]_2^0 = -4 \\\\\n\\iint_D (Q_x - P_y)\\,dA &= \\int_0^2\\int_0^{2-x} (3-1)\\,dy\\,dx = 2\\int_0^2 (2-x)\\,dx \\\\\n&= \\big[4x - x^2\\big]_0^2 = 4 \\\\\n\\int_{C_1} \\mathbf{F}\\cdot d\\mathbf{r} &= 4 - (-4) = 8\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29095,8 +29228,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(a=2,\\ b=2\\). The curl is \\(\\langle2-b,\\,0,\\,(2-a)x\\rangle\\), which must vanish throughout \\(\\mathbb R^3\\).",
-          "(b) \\(f=x^2y+xz+2yz+C\\). Its gradient matches all three components."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad \\nabla\\times\\mathbf{F} &= \\langle R_y - Q_z,\\; P_z - R_x,\\; Q_x - P_y \\rangle \\\\\n&= \\langle 2 - b,\\; 1 - 1,\\; 2x - ax \\rangle = \\langle 2 - b,\\; 0,\\; (2 - a)x \\rangle \\\\\n&= \\mathbf{0} \\\\\n&\\implies a = 2,\\; b = 2 \\\\\n\\textbf{(b)}\\quad f(x,y,z) &= \\int (2xy + z)\\,dx = x^2y + xz + g(y,z) \\\\\nf_y &= x^2 + g_y = x^2 + 2z,\\quad f_z = x + g_z = x + 2y \\implies g(y,z) = 2yz + C \\\\\nf(x,y,z) &= x^2y + xz + 2yz + C\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29116,8 +29250,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(\\displaystyle\\int_0^4\\int_0^{2-y/2}\\frac72\\,dz\\,dy\\). Solve for \\(x=6-\\frac32y-3z\\). The area factor is \\(\\sqrt{1+(3/2)^2+3^2}=7/2\\).",
-          "(b) \\(14\\). The \\(yz\\)-projection is a triangle of area \\(4\\)."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad x = g(y,z) &= 6 - \\frac{3}{2}y - 3z \\implies dS \\\\\n&= \\sqrt{1 + \\left(-\\frac{3}{2}\\right)^2 + (-3)^2}\\,dz\\,dy = \\frac{7}{2}\\,dz\\,dy \\\\\nA(S) &= \\int_0^4\\int_0^{2-y/2} \\frac{7}{2}\\,dz\\,dy \\\\\n\\textbf{(b)}\\quad A(S) &= \\frac{7}{2}\\int_0^4 \\left(2 - \\frac{y}{2}\\right)dy \\\\\n&= \\frac{7}{2}\\left[2y - \\frac{y^2}{4}\\right]_0^4 = 14\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29137,8 +29272,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) Wall: \\(\\langle3\\cos\\theta,y,3\\sin\\theta\\rangle\\) with \\(-1\\le y\\le2,\\ 0\\le\\theta\\le2\\pi\\). Disk: \\(\\langle r\\cos\\theta,-1,r\\sin\\theta\\rangle\\) with \\(0\\le r\\le3,\\ 0\\le\\theta\\le2\\pi\\).",
-          "(b) \\(27\\pi\\), the sum of the wall area \\(18\\pi\\) and the listed disk area \\(9\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad S_1\\text{ (wall)}:\\; \\mathbf{r}_1(\\theta,y) &= \\langle 3\\cos\\theta,\\; y,\\; 3\\sin\\theta \\rangle \\\\\n&\\; 0 \\le \\theta \\le 2\\pi,\\; -1 \\le y \\le 2 \\\\\nS_2\\text{ (disk)}:\\; \\mathbf{r}_2(r,\\theta) &= \\langle r\\cos\\theta,\\; -1,\\; r\\sin\\theta \\rangle \\\\\n&\\; 0 \\le r \\le 3,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\textbf{(b)}\\quad \\|\\mathbf{r}_{1,\\theta}\\times\\mathbf{r}_{1,y}\\| &= \\|\\langle 3\\cos\\theta, 0, 3\\sin\\theta \\rangle\\| \\\\\n&= 3,\\qquad \\|\\mathbf{r}_{2,r}\\times\\mathbf{r}_{2,\\theta}\\| = \\|\\langle 0, -r, 0 \\rangle\\| \\\\\n&= r \\\\\nA(S) &= \\int_0^{2\\pi}\\int_{-1}^2 3\\,dy\\,d\\theta + \\int_0^{2\\pi}\\int_0^3 r\\,dr\\,d\\theta \\\\\n&= 18\\pi + 9\\pi = 27\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29156,7 +29292,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\displaystyle\\int_0^{2\\pi}\\int_0^{\\pi/3}16\\sin^3\\phi\\,d\\phi\\,d\\theta=\\frac{20\\pi}{3}\\). The cap condition is \\(2\\cos\\phi\\ge1\\), and the two factors are \\(x^2+y^2=4\\sin^2\\phi\\) and \\(dS=4\\sin\\phi\\,d\\phi\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 2\\sin\\phi\\cos\\theta,\\; 2\\sin\\phi\\sin\\theta,\\; 2\\cos\\phi \\rangle \\\\\n2\\cos\\phi \\ge 1 &\\implies 0 \\le \\phi \\le \\frac{\\pi}{3},\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\|\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta\\| &= 4\\sin\\phi,\\qquad x^2 + y^2 = 4\\sin^2\\phi \\\\\n\\iint_S (x^2+y^2)\\,dS &= \\int_0^{2\\pi}\\int_0^{\\pi/3} (4\\sin^2\\phi)(4\\sin\\phi)\\,d\\phi\\,d\\theta \\\\\n&= 32\\pi\\int_0^{\\pi/3} (1-\\cos^2\\phi)\\sin\\phi\\,d\\phi \\\\\n&= 32\\pi\\left[-\\cos\\phi + \\frac{\\cos^3\\phi}{3}\\right]_0^{\\pi/3} = \\frac{20\\pi}{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29176,8 +29314,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(d\\mathbf S=\\langle y,x,-1\\rangle\\,dx\\,dy\\).",
-          "(b) \\(-4\\). Substitute \\(z=xy+1\\) before taking the dot product. The flux integrand becomes \\(xy+xy-2(xy+1)=-2\\), which integrates over the rectangle of area \\(2\\)."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad z = g(x,y) &= xy + 1 \\implies d\\mathbf{S}_{\\text{down}} \\\\\n&= \\langle g_x, g_y, -1 \\rangle\\,dx\\,dy = \\langle y, x, -1 \\rangle\\,dx\\,dy \\\\\n\\textbf{(b)}\\quad \\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^2\\int_0^1 \\langle x,\\; y,\\; 2(xy+1) \\rangle\\cdot\\langle y, x, -1 \\rangle\\,dy\\,dx \\\\\n&= \\int_0^2\\int_0^1 (-2)\\,dy\\,dx = -4\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29195,8 +29334,9 @@
       ],
       "answer": {
         "blocks": [
-          "The closed volume is \\(2\\pi\\int_0^2(4-r^2)r\\,dr=8\\pi\\). The divergence is \\(2\\), so the total outward flux is \\(16\\pi\\).",
-          "On the added disk the outward normal is \\(-\\mathbf k\\), and \\(\\mathbf F\\cdot(-\\mathbf k)=-1\\). Its flux is \\(-4\\pi\\). The requested curved surface flux is \\(16\\pi-(-4\\pi)=20\\pi\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 4 - x^2 - y^2 \\implies d\\mathbf{S}_{\\text{up}} \\\\\n&= \\langle -g_x, -g_y, 1 \\rangle\\,dA = \\langle 2x, 2y, 1 \\rangle\\,dA \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\langle x,\\; 0,\\; 5-x^2-y^2 \\rangle\\cdot\\langle 2x, 2y, 1 \\rangle\\,dA \\\\\n&= (5 + x^2 - y^2)\\,dA = (5 + r^2\\cos 2\\theta)\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 (5 + r^2\\cos 2\\theta)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} (10 + 4\\cos 2\\theta)\\,d\\theta = 20\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29214,8 +29354,9 @@
       ],
       "answer": {
         "blocks": [
-          "The curl is \\(\\langle-1,-z,-2y\\rangle\\). Clockwise as viewed from above requires downward orientation, so the area vector is \\(\\langle-1,-2,-1\\rangle\\,dx\\,dy\\).",
-          "Use \\(z=4-x-2y\\) in \\(1+2z+2y\\). The setup is \\(\\displaystyle\\int_0^4\\int_0^{2-x/2}(9-2x-2y)\\,dy\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0 - 1,\\; 0 - z,\\; 0 - 2y \\rangle \\\\\n&= \\langle -1, -z, -2y \\rangle \\\\\n\\text{CW from above} &\\implies d\\mathbf{S}_{\\text{down}} = \\langle z_x, z_y, -1 \\rangle\\,dy\\,dx = \\langle -1, -2, -1 \\rangle\\,dy\\,dx \\\\\n(\\nabla\\times\\mathbf{F})\\cdot\\langle -1, -2, -1 \\rangle &= 1 + 2z + 2y = 1 + 2(4-x-2y) + 2y \\\\\n&= 9 - 2x - 2y \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^4\\int_0^{2-x/2} (9 - 2x - 2y)\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29235,8 +29376,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(\\mathbf r(t)=\\langle2\\cos t,2\\sin t,2\\rangle\\), \\(0\\le t\\le2\\pi\\). This is counterclockwise as viewed from above.",
-          "(b) \\(4\\pi(1-\\sin 2)\\). The disk at \\(z=2\\) has the same oriented boundary. On that disk the vertical curl component is \\(Q_x-P_y=1-\\sin2\\), and the disk has area \\(4\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad z = 2 \\implies x^2 + y^2 &= 4 \\\\\n\\mathbf{r}(t) &= \\langle 2\\cos t,\\; 2\\sin t,\\; 2 \\rangle,\\quad 0 \\le t \\le 2\\pi \\quad (\\text{CCW from above}) \\\\\n\\textbf{(b)}\\quad \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{S_0} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\qquad (S_0:\\; z=2,\\; x^2+y^2\\le 4,\\; d\\mathbf{S}=\\langle 0,0,1 \\rangle\\,dA) \\\\\n(\\nabla\\times\\mathbf{F})_z &= Q_x - P_y = 1 - \\sin z \\\\\n&\\implies (\\nabla\\times\\mathbf{F})\\cdot\\langle 0, 0, 1 \\rangle\\big|_{z=2} = 1 - \\sin 2 \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 (1 - \\sin 2)\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{r^2}{2}\\right]_0^2 (1-\\sin 2) = 4\\pi(1-\\sin 2)\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29254,8 +29396,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(-24\\pi\\). The upward vector area factor is \\(\\langle0,1,1\\rangle\\), and the curl is \\(\\langle0,y-3,2x-z\\rangle\\).",
-          "The dot product at \\(z=3-y\\) is \\(2x+2y-6\\). The linear terms integrate to zero over the centered projected disk, leaving \\(-6(4\\pi)\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0 - 0,\\; y - 3,\\; 2x - z \\rangle \\\\\nz &= 3 - y \\implies d\\mathbf{S}_{\\text{up}} = \\langle 0, 1, 1 \\rangle\\,dA \\\\\n(\\nabla\\times\\mathbf{F})\\cdot\\langle 0, 1, 1 \\rangle &= (y - 3) + 2x - (3 - y) = 2x + 2y - 6 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_0^2 (2r\\cos\\theta + 2r\\sin\\theta - 6)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\left(\\tfrac{16}{3}\\cos\\theta + \\tfrac{16}{3}\\sin\\theta - 12\\right)d\\theta \\\\\n&= -24\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29273,8 +29416,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\displaystyle\\int_0^{2\\pi}\\int_0^2\\int_{1+r\\sin\\theta}^{5+r\\cos\\theta}(2+2z)r\\,dz\\,dr\\,d\\theta\\).",
-          "The divergence is \\(2+2z\\). The second plane stays higher on the disk since \\(4+x-y\\ge4-2\\sqrt2>0\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 1 + 1 + 2z = 2 + 2z \\\\\n1 + y &\\le z \\le 5 + x \\iff 1 + r\\sin\\theta \\le z \\le 5 + r\\cos\\theta \\\\\n&\\; 0 \\le r \\le 2,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2\\int_{1+r\\sin\\theta}^{5+r\\cos\\theta} (2 + 2z)\\,r\\,dz\\,dr\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29294,8 +29438,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(\\displaystyle\\int_{-1}^1\\int_0^{1-x^2}\\int_0^{3-z}3y\\,dy\\,dz\\,dx\\).",
-          "(b) The ceilings \\(1-x^2\\) and \\(3-y\\) tie at \\(y=2+x^2\\). Use \\(\\displaystyle\\int_{-1}^1\\int_0^{2+x^2}\\int_0^{1-x^2}3y\\,dz\\,dy\\,dx\\) plus \\(\\displaystyle\\int_{-1}^1\\int_{2+x^2}^{3}\\int_0^{3-y}3y\\,dz\\,dy\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = y + 2y + 0 = 3y \\\\\n\\textbf{(a)}\\quad E &= \\{(x,y,z)\\mid -1 \\le x \\le 1,\\; 0 \\le z \\le 1-x^2,\\; 0 \\le y \\le 3-z\\} \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_{-1}^1\\int_0^{1-x^2}\\int_0^{3-z} 3y\\,dy\\,dz\\,dx \\\\\n\\textbf{(b)}\\quad 1 - x^2 &= 3 - y \\implies y = 2 + x^2,\\qquad 0 \\le y \\le 3 \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_{-1}^1\\int_0^{2+x^2}\\int_0^{1-x^2} 3y\\,dz\\,dy\\,dx + \\int_{-1}^1\\int_{2+x^2}^3\\int_0^{3-y} 3y\\,dz\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29313,8 +29458,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\displaystyle\\int_0^3\\int_0^{3-x}\\int_0^{3-x-y}7x\\,dz\\,dy\\,dx=\\frac{189}{8}\\).",
-          "For fixed \\(x\\), the \\(yz\\)-section has area \\((3-x)^2/2\\), so the remaining integral is \\(\\frac72\\int_0^3 x(3-x)^2\\,dx\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\iiint_E (\\nabla\\cdot\\mathbf{F})\\,dV \\\\\n\\nabla\\cdot\\mathbf{F} &= P_x + Q_y + R_z = 2x + 2x + 3x = 7x \\\\\nx + y + z = 3 &\\implies 0 \\le z \\le 3-x-y,\\qquad 0 \\le y \\le 3-x,\\qquad 0 \\le x \\le 3 \\\\\n\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^3\\int_0^{3-x}\\int_0^{3-x-y} 7x\\,dz\\,dy\\,dx \\\\\n&= \\int_0^3 \\frac{7}{2}x(3-x)^2\\,dx \\\\\n&= \\frac{7}{2}\\left[\\frac{9}{2}x^2 - 2x^3 + \\frac{1}{4}x^4\\right]_0^3 = \\frac{189}{8}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29332,8 +29478,9 @@
       ],
       "answer": {
         "blocks": [
-          "The critical points have \\(x=\\pm1\\) and \\(y=\\pm2\\). The Hessian is diagonal with entries \\(6x,6y\\).",
-          "Local minimum: \\((1,2)\\), value \\(-18\\). Local maximum: \\((-1,-2)\\), value \\(18\\). Saddles: \\((1,-2)\\) and \\((-1,2)\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla f &= \\langle 3x^2 - 3,\\; 3y^2 - 12 \\rangle = \\langle 0, 0 \\rangle \\implies x \\\\\n&= \\pm 1,\\; y = \\pm 2 \\\\\nD(x,y) &= f_{xx}f_{yy} - (f_{xy})^2 = (6x)(6y) - 0^2 = 36xy \\\\\n(1,2):\\; D &= 72 > 0,\\; f_{xx} = 6 > 0 \\implies \\text{local min } f(1,2) = -18 \\\\\n(-1,-2):\\; D &= 72 > 0,\\; f_{xx} = -6 < 0 \\implies \\text{local max } f(-1,-2) = 18 \\\\\n(1,-2):\\; D &= -72 < 0 \\implies \\text{saddle point} \\\\\n(-1,2):\\; D &= -72 < 0 \\implies \\text{saddle point}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29351,8 +29498,9 @@
       ],
       "answer": {
         "blocks": [
-          "The closest points are \\((1,0,\\pm\\sqrt3)\\), at distance \\(2\\sqrt3\\). For \\(g=3x^2+3y^2-z^2\\), the equations are \\(x-4=3\\lambda x,\\ y=3\\lambda y,\\ z=-\\lambda z\\). With \\(z\\ne0\\), \\(\\lambda=-1\\) gives the two points.",
-          "At \\(z=0\\) the cone contains only its tip, where the distance is \\(4\\). Substituting the constraint into the squared distance gives \\(4(x-1)^2+4y^2+12\\), verifying the global minimum."
+          {
+            "math": "\\begin{aligned}\nf(x,y,z) &= (x-4)^2 + y^2 + z^2, \\qquad g(x,y,z) = 3x^2 + 3y^2 - z^2 = 0 \\\\\n\\nabla f &= \\lambda\\nabla g \\implies x-4 = 3\\lambda x,\\quad y = 3\\lambda y,\\quad z \\\\\n&= -\\lambda z \\\\\nz(1+\\lambda) = 0:\\; \\lambda = -1 &\\implies x-4 = -3x \\implies x = 1,\\; y = 0,\\; z^2 = 3 \\implies (1,0,\\pm\\sqrt{3}) \\\\\nz = 0 \\;\\text{ or }\\; \\nabla g = \\mathbf{0} &\\implies x = y = z = 0 \\;\\text{(cone tip)},\\quad f(0,0,0) = 16 \\\\\nf(1,0,\\pm\\sqrt{3}) &= 9 + 0 + 3 = 12 < 16 \\implies d_{\\min} = \\sqrt{12} \\\\\n&= 2\\sqrt{3} \\;\\text{ at }\\; (1,0,\\pm\\sqrt{3})\n\\end{aligned}"
+          }
         ]
       },
       "source": "Final Review Expansion",
@@ -29371,7 +29519,9 @@
       "answer": {
         "blocks": [
           "C. \\(32/3\\)",
-          "Green's theorem gives the integral of \\(Q_x-P_y=2x\\) over the triangle. Its height is \\(2-x/2\\), giving \\(\\int_0^4 2x(2-x/2)\\,dx=32/3\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= 2x - 0 = 2x \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^4\\int_0^{2-x/2} 2x\\,dy\\,dx \\\\\n&= \\int_0^4 2x\\left(2-\\frac{x}{2}\\right)dx = \\left[2x^2 - \\frac{x^3}{3}\\right]_0^4 \\\\\n&= \\frac{32}{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29400,7 +29550,9 @@
       "answer": {
         "blocks": [
           "B. \\(4\\sqrt6\\)",
-          "The area factor is \\(\\sqrt{1+2^2+1^2}=\\sqrt6\\). On the projection the integral of \\(2x+y\\) is \\(4\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 2x + y \\implies dS = \\sqrt{1 + g_x^2 + g_y^2}\\,dy\\,dx \\\\\n&= \\sqrt{1 + 2^2 + 1^2}\\,dy\\,dx = \\sqrt{6}\\,dy\\,dx \\\\\n\\iint_S z\\,dS &= \\int_0^1\\int_0^2 (2x+y)\\sqrt{6}\\,dy\\,dx \\\\\n&= \\sqrt{6}\\int_0^1 \\left[2xy + \\frac{y^2}{2}\\right]_0^2 dx = \\sqrt{6}\\int_0^1 (4x+2)\\,dx \\\\\n&= 4\\sqrt{6}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29429,7 +29581,9 @@
       "answer": {
         "blocks": [
           "C. \\(-6\\pi\\)",
-          "Stokes' theorem gives the flux of the curl \\(\\langle3,-2,2\\rangle\\) across the tilted patch. Its upward area vector is \\(\\langle-1,0,1\\rangle\\,dx\\,dy\\), giving the constant \\(-1\\) over the projected ellipse of area \\(6\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 3 - 0,\\; 0 - 2,\\; 1 - (-1) \\rangle \\\\\n&= \\langle 3, -2, 2 \\rangle \\\\\nz &= 1+x \\implies d\\mathbf{S}_{\\text{up}} = \\langle -1, 0, 1 \\rangle\\,dA \\\\\n(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\langle 3, -2, 2 \\rangle\\cdot\\langle -1, 0, 1 \\rangle\\,dA \\\\\n&= -1\\,dA \\\\\nx = 3r\\cos\\theta,\\; y &= 2r\\sin\\theta \\implies dA = 6r\\,dr\\,d\\theta \\\\\n&\\implies \\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_0^{2\\pi}\\int_0^1 (-1)(6r)\\,dr\\,d\\theta = -6\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29458,7 +29612,9 @@
       "answer": {
         "blocks": [
           "D. \\(30\\pi\\)",
-          "The outer boundary is counterclockwise and the inner boundary is clockwise. The scalar curl is \\(4r^2\\), so Green's theorem gives \\(2\\pi\\int_1^2 4r^3\\,dr=30\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\\\\nQ_x - P_y &= (3x^2 + y^2) - (-x^2 - 3y^2) = 4(x^2 + y^2) = 4r^2 \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_1^2 (4r^2)\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\big[r^4\\big]_1^2 = 30\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29487,7 +29643,9 @@
       "answer": {
         "blocks": [
           "E. \\(-4\\pi\\)",
-          "Use \\(d\\mathbf S=\\langle1,-2y,-2z\\rangle\\,dy\\,dz\\). The dot product on the graph is \\(1-y^2-z^2\\), giving \\(2\\pi\\int_0^2(1-r^2)r\\,dr=-4\\pi\\)."
+          {
+            "math": "\\begin{aligned}\nx = g(y,z) &= 1 + y^2 + z^2 \\implies d\\mathbf{S}_{+x} \\\\\n&= \\langle 1, -g_y, -g_z \\rangle\\,dy\\,dz = \\langle 1, -2y, -2z \\rangle\\,dy\\,dz \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\langle 1+y^2+z^2,\\; y,\\; z \\rangle\\cdot\\langle 1, -2y, -2z \\rangle\\,dy\\,dz \\\\\n&= (1 - y^2 - z^2)\\,dy\\,dz \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 (1 - r^2)\\,r\\,dr\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{r^2}{2} - \\frac{r^4}{4}\\right]_0^2 = -4\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29516,7 +29674,9 @@
       "answer": {
         "blocks": [
           "B. \\(-27\\pi\\)",
-          "The inward hemisphere induces clockwise traversal of its equator as seen from above. The downward equatorial disk has the same boundary orientation, so Stokes' theorem gives the disk flux \\(-3(9\\pi)\\)."
+          {
+            "math": "\\begin{aligned}\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{S_0} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\qquad (S_0:\\; z=0,\\; x^2+y^2\\le 9,\\; d\\mathbf{S}_{\\text{down}}=\\langle 0,0,-1 \\rangle\\,dA) \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0, 0, 2 - (-1) \\rangle = \\langle 0, 0, 3 \\rangle \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^3 \\langle 0, 0, 3 \\rangle\\cdot\\langle 0, 0, -1 \\rangle\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_0^3 (-3r)\\,dr\\,d\\theta = 2\\pi\\left[-\\frac{3}{2}r^2\\right]_0^3 = -27\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29545,7 +29705,9 @@
       "answer": {
         "blocks": [
           "B. \\(-36\\)",
-          "The counterclockwise integrand is \\(2y\\). In polar coordinates it becomes \\(2r^2\\sin\\theta\\). Integrating over \\(0\\le r\\le3,\\ 0\\le\\theta\\le\\pi\\) gives \\(36\\) before reversing the sign."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= -\\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CW}) \\\\\nQ_x - P_y &= 0 - (-2y) = 2y = 2r\\sin\\theta \\\\\n\\oint_C -y^2\\,dx &= -\\int_0^\\pi\\int_0^3 (2r\\sin\\theta)\\,r\\,dr\\,d\\theta \\\\\n&= -2\\big[-\\cos\\theta\\big]_0^\\pi\\left[\\frac{r^3}{3}\\right]_0^3 = -2(2)(9) = -36\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29574,7 +29736,9 @@
       "answer": {
         "blocks": [
           "A. \\(-32\\)",
-          "The downward vector area factor is \\(\\langle-1,-2,-1\\rangle\\), so the dot product is \\(-8\\). The projected triangle in the \\(xy\\)-plane has area \\((4)(2)/2=4\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 4 - x - 2y \\implies d\\mathbf{S}_{\\text{down}} \\\\\n&= \\langle g_x, g_y, -1 \\rangle\\,dy\\,dx = \\langle -1, -2, -1 \\rangle\\,dy\\,dx \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^4\\int_0^{2-x/2} \\langle 1, 2, 3 \\rangle\\cdot\\langle -1, -2, -1 \\rangle\\,dy\\,dx \\\\\n&= \\int_0^4\\int_0^{2-x/2} (-8)\\,dy\\,dx \\\\\n&= -8\\int_0^4 \\left(2-\\frac{x}{2}\\right)dx = -8\\left[2x - \\frac{x^2}{4}\\right]_0^4 = -32\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29603,7 +29767,9 @@
       "answer": {
         "blocks": [
           "E. \\(-4\\)",
-          "The curl of \\(\\langle2z,0,0\\rangle\\) is \\(\\langle0,2,0\\rangle\\). Dot it with the downward area factor \\(\\langle-1,-1,-1\\rangle\\) to get \\(-2\\) over the triangle in the \\(xy\\)-plane of area \\(2\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\mathbf{F} &= \\langle 2z, 0, 0 \\rangle \\implies \\nabla\\times\\mathbf{F} \\\\\n&= \\langle 0, 2, 0 \\rangle \\\\\n\\text{CW from above on } z &= 2 - x - y \\implies d\\mathbf{S}_{\\text{down}} \\\\\n&= \\langle z_x, z_y, -1 \\rangle\\,dy\\,dx = \\langle -1, -1, -1 \\rangle\\,dy\\,dx \\\\\n\\oint_C 2z\\,dx &= \\int_0^2\\int_0^{2-x} \\langle 0, 2, 0 \\rangle\\cdot\\langle -1, -1, -1 \\rangle\\,dy\\,dx \\\\\n&= \\int_0^2\\int_0^{2-x} (-2)\\,dy\\,dx = -2\\left[2x - \\frac{x^2}{2}\\right]_0^2 = -4\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29632,7 +29798,9 @@
       "answer": {
         "blocks": [
           "E. \\(12\\)",
-          "The flux form of Green's theorem integrates \\(P_x+Q_y=3x^2+2\\). Over the square, the two terms contribute \\(4\\) and \\(8\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds &= \\iint_D (P_x + Q_y)\\,dA \\\\\nP_x + Q_y &= 3x^2 + 2 \\\\\n\\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds &= \\int_{-1}^1\\int_{-1}^1 (3x^2 + 2)\\,dy\\,dx \\\\\n&= 2\\int_{-1}^1 (3x^2 + 2)\\,dx = 2\\big[x^3 + 2x\\big]_{-1}^1 = 12\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29661,7 +29829,9 @@
       "answer": {
         "blocks": [
           "C. \\(24\\pi\\)",
-          "On the wall, \\(\\mathbf F\\) has a constant outward normal component of \\(2\\). The wall area is circumference \\(4\\pi\\) times length \\(3\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(y,\\theta) &= \\langle 2\\cos\\theta,\\; y,\\; 2\\sin\\theta \\rangle \\\\\n&\\; 0 \\le y \\le 3,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_y \\times \\mathbf{r}_\\theta &= \\langle 0, 1, 0 \\rangle \\times \\langle -2\\sin\\theta, 0, 2\\cos\\theta \\rangle \\\\\n&= \\langle 2\\cos\\theta, 0, 2\\sin\\theta \\rangle \\quad (\\text{outward}) \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^3\\int_0^{2\\pi} \\langle 2\\cos\\theta, 0, 2\\sin\\theta \\rangle\\cdot\\langle 2\\cos\\theta, 0, 2\\sin\\theta \\rangle\\,d\\theta\\,dy \\\\\n&= \\int_0^3\\int_0^{2\\pi} 4\\,d\\theta\\,dy = 24\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29690,7 +29860,9 @@
       "answer": {
         "blocks": [
           "A. \\(6\\pi\\)",
-          "The curl is \\(\\langle0,0,2\\rangle\\). The upward vector area element has \\(z\\)-component \\(dx\\,dy\\), and the projection is an annulus of area \\(3\\pi\\). The two rim contributions would be \\(8\\pi-2\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\nabla\\times\\mathbf{F} &= \\langle 0, 0, 1 - (-1) \\rangle = \\langle 0, 0, 2 \\rangle \\\\\nz &= \\sqrt{x^2+y^2} \\implies d\\mathbf{S}_{\\text{up}} \\\\\n&= \\left\\langle -\\frac{x}{\\sqrt{x^2+y^2}},\\; -\\frac{y}{\\sqrt{x^2+y^2}},\\; 1 \\right\\rangle dA \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{1\\le x^2+y^2\\le 4} \\langle 0, 0, 2 \\rangle\\cdot d\\mathbf{S}_{\\text{up}} \\\\\n&= \\int_0^{2\\pi}\\int_1^2 2r\\,dr\\,d\\theta = 2\\pi\\big[r^2\\big]_1^2 = 6\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29719,7 +29891,9 @@
       "answer": {
         "blocks": [
           "A. \\(12\\pi\\)",
-          "The integrand in Green's theorem is \\(1-(-1)=2\\). The ellipse has area \\(\\pi(3)(2)=6\\pi\\), so the result is \\(12\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C P\\,dx + Q\\,dy &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= 1 - (-1) = 2 \\\\\nx = 3r\\cos\\theta,\\; y &= 2r\\sin\\theta \\implies dA \\\\\n&= 6r\\,dr\\,d\\theta,\\quad 0 \\le r \\le 1,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\oint_C (x\\,dy - y\\,dx) &= \\int_0^{2\\pi}\\int_0^1 2(6r)\\,dr\\,d\\theta = 2\\pi\\big[6r^2\\big]_0^1 \\\\\n&= 12\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29748,7 +29922,9 @@
       "answer": {
         "blocks": [
           "D. \\(-27\\pi\\)",
-          "Use \\(z=3\\cos\\phi\\), \\(dS=9\\sin\\phi\\,d\\phi\\,d\\theta\\), and \\(\\pi/2\\le\\phi\\le\\pi\\). The result is \\(54\\pi[\\sin^2\\phi/2]_{\\pi/2}^{\\pi}=-27\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 3\\sin\\phi\\cos\\theta,\\; 3\\sin\\phi\\sin\\theta,\\; 3\\cos\\phi \\rangle \\\\\n\\frac{\\pi}{2} \\le \\phi \\le \\pi,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\|\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta\\| &= 9\\sin\\phi \\\\\n\\iint_S z\\,dS &= \\int_0^{2\\pi}\\int_{\\pi/2}^\\pi (3\\cos\\phi)(9\\sin\\phi)\\,d\\phi\\,d\\theta \\\\\n&= 2\\pi\\left[\\frac{27}{2}\\sin^2\\phi\\right]_{\\pi/2}^\\pi = -27\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29777,7 +29953,9 @@
       "answer": {
         "blocks": [
           "C. \\(12\\)",
-          "Viewing from below gives a downward normal. The dot product of the curl with this normal is \\(2y-1\\), so the integral is \\(2\\int_0^3(2y-1)\\,dy=12\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0, 0, 1 - 2y \\rangle \\\\\n\\text{CCW from below on } z &= 4 \\implies d\\mathbf{S} = \\langle 0, 0, -1 \\rangle\\,dy\\,dx \\\\\n\\oint_C (y^2\\,dx + x\\,dy) &= \\int_0^2\\int_0^3 \\langle 0, 0, 1-2y \\rangle\\cdot\\langle 0, 0, -1 \\rangle\\,dy\\,dx \\\\\n&= \\int_0^2\\int_0^3 (2y - 1)\\,dy\\,dx = 2\\big[y^2 - y\\big]_0^3 = 12\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29806,7 +29984,9 @@
       "answer": {
         "blocks": [
           "D. \\(27\\pi/2-12\\)",
-          "The diameter from \\((-3,0)\\) to \\((3,0)\\) closes the path counterclockwise and contributes \\(12\\). The closed integral is \\(3(9\\pi/2)\\) by Green's theorem. Subtract the diameter's contribution."
+          {
+            "math": "\\begin{aligned}\nC_2:\\; \\mathbf{r}_2(x) &= \\langle x, 0 \\rangle,\\; -3 \\le x \\le 3 \\text{ closes } C_1 \\text{ CCW} \\\\\n&\\implies \\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D (Q_x - P_y)\\,dA - \\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r} \\\\\n\\iint_D (Q_x - P_y)\\,dA &= \\int_0^\\pi\\int_0^3 (3 - 0)\\,r\\,dr\\,d\\theta \\\\\n&= \\pi\\left[\\frac{3}{2}r^2\\right]_0^3 = \\frac{27\\pi}{2} \\\\\n\\int_{C_2} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_{-3}^3 \\langle x+2, 3x \\rangle \\cdot \\langle 1, 0 \\rangle\\,dx \\\\\n&= \\left[\\frac{x^2}{2} + 2x\\right]_{-3}^3 = 12 \\\\\n\\int_{C_1} \\mathbf{F}\\cdot d\\mathbf{r} &= \\frac{27\\pi}{2} - 12\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29835,7 +30015,9 @@
       "answer": {
         "blocks": [
           "B. \\(\\tfrac{32\\pi\\sqrt5}{3}\\)",
-          "The graph factor is \\(\\sqrt5\\) away from the tip and \\(z=2r\\). The disk projection has \\(0\\le r\\le2\\). The integral is \\(2\\pi\\int_0^2 2r^2\\sqrt5\\,dr\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 2\\sqrt{x^2+y^2} \\implies dS = \\sqrt{1 + g_x^2 + g_y^2}\\,dA \\\\\n&= \\sqrt{1 + \\frac{4x^2+4y^2}{x^2+y^2}}\\,dA = \\sqrt{5}\\,dA \\\\\n0 \\le z \\le 4 &\\implies 0 \\le r \\le 2 \\\\\n\\iint_S z\\,dS &= \\int_0^{2\\pi}\\int_0^2 (2r)\\sqrt{5}\\,r\\,dr\\,d\\theta \\\\\n&= 4\\pi\\sqrt{5}\\left[\\frac{r^3}{3}\\right]_0^2 = \\frac{32\\pi\\sqrt{5}}{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29864,7 +30046,9 @@
       "answer": {
         "blocks": [
           "D. \\(0\\)",
-          "The field is smooth everywhere. The closed surface has no boundary, so Stokes' theorem gives \\(0\\). The divergence theorem gives the same result since the divergence of a curl is zero."
+          {
+            "math": "\\begin{aligned}\n\\partial S &= \\emptyset \\implies \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n&= \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r} = 0 \\\\\n\\text{(Equivalently, }\\;& \\iint_{\\partial E} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} = \\iiint_E \\nabla\\cdot(\\nabla\\times\\mathbf{F})\\,dV = \\iiint_E 0\\,dV = 0\\text{.)}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29892,7 +30076,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\frac43\\). The curves intersect at \\(x=0,2\\), and \\(x^2/2\\le y\\le x\\) between them. Green's theorem gives \\(2\\int_0^2(x-x^2/2)\\,dx=4/3\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\qquad (\\text{CCW}) \\\\\nQ_x - P_y &= 3 - 1 = 2 \\\\\nx = \\frac{x^2}{2} &\\implies x = 0,\\, 2 \\implies D = \\left\\{(x,y)\\;\\middle|\\; 0 \\le x \\le 2,\\; \\frac{x^2}{2} \\le y \\le x\\right\\} \\\\\n\\oint_C (y\\,dx + 3x\\,dy) &= \\int_0^2\\int_{x^2/2}^x 2\\,dy\\,dx \\\\\n&= 2\\int_0^2 \\left(x - \\frac{x^2}{2}\\right)dx \\\\\n&= 2\\left[\\frac{x^2}{2} - \\frac{x^3}{6}\\right]_0^2 = \\frac{4}{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29910,7 +30096,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\int_0^1\\int_0^2 1\\,dv\\,du=2\\). The cross product is \\(\\langle-v,-u,1\\rangle\\), so its magnitude cancels the denominator after substitution."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}_u \\times \\mathbf{r}_v &= \\langle 1, 0, v \\rangle \\times \\langle 0, 1, u \\rangle \\\\\n&= \\langle -v, -u, 1 \\rangle \\\\\n\\|\\mathbf{r}_u \\times \\mathbf{r}_v\\| &= \\sqrt{1 + u^2 + v^2} \\\\\n\\iint_S (1+x^2+y^2)^{-1/2}\\,dS &= \\int_0^1\\int_0^2 \\frac{1}{\\sqrt{1+u^2+v^2}}\\sqrt{1+u^2+v^2}\\,dv\\,du \\\\\n&= \\int_0^1\\int_0^2 1\\,dv\\,du = 2\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29928,8 +30116,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\pi\\). Use the curved graph itself in Stokes' theorem. The curl is \\(\\langle z,0,1\\rangle\\), and the upward vector area factor is \\(\\langle-y,-x,1\\rangle\\).",
-          "The dot product becomes \\(1-xy^2-2y\\) over the unit disk. The last two terms integrate to zero by symmetry."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle z - 0,\\; 0 - 0,\\; 1 - 0 \\rangle = \\langle z, 0, 1 \\rangle \\\\\nz &= xy + 2 \\implies d\\mathbf{S}_{\\text{up}} = \\langle -y, -x, 1 \\rangle\\,dA \\\\\n(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= (-y(xy+2) + 1)\\,dA = (1 - xy^2 - 2y)\\,dA \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi}\\int_0^1 (1 - r^3\\cos\\theta\\sin^2\\theta - 2r\\sin\\theta)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\left(\\frac{1}{2} - \\frac{1}{5}\\cos\\theta\\sin^2\\theta - \\frac{2}{3}\\sin\\theta\\right)d\\theta \\\\\n&= \\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29947,8 +30136,9 @@
       ],
       "answer": {
         "blocks": [
-          "The vertices run clockwise. Green's integrand for the counterclockwise direction is \\(y+1\\), so the required setup is \\(\\displaystyle-\\int_0^1\\int_{x/3}^{2x}(y+1)\\,dy\\,dx-\\int_1^3\\int_{x/3}^{(5-x)/2}(y+1)\\,dy\\,dx\\).",
-          "The circulation is \\(-5\\). The triangle has area \\(5/2\\), and its average \\(y\\)-coordinate is the centroid's \\(y\\)-coordinate, \\(1\\)."
+          {
+            "math": "\\begin{aligned}\n(0,0)\\to(1,2)\\to(3,1)\\to(0,0) &\\text{ is CW} \\implies \\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = -\\iint_D (Q_x - P_y)\\,dA \\\\\nQ_x - P_y &= y + 1 \\\\\n\\oint_C (-y\\,dx + xy\\,dy) &= -\\int_0^1\\int_{x/3}^{2x} (y+1)\\,dy\\,dx - \\int_1^3\\int_{x/3}^{(5-x)/2} (y+1)\\,dy\\,dx \\\\\n&= -\\int_0^1 \\left[\\frac{y^2}{2} + y\\right]_{x/3}^{2x} dx - \\int_1^3 \\left[\\frac{y^2}{2} + y\\right]_{x/3}^{(5-x)/2} dx \\\\\n&= -\\int_0^1 \\left(\\frac{35}{18}x^2 + \\frac{5}{3}x\\right)dx - \\int_1^3 \\left(\\frac{5}{72}x^2 - \\frac{25}{12}x + \\frac{45}{8}\\right)dx \\\\\n&= -\\frac{40}{27} - \\frac{95}{27} = -5\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29966,7 +30156,9 @@
       ],
       "answer": {
         "blocks": [
-          "The oriented area vector is \\(\\langle1,1,2\\rangle\\,dx\\,dz\\). The flux is \\(\\displaystyle\\int_0^3\\int_0^{(3-x)/2}(3+z)\\,dz\\,dx=\\frac{63}{8}\\)."
+          {
+            "math": "\\begin{aligned}\ny = g(x,z) &= 3 - x - 2z \\implies d\\mathbf{S}_{+y} = \\langle -g_x, 1, -g_z \\rangle\\,dz\\,dx \\\\\n&= \\langle 1, 1, 2 \\rangle\\,dz\\,dx \\\\\nD &= \\left\\{(x,z)\\;\\middle|\\; 0 \\le x \\le 3,\\; 0 \\le z \\le \\frac{3-x}{2}\\right\\} \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^3\\int_0^{(3-x)/2} \\langle 1, z, 1 \\rangle\\cdot\\langle 1, 1, 2 \\rangle\\,dz\\,dx \\\\\n&= \\int_0^3\\int_0^{(3-x)/2} (3+z)\\,dz\\,dx \\\\\n&= \\int_0^3 \\left[\\frac{3(3-x)}{2} + \\frac{(3-x)^2}{8}\\right]dx \\\\\n&= \\left[-\\frac{3}{4}(3-x)^2 - \\frac{1}{24}(3-x)^3\\right]_0^3 = \\frac{27}{4} + \\frac{9}{8} \\\\\n&= \\frac{63}{8}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -29984,7 +30176,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(\\displaystyle\\int_0^6\\int_0^{3-x/2}(6-2x)\\,dy\\,dx\\). The curl is \\(\\langle2y-x,0,z\\rangle\\). Its dot product with \\(\\langle1,2,1\\rangle\\) is \\(2y-x+z\\), which becomes \\(6-2x\\) on the plane."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 2y - x,\\; 0 - 0,\\; z - 0 \\rangle \\\\\n&= \\langle 2y - x, 0, z \\rangle \\\\\nz &= 6 - x - 2y \\implies d\\mathbf{S}_{\\text{up}} = \\langle 1, 2, 1 \\rangle\\,dy\\,dx \\\\\n(\\nabla\\times\\mathbf{F})\\cdot\\langle 1, 2, 1 \\rangle &= (2y - x) + z \\\\\n&= (2y - x) + (6 - x - 2y) = 6 - 2x \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^6\\int_0^{3-x/2} (6 - 2x)\\,dy\\,dx\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30002,7 +30196,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(-40/3\\). The straight return along the \\(x\\)-axis contributes \\(-8\\). The resulting loop is clockwise and encloses area \\(\\int_{-2}^2 (4-x^2)\\,dx=32/3\\). The scalar curl is \\(2\\), so the closed work is \\(-64/3\\) and the arc work is \\(-64/3-(-8)\\)."
+          {
+            "math": "\\begin{aligned}\nC_2:\\; \\mathbf{r}_2(x) &= \\langle x, 0 \\rangle,\\; 2 \\ge x \\ge -2 \\text{ closes } C_1 \\text{ CW} \\\\\n&\\implies \\int_{C_1}\\mathbf{F}\\cdot d\\mathbf{r} = -\\iint_D (Q_x - P_y)\\,dA - \\int_{C_2}\\mathbf{F}\\cdot d\\mathbf{r} \\\\\n-\\iint_D (Q_x - P_y)\\,dA &= -\\int_{-2}^2\\int_0^{4-x^2} (3 - 1)\\,dy\\,dx \\\\\n&= -2\\int_{-2}^2 (4 - x^2)\\,dx = -2\\left[4x - \\frac{x^3}{3}\\right]_{-2}^2 = -\\frac{64}{3} \\\\\n\\int_{C_2} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_2^{-2} \\langle 2+0, 3x \\rangle \\cdot \\langle 1, 0 \\rangle\\,dx \\\\\n&= \\big[2x\\big]_2^{-2} = -8 \\\\\n\\int_{C_1} \\mathbf{F}\\cdot d\\mathbf{r} &= -\\frac{64}{3} - (-8) = -\\frac{40}{3}\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30020,8 +30216,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(40\\pi\\). Direct substitution with the upward area vector \\(\\langle 2x,2y,1\\rangle\\,dA\\) gives \\(x^2+3y^2+6\\) over the radius-\\(2\\) disk. The three contributions are \\(4\\pi,12\\pi,24\\pi\\).",
-          "Alternatively, close the surface with the disk at \\(z=1\\). The divergence theorem gives \\(4(8\\pi)=32\\pi\\) for the closed surface, and the disk contributes \\(-8\\pi\\), so the curved flux is \\(40\\pi\\)."
+          {
+            "math": "\\begin{aligned}\nz = g(x,y) &= 5 - x^2 - y^2 \\implies d\\mathbf{S}_{\\text{up}} = \\langle 2x, 2y, 1 \\rangle\\,dA \\\\\n5 - r^2 \\ge 1 &\\implies r \\le 2 \\\\\n\\mathbf{F}\\cdot d\\mathbf{S} &= \\langle x, 2y, 6-x^2-y^2 \\rangle\\cdot\\langle 2x, 2y, 1 \\rangle\\,dA \\\\\n&= (6 + x^2 + 3y^2)\\,dA = \\big(6 + r^2(\\cos^2\\theta + 3\\sin^2\\theta)\\big)\\,dA \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 \\big(6 + r^2(1 + 2\\sin^2\\theta)\\big)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\big(12 + 4 + 8\\sin^2\\theta\\big)\\,d\\theta = 32\\pi + 8\\pi = 40\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30040,8 +30237,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(\\mathbf r(t)=\\langle2\\cos t,2\\sin t,1\\rangle\\), \\(0\\le t\\le2\\pi\\), counterclockwise from above.",
-          "(b) \\(20\\pi\\). Use the upward disk at \\(z=1\\) with the same rim. The vertical curl component is \\(2x+5\\), and the \\(2x\\) term integrates to zero."
+          {
+            "math": "\\begin{aligned}\n\\textbf{(a)}\\quad z = 1 &\\implies x^2 + y^2 = 4 \\\\\n\\mathbf{r}(t) &= \\langle 2\\cos t,\\; 2\\sin t,\\; 1 \\rangle,\\quad 0 \\le t \\le 2\\pi \\quad (\\text{CCW from above}) \\\\\n\\textbf{(b)}\\quad \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\iint_{S_0} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\qquad (S_0:\\; z=1,\\; x^2+y^2\\le 4,\\; d\\mathbf{S}=\\langle 0,0,1 \\rangle\\,dA) \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 0, 0, (2x+3) - (-2) \\rangle = \\langle 0, 0, 2x+5 \\rangle \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_0^2 (2r\\cos\\theta + 5)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi} \\left(\\tfrac{16}{3}\\cos\\theta + 10\\right)d\\theta = 20\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30059,8 +30257,9 @@
       ],
       "answer": {
         "blocks": [
-          "Outer circle: \\(243\\pi/2\\). Inner circle: \\(-3\\pi/2\\). Net: \\(120\\pi\\).",
-          "The outward disk flux at radius \\(R\\) is \\(\\int_0^{2\\pi}\\int_0^R 3r^3\\,dr\\,d\\theta=3\\pi R^4/2\\). The inner circle's outward normal for the annulus points toward the origin, so its flux is the negative of its outward disk flux."
+          {
+            "math": "\\begin{aligned}\n\\Phi_{\\text{net}} &= \\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds = \\iint_D (P_x + Q_y)\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_1^3 (3x^2 + 3y^2)\\,r\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_1^3 3r^3\\,dr\\,d\\theta = 2\\pi\\left[\\frac{3}{4}r^4\\right]_1^3 = 120\\pi \\\\\n\\Phi_{\\text{outer}} &= +\\int_0^{2\\pi}\\int_0^3 3r^3\\,dr\\,d\\theta = \\frac{243\\pi}{2} \\\\\n\\Phi_{\\text{inner}} &= -\\int_0^{2\\pi}\\int_0^1 3r^3\\,dr\\,d\\theta = -\\frac{3\\pi}{2} \\\\\n\\Phi_{\\text{net}} &= \\frac{243\\pi}{2} - \\frac{3\\pi}{2} = 120\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30078,8 +30277,9 @@
       ],
       "answer": {
         "blocks": [
-          "Use \\(\\mathbf r(\\theta,y)=\\langle3\\cos\\theta,y,3\\sin\\theta\\rangle\\), \\(0\\le\\theta\\le\\pi/2\\). The upper edge is \\(y=2-\\cos\\theta\\) and \\(dS=3\\,dy\\,d\\theta\\).",
-          "\\(\\displaystyle\\int_0^{\\pi/2}\\int_0^{2-\\cos\\theta}9y\\cos\\theta\\,dy\\,d\\theta\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\theta,y) &= \\langle 3\\cos\\theta,\\; y,\\; 3\\sin\\theta \\rangle \\\\\n0 \\le \\theta \\le \\frac{\\pi}{2},\\quad 0 \\le y \\le 2 - \\frac{3\\cos\\theta}{3} &= 2 - \\cos\\theta \\\\\n\\|\\mathbf{r}_\\theta \\times \\mathbf{r}_y\\| &= \\|\\langle 3\\cos\\theta, 0, 3\\sin\\theta \\rangle\\| \\\\\n&= 3 \\\\\n\\iint_S xy\\,dS &= \\int_0^{\\pi/2}\\int_0^{2-\\cos\\theta} (3\\cos\\theta)(y)(3)\\,dy\\,d\\theta \\\\\n&= \\int_0^{\\pi/2}\\int_0^{2-\\cos\\theta} 9y\\cos\\theta\\,dy\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30097,7 +30297,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(9\\). In the \\(yz\\)-plane the path is counterclockwise as viewed from the positive \\(x\\)-direction, so the normal is \\(\\mathbf i\\). The \\(x\\)-component of curl is \\(R_y-Q_z=3\\), and the triangular area is \\(3\\)."
+          {
+            "math": "\\begin{aligned}\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\nabla\\times\\mathbf{F} &= \\langle 2 - (-1),\\; y - 0,\\; 0 - z \\rangle \\\\\n&= \\langle 3, y, -z \\rangle \\\\\nC \\text{ in } x = 2 \\text{ CCW from } +x &\\implies d\\mathbf{S} = \\langle 1, 0, 0 \\rangle\\,dz\\,dy \\\\\n&\\; 0 \\le y \\le 3,\\; 0 \\le z \\le 2 - \\frac{2}{3}y \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^3\\int_0^{2-2y/3} \\langle 3, y, -z \\rangle\\cdot\\langle 1, 0, 0 \\rangle\\,dz\\,dy \\\\\n&= \\int_0^3\\int_0^{2-2y/3} 3\\,dz\\,dy = 3\\left[2y - \\frac{y^2}{3}\\right]_0^3 = 9\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30115,8 +30317,9 @@
       ],
       "answer": {
         "blocks": [
-          "The counterclockwise values are \\(3\\pi\\) and \\(11\\pi\\), respectively. On a radius-\\(R\\) circle the first field contributes \\(2\\pi\\), while the second contributes \\(\\pi R^2\\).",
-          "The full boundary gives \\(11\\pi-3\\pi=8\\pi\\) because the inner circle runs clockwise. Green's theorem gives the same result on the annulus, where the field is defined and the scalar curl is \\(1\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}_R(\\theta) &= \\langle R\\cos\\theta,\\; R\\sin\\theta \\rangle,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_R'(\\theta) &= \\langle -R\\sin\\theta,\\; R\\cos\\theta \\rangle \\\\\n\\oint_{C_R^{\\text{CCW}}} \\mathbf{F}\\cdot d\\mathbf{r} &= \\int_0^{2\\pi} \\left(\\frac{\\langle -R\\sin\\theta, R\\cos\\theta \\rangle}{R^2} + \\langle 0, R\\cos\\theta \\rangle\\right)\\cdot \\langle -R\\sin\\theta, R\\cos\\theta \\rangle\\,d\\theta \\\\\n&= \\int_0^{2\\pi} (1 + R^2\\cos^2\\theta)\\,d\\theta = 2\\pi + \\pi R^2 \\\\\nR = 1:\\; \\oint_{C_1^{\\text{CCW}}} \\mathbf{F}\\cdot d\\mathbf{r} &= 3\\pi \\\\\nR &= 3:\\; \\oint_{C_3^{\\text{CCW}}} \\mathbf{F}\\cdot d\\mathbf{r} = 11\\pi \\\\\n\\oint_{\\partial D} \\mathbf{F}\\cdot d\\mathbf{r} &= \\oint_{C_3^{\\text{CCW}}} \\mathbf{F}\\cdot d\\mathbf{r} - \\oint_{C_1^{\\text{CCW}}} \\mathbf{F}\\cdot d\\mathbf{r} \\\\\n&= 11\\pi - 3\\pi = 8\\pi = \\int_0^{2\\pi}\\int_1^3 (Q_x - P_y)\\,r\\,dr\\,d\\theta\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30134,7 +30337,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(64\\pi\\). The normal component is \\(4\\). The polar angle satisfies \\(\\pi/3\\le\\phi\\le\\pi/2\\), so the flux is \\(\\displaystyle\\int_0^{2\\pi}\\int_{\\pi/3}^{\\pi/2}64\\sin\\phi\\,d\\phi\\,d\\theta=64\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\mathbf{r}(\\phi,\\theta) &= \\langle 4\\sin\\phi\\cos\\theta,\\; 4\\sin\\phi\\sin\\theta,\\; 4\\cos\\phi \\rangle \\\\\n0 \\le 4\\cos\\phi \\le 2 &\\implies \\frac{\\pi}{3} \\le \\phi \\le \\frac{\\pi}{2},\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_\\phi \\times \\mathbf{r}_\\theta &= 16\\sin\\phi\\langle \\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi \\rangle \\quad (\\text{outward}) \\\\\n\\iint_S \\mathbf{F}\\cdot d\\mathbf{S} &= \\int_0^{2\\pi}\\int_{\\pi/3}^{\\pi/2} 4\\langle \\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi \\rangle\\cdot 16\\sin\\phi\\langle \\sin\\phi\\cos\\theta, \\sin\\phi\\sin\\theta, \\cos\\phi \\rangle\\,d\\phi\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_{\\pi/3}^{\\pi/2} 64\\sin\\phi\\,d\\phi\\,d\\theta \\\\\n&= 2\\pi\\big[-64\\cos\\phi\\big]_{\\pi/3}^{\\pi/2} = 64\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30152,7 +30357,9 @@
       ],
       "answer": {
         "blocks": [
-          "\\(12\\). Shared face edges cancel in the oriented boundary. The remaining boundary is the square, counterclockwise from above. Replace the four faces with the upward base square in Stokes' theorem. There the vertical curl component \\(2z+3\\) is \\(3\\), and the area is \\(4\\)."
+          {
+            "math": "\\begin{aligned}\n\\partial S &= \\partial\\big([-1,1]\\times[-1,1]\\big) \\text{ at } z=0 \\text{ (CCW)} \\\\\n&\\implies \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} = \\iint_{S_0} (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\nS_0 &= [-1,1]\\times[-1,1]\\times\\{0\\},\\qquad d\\mathbf{S} = \\langle 0, 0, 1 \\rangle\\,dy\\,dx \\\\\n(\\nabla\\times\\mathbf{F})_z &= Q_x - P_y = (z+1) - (-z-2) = 2z + 3 \\\\\n&\\implies (\\nabla\\times\\mathbf{F})\\cdot\\langle 0, 0, 1 \\rangle\\big|_{z=0} = 3 \\\\\n\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} &= \\int_{-1}^1\\int_{-1}^1 3\\,dy\\,dx = 12\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30170,8 +30377,9 @@
       ],
       "answer": {
         "blocks": [
-          "(a) \\(24\\pi\\). The scalar curl \\(Q_x-P_y=4\\) integrates over the ellipse of area \\(6\\pi\\).",
-          "(b) \\(18\\pi\\). The divergence \\(P_x+Q_y=3\\) integrates over the same area."
+          {
+            "math": "\\begin{aligned}\nx = 2r\\cos\\theta,\\; y &= 3r\\sin\\theta \\implies dA \\\\\n&= 6r\\,dr\\,d\\theta,\\quad 0 \\le r \\le 1,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\textbf{(a)}\\quad \\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_D (Q_x - P_y)\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^1 \\big(1 - (-3)\\big)(6r)\\,dr\\,d\\theta = 2\\pi\\big[12r^2\\big]_0^1 \\\\\n&= 24\\pi \\\\\n\\textbf{(b)}\\quad \\oint_C \\mathbf{F}\\cdot\\mathbf{n}\\,ds &= \\iint_D (P_x + Q_y)\\,dA \\\\\n&= \\int_0^{2\\pi}\\int_0^1 (2 + 1)(6r)\\,dr\\,d\\theta = 2\\pi\\big[9r^2\\big]_0^1 = 18\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30189,8 +30397,9 @@
       ],
       "answer": {
         "blocks": [
-          "Wall: \\(12\\pi\\). With \\(\\mathbf n=\\langle\\cos\\theta,\\sin\\theta,0\\rangle\\) and \\(dS=2\\,d\\theta\\,dz\\), integrate \\(4(\\cos^2\\theta+\\sin\\theta\\cos\\theta)\\).",
-          "Top disk: \\(16\\pi\\), since \\(\\mathbf F\\cdot\\mathbf n=4\\) there. The total is \\(28\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\text{Wall } S_1:\\; \\mathbf{r}_1(\\theta,z) &= \\langle 2\\cos\\theta,\\; 2\\sin\\theta,\\; z \\rangle,\\; 0 \\le \\theta \\le 2\\pi,\\; 0 \\le z \\le 3 \\\\\n\\mathbf{r}_{1,\\theta}\\times\\mathbf{r}_{1,z} &= \\langle 2\\cos\\theta, 2\\sin\\theta, 0 \\rangle \\\\\n\\Phi_{S_1} &= \\int_0^3\\int_0^{2\\pi} \\langle 2\\cos\\theta+2\\sin\\theta, 0, z+1 \\rangle\\cdot\\langle 2\\cos\\theta, 2\\sin\\theta, 0 \\rangle\\,d\\theta\\,dz \\\\\n&= \\int_0^3\\int_0^{2\\pi} 4(\\cos^2\\theta+\\sin\\theta\\cos\\theta)\\,d\\theta\\,dz = 12\\pi \\\\\n\\text{Top disk } S_2:\\; \\mathbf{r}_2(r,\\theta) &= \\langle r\\cos\\theta,\\; r\\sin\\theta,\\; 3 \\rangle,\\; 0 \\le r \\le 2,\\; 0 \\le \\theta \\le 2\\pi \\\\\n\\mathbf{r}_{2,r}\\times\\mathbf{r}_{2,\\theta} &= \\langle 0, 0, r \\rangle \\\\\n\\Phi_{S_2} &= \\int_0^{2\\pi}\\int_0^2 \\langle r\\cos\\theta+r\\sin\\theta, 0, 4 \\rangle\\cdot\\langle 0, 0, r \\rangle\\,dr\\,d\\theta \\\\\n&= \\int_0^{2\\pi}\\int_0^2 4r\\,dr\\,d\\theta = 16\\pi \\\\\n\\Phi_{\\text{total}} &= 12\\pi + 16\\pi = 28\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",
@@ -30208,8 +30417,9 @@
       ],
       "answer": {
         "blocks": [
-          "The projection is the upper half-disk \\(x^2+y^2\\le4,\\ y\\ge0\\). Its boundary is traversed counterclockwise from above since the diameter is traversed left to right.",
-          "The circulation is \\(-2\\pi\\). The curl of \\(\\langle0,0,y\\rangle\\) is \\(\\langle1,0,0\\rangle\\). Its dot product with the upward plane area factor \\(\\langle-1,0,1\\rangle\\) is \\(-1\\) over the half-disk of area \\(2\\pi\\)."
+          {
+            "math": "\\begin{aligned}\n\\text{Projected } xy\\text{-region:}\\quad D &= \\{(x,y)\\mid x^2 + y^2 \\le 4,\\; y \\ge 0\\} \\quad (\\text{upper half-disk, } \\partial D \\text{ CCW}) \\\\\n\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} &= \\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} \\\\\n\\mathbf{F} &= \\langle 0, 0, y \\rangle \\implies \\nabla\\times\\mathbf{F} \\\\\n&= \\langle 1, 0, 0 \\rangle \\\\\nz = 3 + x &\\implies d\\mathbf{S}_{\\text{up}} = \\langle -1, 0, 1 \\rangle\\,dA \\implies (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} = -1\\,dA \\\\\n\\oint_C y\\,dz &= \\int_0^\\pi\\int_0^2 (-1)\\,r\\,dr\\,d\\theta \\\\\n&= \\pi\\left[-\\frac{r^2}{2}\\right]_0^2 = -2\\pi\n\\end{aligned}"
+          }
         ]
       },
       "source": "Vector Calculus Practice",

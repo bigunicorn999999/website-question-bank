@@ -352,7 +352,57 @@ $('#hide-question-labels').onchange=e=>setQuestionLabelsHidden(e.target.checked)
 $('#settings-open').onclick=()=>$('#settings-dialog').showModal();$('#settings-close').onclick=()=>$('#settings-dialog').close();document.querySelectorAll('[name="site-theme"]').forEach(r=>r.onchange=()=>applyTheme(r.value));
 
 
-function showHome(){document.body.classList.add('home-view');document.body.classList.remove('periodic-open');history.replaceState(null,'',location.pathname);$('#home-page').innerHTML='<h1>Subjects</h1><div class="home-subjects">'+[['Calculus · MATH 251',['chapter14','chapter15','final-review']],['Chemistry · CHEM 107',['chem-quick-review','chem-1-5','chem-6-8','chem-final','chem-mock-final','chem-final-2','chem-final-hard','chem-final-epic','chem-most-missed']],['Chemistry Lab · CHEM 117',['chem-117-lab']],['Engineering · ENGR 102',['engr-module-8-9','engr-exam2']],['Political Science · POLS 207',['pols-exam-2']],['Daily Integrals',['easy','medium']]].map(([name,ids])=>'<section class="home-subject"><h2>'+esc(name)+'</h2>'+ids.map(id=>{let r=data.reviews.find(x=>x.id===id);return r?'<button data-home-review="'+id+'">'+esc(r.title)+'</button>':''}).join('')+'</section>').join('')+'</div>';$('#home-page').onclick=e=>{const b=e.target.closest('[data-home-review]');if(b)chooseUnit(b.dataset.homeReview,'')};window.scrollTo({top:0})}
+const firstSemesterSubjects = [
+ ['Calculus · MATH 251', ['chapter14', 'chapter15', 'final-review']],
+ ['Chemistry · CHEM 107', ['chem-quick-review', 'chem-1-5', 'chem-6-8', 'chem-final', 'chem-mock-final', 'chem-final-2', 'chem-final-hard', 'chem-final-epic', 'chem-most-missed']],
+ ['Chemistry Lab · CHEM 117', ['chem-117-lab']],
+ ['Engineering · ENGR 102', ['engr-module-8-9', 'engr-exam2']],
+ ['Political Science · POLS 207', ['pols-exam-2']],
+];
+const secondSemesterSubjects = [
+ ['Differential Equations · MATH 308', []],
+ ['Linear Algebra · MATH 304', []],
+ ['Newtonian Mechanics for Engineering and Science · PHYS 206', []],
+ ['Experimental Physics and Engineering Lab II - Mechanics · PHYS/ENGR 216', []],
+ ['Principles of Statistics I · STAT 211', []],
+];
+
+function showHome() {
+ document.body.classList.add('home-view');
+ document.body.classList.remove('periodic-open');
+ history.replaceState(null, '', location.pathname);
+
+ const reviewButtons = ids => ids.map(id => {
+  const {title} = reviewConfig(id);
+  return title ? `<button data-home-review="${esc(id)}">${esc(title)}</button>` : '';
+ }).join('');
+ const subjectCards = subjects => subjects.map(([name, ids]) => `
+  <section class="home-subject">
+   <h2>${esc(name)}</h2>
+   ${reviewButtons(ids)}
+  </section>`).join('');
+
+ const home = $('#home-page');
+ home.innerHTML = `
+  <h1>Subjects</h1>
+  <details class="home-folder">
+   <summary>2026 First Semester</summary>
+   <div class="home-folder-content home-subjects">${subjectCards(firstSemesterSubjects)}</div>
+  </details>
+  <details class="home-folder">
+   <summary>2026 Second Semester</summary>
+   <div class="home-folder-content home-subjects">${subjectCards(secondSemesterSubjects)}</div>
+  </details>
+  <details class="home-folder">
+   <summary>Daily Integrals</summary>
+   <div class="home-folder-content home-integrals">${reviewButtons(['easy', 'medium'])}</div>
+  </details>`;
+ home.onclick = event => {
+  const button = event.target.closest('[data-home-review]');
+  if (button) chooseUnit(button.dataset.homeReview, '');
+ };
+ window.scrollTo({top: 0});
+}
 document.querySelectorAll('.brand,.home-link').forEach(a=>a.onclick=e=>{e.preventDefault();if(data)showHome()});
 
 

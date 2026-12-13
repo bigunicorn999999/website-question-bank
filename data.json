@@ -94,7 +94,8 @@
     "Exact Equations and Integrating Factors": "Exact Equations and Integrating Factors",
     "Applications and Mathematical Models": "Applications and Mathematical Models",
     "Autonomous Equations and Stability": "Autonomous Equations and Stability",
-    "Mixed Exam Practice": "Mixed Exam Practice"
+    "Mixed Exam Practice": "Mixed Exam Practice",
+    "Quick IVP Practice": "Quick IVP Practice"
   },
   "questions": [
     {
@@ -49445,6 +49446,524 @@
         "blocks": [
           "The product form suggests separation. The constant solution is \\(y=2\\). On the branch through \\(y(0)=3\\), integration gives \\(-1/(y-2)=x^2/2+x-1\\).",
           "Therefore \\(y=2+1/(1-x-x^2/2)\\). The denominator vanishes at \\(-1\\pm\\sqrt3\\), so the maximal interval is \\((-1-\\sqrt3,-1+\\sqrt3)\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-61",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=4x^3-3,\\qquad y(0)=2."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Integrate to get \\(y=x^4-3x+C\\). At \\(x=0\\), the initial value gives \\(C=2\\).",
+          {
+            "math": "y=x^4-3x+2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-62",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=2xy,\\qquad y(1)=3."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Separate and integrate to get \\(\\ln|y|=x^2+C\\). The initial condition selects the positive branch.",
+          "Use \\(y(1)=3\\) to write the integrated equation as \\(\\ln(y/3)=x^2-1\\).",
+          {
+            "math": "y=3e^{x^2-1}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-63",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+y=4,\\qquad y(0)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(e^x\\) to get \\((e^xy)^{\\prime}=4e^x\\). Integration gives \\(y=4+Ce^{-x}\\).",
+          "At \\(x=0\\), \\(1=4+C\\), so \\(C=-3\\).",
+          {
+            "math": "y=4-3e^{-x}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-64",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(2x+y)\\,dx+(x+2y)\\,dy=0,\\qquad y(0)=2."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "The two cross partials are both 1. Integrating \\(2x+y\\) in \\(x\\) and matching the other coefficient gives the potential \\(F=x^2+xy+y^2\\).",
+          "The initial condition gives \\(F(0,2)=4\\). The quadratic formula applied to \\(x^2+xy+y^2=4\\) gives two branches. The plus sign yields \\(y(0)=2\\).",
+          {
+            "math": "y=\\frac{-x+\\sqrt{16-3x^2}}2,\\qquad -\\frac4{\\sqrt3}<x<\\frac4{\\sqrt3}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-65",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=3y^2,\\qquad y(0)=-1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Separate and integrate to get \\(-1/y=3x+C\\). At \\(x=0\\), \\(C=1\\). The pole at \\(-1/3\\) bounds the interval containing 0.",
+          {
+            "math": "y=-\\frac1{1+3x},\\qquad x>-\\tfrac13."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-66",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+2y=2x,\\qquad y(0)=0."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(e^{2x}\\) to get \\((e^{2x}y)^{\\prime}=2xe^{2x}\\). An antiderivative is \\(e^{2x}(x-\\tfrac12)\\).",
+          "Thus \\(y=x-\\tfrac12+Ce^{-2x}\\). The initial condition gives \\(C=\\tfrac12\\).",
+          {
+            "math": "y=x-\\tfrac12+\\tfrac12e^{-2x}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-67",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=1+(y-x)^2,\\qquad y(0)=-1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Let \\(u=y-x\\). Then \\(u^{\\prime}=y^{\\prime}-1=u^2\\), with \\(u(0)=-1\\).",
+          "Separating gives \\(-1/u=x+1\\). Substitute \\(y=x+u\\).",
+          {
+            "math": "y=x-\\frac1{1+x},\\qquad x>-1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-68",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\cos x+2e^x,\\qquad y(0)=5."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Integrate term by term to get \\(y=\\sin x+2e^x+C\\). At \\(x=0\\), \\(5=2+C\\).",
+          {
+            "math": "y=\\sin x+2e^x+3."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-69",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(y\\cos x+2x)\\,dx+(1+\\sin x)\\,dy=0,\\qquad y(0)=3."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "The cross partials both equal \\(\\cos x\\). Along a solution the left-hand side is the differential of \\(x^2+(1+\\sin x)y\\).",
+          "The initial value makes the potential equal to 3. Solve for \\(y\\) on the interval containing 0 where the denominator is nonzero.",
+          {
+            "math": "y=\\frac{3-x^2}{1+\\sin x},\\qquad -\\tfrac{\\pi}{2}<x<\\tfrac{3\\pi}{2}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-70",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(1+x)\\sqrt y,\\qquad y(0)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "On the positive branch, integrate \\(dy/\\sqrt y=(1+x)\\,dx\\). This gives \\(2\\sqrt y=x+x^2/2+C\\).",
+          "The initial value gives \\(C=2\\). The resulting expression for \\(\\sqrt y\\) is positive for all real \\(x\\), so the branch is valid everywhere.",
+          {
+            "math": "y=\\left(1+\\frac x2+\\frac{x^2}4\\right)^2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-71",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "xy^{\\prime}+y=3x^2,\\qquad y(1)=2."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "The left side is \\((xy)^{\\prime}\\). Integrate to get \\(xy=x^3+C\\). At \\(x=1\\), \\(2=1+C\\).",
+          {
+            "math": "y=x^2+\\frac1x,\\qquad x>0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-72",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+y=y^2,\\qquad y(0)=\\tfrac12."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Let \\(v=1/y\\) on the nonzero branch. The equation becomes \\(v^{\\prime}-v=-1\\) and \\(v(0)=2\\).",
+          "Multiply by \\(e^{-x}\\) and integrate to get \\(v=1+Ce^x\\). Then \\(C=1\\).",
+          {
+            "math": "y=\\frac1{1+e^x}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-73",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=y(4-y),\\qquad y(0)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Separate on the branch \\(0<y<4\\) and use \\(1/[y(4-y)]=\\tfrac14(1/y+1/(4-y))\\).",
+          "Integration gives \\(\\ln\\!\\big(y/(4-y)\\big)=4x+C\\). The initial ratio is \\(1/3\\), so \\(y/(4-y)=e^{4x}/3\\).",
+          {
+            "math": "y=\\frac4{1+3e^{-4x}}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-74",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(3x^2+y)\\,dx+(x+1)\\,dy=0,\\qquad y(1)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Both cross partials are 1. The potential is \\(x^3+(x+1)y\\), whose value at the initial point is \\(1+2=3\\).",
+          {
+            "math": "y=\\frac{3-x^3}{x+1},\\qquad x>-1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-75",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}-y=e^x,\\qquad y(0)=2."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(e^{-x}\\) to get \\((e^{-x}y)^{\\prime}=1\\). Integrate to get \\(e^{-x}y=x+C\\). At \\(x=0\\), \\(C=2\\).",
+          {
+            "math": "y=e^x(x+2)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-76",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=1+\\frac yx,\\qquad y(1)=0."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Write \\(y=xv\\). Then \\(v+xv^{\\prime}=1+v\\), so \\(v^{\\prime}=1/x\\) on \\(x>0\\).",
+          "Integrating gives \\(v=\\ln x+C\\). Since \\(v(1)=0\\), \\(C=0\\).",
+          {
+            "math": "y=x\\ln x,\\qquad x>0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-77",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac{x}{y+1},\\qquad y(0)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Separate and integrate \\((y+1)\\,dy=x\\,dx\\) to get \\((y+1)^2=x^2+C\\).",
+          "The initial value gives \\(C=4\\) and requires \\(y+1>0\\).",
+          {
+            "math": "y=-1+\\sqrt{x^2+4}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-78",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+\\frac2x y=x,\\qquad y(1)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "On \\(x>0\\), use the integrating factor \\(x^2\\). Then \\((x^2y)^{\\prime}=x^3\\), so \\(x^2y=x^4/4+C\\).",
+          "At \\(x=1\\), \\(1=1/4+C\\), giving \\(C=3/4\\).",
+          {
+            "math": "y=\\frac{x^2}{4}+\\frac3{4x^2},\\qquad x>0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-79",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac1{1+x},\\qquad y(1)=0."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "On the interval \\(x>-1\\) containing 1, integrate to get \\(y=\\ln(1+x)+C\\). Since \\(0=\\ln2+C\\), \\(C=-\\ln2\\).",
+          {
+            "math": "y=\\ln\\!\\left(\\frac{1+x}{2}\\right),\\qquad x>-1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-80",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(e^xy+1)\\,dx+(e^x+3y^2)\\,dy=0,\\qquad y(0)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Both cross partials are \\(e^x\\). Integrating the first coefficient in \\(x\\) yields \\(F=e^xy+x+g(y)\\).",
+          "Matching the second coefficient gives \\(g^{\\prime}(y)=3y^2\\), so take \\(g(y)=y^3\\). The initial condition sets \\(F=2\\).",
+          "The implicit equation determines a unique real \\(y\\) for each \\(x\\), since \\(F_y=e^x+3y^2>0\\) and \\(F\\) ranges from \\(-\\infty\\) to \\(\\infty\\) as \\(y\\) varies.",
+          {
+            "math": "e^xy+x+y^3=2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-81",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+y=\\frac2y,\\qquad y(0)=\\sqrt3."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(2y\\) and let \\(u=y^2\\). Then \\(u^{\\prime}+2u=4\\) and \\(u(0)=3\\).",
+          "Solving the linear equation gives \\(u=2+e^{-2x}\\). Take the positive square root to match the initial value.",
+          {
+            "math": "y=\\sqrt{2+e^{-2x}}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-82",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(\\sin x)(y-1),\\qquad y(0)=3."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Separating gives \\(\\ln|y-1|=-\\cos x+C\\). The initial value gives \\(C=\\ln2+1\\) and selects \\(y-1>0\\).",
+          {
+            "math": "y=1+2e^{1-\\cos x}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-83",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+2y=1+e^{-x},\\qquad y(0)=0."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(e^{2x}\\) to get \\((e^{2x}y)^{\\prime}=e^{2x}+e^x\\).",
+          "Integrate and divide by \\(e^{2x}\\) to get \\(y=\\tfrac12+e^{-x}+Ce^{-2x}\\). The initial condition gives \\(C=-\\tfrac32\\).",
+          {
+            "math": "y=\\tfrac12+e^{-x}-\\tfrac32e^{-2x}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-84",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac yx+\\frac xy,\\qquad y(1)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Let \\(v=y/x\\), so \\(v+xv^{\\prime}=v+1/v\\). Separate to get \\(v\\,dv=dx/x\\).",
+          "Using \\(v(1)=1\\) gives \\(v^2=1+2\\ln x\\). Take the positive branch. Its left endpoint is where \\(v=0\\) and the original equation becomes undefined.",
+          {
+            "math": "y=x\\sqrt{1+2\\ln x},\\qquad x>e^{-1/2}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-85",
+      "review": "math-308-exam-1-first-order",
+      "section": "Quick IVP Practice",
+      "title": "Solve the IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(2y+1)\\,dx+x\\,dy=0,\\qquad y(1)=1."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "The ratio \\((M_y-N_x)/N=(2-1)/x\\) gives the integrating factor \\(x\\) on \\(x>0\\).",
+          "After multiplication, the left side is the differential of \\(x^2y+x^2/2\\). Its value at \\(x=1,\\ y=1\\) is \\(3/2\\).",
+          {
+            "math": "y=\\frac3{2x^2}-\\tfrac12,\\qquad x>0."
+          }
         ]
       }
     }

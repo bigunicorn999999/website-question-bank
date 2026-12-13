@@ -84,7 +84,17 @@
     "CHEM-MM-kinetics": "Kinetics",
     "CHEM-MM-equilibrium": "Equilibrium, acids & solubility",
     "CHEM-MM-nomenclature": "Chemical nomenclature",
-    "Method Guide": "Method guide & index"
+    "Method Guide": "Method guide & index",
+    "Foundations and Solution Checks": "Foundations and Solution Checks",
+    "Slope Fields and Euler’s Method": "Slope Fields and Euler’s Method",
+    "Separable Equations": "Separable Equations",
+    "Linear Equations and Integrating Factors": "Linear Equations and Integrating Factors",
+    "Existence, Uniqueness, and Intervals": "Existence, Uniqueness, and Intervals",
+    "Substitution and Bernoulli Equations": "Substitution and Bernoulli Equations",
+    "Exact Equations and Integrating Factors": "Exact Equations and Integrating Factors",
+    "Applications and Mathematical Models": "Applications and Mathematical Models",
+    "Autonomous Equations and Stability": "Autonomous Equations and Stability",
+    "Mixed Exam Practice": "Mixed Exam Practice"
   },
   "questions": [
     {
@@ -48235,6 +48245,1208 @@
         ],
         "text": "A. 0.198\n\nThe 0.230 atm increase in Cl₂ also increases SO₂ by 0.230 atm and decreases SO₂Cl₂ by 0.230 atm. Use the equilibrium values to get Kp = (0.340)(0.230)/0.395 = 0.198."
       }
+    },
+    {
+      "id": "M308-E1-01",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "Order and linearity",
+      "kind": "frq",
+      "body": [
+        "Classify each equation as an ODE or a PDE and give its order and linearity.",
+        {
+          "math": "\\begin{aligned}\\text{(a)}\\;&(1+t^2)y^{\\prime}+3ty=\\cos t\\\\ \\text{(b)}\\;&(y^{\\prime})^2+y=t\\\\ \\text{(c)}\\;&u_t=4u_{xx}-u\\end{aligned}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "(a) First-order linear ODE. Its coefficient of the derivative depends only on the independent variable.",
+          "(b) First-order nonlinear ODE. Squaring the first derivative makes the equation nonlinear and leaves its order at one.",
+          "(c) Second-order linear PDE. The unknown is a function of two variables, and its highest derivative has order two."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-02",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "Linearity versus separability",
+      "kind": "mcq",
+      "body": [
+        "Which equation is both linear and separable as written for \\(y(x)\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. The equation \\(y^{\\prime}=x(1-y)\\) has linear form \\(y^{\\prime}+xy=x\\) and already factors as a function of \\(x\\) times a function of \\(y\\).",
+          "Option A is linear without a separable product. Options C and D are nonlinear in \\(y\\)."
+        ]
+      },
+      "choices": [
+        "\\(y^{\\prime}=x-y\\)",
+        "\\(y^{\\prime}=x(1-y)\\)",
+        "\\(y^{\\prime}=x(1-y^2)\\)",
+        "\\(y^{\\prime}=xy+y^2\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "M308-E1-03",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "Verify the differential equation and initial value",
+      "kind": "frq",
+      "body": [
+        "Determine whether the proposed function solves the IVP on \\((0,\\infty)\\). Check the equation and the initial value separately.",
+        {
+          "math": " y(x)=xe^{-x}+\\frac{2}{x},\\qquad xy^{\\prime}+y=(2x-x^2)e^{-x},\\qquad y(1)=2+e^{-1}."
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "It solves the IVP. Use \\((xy)^{\\prime}=xy^{\\prime}+y\\). For the proposed function, \\(xy=x^2e^{-x}+2\\), whose derivative is \\((2x-x^2)e^{-x}\\).",
+          "At \\(x=1\\), the proposed function is \\(e^{-1}+2\\), as required."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-04",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "Check an implicit curve",
+      "kind": "frq",
+      "body": [
+        "Does the branch of \\(2x^2+y^2=11\\) through \\((1,3)\\) solve \\(y^{\\prime}=-2x/y,\\ y(1)=3\\) near \\(x=1\\)? Write that branch explicitly."
+      ],
+      "answer": {
+        "blocks": [
+          "Differentiate along the curve. This gives \\(4x+2yy^{\\prime}=0\\), so \\(y^{\\prime}=-2x/y\\) wherever \\(y\\ne0\\).",
+          "The positive branch \\(y=\\sqrt{11-2x^2}\\) takes the value 3 at \\(x=1\\), so it solves the IVP there."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-05",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "General and particular solutions by integration",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=6x^2-\\frac{4}{1+x^2},\\qquad y(1)=0."
+        },
+        "Find the general solution and then the solution of the IVP."
+      ],
+      "answer": {
+        "blocks": [
+          "Integrate the two terms separately to get \\(y=2x^3-4\\arctan x+C\\).",
+          "Use \\(0=2-\\pi+C\\), so the particular solution is \\(y=2x^3-4\\arctan x+\\pi-2\\). Both terms are defined on all of \\(\\mathbb R\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-06",
+      "review": "math-308-exam-1-first-order",
+      "section": "Foundations and Solution Checks",
+      "title": "Name the independent and dependent variables",
+      "kind": "mcq",
+      "body": [
+        "Let \\(m(t)\\) be the mass of a dissolved substance in grams, with \\(t\\) in minutes. The model is \\(dm/dt=-km\\), where \\(k>0\\). Which statement follows?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Time is the independent variable, and mass depends on it. The left side is measured in grams per minute, so \\(k\\) has units of inverse minutes.",
+          "The negative sign means the mass is decreasing whenever it is positive."
+        ]
+      },
+      "choices": [
+        "Mass is independent, and \\(k\\) is in grams per minute.",
+        "Time is independent, and \\(k\\) is dimensionless.",
+        "Mass is independent, and \\(k\\) is in inverse minutes.",
+        "Time is independent, and \\(k\\) is in inverse minutes."
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "M308-E1-07",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Point slopes and nullcline",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=x^2-2y."
+        },
+        "Find the slope at \\((-1,1)\\), \\((2,2)\\), and \\((0,-1)\\). Locate the horizontal tangents and state where the slope is positive."
+      ],
+      "answer": {
+        "blocks": [
+          "Substitution into \\(x^2-2y\\) gives slopes \\(-1,0,2\\), respectively.",
+          "The slope vanishes on \\(y=x^2/2\\). It is positive below that parabola and negative above it."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-08",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Read a direction field",
+      "kind": "mcq",
+      "body": [
+        "Match the direction field to its differential equation. Use the horizontal segments and the signs of nearby slopes."
+      ],
+      "answer": {
+        "blocks": [
+          "C. The horizontal segments lie on \\(y=x\\). Above that line the slopes are negative, and below it they are positive.",
+          "Those two facts agree with \\(y^{\\prime}=x-y\\). The expression \\(y-x\\) gives the opposite signs."
+        ]
+      },
+      "choices": [
+        "\\(y^{\\prime}=x+y\\)",
+        "\\(y^{\\prime}=y-x\\)",
+        "\\(y^{\\prime}=x-y\\)",
+        "\\(y^{\\prime}=1-y\\)"
+      ],
+      "correctChoices": [
+        2
+      ],
+      "figure": "figures/math-308/direction-field-diagonal.png",
+      "figureAlt": "Direction field in x and y. Along the line from lower left to upper right the segments are horizontal. At x=0 and y=1 the segment falls to the right, while at x=0 and y=-1 it rises."
+    },
+    {
+      "id": "M308-E1-09",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Trace curves from a slope field",
+      "kind": "frq",
+      "body": [
+        "The field shown is for \\(y^{\\prime}=2-y\\). Sketch the solution curves with initial values \\(y(0)=1\\), \\(2\\), and \\(3\\). Describe their direction and long-run behavior."
+      ],
+      "answer": {
+        "blocks": [
+          "The curve starting at 1 rises toward 2 from below. The curve starting at 3 falls toward 2 from above. The middle curve is the horizontal equilibrium \\(y=2\\).",
+          "An algebraic check is \\(y=2+(y(0)-2)e^{-x}\\), which also shows that neither outer curve crosses the equilibrium."
+        ]
+      },
+      "figure": "figures/math-308/direction-field-equilibrium.png",
+      "figureAlt": "Direction field in x and y with marked initial points (0,1), (0,2), and (0,3). Segments are horizontal at y=2, rise to the right below y=2, and fall to the right above it."
+    },
+    {
+      "id": "M308-E1-10",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Classify a horizontal tangent",
+      "kind": "frq",
+      "body": [
+        "A solution of \\(y^{\\prime}=x(2-y)+1\\) passes through \\((1,3)\\). Does it have a local maximum, local minimum, or neither there? Justify from the ODE."
+      ],
+      "answer": {
+        "blocks": [
+          "At \\((1,3)\\), \\(y^{\\prime}=1(2-3)+1=0\\). Differentiate the right side along the solution to get \\(y^{\\prime\\prime}=2-y-xy^{\\prime}\\).",
+          "At the point, \\(y^{\\prime\\prime}=-1<0\\), so the solution has a strict local maximum there."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-11",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Three Euler steps",
+      "kind": "frq",
+      "body": [
+        "Use Euler’s method with \\(h=0.2\\) for \\(y^{\\prime}=x+y,\\ y(0)=1\\). Find \\(y_1,y_2,y_3\\) and identify the \\(x\\)-value for the final estimate."
+      ],
+      "answer": {
+        "blocks": [
+          "Use \\(y_{n+1}=y_n+0.2(x_n+y_n)\\), starting at \\((0,1)\\).",
+          {
+            "math": "\\begin{aligned}y_1&=1+0.2(1)=1.2\\\\y_2&=1.2+0.2(1.4)=1.48\\\\y_3&=1.48+0.2(1.88)=1.856.\\end{aligned}"
+          },
+          "The final estimate is \\(y(0.6)\\approx1.856\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-12",
+      "review": "math-308-exam-1-first-order",
+      "section": "Slope Fields and Euler’s Method",
+      "title": "Euler error and step size",
+      "kind": "mcq",
+      "body": [
+        "For \\(y^{\\prime}=2y,\\ y(0)=1\\), compare Euler’s estimates at \\(x=1\\) using \\(h=1/2\\) and \\(h=1/4\\) to the exact value. Which statement is correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. Each Euler step multiplies the previous value by \\(1+2h\\). The estimates are \\(2^2=4\\) and \\((3/2)^4=81/16\\).",
+          "Both are below \\(e^2\\approx7.389\\). The exact solution is increasing and concave up, and the smaller step gives the closer estimate here."
+        ]
+      },
+      "choices": [
+        "\\(4\\) and \\(81/16\\), both underestimates.",
+        "\\(4\\) and \\(81/16\\), both overestimates.",
+        "\\(2\\) and \\(3/2\\), both underestimates.",
+        "\\(4\\) and \\(81/16\\), only the second an underestimate."
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "M308-E1-13",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "A separable IVP with negative initial data",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=3x^2y,\\qquad y(0)=-2."
+        },
+        "Solve the IVP and give the sign of the solution for all real \\(x\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Separate on the nonzero branch and integrate to get \\(\\ln|y|=x^3+C\\). Thus \\(y=Ae^{x^3}\\) for a nonzero real \\(A\\).",
+          "The initial value gives \\(A=-2\\). The solution \\(y=-2e^{x^3}\\) is negative for every real \\(x\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-14",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "An implicit answer is enough",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac{2x+1}{1+y^2},\\qquad y(0)=1."
+        },
+        "Find an implicit solution and explain why it defines one real \\(y\\) for every real \\(x\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Integrate \\((1+y^2)\\,dy=(2x+1)\\,dx\\) to get \\(y+y^3/3=x^2+x+C\\).",
+          "Use \\(y(0)=1\\) to get \\(C=4/3\\). The left side has derivative \\(1+y^2>0\\) and ranges from \\(-\\infty\\) to \\(\\infty\\), so it determines a unique real value for every right-hand side."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-15",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "Solve and locate both poles",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=2xy^2,\\qquad y(0)=\\tfrac14."
+        },
+        "Find the solution and its maximal interval containing 0."
+      ],
+      "answer": {
+        "blocks": [
+          "Integration gives \\(-1/y=x^2+C\\). The initial value gives \\(C=-4\\), so \\(y=1/(4-x^2)\\).",
+          "The solution has poles at \\(-2\\) and 2. Its maximal interval containing the initial point is \\((-2,2)\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-16",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "Remember the solution lost in division",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=x\\sqrt y,\\qquad y(1)=4."
+        },
+        "Solve this IVP on its positive branch. What constant solution would division by \\(\\sqrt y\\) discard?"
+      ],
+      "answer": {
+        "blocks": [
+          "For \\(y>0\\), integrate \\(dy/\\sqrt y=x\\,dx\\) to get \\(2\\sqrt y=x^2/2+C\\). The initial condition gives \\(C=7/2\\).",
+          "Thus \\(y=(x^2+7)^2/16\\) on all of \\(\\mathbb R\\). Its square root is positive there, so squaring introduces no extra branch. The discarded constant solution is \\(y=0\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-17",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "Inverse tangent and the solution interval",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac{1+y^2}{1+x^2},\\qquad y(0)=1."
+        },
+        "Solve the IVP and find the maximal interval containing 0."
+      ],
+      "answer": {
+        "blocks": [
+          "Separate to get \\(\\arctan y=\\arctan x+\\pi/4\\). Near 0 the tangent addition formula gives \\(y=(x+1)/(1-x)\\).",
+          "This function satisfies the equation on \\((-\\infty,1)\\) and blows up at \\(x=1\\). The branch of the arctangent identity used above also remains valid throughout that interval."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-18",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "Constant solution and a singular coefficient",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac{1-y}{x+2},\\qquad y(0)=-1."
+        },
+        "Solve the IVP, state its maximal interval, and identify the equilibrium solution."
+      ],
+      "answer": {
+        "blocks": [
+          "The constant solution is \\(y=1\\) wherever the equation is defined. Otherwise, separate to get \\(-\\ln|1-y|=\\ln|x+2|+C\\).",
+          "Solving on \\(x>-2\\) gives \\(1-y=A/(x+2)\\). The initial value sets \\(A=4\\), so \\(y=1-4/(x+2)\\) on \\((-2,\\infty)\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-19",
+      "review": "math-308-exam-1-first-order",
+      "section": "Separable Equations",
+      "title": "Separate an exponential of a difference",
+      "kind": "mcq",
+      "body": [
+        {
+          "math": "y^{\\prime}=e^{x-y},\\qquad y(0)=\\ln2."
+        },
+        "Which function solves this IVP?"
+      ],
+      "answer": {
+        "blocks": [
+          "D. Multiply by \\(e^y\\) to get \\((e^y)^{\\prime}=e^x\\). Integrating gives \\(e^y=e^x+C\\).",
+          "At \\(x=0\\), \\(2=1+C\\), so \\(y=\\ln(1+e^x)\\). This is defined for all real \\(x\\)."
+        ]
+      },
+      "choices": [
+        "\\(y=e^x+\\ln 2-1\\)",
+        "\\(y=\\ln(2e^x)\\)",
+        "\\(y=\\ln(3-e^x)\\)",
+        "\\(y=\\ln(1+e^x)\\)"
+      ],
+      "correctChoices": [
+        3
+      ]
+    },
+    {
+      "id": "M308-E1-20",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "A linear IVP with polynomial forcing",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+2y=3x+1,\\qquad y(0)=2."
+        },
+        "Use an integrating factor to solve the IVP."
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(\\mu=e^{2x}\\) to get \\((e^{2x}y)^{\\prime}=e^{2x}(3x+1)\\).",
+          "An antiderivative of the right side is \\(e^{2x}(3x/2-1/4)\\), verified by differentiation. Thus \\(y=3x/2-1/4+Ce^{-2x}\\).",
+          "The initial value gives \\(C=9/4\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-21",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "Normalizing a linear equation on a negative interval",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "xy^{\\prime}+2y=4x^2,\\qquad y(-1)=3."
+        },
+        "Solve the IVP and state the interval of validity."
+      ],
+      "answer": {
+        "blocks": [
+          "On \\(x<0\\), divide by \\(x\\). Since \\(e^{2\\ln|x|}=x^2\\), multiplication by \\(x^2\\) gives \\((x^2y)^{\\prime}=4x^3\\).",
+          "Hence \\(y=x^2+C/x^2\\), with \\(C=2\\) from \\(y(-1)=3\\). The maximal interval is \\((-\\infty,0)\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-22",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "An integrating factor involving tangent",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+(\\tan x)y=\\cos x,\\qquad y(0)=2."
+        },
+        "Solve this IVP and determine its maximal interval."
+      ],
+      "answer": {
+        "blocks": [
+          "On \\((-\\pi/2,\\pi/2)\\), \\(\\mu=e^{-\\ln(\\cos x)}=\\sec x\\). Then \\((y\\sec x)^{\\prime}=1\\), so \\(y=(x+C)\\cos x\\).",
+          "The initial value gives \\(C=2\\). Although the formula extends past the endpoints, the given equation has an undefined coefficient at both endpoints."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-23",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "A trigonometric forcing term",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+y=e^{-x}\\sin x,\\qquad y(0)=0."
+        },
+        "Find the solution. Identify the term that comes from the initial condition."
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(e^x\\) to get \\((e^xy)^{\\prime}=\\sin x\\). Integrating gives \\(y=-e^{-x}\\cos x+Ce^{-x}\\).",
+          "The initial condition sets \\(C=1\\). The solution is \\(e^{-x}(1-\\cos x)\\), and the homogeneous term is \\(e^{-x}\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-24",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "Choose the integrating factor and interval",
+      "kind": "mcq",
+      "body": [
+        {
+          "math": "y^{\\prime}+\\frac{1}{x-3}y=2,\\qquad y(4)=4."
+        },
+        "Which pair gives the solution and its maximal interval?"
+      ],
+      "answer": {
+        "blocks": [
+          "B. The initial point is to the right of 3, so take \\(\\mu=x-3\\). Then \\(((x-3)y)^{\\prime}=2(x-3)\\).",
+          "Integration gives \\(y=x-3+C/(x-3)\\). Substituting \\(x=4,\\ y=4\\) gives \\(C=3\\)."
+        ]
+      },
+      "choices": [
+        "\\(y=x-3+3/(x-3),\\quad (-\\infty,3)\\)",
+        "\\(y=x-3+3/(x-3),\\quad (3,\\infty)\\)",
+        "\\(y=2(x-3)+2/(x-3),\\quad (3,\\infty)\\)",
+        "\\(y=x-3+3(x-3),\\quad \\mathbb R\\)"
+      ],
+      "correctChoices": [
+        1
+      ]
+    },
+    {
+      "id": "M308-E1-25",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "Linear equation with a switched input",
+      "kind": "frq",
+      "body": [
+        "A continuous response \\(y(t)\\) starts at 0 and obeys the following differential equation on each side of the switch at \\(t=1\\). Find \\(y(t)\\) before and after the switch.",
+        {
+          "math": "y^{\\prime}+y=\\begin{cases}2,&0\\le t<1,\\\\5,&t>1.\\end{cases}"
+        }
+      ],
+      "answer": {
+        "blocks": [
+          "Before the switch, \\(y(t)=2(1-e^{-t})\\), so \\(y(1)=2(1-e^{-1})\\) by continuity.",
+          "After the switch, the general form is \\(5+Ae^{-(t-1)}\\). Matching the value at \\(t=1\\) gives \\(A=-3-2/e\\).",
+          {
+            "math": "y(t)=\\begin{cases}2(1-e^{-t}),&0\\le t\\le1,\\\\5-(3+2/e)e^{-(t-1)},&t>1.\\end{cases}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-26",
+      "review": "math-308-exam-1-first-order",
+      "section": "Linear Equations and Integrating Factors",
+      "title": "Find the initial value for tangency",
+      "kind": "frq",
+      "body": [
+        "Find \\(y(0)\\) so the solution of \\(y^{\\prime}+y=x-2\\) touches the \\(x\\)-axis at a local minimum."
+      ],
+      "answer": {
+        "blocks": [
+          "At a tangency to the axis, \\(y=y^{\\prime}=0\\). The ODE then forces \\(x=2\\).",
+          "The integrating factor \\(e^x\\) gives \\(y=x-3+Ce^{-x}\\). Using \\(y(2)=0\\) gives \\(C=e^2\\), so \\(y(0)=e^2-3\\).",
+          "Differentiating the ODE gives \\(y^{\\prime\\prime}=1-y^{\\prime}\\), hence \\(y^{\\prime\\prime}(2)=1>0\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-27",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "Interval guaranteed by the linear theorem",
+      "kind": "mcq",
+      "body": [
+        {
+          "math": "y^{\\prime}+\\frac{y}{x+1}=\\frac{x}{x-2},\\qquad y(0)=0."
+        },
+        "Without solving, find the largest open interval containing 0 on which the standard linear existence and uniqueness theorem guarantees a solution."
+      ],
+      "answer": {
+        "blocks": [
+          "C. Both the coefficient of \\(y\\) and the forcing must be continuous on the interval.",
+          "The coefficient has a pole at \\(-1\\), and the forcing has a pole at 2. The connected interval containing 0 is \\((-1,2)\\)."
+        ]
+      },
+      "choices": [
+        "\\((-1,\\infty)\\)",
+        "\\((-\\infty,2)\\)",
+        "\\((-1,2)\\)",
+        "\\((0,2)\\)"
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "M308-E1-28",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "Where does the nonlinear theorem apply?",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=f(x,y)=\\frac{\\ln(y-x)}{x^2-4}."
+        },
+        "Determine all initial points where continuity of \\(f\\) and \\(f_y\\) on a neighborhood guarantees a unique local solution."
+      ],
+      "answer": {
+        "blocks": [
+          "The real logarithm requires \\(y>x\\). The denominator requires \\(x\\ne-2\\) and \\(x\\ne2\\).",
+          "On that open region, \\(f_y=1/((y-x)(x^2-4))\\) is also continuous. These conditions give exactly the points where this version of the theorem applies."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-29",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "A family of solutions that waits",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=3\\sqrt[3]{y^2},\\qquad y(0)=0."
+        },
+        "Give two different solutions on a neighborhood of 0. Explain why uniqueness is not guaranteed. Can a solution stay at 0 until a chosen time \\(a>0\\) and then leave?"
+      ],
+      "answer": {
+        "blocks": [
+          "Both \\(y\\equiv0\\) and \\(y=x^3\\) solve the IVP. In the second case \\(\\sqrt[3]{(x^3)^2}=x^2\\).",
+          "The right-hand side is continuous, but its partial derivative with respect to \\(y\\) is undefined at \\(y=0\\). The continuity test for uniqueness therefore does not apply.",
+          "For any \\(a>0\\), use \\(y=0\\) for \\(x\\le a\\) and \\(y=(x-a)^3\\) for \\(x>a\\). Both pieces have slope 0 at the join."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-30",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "Smooth right-hand side and finite-time blow-up",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=y^3,\\qquad y(0)=1."
+        },
+        "Explain what the local existence and uniqueness theorem gives, then solve and state the maximal interval."
+      ],
+      "answer": {
+        "blocks": [
+          "Both \\(f=y^3\\) and \\(f_y=3y^2\\) are continuous everywhere, so the theorem guarantees a unique local solution around \\(x=0\\).",
+          "Separation gives \\(-1/(2y^2)=x-1/2\\). The positive branch required by the initial data is \\(y=(1-2x)^{-1/2}\\).",
+          "The maximal interval is \\((-\\infty,1/2)\\) because the solution grows without bound as \\(x\\) approaches \\(1/2\\) from below."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-31",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "When the partial-derivative test is inconclusive",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=|y-2|,\\qquad y(0)=2."
+        },
+        "Is \\(y=2\\) unique? The standard continuity test for \\(f_y\\) fails at the initial point. Use local Lipschitz continuity in \\(y\\) to decide."
+      ],
+      "answer": {
+        "blocks": [
+          "Yes. The reverse triangle inequality gives \\(\\big||u-2|-|v-2|\\big|\\le |u-v|\\) for all \\(u,v\\). Thus \\(f\\) is Lipschitz in \\(y\\) with constant 1.",
+          "The existence and uniqueness theorem with the Lipschitz hypothesis applies. The constant solution \\(y=2\\) meets the equation and the initial value, so it is the unique solution."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-32",
+      "review": "math-308-exam-1-first-order",
+      "section": "Existence, Uniqueness, and Intervals",
+      "title": "Initial data at a zero leading coefficient",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "xy^{\\prime}=y-1."
+        },
+        "At \\(x=0\\), compare the number of differentiable solutions near 0 with \\(y(0)=1\\) and with \\(y(0)=2\\). Treat the displayed equation as valid at \\(x=0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "At \\(x=0\\), the equation requires \\(y(0)=1\\), so the initial value 2 is inconsistent.",
+          "For initial value 1, every \\(y=1+Cx\\) is differentiable and satisfies \\(xy^{\\prime}=Cx=y-1\\), giving infinitely many solutions. Dividing by \\(x\\) would exclude the initial point."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-33",
+      "review": "math-308-exam-1-first-order",
+      "section": "Substitution and Bernoulli Equations",
+      "title": "A homogeneous substitution",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=\\frac yx+\\left(\\frac yx\\right)^2,\\qquad y(1)=1."
+        },
+        "Solve for \\(x>0\\) using a substitution and state the maximal interval containing 1."
+      ],
+      "answer": {
+        "blocks": [
+          "Let \\(v=y/x\\), so \\(y^{\\prime}=v+xv^{\\prime}\\). The equation becomes \\(xv^{\\prime}=v^2\\), with \\(v(1)=1\\).",
+          "Integrate to get \\(-1/v=\\ln x-1\\). Therefore \\(y=x/(1-\\ln x)\\) on \\((0,e)\\). The coefficient is undefined at 0, and the solution blows up at \\(e\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-34",
+      "review": "math-308-exam-1-first-order",
+      "section": "Substitution and Bernoulli Equations",
+      "title": "Substitute for a repeated expression",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(x+y)^2-1,\\qquad y(0)=2."
+        },
+        "Find an explicit solution and its maximal interval."
+      ],
+      "answer": {
+        "blocks": [
+          "Set \\(u=x+y\\). Then \\(u^{\\prime}=1+y^{\\prime}=u^2\\) and \\(u(0)=2\\).",
+          "Separation gives \\(u=2/(1-2x)\\), so \\(y=2/(1-2x)-x\\). The pole at \\(1/2\\) limits the interval to \\((-\\infty,1/2)\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-35",
+      "review": "math-308-exam-1-first-order",
+      "section": "Substitution and Bernoulli Equations",
+      "title": "Bernoulli equation with a quadratic term",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}+y=e^xy^2,\\qquad y(0)=\\tfrac12."
+        },
+        "Use a Bernoulli substitution to solve and state the maximal interval."
+      ],
+      "answer": {
+        "blocks": [
+          "On the nonzero branch let \\(v=1/y\\). Dividing by \\(y^2\\) gives \\(v^{\\prime}-v=-e^x\\).",
+          "Multiply by \\(e^{-x}\\) to get \\((e^{-x}v)^{\\prime}=-1\\). Since \\(v(0)=2\\), this gives \\(v=e^x(2-x)\\) and \\(y=e^{-x}/(2-x)\\).",
+          "The maximal interval is \\((-\\infty,2)\\). The original equation also has the equilibrium \\(y=0\\), which does not match this initial value."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-36",
+      "review": "math-308-exam-1-first-order",
+      "section": "Substitution and Bernoulli Equations",
+      "title": "Bernoulli equation with a reciprocal term",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}-\\frac{2}{x}y=\\frac{x^2}{y},\\qquad y(1)=2."
+        },
+        "Find the positive branch of the solution and its maximal interval containing 1."
+      ],
+      "answer": {
+        "blocks": [
+          "Multiply by \\(2y\\) and set \\(z=y^2\\). Then \\(z^{\\prime}-4z/x=2x^2\\), with \\(z(1)=4\\).",
+          "On \\(x>0\\), multiply by \\(x^{-4}\\). Integrating \\((x^{-4}z)^{\\prime}=2x^{-2}\\) gives \\(z=Cx^4-2x^3\\). The initial value sets \\(C=6\\).",
+          "Thus \\(y=\\sqrt{6x^4-2x^3}\\) on \\((1/3,\\infty)\\). At \\(x=1/3\\) the solution reaches 0, where \\(x^2/y\\) is undefined."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-37",
+      "review": "math-308-exam-1-first-order",
+      "section": "Substitution and Bernoulli Equations",
+      "title": "An equilibrium in the substituted variable",
+      "kind": "mcq",
+      "body": [
+        {
+          "math": "y^{\\prime}=1+(y-2x)^2,\\qquad y(0)=1."
+        },
+        "With \\(u=y-2x\\), which equation and solution are correct?"
+      ],
+      "answer": {
+        "blocks": [
+          "A. The derivative is \\(u^{\\prime}=y^{\\prime}-2=u^2-1\\). The initial value is \\(u(0)=1\\), an equilibrium for this autonomous equation.",
+          "Thus \\(u=1\\) and \\(y=2x+1\\) for all real \\(x\\)."
+        ]
+      },
+      "choices": [
+        "\\(u^{\\prime}=u^2-1,\\quad y=2x+1\\)",
+        "\\(u^{\\prime}=u^2+1,\\quad y=2x+1\\)",
+        "\\(u^{\\prime}=u^2-1,\\quad y=1\\)",
+        "\\(u^{\\prime}=u^2+3,\\quad y=1-2x\\)"
+      ],
+      "correctChoices": [
+        0
+      ]
+    },
+    {
+      "id": "M308-E1-38",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Build a potential and apply initial data",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(2xy+e^x)\\,dx+(x^2+3y^2)\\,dy=0,\\qquad y(0)=1."
+        },
+        "Show the equation is exact and find the implicit solution near \\(x=0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Here \\(M_y=N_x=2x\\). Integrating \\(M\\) in \\(x\\) gives \\(F=x^2y+e^x+g(y)\\).",
+          "Match \\(F_y=x^2+g^{\\prime}(y)\\) to \\(N\\) to get \\(g(y)=y^3\\).",
+          "The initial condition gives \\(F(0,1)=2\\), so the implicit solution is \\(x^2y+e^x+y^3=2\\). Since \\(F_y(0,1)=3\\ne0\\), it defines a local branch."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-39",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Choose a coefficient for exactness",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(axy^2+3x^2)\\,dx+(4x^2y+\\cos y)\\,dy=0."
+        },
+        "Find the constant \\(a\\) that makes this exact throughout the plane and give the implicit general solution."
+      ],
+      "answer": {
+        "blocks": [
+          "Exactness requires \\(2axy=8xy\\) on the whole plane, so \\(a=4\\).",
+          "Integrate \\(M\\) with respect to \\(x\\) to get \\(F=2x^2y^2+x^3+g(y)\\). Matching \\(F_y\\) to \\(N\\) gives \\(g^{\\prime}(y)=\\cos y\\).",
+          "The solution curves satisfy \\(2x^2y^2+x^3+\\sin y=C\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-40",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Find an integrating factor depending only on x",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(3xy+2)\\,dx+x^2\\,dy=0,\\qquad x>0,\\quad y(1)=2."
+        },
+        "Find an integrating factor depending only on \\(x\\), then solve the IVP."
+      ],
+      "answer": {
+        "blocks": [
+          "Since \\(M_y=3x\\) and \\(N_x=2x\\), the equation is not exact. The ratio \\((M_y-N_x)/N=1/x\\) gives \\(\\mu=e^{\\int dx/x}=x\\).",
+          "After multiplication the potential is \\(F=x^3y+x^2\\). The initial condition gives \\(F(1,2)=3\\).",
+          "Thus \\(y=(3-x^2)/x^3\\) on \\(x>0\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-41",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Find an integrating factor depending only on y",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^2\\,dx+(3xy+3)\\,dy=0,\\qquad y>0."
+        },
+        "Find an integrating factor depending only on \\(y\\) and use it to find the implicit solution curves."
+      ],
+      "answer": {
+        "blocks": [
+          "Here \\((N_x-M_y)/M=(3y-2y)/y^2=1/y\\). Consequently \\(\\mu=e^{\\int dy/y}=y\\).",
+          "The multiplied equation has coefficients \\(y^3\\) and \\(3xy^2+3y\\). The potential \\(F=xy^3+3y^2/2\\) has those partial derivatives, so \\(xy^3+3y^2/2=C\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-42",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Select the branch of an exact IVP",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(2x+y^2)\\,dx+2xy\\,dy=0,\\qquad y(1)=-2."
+        },
+        "Find the explicit solution and its maximal open interval containing 1."
+      ],
+      "answer": {
+        "blocks": [
+          "Both cross partials are \\(2y\\). A potential is \\(F=x^2+xy^2\\), and the initial value sets \\(F=5\\).",
+          "Solving for \\(y\\) and using the sign at \\(x=1\\) gives \\(y=-\\sqrt{5/x-x}\\). The interval containing 1 is \\((0,\\sqrt5)\\).",
+          "At 0 the magnitude diverges. At \\(x=\\sqrt5\\) the branch reaches 0 and the original equation would require \\(2x+2xyy^{\\prime}=0\\), which cannot hold there for a finite derivative."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-43",
+      "review": "math-308-exam-1-first-order",
+      "section": "Exact Equations and Integrating Factors",
+      "title": "Use a two-variable integrating factor",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "-2y\\,dx+(2x+x^2+y^2)\\,dy=0,\\qquad x>0."
+        },
+        "Suppose an integrating factor has the form \\(\\mu=\\phi(s)\\) with \\(s=x^2+y^2\\). Find one and give an implicit solution."
+      ],
+      "answer": {
+        "blocks": [
+          "The original partials are \\(M_y=-2\\) and \\(N_x=2+2x\\). For the multiplied equation, equality of the partials gives \\((2x+4)(s\\phi^{\\prime}(s)+\\phi(s))=0\\).",
+          "Since \\(x>0\\), this is \\((s\\phi(s))^{\\prime}=0\\). Take \\(\\phi(s)=1/s\\).",
+          "The new coefficients are \\(-2y/s\\) and \\(2x/s+1\\). On \\(x>0\\) they are the partial derivatives of \\(2\\arctan(y/x)+y\\).",
+          "Thus \\(2\\arctan(y/x)+y=C\\) gives the implicit solution curves."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-44",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Half-life from a differential equation",
+      "kind": "frq",
+      "body": [
+        "A tracer decays at a rate proportional to its mass. Its half-life is 6 hours and its initial mass is 120 mg. Write the model, solve it, and find when 15 mg remains."
+      ],
+      "answer": {
+        "blocks": [
+          "Let \\(A^{\\prime}=-kA\\) with \\(A(0)=120\\). Then \\(A=120e^{-kt}\\), and \\(A(6)=60\\) gives \\(k=(\\ln2)/6\\) per hour.",
+          "Equivalently \\(A(t)=120(1/2)^{t/6}\\) mg. A mass of 15 mg is one-eighth of the initial mass, so it takes three half-lives, or 18 hours."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-45",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Recover exponential growth from two observations",
+      "kind": "frq",
+      "body": [
+        "An organism count follows \\(P^{\\prime}=kP\\). It is 180 at hour 2 and 4,860 at hour 5. Find \\(P(0)\\), \\(k\\), and the tripling time."
+      ],
+      "answer": {
+        "blocks": [
+          "The ratio \\(P(5)/P(2)=27=e^{3k}\\) gives \\(k=\\ln3\\) per hour.",
+          "Then \\(P(0)=180e^{-2k}=20\\). The solution is \\(P=20\\cdot3^t\\), so it triples in 1 hour."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-46",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Calibrate Newton’s law of cooling",
+      "kind": "frq",
+      "body": [
+        "A part is at \\(86^\\circ\\mathrm{C}\\) when it enters a room at \\(22^\\circ\\mathrm{C}\\). After 8 minutes it is at \\(54^\\circ\\mathrm{C}\\). Under Newton’s law, when will it reach \\(38^\\circ\\mathrm{C}\\)?"
+      ],
+      "answer": {
+        "blocks": [
+          "The difference from ambient is \\(T-22=64e^{-kt}\\). After 8 minutes the difference is 32, so \\(k=(\\ln2)/8\\) per minute.",
+          "At \\(38^\\circ\\mathrm{C}\\) the difference is 16, one-quarter of the initial difference. That takes two 8-minute intervals, so the elapsed time is 16 minutes."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-47",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Warming in a changing environment",
+      "kind": "frq",
+      "body": [
+        "For \\(t\\ge0\\) in hours, a chamber’s temperature is \\(T_a(t)=20+2t\\) in degrees Celsius. An object begins at \\(8^\\circ\\mathrm{C}\\) and satisfies \\(T^{\\prime}=(T_a-T)/2\\). Find \\(T(t)\\) and the limiting gap \\(T_a-T\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Write \\(T^{\\prime}+\\tfrac12T=10+t\\) and multiply by \\(e^{t/2}\\). The function \\(e^{t/2}(16+2t)\\) is an antiderivative of the resulting right side.",
+          "Hence \\(T=16+2t+Ce^{-t/2}\\). With \\(T(0)=8\\), \\(C=-8\\).",
+          "The gap is \\(T_a-T=4+8e^{-t/2}\\), which approaches \\(4^\\circ\\mathrm{C}\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-48",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Mixing at constant volume",
+      "kind": "frq",
+      "body": [
+        "A well-stirred tank holds 80 L and initially contains 4 kg of salt. Brine containing 0.30 kg/L enters at 4 L/min, and the mixture leaves at the same rate. Write the IVP for salt mass \\(S\\), solve it, and find the time when \\(S=14\\) kg."
+      ],
+      "answer": {
+        "blocks": [
+          "Salt enters at \\(4(0.30)=1.2\\) kg/min and leaves at \\(4S/80=S/20\\) kg/min. Thus \\(S^{\\prime}=1.2-S/20,\\ S(0)=4\\).",
+          "The equilibrium mass is 24 kg, and the deviation from 24 decays as \\(e^{-t/20}\\). Therefore \\(S=24-20e^{-t/20}\\).",
+          "For 14 kg, \\(e^{-t/20}=1/2\\), giving \\(t=20\\ln2\\) minutes."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-49",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "A mixing tank that fills",
+      "kind": "frq",
+      "body": [
+        "A 100 L tank starts with 60 L containing 12 kg of salt. Brine at 0.40 kg/L enters at 5 L/min, and the well-stirred mixture leaves at 3 L/min. Find the salt mass when the tank first becomes full."
+      ],
+      "answer": {
+        "blocks": [
+          "The volume is \\(V=60+2t\\), so the tank fills at \\(t=20\\) min. The mass equation is \\(S^{\\prime}+3S/V=2\\), with \\(S(0)=12\\).",
+          "An integrating factor is \\(V^{3/2}\\) because \\(V^{\\prime}=2\\). A particular solution is \\(0.40V\\), and the homogeneous term is proportional to \\(V^{-3/2}\\).",
+          "The initial data give \\(S=0.40V-12(60/V)^{3/2}\\). At \\(V=100\\), the mass is \\(40-12(3/5)^{3/2}\\) kg, about 34.42 kg."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-50",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "A mixing tank that drains",
+      "kind": "frq",
+      "body": [
+        "A tank starts with 90 L containing 18 kg of salt. Pure water enters at 2 L/min and the well-stirred mixture leaves at 5 L/min. Find \\(S(t)\\) until the tank empties and give the salt mass after 10 minutes."
+      ],
+      "answer": {
+        "blocks": [
+          "The volume is \\(V=90-3t\\), positive for \\(0\\le t<30\\). The equation is \\(S^{\\prime}=-5S/(90-3t)\\).",
+          "Separating gives \\(\\ln S=(5/3)\\ln(90-3t)+C\\). From \\(S(0)=18\\), \\(S=18(1-t/30)^{5/3}\\).",
+          "At 10 minutes, the mass is \\(18(2/3)^{5/3}\\) kg, about 9.16 kg."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-51",
+      "review": "math-308-exam-1-first-order",
+      "section": "Applications and Mathematical Models",
+      "title": "Linear drag and terminal velocity",
+      "kind": "frq",
+      "body": [
+        "A 2 kg object falls from rest. Use downward as positive, take \\(g=10\\ \\mathrm{m/s^2}\\), and model the drag force as \\(-4v\\) newtons when the speed is \\(v\\) in m/s. Find \\(v(t)\\), the terminal speed, and the time to reach 90% of that speed."
+      ],
+      "answer": {
+        "blocks": [
+          "Newton’s second law gives \\(2v^{\\prime}=20-4v\\), with \\(v(0)=0\\). Therefore \\(v=5(1-e^{-2t})\\) m/s.",
+          "The terminal speed is 5 m/s. Setting \\(v=4.5\\) gives \\(e^{-2t}=0.1\\), hence \\(t=(\\ln10)/2\\) seconds."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-52",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "Read stability from a cubic phase line",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(y+2)(y-1)(y-4)."
+        },
+        "Draw the phase line, classify all equilibria, and predict the limit for \\(y(0)=0\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "The equilibria are \\(-2,1,4\\). From left to right, the signs of \\(y^{\\prime}\\) on the four open intervals are \\(-,+,-,+\\).",
+          "The arrows point toward 1 from both sides and away from \\(-2\\) and 4. Thus 1 is asymptotically stable, and the other two are unstable.",
+          "Starting at 0, the solution increases toward 1 and cannot cross it by uniqueness.",
+          {
+            "figure": "figures/math-308/phase-line-cubic.png",
+            "figureAlt": "Phase line with equilibria at −2, 1, and 4. The four intervals have arrows left, right, left, and right, respectively."
+          }
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-53",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "Stability at a double equilibrium",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(y-3)^2(y+1)."
+        },
+        "Describe the equilibria and the directions on the phase line. Which equilibrium, if any, is semistable?"
+      ],
+      "answer": {
+        "blocks": [
+          "The roots are \\(-1\\) and 3. The derivative is negative below \\(-1\\), positive between \\(-1\\) and 3, and positive above 3.",
+          "Thus \\(-1\\) is unstable. The equilibrium 3 attracts from below and repels from above, so it is semistable."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-54",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "Solve a logistic IVP and find its midpoint",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "P^{\\prime}=\\tfrac12 P\\left(1-\\frac{P}{900}\\right),\\qquad P(0)=180."
+        },
+        "Find \\(P(t)\\), when it reaches 450, and why that population is special for the growth rate."
+      ],
+      "answer": {
+        "blocks": [
+          "Separating gives \\(\\ln(P/(900-P))=t/2+C\\) on \\(0<P<900\\). The initial ratio is \\(1/4\\), so \\(P(t)=900/(1+4e^{-t/2})\\).",
+          "At \\(P=450\\) the ratio is 1, giving \\(t=2\\ln4\\).",
+          "The right-hand side is a downward-opening quadratic in \\(P\\) with its maximum halfway between 0 and 900. Thus growth is fastest at \\(P=450\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-55",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "Read carrying capacity and peak growth from coefficients",
+      "kind": "mcq",
+      "body": [
+        "A population satisfies \\(P^{\\prime}=0.6P-0.001P^2\\), with \\(P\\) in individuals and \\(t\\) in months. Which pair gives the carrying capacity and maximum instantaneous growth rate?"
+      ],
+      "answer": {
+        "blocks": [
+          "C. The positive equilibrium is \\(K=0.6/0.001=600\\).",
+          "The quadratic reaches its maximum at \\(P=K/2=300\\). The value is \\(0.6(300)-0.001(300)^2=90\\) individuals per month."
+        ]
+      },
+      "choices": [
+        "Carrying capacity 300, maximum growth 90 per month.",
+        "Carrying capacity 600, maximum growth 180 per month.",
+        "Carrying capacity 600, maximum growth 90 per month.",
+        "Carrying capacity 900, maximum growth 90 per month."
+      ],
+      "correctChoices": [
+        2
+      ]
+    },
+    {
+      "id": "M308-E1-56",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "A logistic population with constant harvest",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "P^{\\prime}=0.8P\\left(1-\\frac{P}{400}\\right)-60."
+        },
+        "Find the positive equilibria, classify their stability, and describe the long-run behavior for \\(P(0)=180\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "Factoring gives \\(P^{\\prime}=-0.002(P-100)(P-300)\\). The signs are \\(-,+,-\\) from left to right.",
+          "The equilibrium at 100 is unstable, and the equilibrium at 300 is asymptotically stable.",
+          "The population starting at 180 increases toward 300."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-57",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "Critical harvest and a semistable equilibrium",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "P^{\\prime}=0.3P\\left(1-\\frac{P}{1200}\\right)-H,\\qquad H\\ge0."
+        },
+        "Find the largest constant harvest \\(H\\) allowing a positive equilibrium. At that harvest, describe the stability of the remaining equilibrium."
+      ],
+      "answer": {
+        "blocks": [
+          "The unimodal growth term is maximized at \\(P=600\\), where its value is \\(0.3(600)(1/2)=90\\). Therefore the critical harvest is \\(H=90\\).",
+          "At \\(H=90\\), the net growth factors as \\(-0.00025(P-600)^2\\). The arrows point down on both sides, so 600 attracts from above and repels from below. It is semistable."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-58",
+      "review": "math-308-exam-1-first-order",
+      "section": "Autonomous Equations and Stability",
+      "title": "A population with a survival threshold",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "P^{\\prime}=kP(P-60)(300-P),\\qquad k>0,\\quad P\\ge0."
+        },
+        "Find the equilibria and classify stability in the nonnegative population domain. Predict the limits when \\(P(0)=45,\\ 80,\\) and \\(340\\)."
+      ],
+      "answer": {
+        "blocks": [
+          "The equilibria are 0, 60, and 300. For positive populations the signs are negative on \\((0,60)\\), positive on \\((60,300)\\), and negative on \\((300,\\infty)\\).",
+          "Thus 0 attracts from the right, 60 is unstable, and 300 is asymptotically stable. The three initial populations approach 0, 300, and 300, respectively."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-59",
+      "review": "math-308-exam-1-first-order",
+      "section": "Mixed Exam Practice",
+      "title": "Mixed IVP with a derivative check",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "(2xe^y-3y)\\,dx+(x^2e^y-3x+4y)\\,dy=0,\\qquad y(0)=1."
+        },
+        "State your first move, find the implicit solution, and compute \\(y^{\\prime}(0)\\) directly from the equation."
+      ],
+      "answer": {
+        "blocks": [
+          "Check exactness: \\(M_y=N_x=2xe^y-3\\). Integrating \\(M\\) in \\(x\\) and matching \\(N\\) gives \\(F=x^2e^y-3xy+2y^2\\).",
+          "Since \\(F(0,1)=2\\), the implicit solution is \\(x^2e^y-3xy+2y^2=2\\).",
+          "At the initial point \\(M=-3\\) and \\(N=4\\), so \\(y^{\\prime}(0)=-M/N=3/4\\)."
+        ]
+      }
+    },
+    {
+      "id": "M308-E1-60",
+      "review": "math-308-exam-1-first-order",
+      "section": "Mixed Exam Practice",
+      "title": "Mixed IVP with an equilibrium check",
+      "kind": "frq",
+      "body": [
+        {
+          "math": "y^{\\prime}=(x+1)(y-2)^2,\\qquad y(0)=3."
+        },
+        "Choose a method, solve the IVP, determine the maximal interval, and identify any constant solutions."
+      ],
+      "answer": {
+        "blocks": [
+          "The product form suggests separation. The constant solution is \\(y=2\\). On the branch through \\(y(0)=3\\), integration gives \\(-1/(y-2)=x^2/2+x-1\\).",
+          "Therefore \\(y=2+1/(1-x-x^2/2)\\). The denominator vanishes at \\(-1\\pm\\sqrt3\\), so the maximal interval is \\((-1-\\sqrt3,-1+\\sqrt3)\\)."
+        ]
+      }
     }
   ],
   "guides": [
@@ -52731,6 +53943,12 @@
       "id": "chem-most-missed",
       "title": "Most Missed Practice",
       "course": "CHEM 107"
+    },
+    {
+      "id": "math-308-exam-1-first-order",
+      "title": "Exam 1 · First-Order Differential Equations",
+      "course": "MATH 308",
+      "answerKey": true
     }
   ]
 }

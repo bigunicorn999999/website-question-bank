@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == get(/databases/$(database)/documents/syncConfig/owner).data.email;
+    }
+
+    match /studyProgress/{uid}/questions/{questionId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && questionId.size() <= 150
+        && request.resource.data.keys().hasOnly(['answer', 'reviewed', 'bookmarked', 'result', 'draft'])
+        && (request.resource.data.get('answer', null) == null
+          || (request.resource.data.answer is string && request.resource.data.answer.size() <= 1000))
+        && request.resource.data.get('reviewed', false) is bool
+        && request.resource.data.get('bookmarked', false) is bool
+        && request.resource.data.get('result', null) in [null, 'correct', 'incorrect']
+        && request.resource.data.get('draft', '') is string
+        && request.resource.data.get('draft', '').size() <= 50000;
+    }
+  }
+}

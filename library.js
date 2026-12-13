@@ -21,13 +21,22 @@ let showSourceLabels=true;try{showSourceLabels=localStorage.getItem('practice-so
 let hideQuestionLabels=false;try{hideQuestionLabels=localStorage.getItem('practice-hide-question-labels-v1')==='true'}catch{}
 document.body.classList.toggle('hide-question-labels',hideQuestionLabels);
 let showStrikeControls=true;try{showStrikeControls=localStorage.getItem('practice-strike-controls-v1')!=='false'}catch{}
-let data,tab='questions',order=null,review='easy',finalQuestionSet='';const key='practice-library-progress-v1';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}let visibleQuestionIds=[];let roundIds=null,lastFilteredIds=[],roundReviewed=new Set(),testMode=false,testSubmitted=false,testWrongIds=null,testWrongOnly=false;const isBlindTest=()=>!!(roundIds&&testMode&&!testSubmitted);const isSubmittedTest=()=>!!(roundIds&&testMode&&testSubmitted);const clearRoundState=()=>{roundIds=null;testMode=false;testSubmitted=false;testWrongIds=null;testWrongOnly=false};const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data,tab='questions',order=null,review='easy',finalQuestionSet='';const guestProgressKey='practice-library-progress-v1';
+let progressKey=guestProgressKey;
+function readLocalProgress(storageKey){
+ try{
+  const progress=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  return progress&&typeof progress==='object'&&!Array.isArray(progress)?progress:{};
+ }catch{return {}}
+}
+let state=readLocalProgress(progressKey);
+let visibleQuestionIds=[];let roundIds=null,lastFilteredIds=[],roundReviewed=new Set(),testMode=false,testSubmitted=false,testWrongIds=null,testWrongOnly=false;const isBlindTest=()=>!!(roundIds&&testMode&&!testSubmitted);const isSubmittedTest=()=>!!(roundIds&&testMode&&testSubmitted);const clearRoundState=()=>{roundIds=null;testMode=false;testSubmitted=false;testWrongIds=null;testWrongOnly=false};const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const math=(latex,display=true)=>`<div class="formula${display?'':' inline'}">${katex.renderToString(latex,{displayMode:display,throwOnError:false,strict:'ignore'})}</div>`;
 function rich(text){return String(text).split(/(\\\([\s\S]*?\\\))/g).map(s=>s.startsWith('\\(')?`<span class="inline-math">${katex.renderToString(s.slice(2,-2),{throwOnError:false,strict:'ignore'})}</span>`:esc(s)).join('')}
 let orderIndex=null;
 function buildOrderIndex(){const o=reviewConfig().questionOrder;orderIndex=Array.isArray(o)?new Map(o.map((id,i)=>[id,i])):null}
 function currentQuestions(){const qs=data.questions.filter(q=>inReview(q));return orderIndex?qs.sort((a,b)=>(orderIndex.get(a.id)??1e9)-(orderIndex.get(b.id)??1e9)):qs}
-function persistProgress(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Your browser could not save progress. Use Export progress to keep a copy.')}}
+function persistProgress(){try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{alert('Your browser could not save progress. Use Export progress to keep a copy.')}}
 let queueCloudProgress;
 function save(){persistProgress();queueCloudProgress?.();summary();syncRoundControls()}
 function summary(){let qs=currentQuestions(),done=qs.filter(q=>state[q.id]?.done).length;$('#completed').textContent=done;$('#total').textContent=qs.length;$('#topic-count').textContent=new Set(qs.map(q=>sectionOf(q))).size;const visible=[...$('#list').querySelectorAll('article[data-id]')];const finished=visible.filter(c=>reviewedNow(c.dataset.id)).length;const pct=visible.length?Math.round(100*finished/visible.length):0;$('#bar').style.width=pct+'%';$('#page-progress').textContent=`${pct}% reviewed on this page (${finished} of ${visible.length})`;$('#page-progress').hidden=tab==='guides'||tab==='answers';$('#question-count').textContent=qs.length;$('#saved-count').textContent=qs.filter(q=>state[q.id]?.saved).length;let gs=data.guides.filter(q=>inReview(q));$('#guide-count').textContent=gs.length;let guidesOnly=!!data.reviews.find(r=>r.id===review)?.guidesOnly;$('#total').textContent=guidesOnly?gs.length:qs.length;$('#total-label').textContent=guidesOnly?'guides':'questions';$('#topic-count').textContent=new Set((guidesOnly?gs:qs).map(q=>sectionOf(q))).size;$('#completed').parentElement.hidden=guidesOnly;$('.progress').hidden=guidesOnly||tab==='guides'||tab==='answers';$('[data-tab="questions"]').hidden=guidesOnly;$('[data-tab="saved"]').hidden=guidesOnly;$('[data-tab="guides"]').hidden=!gs.length;$('[data-tab="answers"]').hidden=!(reviewConfig().answerKey||chemExams.has(review)||['chapter15','final-review','chem-117-lab'].includes(review))}
@@ -542,7 +551,7 @@ async function startProgressSync(){
   if(!config?.projectId||!config.authDomain||!config.apiKey||!config.appId)return;
   const ui={signIn:$('#sync-sign-in'),signOut:$('#sync-sign-out'),status:$('#sync-status')};
   $('#cloud-sync').hidden=false;
-  const {connect}=await import('./progress-sync.mjs?v=1');
+  const {connect}=await import('./progress-sync.mjs?v=2');
   const redraw=()=>{
    if(!data||document.body.classList.contains('home-view'))return;
    if(document.activeElement?.matches('[data-draft]')){
@@ -556,7 +565,16 @@ async function startProgressSync(){
    read:()=>state,
    hasQuestion:id=>!!data?.questions.some(q=>q.id===id),
    whenReady:()=>questionDataReady,
-   onSession:active=>{try{localStorage.setItem(syncPreference,String(active))}catch{}},
+   onSession:uid=>{
+    try{localStorage.setItem(syncPreference,String(!!uid))}catch{}
+    const nextKey=uid?guestProgressKey+':'+uid:guestProgressKey;
+    if(nextKey===progressKey)return;
+    progressKey=nextKey;
+    state=readLocalProgress(progressKey);
+    clearRoundState();
+    roundReviewed.clear();
+    if(data&&!document.body.classList.contains('home-view'))render();
+   },
    apply:updates=>{for(const [id,value] of updates)state[id]=value;persistProgress();redraw()}
   });
  }catch{

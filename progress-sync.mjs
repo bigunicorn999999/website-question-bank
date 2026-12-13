@@ -84,7 +84,7 @@ export function connect(config, ui, progress) {
     session = null;
     ui.signIn.hidden = !!user;
     ui.signOut.hidden = !user;
-    progress.onSession(!!user);
+    progress.onSession(user?.uid ?? null);
     if (!user) { show(''); return; }
     show('Connecting…');
     const items = collection(db, 'studyProgress', user.uid, 'questions');

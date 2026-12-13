@@ -110,15 +110,81 @@ document.querySelectorAll('[data-final-set]').forEach(button=>{
   };
 });
 function render(){if(review==='final-review'&&tab==='guides'){const pages=finalGuidePages(),selected=filterValues('#topic').find(unit=>pages.some(g=>g.section===unit));$('#topic').value=selected||'Method Guide';updateUnitUrl()}let topic=$('#topic').value,query=$('#search').value.toLowerCase(),status=$('#status').value;const blind=isBlindTest(),submitted=isSubmittedTest();document.body.classList.toggle('test-blind',blind);if(blind&&tab==='answers')tab='questions';$('#status').hidden=tab==='guides'||tab==='answers';$('#shuffle').hidden=tab==='guides'||tab==='answers'||blind;$('#chem-family').hidden=!(reviewConfig().families||[]).length||tab==='guides';let items=tab==='guides'?data.guides:currentQuestions();items=items.filter(q=>inReview(q)&&matchesFinalQuestionSet(q)&&multiMatch(q)&&familyMatch(q)&&(!query||searchableText(q).includes(query))&&(tab!=='saved'||state[q.id]?.saved)&&(!$('#mistakes-only').checked||roundIds?.includes(q.id)||state[q.id]?.mistake===true)&&directionMatches(q));lastFilteredIds=items.map(q=>q.id);if(roundIds&&tab!=='guides'&&tab!=='answers'){items=items.filter(q=>roundIds.includes(q.id)).sort((a,b)=>roundIds.indexOf(a.id)-roundIds.indexOf(b.id));if(submitted&&testWrongOnly&&testWrongIds)items=items.filter(q=>testWrongIds.has(q.id))}visibleQuestionIds=tab==='guides'?[]:items.map(q=>q.id);const resetPageButton=$('#reset-page-progress');resetPageButton.hidden=tab==='guides';resetPageButton.disabled=!visibleQuestionIds.length;if(order&&!roundIds&&tab!=='guides'&&tab!=='answers')items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));$('#list-title').textContent=tab==='guides'?'Review guides':tab==='saved'?'Bookmarks':tab==='answers'?(data.reviews.find(r=>r.id===review)?.answerOnly||review==='chapter15'?'Answer key':'Answer key · answers & explanations'):blind?'Test Mode':submitted&&testWrongOnly?'Test Mode · Wrong questions':submitted?'Test Mode · Results':'Questions';$('#result-count').textContent=items.length+(tab==='guides'?(items.length===1?' guide':' guides'):(items.length===1?' question':' questions'));const cardsHtml=items.map((q,i)=>tab==='guides'?`<article class="card guide"><div class="card-top"><h2>${esc(chemExams.has(q.review)?q.section.replace('CHEM ', 'Chapter '):q.section)} · ${esc(q.title)}</h2></div><div class="chapter-body">${paragraphs(q.body)}${(q.sections||[]).map(s=>`<section class="guide-section"><h3>${esc(s.title)}</h3>${s.body.map(b=>b.table?guideTable(b.table):paragraphs([b])).join('')}${guideFigures(s.figures)}</section>`).join('')}</div></article>`:tab==='answers'?answerKeyCard(q):q.latex?integralCard(q,i):chapterCard(q,i)).join('');$('#list').innerHTML=(review==='final-review'&&tab==='guides'?finalGuideNavigation():'')+(cardsHtml||'<div class="empty">'+(submitted&&testWrongOnly?'No wrong questions in this test!':'No matches. Try another filter.')+'</div>')+testFooterHtml();if(submitted&&tab!=='guides'&&tab!=='answers'){for(const card of $('#list').querySelectorAll('article[data-id]')){const q=data.questions.find(x=>x.id===card.dataset.id);if(q)applyChoiceFeedback(card,q)}}document.body.classList.toggle('hide-strike-controls',!showStrikeControls);$('#strike-control').hidden=tab==='guides'||tab==='answers'||!currentQuestions().some(q=>q.choices);summary();syncFinalQuestionSets();syncMultiFilters();syncRoundControls();syncReferenceRail()}
-function setReview(id){if(id==='chem-9')id='chem-6-8';document.body.classList.remove('home-view');clearRoundState();$('#mistakes-only').checked=false;$('#pols-direction').value='';$('#source-label-control').hidden=!chemExams.has(id);review=data.reviews.some(r=>r.id===id)?id:'easy';finalQuestionSet='';let r=data.reviews.find(r=>r.id===review);buildFamilyIndex();buildOrderIndex();$('#chem-family').innerHTML='<option value="">All concepts</option>';for(const f of r.families||[])$('#chem-family').add(new Option(f.title,f.id));$('#review-title').textContent=r.title;$('#periodic-container').hidden=!chemExams.has(review);document.body.classList.toggle('periodic-open',chemExams.has(review)&&!!document.querySelector('#periodic-container details[open]'));document.querySelectorAll('#status option[data-chemistry]').forEach(o=>o.hidden=!chemExams.has(review));$('#course-label').textContent=r.course;document.querySelectorAll('[data-review]').forEach(b=>{b.classList.toggle('active',b.dataset.review===review);b.setAttribute('aria-pressed',String(b.dataset.review===review))});$('#topic').innerHTML='<option value="">All topics</option>';let topics=sortSections([...new Set([...currentQuestions(),...data.guides.filter(q=>inReview(q))].map(q=>sectionOf(q)))]);for(let s of topics)$('#topic').add(new Option(data.topics[s]||s,s));$('#status').value='all';$('#search').value='';document.querySelectorAll('#status option[data-exam3]').forEach(o=>o.hidden=review!=='chapter15');document.querySelectorAll('#status option[data-engr-exam2]').forEach(o=>o.hidden=review!=='engr-exam2');$('#status option[value="chem-final-notes"]').hidden=review!=='chem-final'&&review!==EPIC;document.querySelectorAll('#status option[data-chem-epic]').forEach(o=>o.hidden=review!==EPIC);$('#status option[value="extension"]').hidden=review!=='chapter14';$('#status option[value="new"]').hidden=review!=='chapter14';$('#status option[value="exam"]').hidden=review!=='chapter14';$('#status option[value="mcq"]').hidden=!currentQuestions().some(q=>q.choices);$('#status option[value="frq"]').hidden=!['engr-module-8-9','chapter15','final-review',MATH_308_EXAM_1].includes(review);$('#status option[value="coding"]').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#engr-downloads').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#status option[value="conceptual"]').hidden=!chemExams.has(review);$('#status option[value="wir56"]').hidden=review!=='chapter14';$('#status option[value="graphs"]').hidden=review!=='chapter14';$('#status option[value="linear"]').hidden=review!=='chapter14';tab=r.defaultTab||(r.guidesOnly?'guides':'questions');$('#search').placeholder=r.guidesOnly?'Search guides, formulas, or concepts…':'Search questions or topics…';document.body.classList.toggle('guides-only',!!r.guidesOnly);order=null;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===tab));try{localStorage.setItem('practice-selected-review',review)}catch{}history.replaceState(null,'','?review='+review);markUnit();render()}
+function setReview(id){if(id==='chem-9')id='chem-6-8';document.body.classList.remove('home-view');clearRoundState();$('#mistakes-only').checked=false;$('#pols-direction').value='';$('#source-label-control').hidden=!chemExams.has(id);review=data.reviews.some(r=>r.id===id)?id:'easy';setActiveFolder(folderForReview(review));buildFolders();finalQuestionSet='';let r=data.reviews.find(r=>r.id===review);buildFamilyIndex();buildOrderIndex();$('#chem-family').innerHTML='<option value="">All concepts</option>';for(const f of r.families||[])$('#chem-family').add(new Option(f.title,f.id));$('#review-title').textContent=r.title;$('#periodic-container').hidden=!chemExams.has(review);document.body.classList.toggle('periodic-open',chemExams.has(review)&&!!document.querySelector('#periodic-container details[open]'));document.querySelectorAll('#status option[data-chemistry]').forEach(o=>o.hidden=!chemExams.has(review));$('#course-label').textContent=r.course;document.querySelectorAll('[data-review]').forEach(b=>{b.classList.toggle('active',b.dataset.review===review);b.setAttribute('aria-pressed',String(b.dataset.review===review))});$('#topic').innerHTML='<option value="">All topics</option>';let topics=sortSections([...new Set([...currentQuestions(),...data.guides.filter(q=>inReview(q))].map(q=>sectionOf(q)))]);for(let s of topics)$('#topic').add(new Option(data.topics[s]||s,s));$('#status').value='all';$('#search').value='';document.querySelectorAll('#status option[data-exam3]').forEach(o=>o.hidden=review!=='chapter15');document.querySelectorAll('#status option[data-engr-exam2]').forEach(o=>o.hidden=review!=='engr-exam2');$('#status option[value="chem-final-notes"]').hidden=review!=='chem-final'&&review!==EPIC;document.querySelectorAll('#status option[data-chem-epic]').forEach(o=>o.hidden=review!==EPIC);$('#status option[value="extension"]').hidden=review!=='chapter14';$('#status option[value="new"]').hidden=review!=='chapter14';$('#status option[value="exam"]').hidden=review!=='chapter14';$('#status option[value="mcq"]').hidden=!currentQuestions().some(q=>q.choices);$('#status option[value="frq"]').hidden=!['engr-module-8-9','chapter15','final-review',MATH_308_EXAM_1].includes(review);$('#status option[value="coding"]').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#engr-downloads').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#status option[value="conceptual"]').hidden=!chemExams.has(review);$('#status option[value="wir56"]').hidden=review!=='chapter14';$('#status option[value="graphs"]').hidden=review!=='chapter14';$('#status option[value="linear"]').hidden=review!=='chapter14';tab=r.defaultTab||(r.guidesOnly?'guides':'questions');$('#search').placeholder=r.guidesOnly?'Search guides, formulas, or concepts…':'Search questions or topics…';document.body.classList.toggle('guides-only',!!r.guidesOnly);order=null;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===tab));try{localStorage.setItem('practice-selected-review',review)}catch{}history.replaceState(null,'','?review='+review);markUnit();render()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(isBlindTest()&&b.dataset.tab==='answers')return;tab=b.dataset.tab;if(review==='final-review'&&tab!=='guides'&&filterValues('#topic').some(unit=>!currentQuestions().some(q=>sectionOf(q)===unit)))$('#topic').value='';updateUnitUrl();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x===b));render()});$('#search').oninput=()=>{clearRoundState();render()};$('#topic').onchange=()=>{updateUnitUrl();render()};$('#status').onchange=()=>{if(chemExams.has(review))updateUnitUrl();render()};$('#shuffle').onclick=()=>{order=currentQuestions().map(q=>q.id);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()};$('#list').onclick=async e=>{const guideUnit=e.target.closest('[data-guide-unit]');if(guideUnit){$('#topic').value=guideUnit.dataset.guideUnit;updateUnitUrl();render();window.scrollTo({top:0});return}if(e.target.closest('#test-footer-submit')){submitTest();return}if(e.target.closest('#test-footer-wrong')){toggleTestWrongOnly();return}if(e.target.closest('#test-footer-new')){$('#start-practice-round')?.click();return}if(e.target.closest('#test-footer-end')){$('#end-practice-round')?.click();return}let card=e.target.closest('[data-id]');if(!card)return;let id=card.dataset.id;const strike=e.target.closest('.choice-strike');if(strike){const idx=Number(strike.dataset.strike),q=data.questions.find(x=>x.id===id);if(q){state[id]||={};const cur=new Set(crossedChoices(q));if(cur.has(idx))cur.delete(idx);else cur.add(idx);state[id].choiceVersion=q.choiceVersion;state[id].crossed=[...cur];const on=cur.has(idx),letter=String.fromCharCode(65+idx);strike.setAttribute('aria-pressed',String(on));strike.title=on?'Restore option '+letter:'Cross out option '+letter;strike.setAttribute('aria-label',strike.title);strike.closest('.mcq-row')?.classList.toggle('crossed',on);save()}return}const copy=e.target.closest('.copy-problem');if(copy){await copyProblem(id,copy);return}if(e.target.closest('.open-guide')){openGuideForQuestion(id);return}if(e.target.closest('.bookmark')){state[id]||={};state[id].saved=!state[id].saved;save();let b=card.querySelector('.bookmark');b.classList.toggle('on',state[id].saved);b.textContent=state[id].saved?'★ Saved':'☆ Save';b.setAttribute('aria-pressed',String(state[id].saved));if(tab==='saved')render()}if(e.target.closest('.reveal')){if(isBlindTest())return;let a=card.querySelector('.answer'),b=card.querySelector('.reveal');a.hidden=!a.hidden;b.textContent=a.hidden?'Reveal answer':'Hide answer';b.setAttribute('aria-expanded',String(!a.hidden));if(!a.hidden)gradeAttempt(card,data.questions.find(q=>q.id===id))}};$('#list').oninput=e=>{if(!e.target.matches('[data-draft]'))return;let id=e.target.closest('[data-id]').dataset.id;state[id]||={};state[id].draft=e.target.value;save()};$('#list').onchange=e=>{if(e.target.matches('[data-hide-question-labels]')){setQuestionLabelsHidden(e.target.checked);return}if(e.target.matches('[data-draft]'))return;let card=e.target.closest('[data-id]');if(!card)return;state[card.dataset.id]||={};if(e.target.matches('[data-choice]')){clearAttempt(card);state[card.dataset.id].choiceVersion=data.questions.find(q=>q.id===card.dataset.id)?.choiceVersion;state[card.dataset.id].choices=[...card.querySelectorAll('[data-choice]:checked')].map(el=>Number(el.dataset.choice));save();return}if(roundIds?.includes(card.dataset.id)){if(e.target.checked)roundReviewed.add(card.dataset.id);else roundReviewed.delete(card.dataset.id)}state[card.dataset.id].done=e.target.checked;save();if(filterValues('#status').some(s=>s==='done'||s==='todo'))render()};$('#export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='practice-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('#import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!s||Array.isArray(s)||typeof s!=='object')throw Error();for(let q of data.questions)if(s[q.id]&&typeof s[q.id]==='object')state[q.id]={done:!!s[q.id].done,saved:!!s[q.id].saved,mistake:s[q.id].mistake===true,lastResult:s[q.id].lastResult,...(q.kind==='frq'||q.kind==='coding'?{draft:typeof s[q.id].draft==='string'?s[q.id].draft:''}:{}),...(q.choices?{choices:validChoices(q,!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].choices:[]),crossed:validChoices({...q,multiple:true},!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].crossed:[]),choiceVersion:q.choiceVersion}:{})};save();render()}catch{alert('Choose a valid progress file exported from this site.')}e.target.value=''};
 const questionDataReady=fetch('data.json?v=math-308-quick-ivps-2026-12-13').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;initializePolsChoiceShuffle();buildFolders();document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>chooseUnit(b.dataset.review,b.dataset.unit||''));let saved;try{saved=localStorage.getItem('practice-selected-review')}catch{}const params=new URLSearchParams(location.search);if(!params.get('review')){showHome();return}setReview(params.get('review'));if(review==='final-review'&&FINAL_QUESTION_SETS.has(params.get('set'))){finalQuestionSet=params.get('set');updateUnitUrl();render()}if(params.get('tab')==='guides'&&data.guides.some(g=>inReview(g))){tab='guides';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));render()}if(review==='engr-exam2'&&params.get('set')==='everything'){$('#status').value='engr-everything';render()}if(review==='chapter15'&&['exam3-new','exam3-source'].includes(params.get('set'))){$('#status').value=params.get('set');render()}if(chemExams.has(review)&&params.get('set')==='chem-figures'){$('#status').value='chem-figures';$('#status').onchange()}if(review===EPIC){if(EPIC_LINK_SETS.includes(params.get('set')))$('#status').value=params.get('set');if([...$('#chem-family').options].some(o=>o.value&&o.value===params.get('family')))$('#chem-family').value=params.get('family');updateUnitUrl();render()}if(params.get('unit')&&[...$('#topic').options].some(o=>o.value===params.get('unit'))){$('#topic').value=params.get('unit');updateUnitUrl();render()}if(review==='chapter14'){const sets={'quiz-challenge-oct12':'new','exam-practice-oct13':'exam','wir56-practice':'wir56','level-curves':'graphs','linear-approximation':'linear'};const selectedSet=params.get('set');if(sets[selectedSet]){$('#status').value=sets[selectedSet];history.replaceState(null,'','?review=chapter14&set='+selectedSet);render()}}}).catch(()=>$('#list').innerHTML='<div class="empty">The review could not load. Please refresh to try again.</div>');
 const sidebarToggle=$('#sidebar-toggle');function setSidebar(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);$('#sidebar').hidden=collapsed;sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');try{localStorage.setItem('practice-sidebar-collapsed',String(collapsed))}catch{}}let sidebarCollapsed=false;try{sidebarCollapsed=localStorage.getItem('practice-sidebar-collapsed')==='true'}catch{}setSidebar(sidebarCollapsed);sidebarToggle.onclick=()=>setSidebar(!$('#sidebar').hidden);
 
 
+const activeFolderKey='practice-active-folder-v1';
+let activeFolderId='semester-1';
+try{const savedFolder=localStorage.getItem(activeFolderKey);if(savedFolder)activeFolderId=savedFolder}catch{}
+const HOME_FOLDERS=[
+ {
+  id:'semester-1',
+  title:'2026 First Semester',
+  subjects:[
+   ['Calculus · MATH 251',[['chapter14','Chapter 14','All Chapter 14'],['chapter15','Chapter 15','All Chapter 15'],['final-review','Final Review','All Final Review']]],
+   ['Chemistry · CHEM 107',[['chem-quick-review','Before the Test · Quick Review','All quick-review cards'],['chem-1-5','Exam 1 · Chapters 1–5','All Chapters 1–5'],['chem-6-8','Exam 2 · Chapters 6–8','All Chapters 6–8'],['chem-final','Final Exam Review','All Final Review'],['chem-mock-final','MOCK EXAM','All MOCK EXAM'],['chem-final-2','Final Review 2','All Final Review 2'],['chem-final-hard','Final Review · Hard Practice','All Hard Practice'],['chem-most-missed','Most Missed Practice','All Most Missed Practice'],['chem-final-epic','Final Review EPIC','All Final Review EPIC']]],
+   ['Chemistry Lab · CHEM 117',[['chem-117-lab',null,'All five labs']]],
+   ['Engineering · ENGR 102',[['engr-module-8-9','Modules 8, 9 & 11','All Modules 8, 9 & 11'],['engr-exam2','Exam 2 review','All Exam 2 review']]],
+   ['Political Science · POLS 207',[['pols-exam-2',null,'All Exam 2 vocabulary']]]
+  ]
+ },
+ {
+  id:'semester-2',
+  title:'2026 Second Semester',
+  subjects:[
+   ['Differential Equations · MATH 308',[[MATH_308_EXAM_1,'Exam 1 · First-Order Differential Equations','All First-Order Problems']]],
+   ['Linear Algebra · MATH 304',[]],
+   ['Newtonian Mechanics for Engineering and Science · PHYS 206',[]],
+   ['Experimental Physics and Engineering Lab II - Mechanics · PHYS/ENGR 216',[]],
+   ['Principles of Statistics I · STAT 211',[]]
+  ]
+ },
+ {
+  id:'daily-integrals',
+  title:'Daily Integrals',
+  integrals:[['easy','Easy'],['medium','Medium']]
+ }
+];
+function folderForReview(id){
+ for(const folder of HOME_FOLDERS){
+  if(folder.integrals?.some(([rid])=>rid===id))return folder.id;
+  if(folder.subjects?.some(([,units])=>units.some(([rid])=>rid===id)))return folder.id;
+ }
+ return 'semester-1';
+}
+function setActiveFolder(id){
+ activeFolderId=HOME_FOLDERS.some(f=>f.id===id)?id:'semester-1';
+ try{localStorage.setItem(activeFolderKey,activeFolderId)}catch{}
+}
+function wireSidebarClicks(){
+ const container=$('#subject-folders');
+ if(!container)return;
+ container.onclick=e=>{
+  const button=e.target?.closest?.('[data-review]');
+  if(button)chooseUnit(button.dataset.review,button.dataset.unit||'');
+ };
+}
 function buildFolders(){
- const unitButtons=(id,label)=>{const sections=sortSections([...new Set([...data.questions,...data.guides].filter(q=>inReview(q,id)).map(q=>sectionOf(q,id)))],id);return `<button class="course" data-review="${id}" data-unit="">${esc(label)}</button>`+sections.map(s=>`<button class="course unit" data-review="${id}" data-unit="${esc(s)}">${esc(data.topics[s]||s)}</button>`).join('')};
- $('#subject-folders').innerHTML=`<details class="subject-folder"><summary>Calculus · MATH 251</summary><details class="unit-folder"><summary>Chapter 14</summary>${unitButtons('chapter14','All Chapter 14')}</details><details class="unit-folder"><summary>Chapter 15</summary>${unitButtons('chapter15','All Chapter 15')}</details><details class="unit-folder"><summary>Final Review</summary>${unitButtons('final-review','All Final Review')}</details></details><details class="subject-folder"><summary>Chemistry · CHEM 107</summary><details class="unit-folder"><summary>Before the Test · Quick Review</summary>${unitButtons('chem-quick-review','All quick-review cards')}</details><details class="unit-folder"><summary>Exam 1 · Chapters 1–5</summary>${unitButtons('chem-1-5','All Chapters 1–5')}</details><details class="unit-folder"><summary>Exam 2 · Chapters 6–8</summary>${unitButtons('chem-6-8','All Chapters 6–8')}</details><details class="unit-folder"><summary>Final Exam Review</summary>${unitButtons('chem-final','All Final Review')}</details><details class="unit-folder"><summary>MOCK EXAM</summary>${unitButtons('chem-mock-final','All MOCK EXAM')}</details><details class="unit-folder"><summary>Final Review 2</summary>${unitButtons('chem-final-2','All Final Review 2')}</details><details class="unit-folder"><summary>Final Review · Hard Practice</summary>${unitButtons('chem-final-hard','All Hard Practice')}</details><details class="unit-folder"><summary>Most Missed Practice</summary>${unitButtons('chem-most-missed','All Most Missed Practice')}</details><details class="unit-folder"><summary>Final Review EPIC</summary>${unitButtons('chem-final-epic','All Final Review EPIC')}</details></details><details class="subject-folder"><summary>Chemistry Lab · CHEM 117</summary>${unitButtons('chem-117-lab','All five labs')}</details><details class="subject-folder"><summary>Engineering · ENGR 102</summary>${unitButtons('engr-module-8-9','All Modules 8, 9 & 11')}${unitButtons('engr-exam2','Exam 2 review')}</details><details class="subject-folder"><summary>Political Science · POLS 207</summary>${unitButtons('pols-exam-2','All Exam 2 vocabulary')}</details><details class="subject-folder"><summary>Differential Equations · MATH 308</summary><details class="unit-folder"><summary>Exam 1 · First-Order Differential Equations</summary>${unitButtons(MATH_308_EXAM_1,'All First-Order Problems')}</details></details><details class="subject-folder"><summary>Daily Integrals</summary><button class="course" data-review="easy">Easy</button><button class="course" data-review="medium">Medium</button></details>`;
+ const container=$('#subject-folders');
+ if(!container)return;
+ const folder=HOME_FOLDERS.find(f=>f.id===activeFolderId)||HOME_FOLDERS[0];
+ const unitButtons=(id,label)=>{const sections=sortSections([...new Set([...data.questions,...data.guides].filter(q=>inReview(q,id)).map(q=>sectionOf(q,id)))],id);return `<div class="unit-list"><button class="course" data-review="${id}" data-unit="">${esc(label)}</button>`+sections.map(s=>`<button class="course unit" data-review="${id}" data-unit="${esc(s)}">${esc(data.topics[s]||s)}</button>`).join('')+'</div>'};
+ let bodyHtml='';
+ if(folder.integrals){
+  bodyHtml=`<details class="subject-folder" open><summary>${esc(folder.title)}</summary><div class="folder-body"><div class="unit-list">${folder.integrals.map(([id,label])=>`<button class="course" data-review="${esc(id)}">${esc(label)}</button>`).join('')}</div></div></details>`;
+ }else{
+  bodyHtml=folder.subjects.map(([name,units])=>{
+   if(!units.length)return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body"><p class="sidebar-empty">No practice sets added yet.</p></div></details>`;
+   const single=units.length===1&&!units[0][1];
+   const inner=single?unitButtons(units[0][0],units[0][2]):units.map(([id,unitTitle,allLabel])=>`<details class="unit-folder"><summary>${esc(unitTitle)}</summary><div class="folder-body">${unitButtons(id,allLabel)}</div></details>`).join('');
+   return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body">${inner}</div></details>`;
+  }).join('');
+ }
+ container.innerHTML=`<div class="sidebar-folder-banner"><span class="sidebar-folder-eyebrow">Folder</span><div class="sidebar-folder-title">${esc(folder.title)}</div></div>${bodyHtml}`;
+ wireSidebarClicks();
 }
 function markUnit(){const unit=$('#topic').value;document.querySelectorAll('[data-review]').forEach(b=>{const active=b.dataset.review===review&&(b.dataset.unit||'')===unit;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));if(active){let parent=b.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}}})}
 function updateUnitUrl(){const params=new URLSearchParams({review});if(review==='final-review'&&finalQuestionSet)params.set('set',finalQuestionSet);if(tab==='guides')params.set('tab','guides');if($('#topic').value)params.set('unit',$('#topic').value);if(chemExams.has(review)&&$('#status').value==='chem-figures')params.set('set',$('#status').value);if(review===EPIC){const sets=filterValues('#status').filter(v=>EPIC_LINK_SETS.includes(v)),fams=filterValues('#chem-family');if(sets.length===1)params.set('set',sets[0]);if(fams.length===1)params.set('family',fams[0])}if(review==='chapter15'&&$('#status').value.startsWith('exam3-'))params.set('set',$('#status').value);if(review==='engr-exam2'&&$('#status').value==='engr-everything')params.set('set','everything');history.replaceState(null,'','?'+params);markUnit()}
@@ -383,6 +449,7 @@ function showHome() {
  document.body.classList.add('home-view');
  document.body.classList.remove('periodic-open');
  history.replaceState(null, '', location.pathname);
+ buildFolders();
 
  const reviewButtons = ids => ids.map(id => {
   const {title} = reviewConfig(id);
@@ -396,24 +463,65 @@ function showHome() {
 
  const home = $('#home-page');
  home.innerHTML = `
-  <h1>Subjects</h1>
-  <details class="home-folder">
+  <h1>Home</h1>
+  <details class="home-folder" data-folder="semester-1"${activeFolderId==='semester-1'?' open':''}>
    <summary>2026 First Semester</summary>
    <div class="home-folder-content home-subjects">${subjectCards(firstSemesterSubjects)}</div>
   </details>
-  <details class="home-folder">
+  <details class="home-folder" data-folder="semester-2"${activeFolderId==='semester-2'?' open':''}>
    <summary>2026 Second Semester</summary>
    <div class="home-folder-content home-subjects">${subjectCards(secondSemesterSubjects)}</div>
   </details>
-  <details class="home-folder">
+  <details class="home-folder" data-folder="daily-integrals"${activeFolderId==='daily-integrals'?' open':''}>
    <summary>Daily Integrals</summary>
    <div class="home-folder-content home-integrals">${reviewButtons(['easy', 'medium'])}</div>
   </details>`;
  home.onclick = event => {
-  const button = event.target.closest('[data-home-review]');
+  const summary = event.target?.closest?.('.home-folder > summary');
+  if (summary) {
+   const folderEl = summary.parentElement;
+   if (folderEl && !folderEl.open && folderEl.dataset?.folder) {
+    setActiveFolder(folderEl.dataset.folder);
+    buildFolders();
+   }
+   return;
+  }
+  const button = event.target?.closest?.('[data-home-review]');
   if (button) chooseUnit(button.dataset.homeReview, '');
  };
  window.scrollTo({top: 0});
+}
+if(typeof document!=='undefined'&&typeof Element!=='undefined'&&Element.prototype.animate){
+ document.addEventListener('click',e=>{
+  if(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const summary=e.target?.closest?.('summary');
+  const details=summary?.parentElement;
+  if(!details||details.tagName!=='DETAILS')return;
+  if(details.closest('#periodic-container')||details.classList.contains('multi-filter'))return;
+  const body=[...details.children].find(el=>el!==summary);
+  if(!body)return;
+  if(details._anim){details._anim.cancel();details._anim=null}
+  if(details.open){
+   e.preventDefault();
+   details.dataset.closing='1';
+   const startH=body.offsetHeight;
+   body.style.overflow='hidden';
+   const anim=body.animate([{height:startH+'px',opacity:1,transform:'translateY(0)'},{height:'0px',opacity:0,transform:'translateY(-4px)'}],{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
+   details._anim=anim;
+   const done=()=>{details.open=false;delete details.dataset.closing;body.style.overflow='';details._anim=null};
+   anim.onfinish=done;
+   anim.oncancel=()=>{delete details.dataset.closing;body.style.overflow='';details._anim=null};
+  }else{
+   requestAnimationFrame(()=>{
+    if(!details.open)return;
+    const endH=body.offsetHeight;
+    body.style.overflow='hidden';
+    const anim=body.animate([{height:'0px',opacity:0,transform:'translateY(-4px)'},{height:endH+'px',opacity:1,transform:'translateY(0)'}],{duration:200,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+    details._anim=anim;
+    anim.onfinish=anim.oncancel=()=>{body.style.overflow='';details._anim=null};
+   });
+  }
+ });
 }
 document.querySelectorAll('.brand,.home-link').forEach(a=>a.onclick=e=>{e.preventDefault();if(data)showHome()});
 

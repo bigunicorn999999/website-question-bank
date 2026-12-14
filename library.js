@@ -185,7 +185,7 @@ let queueCloudProgress;
 function save(){persistProgress();queueCloudProgress?.();summary();syncRoundControls()}
 function summary(){let qs=currentQuestions(),done=qs.filter(q=>state[q.id]?.done).length;$('#completed').textContent=done;$('#total').textContent=qs.length;$('#topic-count').textContent=new Set(qs.map(q=>sectionOf(q))).size;const visible=[...$('#list').querySelectorAll('article[data-id]')];const finished=visible.filter(c=>reviewedNow(c.dataset.id)).length;const pct=visible.length?Math.round(100*finished/visible.length):0;$('#bar').style.width=pct+'%';$('#page-progress').textContent=`${pct}% reviewed on this page (${finished} of ${visible.length})`;$('#page-progress').hidden=tab==='guides'||tab==='answers';$('#question-count').textContent=qs.length;$('#saved-count').textContent=qs.filter(q=>state[q.id]?.saved).length;let gs=data.guides.filter(q=>inReview(q));$('#guide-count').textContent=gs.length;let guidesOnly=!!data.reviews.find(r=>r.id===review)?.guidesOnly;$('#total').textContent=guidesOnly?gs.length:qs.length;$('#total-label').textContent=guidesOnly?'guides':'questions';$('#topic-count').textContent=new Set((guidesOnly?gs:qs).map(q=>sectionOf(q))).size;$('#completed').parentElement.hidden=guidesOnly;$('.progress').hidden=guidesOnly||tab==='guides'||tab==='answers';$('[data-tab="questions"]').hidden=guidesOnly;$('[data-tab="saved"]').hidden=guidesOnly;$('[data-tab="guides"]').hidden=!gs.length;$('[data-tab="answers"]').hidden=!(reviewConfig().answerKey||chemExams.has(review)||['chapter15','final-review','chem-117-lab'].includes(review))}
 function questionLabelControl(){return `<label class="question-label-toggle"><input type="checkbox" data-hide-question-labels ${hideQuestionLabels?'checked':''}> Hide titles &amp; labels</label>`}
-function setQuestionLabelsHidden(hidden){hideQuestionLabels=hidden;try{localStorage.setItem('practice-hide-question-labels-v1',String(hidden))}catch{}document.body.classList.toggle('hide-question-labels',hidden);$('#hide-question-labels').checked=hidden;document.querySelectorAll('[data-hide-question-labels]').forEach(box=>box.checked=hidden)}
+function setQuestionLabelsHidden(hidden){hideQuestionLabels=hidden;try{localStorage.setItem('practice-hide-question-labels-v1',String(hidden))}catch{}document.body.classList.toggle('hide-question-labels',hidden);if($('#hide-question-labels'))$('#hide-question-labels').checked=hidden;document.querySelectorAll('[data-hide-question-labels]').forEach(box=>box.checked=hidden)}
 function integralCard(q,idx=0){const blind=isBlindTest(),submitted=isSubmittedTest();return `<article class="card integral" data-id="${q.id}">${questionLabelControl()}<div class="card-top"><span class="tag">${blind?'Question '+(idx+1):review.toUpperCase()+' · '+String(q.number).padStart(2,'0')}</span>${cardStatusPillsHtml(q.id,blind)}<div class="card-actions"><button class="copy-problem" title="Copy problem" aria-label="Copy problem ${esc(blind?'Question '+(idx+1):q.title)}" aria-live="polite">${COPY_ICON}</button><button class="bookmark ${state[q.id]?.saved?'on':''}" aria-pressed="${!!state[q.id]?.saved}" aria-label="Bookmark ${esc(blind?'Question '+(idx+1):q.title)}">${state[q.id]?.saved?'★ Saved':'☆ Save'}</button></div></div><div class="integral-body">${blind?'':`<h3>${esc(q.title)}</h3>`}${q.intro?`<p class="intro">${rich(q.intro)}</p>`:''}${math(q.latex)}</div>${blind?'':`<details class="disclosure hints"><summary>Hints <span>${q.hints.length}</span></summary><div class="disclosure-body">${q.hintSource==='added'?'<div class="tag hint-attribution">ADDITIONAL STUDY HINT</div>':''}${q.hints.map((h,i)=>`<div class="hint-row"><span class="hint-number">${i+1}</span><div><b>${q.hints.length>1?(i===0?'Approach':'Method'):'Hint'}</b><p>${rich(h)}</p></div></div>`).join('')}</div></details><details class="disclosure answer-panel"${submitted?' open':''}><summary>Answer & steps</summary><div class="disclosure-body">${math(q.answerLatex)}${q.note?`<p class="answer-note">${esc(q.note)}</p>`:''}<ol class="steps">${q.steps.map(s=>`<li>${math(s)}</li>`).join('')}</ol></div></details><div class="card-bottom integral-bottom"><label class="done"><input type="checkbox" ${reviewedNow(q.id)?'checked':''}> Reviewed</label></div>`}</article>`}
 const paragraphs=blocks=>blocks.map(s=>typeof s==='string'?`<p>${rich(s)}</p>`:s.code!==undefined?`<pre class="python-code"><code>${esc(s.code)}</code></pre>`:s.math!==undefined?math(s.math):s.figure!==undefined?`<figure class="contour-figure"><img src="${esc(s.figure)}" alt="${esc(s.figureAlt||'')}" loading="lazy"></figure>`:s.heading?`<h4>${esc(s.heading)}</h4>`:'').join('');
 function questionExtras(q){if(!['engr-module-8-9','engr-exam2',MATH_308_EXAM_1].includes(q.review))return '';return `${q.hints?q.hints.map((h,i)=>`<details class="disclosure engineering-hint"><summary>Hint ${i+1} · ${i===0?'Getting started':'Moving forward'}</summary><div class="disclosure-body"><p>${esc(h)}</p></div></details>`).join(''):''}${q.kind==='frq'||q.kind==='coding'?`<label class="response-label" for="draft-${q.id}">${q.kind==='coding'?'Your code / plan':'Your response'} <span>Saved in this browser</span></label><textarea class="response-draft" id="draft-${q.id}" data-draft spellcheck="false" aria-label="Response for ${esc(q.id)}">${esc(state[q.id]?.draft||'')}</textarea>`:''}`}
@@ -627,9 +627,11 @@ $('#mistakes-only').onchange=$('#pols-direction').onchange=()=>{clearRoundState(
 
 const themeKey='question-bank-theme-v1';function applyTheme(theme){if(!['blue','violet','slate','rose','amber','cyan'].includes(theme))theme='blue';document.documentElement.dataset.theme=theme;document.querySelectorAll('[name="site-theme"]').forEach(r=>r.checked=r.value===theme);try{localStorage.setItem(themeKey,theme)}catch{}}
 let savedTheme='blue';try{savedTheme=localStorage.getItem(themeKey)||'blue'}catch{}applyTheme(savedTheme);
-$('#hide-question-labels').checked=hideQuestionLabels;
-$('#hide-question-labels').onchange=e=>setQuestionLabelsHidden(e.target.checked);
-$('#settings-open').onclick=()=>{$('#settings-dialog').showModal();startProgressSync()};$('#settings-close').onclick=()=>$('#settings-dialog').close();document.querySelectorAll('[name="site-theme"]').forEach(r=>r.onchange=()=>applyTheme(r.value));
+const backgroundKey='question-bank-background-v1';const BG_PATTERNS=['dots','lined','graph','diag','glow','solid'];
+function applyBackground(bg){if(!BG_PATTERNS.includes(bg))bg='dots';document.documentElement.dataset.bg=bg;document.querySelectorAll('[name="site-background"]').forEach(r=>r.checked=r.value===bg);try{localStorage.setItem(backgroundKey,bg)}catch{}}
+let savedBackground='dots';try{savedBackground=localStorage.getItem(backgroundKey)||'dots'}catch{}applyBackground(savedBackground);
+if($('#hide-question-labels')){$('#hide-question-labels').checked=hideQuestionLabels;$('#hide-question-labels').onchange=e=>setQuestionLabelsHidden(e.target.checked)}
+$('#settings-open').onclick=()=>$('#settings-dialog').showModal();$('#settings-close').onclick=()=>$('#settings-dialog').close();document.querySelectorAll('[name="site-theme"]').forEach(r=>r.onchange=()=>applyTheme(r.value));document.querySelectorAll('[name="site-background"]').forEach(r=>r.onchange=()=>applyBackground(r.value));
 
 
 const firstSemesterSubjects = [
@@ -922,37 +924,39 @@ function updateHeaderGoogleButton(signedIn){
  const btn=$('#header-google-btn');
  if(!btn)return;
  btn.classList?.toggle?.('signed-in',!!signedIn);
- const label=btn.querySelector?.('.header-google-label');
- if(label)label.textContent=signedIn?'Synced':'Sign in';
- const title=signedIn?'Synced with Google — click to manage':'Sign in with Google';
+ const title=signedIn?'Synced with Google':'Google account sync';
  btn.setAttribute?.('aria-label',title);
  btn.setAttribute?.('title',title);
 }
-if($('#header-google-btn')){
- $('#header-google-btn').onclick=async()=>{
-  const btn=$('#header-google-btn');
-  if(btn.classList?.contains?.('signed-in')){
-   $('#settings-dialog')?.showModal?.();
-   startProgressSync();
-   return;
-  }
-  btn.disabled=true;
-  try{
-   await startProgressSync();
-   if($('#sync-sign-out')&&!$('#sync-sign-out').hidden){
-    updateHeaderGoogleButton(true);
-    return;
-   }
-   const signInBtn=$('#sync-sign-in');
-   if(signInBtn&&!signInBtn.hidden&&signInBtn.onclick){
-    signInBtn.click();
-   }else{
-    $('#settings-dialog')?.showModal?.();
-   }
-  }finally{
-   btn.disabled=false;
-  }
+if($('.header-google-wrap')){
+ const wrap=$('.header-google-wrap');
+ const btn=$('#header-google-btn');
+ let leaveTimer=0;
+ const syncOpenState=open=>{
+  wrap.classList?.toggle?.('dropdown-open',open);
+  btn?.setAttribute?.('aria-expanded',String(open));
  };
+ wrap.addEventListener?.('mouseenter',()=>{
+  clearTimeout(leaveTimer);
+  startProgressSync();
+  wrap.classList?.add?.('hover-open');
+ });
+ wrap.addEventListener?.('mouseleave',()=>{
+  clearTimeout(leaveTimer);
+  leaveTimer=setTimeout(()=>wrap.classList?.remove?.('hover-open'),150);
+ });
+ wrap.addEventListener?.('focusin',()=>{startProgressSync()});
+ if(btn){
+  btn.onclick=e=>{
+   e.stopPropagation();
+   startProgressSync();
+   const next=!wrap.classList?.contains?.('dropdown-open');
+   syncOpenState(next);
+  };
+ }
+ document.addEventListener?.('click',e=>{
+  if(!e.target?.closest?.('.header-google-wrap'))syncOpenState(false);
+ });
 }
 try{if(localStorage.getItem(syncPreference)==='true')startProgressSync()}catch{}
 
@@ -1473,7 +1477,6 @@ function showHome(){
   <div class="home-shell">
    <div class="home-header">
     <h1>Study Library</h1>
-    <p>Choose a course below, pick up where you left off, or manage your exam schedule.</p>
    </div>
    ${continueCardHtml}
    <div class="home-dashboard">

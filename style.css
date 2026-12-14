@@ -861,7 +861,8 @@ body,
   background-image:none;
 }
 :root{--sidebar-w:264px}
-body.home-view main{margin-right:0 !important}
+body.home-view #home-page{padding:0 !important}
+body.home-view main{margin-right:0 !important;padding:12px clamp(68px,6vw,96px) 64px !important}
 main{
   overflow-x:clip;
   margin-left:var(--sidebar-w);
@@ -874,6 +875,9 @@ body.sidebar-collapsed:has(#periodic-container:not([hidden])) main{
   max-width:none !important;
   width:auto !important;
   padding-top:62px !important;
+}
+body.home-view.sidebar-collapsed main{
+  padding:14px clamp(68px,6vw,96px) 64px !important;
 }
 aside,#sidebar{
   position:fixed;
@@ -1395,12 +1399,18 @@ main>nav button.selected{
 
 /* Home Dashboard & Planner Layout */
 .home-shell{
-  max-width:1180px;
+  max-width:1220px;
   margin:0 auto;
-  padding:0 2px 48px;
+  padding:0 0 56px;
 }
-.home-header{margin:6px 0 14px}
-.home-header h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
+.home-header{
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  margin:0 0 24px;
+  padding-right:52px;
+}
+#home-page .home-header h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.025em}
 .home-header p{margin:0;color:var(--muted);font-size:14px}
 
 .continue-card{
@@ -1408,8 +1418,8 @@ main>nav button.selected{
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
-  padding:18px 20px;
+  gap:18px;
+  padding:22px 24px;
   border-radius:14px;
   border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
   background:color-mix(in srgb,var(--surface) 92%,var(--accent) 8%);
@@ -1447,27 +1457,27 @@ main>nav button.selected{
 .home-dashboard{
   display:grid;
   grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);
-  gap:22px;
+  gap:28px;
   align-items:start;
-  margin-top:20px;
+  margin-top:26px;
 }
 .home-subjects-col{min-width:0}
-.home-subjects-col .home-folder{margin-bottom:18px}
+.home-subjects-col .home-folder{margin-bottom:22px}
 .home-subjects-col .home-subjects{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:14px;
-  padding-top:10px;
+  gap:18px;
+  padding-top:14px;
 }
 .home-subject{
-  padding:16px;
+  padding:20px;
   border-radius:13px;
   border:1px solid var(--line);
   background:var(--surface);
   box-shadow:0 4px 14px rgba(15,32,28,.05);
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:15px;
 }
 :root[data-mode="dark"] .home-subject,
 :root[data-mode="dark"] .planner-card{
@@ -1520,11 +1530,11 @@ main>nav button.selected{
 .home-planner-col{
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:22px;
   min-width:0;
 }
 .planner-card{
-  padding:16px;
+  padding:20px;
   border-radius:13px;
   border:1px solid var(--line);
   background:var(--surface);
@@ -1535,7 +1545,7 @@ main>nav button.selected{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:10px;
+  margin-bottom:14px;
 }
 .planner-card-head h3{margin:0;font-size:15px}
 .streak-pill,.countdown-badge,.exam-days-chip{
@@ -1852,7 +1862,6 @@ main>nav button.selected{
   }
   main,
   body.sidebar-collapsed main,
-  body.home-view main,
   body:has(#periodic-container:not([hidden])) main,
   body.sidebar-collapsed:has(#periodic-container:not([hidden])) main{
     margin-left:0 !important;
@@ -1862,6 +1871,15 @@ main>nav button.selected{
     padding:62px 14px 36px !important;
     box-sizing:border-box;
   }
+  body.home-view main,
+  body.home-view.sidebar-collapsed main{
+    padding:14px 16px 52px !important;
+  }
+  .home-header{
+    padding:0 96px 0 48px;
+    margin-bottom:20px;
+  }
+  #home-page .home-header h1{font-size:22px;white-space:nowrap}
 }
 @media(max-width:650px){
   .exam-form-grid{grid-template-columns:1fr}

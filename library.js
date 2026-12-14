@@ -326,7 +326,7 @@ function buildFolders(){
  let bodyHtml='';
  if(folder.integrals){
   const keepOpen=!document.body.classList?.contains?.('home-view');
-  bodyHtml=`<details class="subject-folder"${keepOpen?' open':''}><summary>${esc(folder.title)}</summary><div class="folder-body"><div class="unit-list">${folder.integrals.map(([id,label])=>`<button class="course" data-review="${esc(id)}">${esc(label)}</button>`).join('')}</div></div></details>`;
+  bodyHtml=`<details class="subject-folder"${keepOpen?' open':''}><summary>Integrals Practice</summary><div class="folder-body"><div class="unit-list">${folder.integrals.map(([id,label])=>`<button class="course" data-review="${esc(id)}">${esc(label)}</button>`).join('')}</div></div></details>`;
  }else{
   bodyHtml=folder.subjects.map(([name,units])=>{
    if(!units.length)return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body"><p class="sidebar-empty">No practice sets added yet.</p></div></details>`;
@@ -335,7 +335,9 @@ function buildFolders(){
    return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body">${inner}</div></details>`;
   }).join('');
  }
- container.innerHTML=`<div class="sidebar-folder-banner"><span class="sidebar-folder-eyebrow">Folder</span><div class="sidebar-folder-title">${esc(folder.title)}</div></div>${bodyHtml}`;
+ const folderLink=$('#sidebar-folder-link');
+ if(folderLink)folderLink.textContent=folder.title;
+ container.innerHTML=bodyHtml;
  wireSidebarClicks();
 }
 function markUnit(){const unit=$('#topic').value;document.querySelectorAll('[data-review]').forEach(b=>{const active=b.dataset.review===review&&(b.dataset.unit||'')===unit;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));if(active){let parent=b.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}}})}
@@ -1111,7 +1113,7 @@ const _origSetReview=setReview;
 setReview=function(id){
  hideUndoBar();
  _origSetReview(id);
- if(id==='easy'||id==='medium')$('#course-label').textContent=reviewDisplayTitle(id);
+ if(id==='easy'||id==='medium')if($('#course-label'))$('#course-label').textContent=reviewDisplayTitle(id);
  recordResumeSnapshot();
 };
 const _origSubmitTest=submitTest;

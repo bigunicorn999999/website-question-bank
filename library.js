@@ -23,6 +23,150 @@ document.body.classList.toggle('hide-question-labels',hideQuestionLabels);
 let showStrikeControls=true;try{showStrikeControls=localStorage.getItem('practice-strike-controls-v1')!=='false'}catch{}
 let data,tab='questions',order=null,review='easy',finalQuestionSet='';const guestProgressKey='practice-library-progress-v1';
 let progressKey=guestProgressKey;
+const PLANNER_SYNC_ID='__study_planner__';
+const guestPlannerKey='practice-study-planner-v1';
+let plannerKey=guestPlannerKey;
+let plannerState={updatedAt:0,examsUpdatedAt:0,resume:null,exams:[],activity:{}};
+let plannerMonth=null,plannerSelectedDay=null,plannerFormState=null,resetUndoSnapshot=null,skipNextResumeSave=false,lastListContextKey='';
+function localDateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function parseLocalDate(k){const[y,m,d]=String(k||'').split('-').map(Number);if(!y||!m||!d)return new Date();return new Date(y,m-1,d)}
+function addDaysKey(k,delta){const d=parseLocalDate(k);d.setDate(d.getDate()+delta);return localDateKey(d)}
+function escapeHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function reviewDisplayTitle(id){
+ if(id==='easy')return 'Integrals · Easy';
+ if(id==='medium')return 'Integrals · Medium';
+ const r=data?.reviews?.find(x=>x.id===id);
+ if(!r)return '';
+ const t=r.title||r.course||'';
+ return r.course&&t&&!t.toUpperCase().includes(r.course.toUpperCase())?`${r.course} · ${t}`:t||r.course;
+}
+function allLinkableReviews(){
+ const list=[{id:'easy',label:'Daily Integrals · Easy'},{id:'medium',label:'Daily Integrals · Medium'}];
+ for(const r of data?.reviews||[])list.push({id:r.id,label:reviewDisplayTitle(r.id)});
+ return list;
+}
+function normalizeExam(raw){
+ if(!raw||typeof raw!=='object'||!raw.title||!raw.date)return null;
+ return {
+  id:String(raw.id||`exam-${Date.now()}-${Math.random().toString(36).slice(2,7)}`),
+  title:String(raw.title).trim().slice(0,120),
+  date:String(raw.date).slice(0,10),
+  time:/^\d{2}:\d{2}$/.test(String(raw.time||''))?String(raw.time):'',
+  reviewId:raw.reviewId?String(raw.reviewId):'',
+  notes:raw.notes?String(raw.notes).trim().slice(0,300):'',
+  updatedAt:Number(raw.updatedAt)||Date.now()
+ };
+}
+function sortExams(list){return [...list].sort((a,b)=>(a.date+(a.time||'23:59')).localeCompare(b.date+(b.time||'23:59')))}
+function normalizePlannerData(raw){
+ const r=raw&&typeof raw==='object'?raw:{};
+ const activity={};
+ if(r.activity&&typeof r.activity==='object'){
+  for(const[k,v]of Object.entries(r.activity)){
+   if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number(v)>0)activity[k]=Math.floor(Number(v));
+  }
+ }
+ const exams=sortExams((Array.isArray(r.exams)?r.exams:[]).map(normalizeExam).filter(Boolean));
+ const res=r.resume&&typeof r.resume==='object'&&r.resume.review?{
+  review:String(r.resume.review),
+  tab:String(r.resume.tab||'questions'),
+  unit:Array.isArray(r.resume.unit)?r.resume.unit.map(String):[],
+  status:Array.isArray(r.resume.status)?r.resume.status.map(String):[],
+  family:Array.isArray(r.resume.family)?r.resume.family.map(String):[],
+  finalSet:String(r.resume.finalSet||''),
+  polsDirection:String(r.resume.polsDirection||''),
+  search:String(r.resume.search||''),
+  testWrongOnly:!!r.resume.testWrongOnly,
+  questionId:r.resume.questionId?String(r.resume.questionId):'',
+  updatedAt:Number(r.resume.updatedAt)||0
+ }:null;
+ return {updatedAt:Number(r.updatedAt)||0,examsUpdatedAt:Number(r.examsUpdatedAt)||0,resume:res,exams,activity};
+}
+function hasPlannerContent(p){return !!(p&&(p.resume||p.exams?.length||Object.keys(p.activity||{}).length))}
+function loadPlannerData(key=plannerKey){
+ try{return normalizePlannerData(JSON.parse(localStorage.getItem(key)||'{}'))}catch{return normalizePlannerData({})}
+}
+function savePlannerData(sync=true){
+ try{localStorage.setItem(plannerKey,JSON.stringify(plannerState))}catch{}
+ if(sync)queueCloudProgress?.();
+}
+function mergePlannerData(localP,remoteP){
+ const a=normalizePlannerData(localP),b=normalizePlannerData(remoteP);
+ const activity={...a.activity};
+ for(const[k,v]of Object.entries(b.activity))activity[k]=Math.max(activity[k]||0,v);
+ const resume=(b.resume?.updatedAt||0)>(a.resume?.updatedAt||0)?b.resume:(a.resume||b.resume);
+ const aTime=a.examsUpdatedAt||(a.exams.length?a.updatedAt:0);
+ const bTime=b.examsUpdatedAt||(b.exams.length?b.updatedAt:0);
+ const exams=bTime>aTime?b.exams:(aTime>bTime?a.exams:sortExams([...new Map([...a.exams,...b.exams].map(e=>[e.id,e])).values()]));
+ const examsUpdatedAt=Math.max(a.examsUpdatedAt||0,b.examsUpdatedAt||0);
+ return normalizePlannerData({updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0),examsUpdatedAt,resume,exams,activity});
+}
+function recordStudyActivity(count=1){
+ const key=localDateKey();
+ plannerState.activity[key]=(plannerState.activity[key]||0)+count;
+ plannerState.updatedAt=Date.now();
+ savePlannerData(true);
+}
+function formatGCalUrl(exam){
+ const d=String(exam.date||'').replace(/-/g,'');
+ let dates='';
+ if(exam.time&&/^\d{2}:\d{2}$/.test(exam.time)){
+  const[hh,mm]=exam.time.split(':').map(Number);
+  const startDt=parseLocalDate(exam.date);startDt.setHours(hh,mm,0,0);
+  const endDt=new Date(startDt.getTime()+3600000);
+  const fmt=dt=>`${localDateKey(dt).replace(/-/g,'')}T${String(dt.getHours()).padStart(2,'0')}${String(dt.getMinutes()).padStart(2,'0')}00`;
+  dates=`${fmt(startDt)}/${fmt(endDt)}`;
+ }else{
+  dates=`${d}/${addDaysKey(exam.date,1).replace(/-/g,'')}`;
+ }
+ const parts=[];
+ if(exam.reviewId)parts.push(`Review: ${reviewDisplayTitle(exam.reviewId)}`);
+ if(exam.notes)parts.push(exam.notes);
+ if(typeof location!=='undefined'&&/^https?:/.test(location.protocol)){
+  const url=new URL(location.href.split('?')[0]);
+  if(exam.reviewId)url.searchParams.set('review',exam.reviewId);
+  parts.push(`Study link: ${url.toString()}`);
+ }
+ return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(exam.title)}&dates=${encodeURIComponent(dates)}&details=${encodeURIComponent(parts.join('\n'))}`;
+}
+function computeStreakStats(todayKey=localDateKey()){
+ let streak=0,cursor=(plannerState.activity[todayKey]||0)>0?todayKey:addDaysKey(todayKey,-1);
+ while((plannerState.activity[cursor]||0)>0){streak++;cursor=addDaysKey(cursor,-1);if(streak>3650)break}
+ const td=parseLocalDate(todayKey),sun=new Date(td);sun.setDate(td.getDate()-td.getDay());
+ const labels=['S','M','T','W','T','F','S'],week=[];
+ for(let i=0;i<7;i++){
+  const dt=new Date(sun);dt.setDate(sun.getDate()+i);const k=localDateKey(dt);
+  week.push({key:k,label:labels[i],count:plannerState.activity[k]||0,done:(plannerState.activity[k]||0)>0,isToday:k===todayKey,isFuture:k>todayKey});
+ }
+ return {streak,weekDays:week.filter(x=>x.done).length,week};
+}
+function getNextExam(todayKey=localDateKey()){
+ const upcoming=sortExams(plannerState.exams).filter(e=>e.date>=todayKey);
+ if(!upcoming.length)return null;
+ const exam=upcoming[0];
+ const daysLeft=Math.round((parseLocalDate(exam.date)-parseLocalDate(todayKey))/86400000);
+ return {exam,daysLeft};
+}
+function cardStatusPillsHtml(qId,blind=false){
+ if(blind)return '';
+ const s=state[qId]||{};const pills=[];
+ if(s.done)pills.push('<span class="status-pill status-reviewed">Reviewed</span>');
+ if(s.saved)pills.push('<span class="status-pill status-saved">Saved</span>');
+ if(s.mistake)pills.push('<span class="status-pill status-mistake">Mistake</span>');
+ return `<div class="card-status-pills" aria-label="Question status">${pills.join('')}</div>`;
+}
+function syncCardStatusPills(qId){
+ const card=document.querySelector(`#list .card[data-id="${qId}"]`);
+ const slot=card?.querySelector?.('.card-status-pills');
+ if(!slot)return;
+ const s=state[qId]||{},pills=[];
+ if(s.done)pills.push('<span class="status-pill status-reviewed">Reviewed</span>');
+ if(s.saved)pills.push('<span class="status-pill status-saved">Saved</span>');
+ if(s.mistake)pills.push('<span class="status-pill status-mistake">Mistake</span>');
+ slot.innerHTML=pills.join('');
+}
+function cloneValue(v){return v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v}
+plannerState=loadPlannerData(plannerKey);
 function readLocalProgress(storageKey){
  try{
   const progress=JSON.parse(localStorage.getItem(storageKey)||'{}');
@@ -42,7 +186,7 @@ function save(){persistProgress();queueCloudProgress?.();summary();syncRoundCont
 function summary(){let qs=currentQuestions(),done=qs.filter(q=>state[q.id]?.done).length;$('#completed').textContent=done;$('#total').textContent=qs.length;$('#topic-count').textContent=new Set(qs.map(q=>sectionOf(q))).size;const visible=[...$('#list').querySelectorAll('article[data-id]')];const finished=visible.filter(c=>reviewedNow(c.dataset.id)).length;const pct=visible.length?Math.round(100*finished/visible.length):0;$('#bar').style.width=pct+'%';$('#page-progress').textContent=`${pct}% reviewed on this page (${finished} of ${visible.length})`;$('#page-progress').hidden=tab==='guides'||tab==='answers';$('#question-count').textContent=qs.length;$('#saved-count').textContent=qs.filter(q=>state[q.id]?.saved).length;let gs=data.guides.filter(q=>inReview(q));$('#guide-count').textContent=gs.length;let guidesOnly=!!data.reviews.find(r=>r.id===review)?.guidesOnly;$('#total').textContent=guidesOnly?gs.length:qs.length;$('#total-label').textContent=guidesOnly?'guides':'questions';$('#topic-count').textContent=new Set((guidesOnly?gs:qs).map(q=>sectionOf(q))).size;$('#completed').parentElement.hidden=guidesOnly;$('.progress').hidden=guidesOnly||tab==='guides'||tab==='answers';$('[data-tab="questions"]').hidden=guidesOnly;$('[data-tab="saved"]').hidden=guidesOnly;$('[data-tab="guides"]').hidden=!gs.length;$('[data-tab="answers"]').hidden=!(reviewConfig().answerKey||chemExams.has(review)||['chapter15','final-review','chem-117-lab'].includes(review))}
 function questionLabelControl(){return `<label class="question-label-toggle"><input type="checkbox" data-hide-question-labels ${hideQuestionLabels?'checked':''}> Hide titles &amp; labels</label>`}
 function setQuestionLabelsHidden(hidden){hideQuestionLabels=hidden;try{localStorage.setItem('practice-hide-question-labels-v1',String(hidden))}catch{}document.body.classList.toggle('hide-question-labels',hidden);$('#hide-question-labels').checked=hidden;document.querySelectorAll('[data-hide-question-labels]').forEach(box=>box.checked=hidden)}
-function integralCard(q,idx=0){const blind=isBlindTest(),submitted=isSubmittedTest();return `<article class="card integral" data-id="${q.id}">${questionLabelControl()}<div class="card-top"><span class="tag">${blind?'Question '+(idx+1):review.toUpperCase()+' · '+String(q.number).padStart(2,'0')}</span><div class="card-actions"><button class="copy-problem" title="Copy problem" aria-label="Copy problem ${esc(blind?'Question '+(idx+1):q.title)}" aria-live="polite">${COPY_ICON}</button><button class="bookmark ${state[q.id]?.saved?'on':''}" aria-pressed="${!!state[q.id]?.saved}" aria-label="Bookmark ${esc(blind?'Question '+(idx+1):q.title)}">${state[q.id]?.saved?'★ Saved':'☆ Save'}</button></div></div><div class="integral-body">${blind?'':`<h3>${esc(q.title)}</h3>`}${q.intro?`<p class="intro">${rich(q.intro)}</p>`:''}${math(q.latex)}</div>${blind?'':`<details class="disclosure hints"><summary>Hints <span>${q.hints.length}</span></summary><div class="disclosure-body">${q.hintSource==='added'?'<div class="tag hint-attribution">ADDITIONAL STUDY HINT</div>':''}${q.hints.map((h,i)=>`<div class="hint-row"><span class="hint-number">${i+1}</span><div><b>${q.hints.length>1?(i===0?'Approach':'Method'):'Hint'}</b><p>${rich(h)}</p></div></div>`).join('')}</div></details><details class="disclosure answer-panel"${submitted?' open':''}><summary>Answer & steps</summary><div class="disclosure-body">${math(q.answerLatex)}${q.note?`<p class="answer-note">${esc(q.note)}</p>`:''}<ol class="steps">${q.steps.map(s=>`<li>${math(s)}</li>`).join('')}</ol></div></details><div class="card-bottom integral-bottom"><label class="done"><input type="checkbox" ${reviewedNow(q.id)?'checked':''}> Reviewed</label></div>`}</article>`}
+function integralCard(q,idx=0){const blind=isBlindTest(),submitted=isSubmittedTest();return `<article class="card integral" data-id="${q.id}">${questionLabelControl()}<div class="card-top"><span class="tag">${blind?'Question '+(idx+1):review.toUpperCase()+' · '+String(q.number).padStart(2,'0')}</span>${cardStatusPillsHtml(q.id,blind)}<div class="card-actions"><button class="copy-problem" title="Copy problem" aria-label="Copy problem ${esc(blind?'Question '+(idx+1):q.title)}" aria-live="polite">${COPY_ICON}</button><button class="bookmark ${state[q.id]?.saved?'on':''}" aria-pressed="${!!state[q.id]?.saved}" aria-label="Bookmark ${esc(blind?'Question '+(idx+1):q.title)}">${state[q.id]?.saved?'★ Saved':'☆ Save'}</button></div></div><div class="integral-body">${blind?'':`<h3>${esc(q.title)}</h3>`}${q.intro?`<p class="intro">${rich(q.intro)}</p>`:''}${math(q.latex)}</div>${blind?'':`<details class="disclosure hints"><summary>Hints <span>${q.hints.length}</span></summary><div class="disclosure-body">${q.hintSource==='added'?'<div class="tag hint-attribution">ADDITIONAL STUDY HINT</div>':''}${q.hints.map((h,i)=>`<div class="hint-row"><span class="hint-number">${i+1}</span><div><b>${q.hints.length>1?(i===0?'Approach':'Method'):'Hint'}</b><p>${rich(h)}</p></div></div>`).join('')}</div></details><details class="disclosure answer-panel"${submitted?' open':''}><summary>Answer & steps</summary><div class="disclosure-body">${math(q.answerLatex)}${q.note?`<p class="answer-note">${esc(q.note)}</p>`:''}<ol class="steps">${q.steps.map(s=>`<li>${math(s)}</li>`).join('')}</ol></div></details><div class="card-bottom integral-bottom"><label class="done"><input type="checkbox" ${reviewedNow(q.id)?'checked':''}> Reviewed</label></div>`}</article>`}
 const paragraphs=blocks=>blocks.map(s=>typeof s==='string'?`<p>${rich(s)}</p>`:s.code!==undefined?`<pre class="python-code"><code>${esc(s.code)}</code></pre>`:s.math!==undefined?math(s.math):s.figure!==undefined?`<figure class="contour-figure"><img src="${esc(s.figure)}" alt="${esc(s.figureAlt||'')}" loading="lazy"></figure>`:s.heading?`<h4>${esc(s.heading)}</h4>`:'').join('');
 function questionExtras(q){if(!['engr-module-8-9','engr-exam2',MATH_308_EXAM_1].includes(q.review))return '';return `${q.hints?q.hints.map((h,i)=>`<details class="disclosure engineering-hint"><summary>Hint ${i+1} · ${i===0?'Getting started':'Moving forward'}</summary><div class="disclosure-body"><p>${esc(h)}</p></div></details>`).join(''):''}${q.kind==='frq'||q.kind==='coding'?`<label class="response-label" for="draft-${q.id}">${q.kind==='coding'?'Your code / plan':'Your response'} <span>Saved in this browser</span></label><textarea class="response-draft" id="draft-${q.id}" data-draft spellcheck="false" aria-label="Response for ${esc(q.id)}">${esc(state[q.id]?.draft||'')}</textarea>`:''}`}
 
@@ -71,7 +215,7 @@ const COPY_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" str
 const COPIED_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const GUIDE_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
 const STRIKE_ICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></svg>';
-function chapterCard(q,idx=0){const blind=isBlindTest(),submitted=isSubmittedTest(),hasGuides=!blind&&data.guides.some(g=>inReview(g));const tagHtml=blind?`Question ${idx+1}`:`${(chemExams.has(q.review)||q.review===MATH_308_EXAM_1)?esc(data.topics[sectionOf(q)]||sectionOf(q)):q.section+' · '+esc((data.topics[q.section]||q.section).replace(q.section+' · ',''))}${q.extension?'<span class="extension">EXTENSION</span>':''}${q.practiceSet==='engr-hard-new'?'<span class="extension">NEW HARD PRACTICE</span>':q.practiceSet==='quiz-challenge-oct12'?'<span class="extension">QUIZ CHALLENGE</span>':q.practiceSet==='exam-practice-oct13'?'<span class="extension">EXAM PRACTICE</span>':q.practiceSet==='wir56-practice'?'<span class="extension">WIR PRACTICE</span>':q.practiceSet==='level-curves'?'<span class="extension">GRAPH PRACTICE</span>':q.practiceSet==='linear-approximation'?'<span class="extension">LINEAR APPROXIMATION</span>':q.practiceSet==='final-hard-practice'?'<span class="extension">HARD PRACTICE</span>':q.practiceSet==='chem-final-notes'?'<span class="extension">NOTES PRACTICE</span>':q.practiceSet==='final-new'?'<span class="extension">EPIC VARIANT</span>':q.practiceSet==='final-gap'?'<span class="extension">EPIC GAP PRACTICE</span>':''}${q.kind==='conceptual'?'<span class="extension">CONCEPTUAL</span>':''}${q.choices?'<span class="extension">MCQ</span>':''}`;return `<article class="card chapter" data-id="${q.id}">${questionLabelControl()}<div class="card-top"><span class="tag">${tagHtml}</span><div class="card-actions"><button class="copy-problem" title="Copy problem" aria-label="Copy problem ${esc(blind?'Question '+(idx+1):displayQuestionId(q))}" aria-live="polite">${COPY_ICON}</button>${hasGuides?`<button class="open-guide" title="Open related review guide" aria-label="Open review guide for ${esc(displayQuestionId(q))}">${GUIDE_ICON}<span>Guide</span></button>`:''}<button class="bookmark ${state[q.id]?.saved?'on':''}" aria-pressed="${!!state[q.id]?.saved}" aria-label="Bookmark question ${esc(blind?'Question '+(idx+1):displayQuestionId(q))}">${state[q.id]?.saved?'★ Saved':'☆ Save'}</button></div></div><div class="chapter-body">${blind?'':`<h3>${esc(displayQuestionId(q))} · ${esc(q.title)}</h3>${chemistryLabel(q)}${q.review==='chem-117-lab'?`<p class="chemistry-path"><span class="source-badge">${esc(q.source)}</span></p>`:''}${(q.review==='chapter15'||q.review==='final-review')?`<p class="chemistry-path"><span class="source-badge">${esc(q.source||'Practice')}${q.sourceQuestion?' · Q'+esc(q.sourceQuestion):''}</span></p>`:''}`}${paragraphs(q.body)}${chemExams.has(q.review)?questionFigure(q):''}${choiceList(q)}${questionExtras(q)}${!chemExams.has(q.review)?questionFigure(q):''}</div>${blind?'':`<div class="card-bottom"><button class="reveal" aria-expanded="${submitted?'true':'false'}">${submitted?'Hide answer':'Reveal answer'}</button><label class="done"><input type="checkbox" ${reviewedNow(q.id)?'checked':''}> Reviewed</label></div><div class="answer chapter-body"${submitted?'':' hidden'}><span class="tag">ANSWER KEY · ${esc(displayQuestionId(q))}</span>${paragraphs(q.answer.blocks)}</div>`}</article>`}
+function chapterCard(q,idx=0){const blind=isBlindTest(),submitted=isSubmittedTest(),hasGuides=!blind&&data.guides.some(g=>inReview(g));const tagHtml=blind?`Question ${idx+1}`:`${(chemExams.has(q.review)||q.review===MATH_308_EXAM_1)?esc(data.topics[sectionOf(q)]||sectionOf(q)):q.section+' · '+esc((data.topics[q.section]||q.section).replace(q.section+' · ',''))}${q.extension?'<span class="extension">EXTENSION</span>':''}${q.practiceSet==='engr-hard-new'?'<span class="extension">NEW HARD PRACTICE</span>':q.practiceSet==='quiz-challenge-oct12'?'<span class="extension">QUIZ CHALLENGE</span>':q.practiceSet==='exam-practice-oct13'?'<span class="extension">EXAM PRACTICE</span>':q.practiceSet==='wir56-practice'?'<span class="extension">WIR PRACTICE</span>':q.practiceSet==='level-curves'?'<span class="extension">GRAPH PRACTICE</span>':q.practiceSet==='linear-approximation'?'<span class="extension">LINEAR APPROXIMATION</span>':q.practiceSet==='final-hard-practice'?'<span class="extension">HARD PRACTICE</span>':q.practiceSet==='chem-final-notes'?'<span class="extension">NOTES PRACTICE</span>':q.practiceSet==='final-new'?'<span class="extension">EPIC VARIANT</span>':q.practiceSet==='final-gap'?'<span class="extension">EPIC GAP PRACTICE</span>':''}${q.kind==='conceptual'?'<span class="extension">CONCEPTUAL</span>':''}${q.choices?'<span class="extension">MCQ</span>':''}`;return `<article class="card chapter" data-id="${q.id}">${questionLabelControl()}<div class="card-top"><span class="tag">${tagHtml}</span>${cardStatusPillsHtml(q.id,blind)}<div class="card-actions"><button class="copy-problem" title="Copy problem" aria-label="Copy problem ${esc(blind?'Question '+(idx+1):displayQuestionId(q))}" aria-live="polite">${COPY_ICON}</button>${hasGuides?`<button class="open-guide" title="Open related review guide" aria-label="Open review guide for ${esc(displayQuestionId(q))}">${GUIDE_ICON}<span>Guide</span></button>`:''}<button class="bookmark ${state[q.id]?.saved?'on':''}" aria-pressed="${!!state[q.id]?.saved}" aria-label="Bookmark question ${esc(blind?'Question '+(idx+1):displayQuestionId(q))}">${state[q.id]?.saved?'★ Saved':'☆ Save'}</button></div></div><div class="chapter-body">${blind?'':`<h3>${esc(displayQuestionId(q))} · ${esc(q.title)}</h3>${chemistryLabel(q)}${q.review==='chem-117-lab'?`<p class="chemistry-path"><span class="source-badge">${esc(q.source)}</span></p>`:''}${(q.review==='chapter15'||q.review==='final-review')?`<p class="chemistry-path"><span class="source-badge">${esc(q.source||'Practice')}${q.sourceQuestion?' · Q'+esc(q.sourceQuestion):''}</span></p>`:''}`}${paragraphs(q.body)}${chemExams.has(q.review)?questionFigure(q):''}${choiceList(q)}${questionExtras(q)}${!chemExams.has(q.review)?questionFigure(q):''}</div>${blind?'':`<div class="card-bottom"><button class="reveal" aria-expanded="${submitted?'true':'false'}">${submitted?'Hide answer':'Reveal answer'}</button><label class="done"><input type="checkbox" ${reviewedNow(q.id)?'checked':''}> Reviewed</label></div><div class="answer chapter-body"${submitted?'':' hidden'}><span class="tag">ANSWER KEY · ${esc(displayQuestionId(q))}</span>${paragraphs(q.answer.blocks)}</div>`}</article>`}
 function answerKeyCard(q){return `<article class="card key-card">${questionLabelControl()}<div class="card-top"><h3>${esc(displayQuestionId(q))} · ${esc(q.title)}</h3></div><div class="chapter-body">${['chem-117-lab','engr-exam2'].includes(q.review)&&q.choices?`<p><strong>${q.correctChoices.map(i=>String.fromCharCode(65+i)+'. '+rich(q.choices[i])).join('<br>')}</strong></p>`:''}${paragraphs(q.answer.blocks)}</div></article>`}
 function guideTable({headers,rows}){
  const head=headers.map(label=>`<th scope="col">${rich(label)}</th>`).join('');
@@ -109,11 +253,11 @@ document.querySelectorAll('[data-final-set]').forEach(button=>{
     render();
   };
 });
-function render(){if(review==='final-review'&&tab==='guides'){const pages=finalGuidePages(),selected=filterValues('#topic').find(unit=>pages.some(g=>g.section===unit));$('#topic').value=selected||'Method Guide';updateUnitUrl()}let topic=$('#topic').value,query=$('#search').value.toLowerCase(),status=$('#status').value;const blind=isBlindTest(),submitted=isSubmittedTest();document.body.classList.toggle('test-blind',blind);if(blind&&tab==='answers')tab='questions';$('#status').hidden=tab==='guides'||tab==='answers';$('#shuffle').hidden=tab==='guides'||tab==='answers'||blind;$('#chem-family').hidden=!(reviewConfig().families||[]).length||tab==='guides';let items=tab==='guides'?data.guides:currentQuestions();items=items.filter(q=>inReview(q)&&matchesFinalQuestionSet(q)&&multiMatch(q)&&familyMatch(q)&&(!query||searchableText(q).includes(query))&&(tab!=='saved'||state[q.id]?.saved)&&(!$('#mistakes-only').checked||roundIds?.includes(q.id)||state[q.id]?.mistake===true)&&directionMatches(q));lastFilteredIds=items.map(q=>q.id);if(roundIds&&tab!=='guides'&&tab!=='answers'){items=items.filter(q=>roundIds.includes(q.id)).sort((a,b)=>roundIds.indexOf(a.id)-roundIds.indexOf(b.id));if(submitted&&testWrongOnly&&testWrongIds)items=items.filter(q=>testWrongIds.has(q.id))}visibleQuestionIds=tab==='guides'?[]:items.map(q=>q.id);const resetPageButton=$('#reset-page-progress');resetPageButton.hidden=tab==='guides';resetPageButton.disabled=!visibleQuestionIds.length;if(order&&!roundIds&&tab!=='guides'&&tab!=='answers')items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));$('#list-title').textContent=tab==='guides'?'Review guides':tab==='saved'?'Bookmarks':tab==='answers'?(data.reviews.find(r=>r.id===review)?.answerOnly||review==='chapter15'?'Answer key':'Answer key · answers & explanations'):blind?'Test Mode':submitted&&testWrongOnly?'Test Mode · Wrong questions':submitted?'Test Mode · Results':'Questions';$('#result-count').textContent=items.length+(tab==='guides'?(items.length===1?' guide':' guides'):(items.length===1?' question':' questions'));const cardsHtml=items.map((q,i)=>tab==='guides'?`<article class="card guide"><div class="card-top"><h2>${esc(chemExams.has(q.review)?q.section.replace('CHEM ', 'Chapter '):q.section)} · ${esc(q.title)}</h2></div><div class="chapter-body">${paragraphs(q.body)}${(q.sections||[]).map(s=>`<section class="guide-section"><h3>${esc(s.title)}</h3>${s.body.map(b=>b.table?guideTable(b.table):paragraphs([b])).join('')}${guideFigures(s.figures)}</section>`).join('')}</div></article>`:tab==='answers'?answerKeyCard(q):q.latex?integralCard(q,i):chapterCard(q,i)).join('');$('#list').innerHTML=(review==='final-review'&&tab==='guides'?finalGuideNavigation():'')+(cardsHtml||'<div class="empty">'+(submitted&&testWrongOnly?'No wrong questions in this test!':'No matches. Try another filter.')+'</div>')+testFooterHtml();if(submitted&&tab!=='guides'&&tab!=='answers'){for(const card of $('#list').querySelectorAll('article[data-id]')){const q=data.questions.find(x=>x.id===card.dataset.id);if(q)applyChoiceFeedback(card,q)}}document.body.classList.toggle('hide-strike-controls',!showStrikeControls);$('#strike-control').hidden=tab==='guides'||tab==='answers'||!currentQuestions().some(q=>q.choices);summary();syncFinalQuestionSets();syncMultiFilters();syncRoundControls();syncReferenceRail()}
-function setReview(id){if(id==='chem-9')id='chem-6-8';document.body.classList.remove('home-view');clearRoundState();$('#mistakes-only').checked=false;$('#pols-direction').value='';$('#source-label-control').hidden=!chemExams.has(id);review=data.reviews.some(r=>r.id===id)?id:'easy';setActiveFolder(folderForReview(review));buildFolders();finalQuestionSet='';let r=data.reviews.find(r=>r.id===review);buildFamilyIndex();buildOrderIndex();$('#chem-family').innerHTML='<option value="">All concepts</option>';for(const f of r.families||[])$('#chem-family').add(new Option(f.title,f.id));$('#review-title').textContent=r.title;$('#periodic-container').hidden=!chemExams.has(review);document.body.classList.toggle('periodic-open',chemExams.has(review)&&!!document.querySelector('#periodic-container details[open]'));document.querySelectorAll('#status option[data-chemistry]').forEach(o=>o.hidden=!chemExams.has(review));$('#course-label').textContent=r.course;document.querySelectorAll('[data-review]').forEach(b=>{b.classList.toggle('active',b.dataset.review===review);b.setAttribute('aria-pressed',String(b.dataset.review===review))});$('#topic').innerHTML='<option value="">All topics</option>';let topics=sortSections([...new Set([...currentQuestions(),...data.guides.filter(q=>inReview(q))].map(q=>sectionOf(q)))]);for(let s of topics)$('#topic').add(new Option(data.topics[s]||s,s));$('#status').value='all';$('#search').value='';document.querySelectorAll('#status option[data-exam3]').forEach(o=>o.hidden=review!=='chapter15');document.querySelectorAll('#status option[data-engr-exam2]').forEach(o=>o.hidden=review!=='engr-exam2');$('#status option[value="chem-final-notes"]').hidden=review!=='chem-final'&&review!==EPIC;document.querySelectorAll('#status option[data-chem-epic]').forEach(o=>o.hidden=review!==EPIC);$('#status option[value="extension"]').hidden=review!=='chapter14';$('#status option[value="new"]').hidden=review!=='chapter14';$('#status option[value="exam"]').hidden=review!=='chapter14';$('#status option[value="mcq"]').hidden=!currentQuestions().some(q=>q.choices);$('#status option[value="frq"]').hidden=!['engr-module-8-9','chapter15','final-review',MATH_308_EXAM_1].includes(review);$('#status option[value="coding"]').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#engr-downloads').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#status option[value="conceptual"]').hidden=!chemExams.has(review);$('#status option[value="wir56"]').hidden=review!=='chapter14';$('#status option[value="graphs"]').hidden=review!=='chapter14';$('#status option[value="linear"]').hidden=review!=='chapter14';tab=r.defaultTab||(r.guidesOnly?'guides':'questions');$('#search').placeholder=r.guidesOnly?'Search guides, formulas, or concepts…':'Search questions or topics…';document.body.classList.toggle('guides-only',!!r.guidesOnly);order=null;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===tab));try{localStorage.setItem('practice-selected-review',review)}catch{}history.replaceState(null,'','?review='+review);markUnit();render()}
+function render(){if(review==='final-review'&&tab==='guides'){const pages=finalGuidePages(),selected=filterValues('#topic').find(unit=>pages.some(g=>g.section===unit));$('#topic').value=selected||'Method Guide';updateUnitUrl()}let topic=$('#topic').value,query=$('#search').value.toLowerCase(),status=$('#status').value;const blind=isBlindTest(),submitted=isSubmittedTest();document.body.classList.toggle('test-blind',blind);if(blind&&tab==='answers')tab='questions';$('#status').hidden=tab==='guides'||tab==='answers';$('#shuffle').hidden=tab==='guides'||tab==='answers'||blind;$('#chem-family').hidden=!(reviewConfig().families||[]).length||tab==='guides';let items=tab==='guides'?data.guides:currentQuestions();items=items.filter(q=>inReview(q)&&matchesFinalQuestionSet(q)&&multiMatch(q)&&familyMatch(q)&&(!query||searchableText(q).includes(query))&&(tab!=='saved'||state[q.id]?.saved)&&(!$('#mistakes-only').checked||roundIds?.includes(q.id)||state[q.id]?.mistake===true)&&directionMatches(q));lastFilteredIds=items.map(q=>q.id);if(roundIds&&tab!=='guides'&&tab!=='answers'){items=items.filter(q=>roundIds.includes(q.id)).sort((a,b)=>roundIds.indexOf(a.id)-roundIds.indexOf(b.id));if(submitted&&testWrongOnly&&testWrongIds)items=items.filter(q=>testWrongIds.has(q.id))}visibleQuestionIds=tab==='guides'?[]:items.map(q=>q.id);const resetPageButton=$('#reset-page-progress');resetPageButton.hidden=tab==='guides';resetPageButton.disabled=!visibleQuestionIds.length;if(order&&!roundIds&&tab!=='guides'&&tab!=='answers')items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));$('#list-title').textContent=tab==='guides'?'Review guides':tab==='saved'?'Bookmarks':tab==='answers'?(data.reviews.find(r=>r.id===review)?.answerOnly||review==='chapter15'?'Answer key':'Answer key · answers & explanations'):blind?'Test Mode':submitted&&testWrongOnly?'Test Mode · Wrong questions':submitted?'Test Mode · Results':'Questions';$('#result-count').textContent=items.length+(tab==='guides'?(items.length===1?' guide':' guides'):(items.length===1?' question':' questions'));const cardsHtml=items.map((q,i)=>tab==='guides'?`<article class="card guide"><div class="card-top"><h2>${esc(chemExams.has(q.review)?q.section.replace('CHEM ', 'Chapter '):q.section)} · ${esc(q.title)}</h2></div><div class="chapter-body">${paragraphs(q.body)}${(q.sections||[]).map(s=>`<section class="guide-section"><h3>${esc(s.title)}</h3>${s.body.map(b=>b.table?guideTable(b.table):paragraphs([b])).join('')}${guideFigures(s.figures)}</section>`).join('')}</div></article>`:tab==='answers'?answerKeyCard(q):q.latex?integralCard(q,i):chapterCard(q,i)).join('');$('#list').innerHTML=(review==='final-review'&&tab==='guides'?finalGuideNavigation():'')+(cardsHtml||'<div class="empty">'+(submitted&&testWrongOnly?'No wrong questions in this test!':'No matches. Try another filter.')+'</div>')+testFooterHtml();if(submitted&&tab!=='guides'&&tab!=='answers'){for(const card of $('#list').querySelectorAll('article[data-id]')){const q=data.questions.find(x=>x.id===card.dataset.id);if(q)applyChoiceFeedback(card,q)}}document.body.classList.toggle('hide-strike-controls',!showStrikeControls);$('#strike-control').hidden=tab==='guides'||tab==='answers'||!currentQuestions().some(q=>q.choices);summary();syncFinalQuestionSets();syncMultiFilters();syncRoundControls();syncReferenceRail();syncActiveFilters();syncTabTransition();if(!document.body?.classList?.contains?.('home-view'))recordResumeSnapshot();}
+function setReview(id){if(id==='chem-9')id='chem-6-8';document.body.classList.remove('home-view');clearRoundState();$('#mistakes-only').checked=false;$('#pols-direction').value='';$('#source-label-control').hidden=!chemExams.has(id);review=data.reviews.some(r=>r.id===id)?id:'easy';setActiveFolder(folderForReview(review));buildFolders();finalQuestionSet='';let r=data.reviews.find(r=>r.id===review);buildFamilyIndex();buildOrderIndex();$('#chem-family').innerHTML='<option value="">All concepts</option>';for(const f of r.families||[])$('#chem-family').add(new Option(f.title,f.id));$('#review-title').textContent=r.title;$('#periodic-container').hidden=!chemExams.has(review);document.body.classList.toggle('periodic-open',chemExams.has(review)&&!!document.querySelector('#periodic-container details[open]'));document.querySelectorAll('#status option[data-chemistry]').forEach(o=>o.hidden=!chemExams.has(review));$('#course-label').textContent=reviewDisplayTitle(review)||r.course;document.querySelectorAll('[data-review]').forEach(b=>{b.classList.toggle('active',b.dataset.review===review);b.setAttribute('aria-pressed',String(b.dataset.review===review))});$('#topic').innerHTML='<option value="">All topics</option>';let topics=sortSections([...new Set([...currentQuestions(),...data.guides.filter(q=>inReview(q))].map(q=>sectionOf(q)))]);for(let s of topics)$('#topic').add(new Option(data.topics[s]||s,s));$('#status').value='all';$('#search').value='';document.querySelectorAll('#status option[data-exam3]').forEach(o=>o.hidden=review!=='chapter15');document.querySelectorAll('#status option[data-engr-exam2]').forEach(o=>o.hidden=review!=='engr-exam2');$('#status option[value="chem-final-notes"]').hidden=review!=='chem-final'&&review!==EPIC;document.querySelectorAll('#status option[data-chem-epic]').forEach(o=>o.hidden=review!==EPIC);$('#status option[value="extension"]').hidden=review!=='chapter14';$('#status option[value="new"]').hidden=review!=='chapter14';$('#status option[value="exam"]').hidden=review!=='chapter14';$('#status option[value="mcq"]').hidden=!currentQuestions().some(q=>q.choices);$('#status option[value="frq"]').hidden=!['engr-module-8-9','chapter15','final-review',MATH_308_EXAM_1].includes(review);$('#status option[value="coding"]').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#engr-downloads').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#status option[value="conceptual"]').hidden=!chemExams.has(review);$('#status option[value="wir56"]').hidden=review!=='chapter14';$('#status option[value="graphs"]').hidden=review!=='chapter14';$('#status option[value="linear"]').hidden=review!=='chapter14';tab=r.defaultTab||(r.guidesOnly?'guides':'questions');$('#search').placeholder=r.guidesOnly?'Search guides, formulas, or concepts…':'Search questions or topics…';document.body.classList.toggle('guides-only',!!r.guidesOnly);order=null;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===tab));try{localStorage.setItem('practice-selected-review',review)}catch{}history.replaceState(null,'','?review='+review);markUnit();render()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(isBlindTest()&&b.dataset.tab==='answers')return;tab=b.dataset.tab;if(review==='final-review'&&tab!=='guides'&&filterValues('#topic').some(unit=>!currentQuestions().some(q=>sectionOf(q)===unit)))$('#topic').value='';updateUnitUrl();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x===b));render()});$('#search').oninput=()=>{clearRoundState();render()};$('#topic').onchange=()=>{updateUnitUrl();render()};$('#status').onchange=()=>{if(chemExams.has(review))updateUnitUrl();render()};$('#shuffle').onclick=()=>{order=currentQuestions().map(q=>q.id);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()};$('#list').onclick=async e=>{const guideUnit=e.target.closest('[data-guide-unit]');if(guideUnit){$('#topic').value=guideUnit.dataset.guideUnit;updateUnitUrl();render();window.scrollTo({top:0});return}if(e.target.closest('#test-footer-submit')){submitTest();return}if(e.target.closest('#test-footer-wrong')){toggleTestWrongOnly();return}if(e.target.closest('#test-footer-new')){$('#start-practice-round')?.click();return}if(e.target.closest('#test-footer-end')){$('#end-practice-round')?.click();return}let card=e.target.closest('[data-id]');if(!card)return;let id=card.dataset.id;const strike=e.target.closest('.choice-strike');if(strike){const idx=Number(strike.dataset.strike),q=data.questions.find(x=>x.id===id);if(q){state[id]||={};const cur=new Set(crossedChoices(q));if(cur.has(idx))cur.delete(idx);else cur.add(idx);state[id].choiceVersion=q.choiceVersion;state[id].crossed=[...cur];const on=cur.has(idx),letter=String.fromCharCode(65+idx);strike.setAttribute('aria-pressed',String(on));strike.title=on?'Restore option '+letter:'Cross out option '+letter;strike.setAttribute('aria-label',strike.title);strike.closest('.mcq-row')?.classList.toggle('crossed',on);save()}return}const copy=e.target.closest('.copy-problem');if(copy){await copyProblem(id,copy);return}if(e.target.closest('.open-guide')){openGuideForQuestion(id);return}if(e.target.closest('.bookmark')){state[id]||={};state[id].saved=!state[id].saved;save();let b=card.querySelector('.bookmark');b.classList.toggle('on',state[id].saved);b.textContent=state[id].saved?'★ Saved':'☆ Save';b.setAttribute('aria-pressed',String(state[id].saved));if(tab==='saved')render()}if(e.target.closest('.reveal')){if(isBlindTest())return;let a=card.querySelector('.answer'),b=card.querySelector('.reveal');a.hidden=!a.hidden;b.textContent=a.hidden?'Reveal answer':'Hide answer';b.setAttribute('aria-expanded',String(!a.hidden));if(!a.hidden)gradeAttempt(card,data.questions.find(q=>q.id===id))}};$('#list').oninput=e=>{if(!e.target.matches('[data-draft]'))return;let id=e.target.closest('[data-id]').dataset.id;state[id]||={};state[id].draft=e.target.value;save()};$('#list').onchange=e=>{if(e.target.matches('[data-hide-question-labels]')){setQuestionLabelsHidden(e.target.checked);return}if(e.target.matches('[data-draft]'))return;let card=e.target.closest('[data-id]');if(!card)return;state[card.dataset.id]||={};if(e.target.matches('[data-choice]')){clearAttempt(card);state[card.dataset.id].choiceVersion=data.questions.find(q=>q.id===card.dataset.id)?.choiceVersion;state[card.dataset.id].choices=[...card.querySelectorAll('[data-choice]:checked')].map(el=>Number(el.dataset.choice));save();return}if(roundIds?.includes(card.dataset.id)){if(e.target.checked)roundReviewed.add(card.dataset.id);else roundReviewed.delete(card.dataset.id)}state[card.dataset.id].done=e.target.checked;save();if(filterValues('#status').some(s=>s==='done'||s==='todo'))render()};$('#export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='practice-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('#import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!s||Array.isArray(s)||typeof s!=='object')throw Error();for(let q of data.questions)if(s[q.id]&&typeof s[q.id]==='object')state[q.id]={done:!!s[q.id].done,saved:!!s[q.id].saved,mistake:s[q.id].mistake===true,lastResult:s[q.id].lastResult,...(q.kind==='frq'||q.kind==='coding'?{draft:typeof s[q.id].draft==='string'?s[q.id].draft:''}:{}),...(q.choices?{choices:validChoices(q,!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].choices:[]),crossed:validChoices({...q,multiple:true},!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].crossed:[]),choiceVersion:q.choiceVersion}:{})};save();render()}catch{alert('Choose a valid progress file exported from this site.')}e.target.value=''};
 const questionDataReady=fetch('data.json?v=math-308-quick-ivps-2026-12-13').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;initializePolsChoiceShuffle();buildFolders();document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>chooseUnit(b.dataset.review,b.dataset.unit||''));let saved;try{saved=localStorage.getItem('practice-selected-review')}catch{}const params=new URLSearchParams(location.search);if(!params.get('review')){showHome();return}setReview(params.get('review'));if(review==='final-review'&&FINAL_QUESTION_SETS.has(params.get('set'))){finalQuestionSet=params.get('set');updateUnitUrl();render()}if(params.get('tab')==='guides'&&data.guides.some(g=>inReview(g))){tab='guides';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));render()}if(review==='engr-exam2'&&params.get('set')==='everything'){$('#status').value='engr-everything';render()}if(review==='chapter15'&&['exam3-new','exam3-source'].includes(params.get('set'))){$('#status').value=params.get('set');render()}if(chemExams.has(review)&&params.get('set')==='chem-figures'){$('#status').value='chem-figures';$('#status').onchange()}if(review===EPIC){if(EPIC_LINK_SETS.includes(params.get('set')))$('#status').value=params.get('set');if([...$('#chem-family').options].some(o=>o.value&&o.value===params.get('family')))$('#chem-family').value=params.get('family');updateUnitUrl();render()}if(params.get('unit')&&[...$('#topic').options].some(o=>o.value===params.get('unit'))){$('#topic').value=params.get('unit');updateUnitUrl();render()}if(review==='chapter14'){const sets={'quiz-challenge-oct12':'new','exam-practice-oct13':'exam','wir56-practice':'wir56','level-curves':'graphs','linear-approximation':'linear'};const selectedSet=params.get('set');if(sets[selectedSet]){$('#status').value=sets[selectedSet];history.replaceState(null,'','?review=chapter14&set='+selectedSet);render()}}}).catch(()=>$('#list').innerHTML='<div class="empty">The review could not load. Please refresh to try again.</div>');
-const sidebarToggle=$('#sidebar-toggle');function setSidebar(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);$('#sidebar').hidden=collapsed;sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');try{localStorage.setItem('practice-sidebar-collapsed',String(collapsed))}catch{}}let sidebarCollapsed=false;try{sidebarCollapsed=localStorage.getItem('practice-sidebar-collapsed')==='true'}catch{}setSidebar(sidebarCollapsed);sidebarToggle.onclick=()=>setSidebar(!$('#sidebar').hidden);
+const sidebarToggle=$('#sidebar-toggle');function setSidebar(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);$('#sidebar').hidden=collapsed;sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');try{localStorage.setItem('practice-sidebar-collapsed',String(collapsed))}catch{}}let sidebarCollapsed=false;try{const sc=localStorage.getItem('practice-sidebar-collapsed');sidebarCollapsed=sc===null?(typeof window!=='undefined'&&window.innerWidth<=900):sc==='true'}catch{}setSidebar(sidebarCollapsed);sidebarToggle.onclick=()=>setSidebar(!$('#sidebar').hidden);
 
 
 const activeFolderKey='practice-active-folder-v1';
@@ -238,7 +382,7 @@ async function copyProblem(id,button){
    if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
    await navigator.clipboard.writeText(text);
   }
-  button.innerHTML=COPIED_ICON;button.classList.add('copied');button.setAttribute('aria-label','Copied');
+  button.innerHTML=COPIED_ICON+'<span class="action-toast">Copied</span>';button.classList.add('copied');button.setAttribute('aria-label','Copied');
   setTimeout(()=>{button.innerHTML=COPY_ICON;button.classList.remove('copied');button.setAttribute('aria-label','Copy problem '+displayQuestionId(q))},1800);
  }catch{$('#copy-text').value=text;$('#copy-dialog').showModal();$('#copy-text').focus();$('#copy-text').select()}
 }
@@ -405,13 +549,63 @@ function testStats(){if(!roundIds?.length)return {total:0,gradable:0,answered:0,
 function testFooterHtml(){if(tab==='guides'||tab==='answers')return '';if(isBlindTest()&&roundIds?.length){const s=testStats();return `<div id="test-footer" class="test-footer"><div class="test-footer-summary" id="test-footer-status">${s.answered} of ${s.total} answered</div><div class="test-footer-actions"><button type="button" id="test-footer-submit" class="test-footer-submit">Submit test</button><button type="button" id="test-footer-end">End test</button></div></div>`}if(isSubmittedTest()){const s=testStats(),pct=s.gradable?Math.round(100*s.correct/s.gradable):100;const summaryText=s.gradable?`Score: ${s.correct} / ${s.gradable} (${pct}%) · ${s.wrong} wrong${s.wrong?' (added to Saved)':''}`:`Submitted ${s.total} question${s.total===1?'':'s'}`;const wrongBtn=s.wrong?`<button type="button" id="test-footer-wrong" aria-pressed="${testWrongOnly}">${testWrongOnly?`View all test questions (${s.total})`:`View wrong questions (${s.wrong})`}</button>`:'';return `<div id="test-footer" class="test-footer"><div class="test-footer-summary" id="test-footer-status">${summaryText}</div><div class="test-footer-actions">${wrongBtn}<button type="button" id="test-footer-new">New test</button><button type="button" id="test-footer-end">Exit test</button></div></div>`}return ''}
 function submitTest(){if(!roundIds?.length)return;testMode=true;testSubmitted=true;testWrongIds=new Set();testWrongOnly=false;for(const id of roundIds){const q=data.questions.find(x=>x.id===id);roundReviewed.add(id);state[id]||={};state[id].done=true;if(q?.choices&&correctChoicesFor(q).length){const chosen=selectedChoices(q),correct=correctChoicesFor(q);const right=chosen.length===correct.length&&chosen.every(i=>correct.includes(i));state[id].mistake=!right;state[id].lastResult=right?'correct':'incorrect';if(!right){state[id].saved=true;testWrongIds.add(id)}}}save();render()}
 function toggleTestWrongOnly(){if(!isSubmittedTest())return;testWrongOnly=!testWrongOnly;render()}
+function showUndoBar(count){
+ const bar=$('#reset-undo-bar'),txt=$('#reset-undo-text');
+ if(!bar)return;
+ if(txt)txt.textContent=`Cleared progress on ${count} question${count===1?'':'s'}.`;
+ bar.hidden=false;
+}
+function hideUndoBar(){
+ resetUndoSnapshot=null;
+ const bar=$('#reset-undo-bar');
+ if(bar)bar.hidden=true;
+}
 function resetPageProgress(){
  const ids=[...visibleQuestionIds];if(!ids.length)return;
- for(const id of ids){if(state[id])for(const field of ['done','choices','crossed','draft','mistake','lastResult'])delete state[id][field];roundReviewed.delete(id)}
+ const items=[];
+ for(const id of ids){
+  const cur=state[id];
+  const savedFields={};
+  for(const field of ['done','choices','crossed','draft','mistake','lastResult']){
+   if(cur&&field in cur)savedFields[field]=cloneValue(cur[field]);
+  }
+  items.push([id,savedFields,roundReviewed.has(id)]);
+  if(cur)for(const field of ['done','choices','crossed','draft','mistake','lastResult'])delete cur[field];
+  roundReviewed.delete(id);
+ }
+ resetUndoSnapshot={
+  review,
+  items,
+  wasSubmitted:isSubmittedTest(),
+  testWrongIds:testWrongIds?[...testWrongIds]:null,
+  testWrongOnly:!!testWrongOnly
+ };
  if(isSubmittedTest()){testSubmitted=false;testWrongIds=null;testWrongOnly=false}
+ save();render();
+ showUndoBar(ids.length);
+}
+function undoResetProgress(){
+ if(!resetUndoSnapshot)return;
+ const snap=resetUndoSnapshot;
+ hideUndoBar();
+ if(snap.review&&snap.review!==review)setReview(snap.review);
+ for(const[id,savedFields,wasRoundReviewed]of snap.items){
+  if(Object.keys(savedFields).length){
+   state[id]=state[id]||{};
+   for(const[k,v]of Object.entries(savedFields))state[id][k]=cloneValue(v);
+  }
+  if(wasRoundReviewed)roundReviewed.add(id);
+ }
+ if(snap.wasSubmitted){
+  testMode=true;testSubmitted=true;
+  testWrongIds=snap.testWrongIds?new Set(snap.testWrongIds):null;
+  testWrongOnly=!!snap.testWrongOnly;
+ }
  save();render();
 }
 $('#reset-page-progress').onclick=resetPageProgress;
+if($('#undo-reset-progress'))$('#undo-reset-progress').onclick=undoResetProgress;
+if($('#dismiss-reset-undo'))$('#dismiss-reset-undo').onclick=hideUndoBar;
 function reviewedNow(id){return roundIds?.includes(id)?roundReviewed.has(id):!!state[id]?.done}
 function directionMatches(q){const v=$('#pols-direction').value;if(review!=='pols-exam-2'||!v||tab==='guides')return true;return v==='application'?q.id.startsWith('pols-exam2-apply-'):v==='reverse'?q.id.endsWith('-reverse'):q.id.startsWith('pols-exam2-')&&!q.id.endsWith('-reverse')&&!q.id.startsWith('pols-exam2-apply-')}
 function syncRoundControls(){const active=tab!=='guides'&&tab!=='answers';$('#practice-tools').hidden=!active;$('#pols-direction-label').hidden=review!=='pols-exam-2';const wantTest=testMode||!!$('#test-mode')?.checked;$('#end-practice-round').hidden=!roundIds;$('#end-practice-round').textContent=testMode?'End test':'End round';$('#start-practice-round').textContent=roundIds?(wantTest?'New test':'New round'):(wantTest?'Start test':'Start round');const submitBtn=$('#submit-test'),wrongBtn=$('#test-wrong-only');if(submitBtn)submitBtn.hidden=!isBlindTest();const s=testStats();if(wrongBtn){wrongBtn.hidden=!(isSubmittedTest()&&s.wrong>0);wrongBtn.textContent=testWrongOnly?`View all (${s.total})`:`View wrong (${s.wrong})`;wrongBtn.setAttribute('aria-pressed',String(testWrongOnly))}if(isBlindTest()){$('#round-status').textContent=`Test Mode: ${s.answered} / ${s.total} answered (answers hidden until submit)`}else if(isSubmittedTest()){const pct=s.gradable?Math.round(100*s.correct/s.gradable):100;$('#round-status').textContent=s.gradable?`Score: ${s.correct} / ${s.gradable} (${pct}%) · ${s.wrong} wrong${s.wrong?' (added to Saved)':''}`:`Submitted ${s.total} questions`}else{$('#round-status').textContent=roundIds?'Round: '+roundIds.filter(id=>roundReviewed.has(id)).length+' / '+roundIds.length+' reviewed':''}const footerCount=$('#test-footer-status');if(footerCount&&isBlindTest())footerCount.textContent=`${s.answered} of ${s.total} answered`;const ansTab=document.querySelector('[data-tab="answers"]');if(ansTab)ansTab.setAttribute('aria-disabled',String(isBlindTest()));syncPolsChoiceControls()}
@@ -661,7 +855,8 @@ async function startProgressSync(){
   $('#cloud-sync').hidden=false;
   const {connect}=await import('./progress-sync.mjs?v=2');
   const redraw=()=>{
-   if(!data||document.body.classList.contains('home-view'))return;
+   if(!data)return;
+   if(document.body.classList.contains('home-view')){showHome();return}
    if(document.activeElement?.matches('[data-draft]')){
     document.activeElement.addEventListener('blur',()=>setTimeout(redraw,0),{once:true});
     return;
@@ -670,20 +865,44 @@ async function startProgressSync(){
    render();
   };
   queueCloudProgress=connect(config,ui,{
-   read:()=>state,
-   hasQuestion:id=>!!data?.questions.some(q=>q.id===id),
+   read:()=>hasPlannerContent(plannerState)?{...state,[PLANNER_SYNC_ID]:{draft:JSON.stringify(plannerState)}}:state,
+   hasQuestion:id=>id===PLANNER_SYNC_ID||!!data?.questions.some(q=>q.id===id),
    whenReady:()=>questionDataReady,
    onSession:uid=>{
     try{localStorage.setItem(syncPreference,String(!!uid))}catch{}
     const nextKey=uid?guestProgressKey+':'+uid:guestProgressKey;
-    if(nextKey===progressKey)return;
+    const nextPlannerKey=uid?guestPlannerKey+':'+uid:guestPlannerKey;
+    if(nextKey===progressKey&&nextPlannerKey===plannerKey)return;
     progressKey=nextKey;
+    plannerKey=nextPlannerKey;
     state=readLocalProgress(progressKey);
+    plannerState=loadPlannerData(plannerKey);
     clearRoundState();
     roundReviewed.clear();
-    if(data&&!document.body.classList.contains('home-view'))render();
+    if(data){
+     if(document.body.classList.contains('home-view'))showHome();
+     else render();
+    }
    },
-   apply:updates=>{for(const [id,value] of updates)state[id]=value;persistProgress();redraw()}
+   apply:updates=>{
+    let qChanged=false,pChanged=false;
+    for(const [id,value] of updates){
+     if(id===PLANNER_SYNC_ID){
+      if(value?.draft){
+       try{
+        const remoteP=JSON.parse(value.draft);
+        const merged=mergePlannerData(plannerState,remoteP);
+        if(JSON.stringify(merged)!==JSON.stringify(plannerState)){plannerState=merged;savePlannerData(false);pChanged=true}
+        if(JSON.stringify(merged)!==value.draft)queueCloudProgress?.();
+       }catch{}
+      }
+      continue;
+     }
+     state[id]=value;qChanged=true;
+    }
+    if(qChanged){persistProgress();redraw()}
+    else if(pChanged){redraw()}
+   }
   });
  }catch{
   $('#sync-status').textContent='Sync unavailable. Progress is saved on this device.';
@@ -691,3 +910,555 @@ async function startProgressSync(){
  }
 }
 try{if(localStorage.getItem(syncPreference)==='true')startProgressSync()}catch{}
+
+function flashControlFeedback(btn,text,cls='action-ok',ms=1400){
+ if(!btn)return;
+ const existing=btn.querySelector?.('.action-toast');
+ if(existing)existing.remove();
+ if(typeof document.createElement!=='function')return;
+ const badge=document.createElement('span');
+ badge.className='action-toast';
+ badge.textContent=text;
+ btn.appendChild?.(badge);
+ btn.classList?.add?.(cls);
+ clearTimeout(btn._feedbackTimer);
+ btn._feedbackTimer=setTimeout(()=>{
+  badge.remove?.();
+  btn.classList?.remove?.(cls);
+ },ms);
+}
+function syncTabTransition(){
+ const list=$('#list');
+ if(!list?.classList)return;
+ const key=`${review}|${tab}|${finalQuestionSet}|${filterValues('#topic').join(',')}`;
+ if(key!==lastListContextKey){
+  lastListContextKey=key;
+  list.classList.remove('list-switching');
+  void list.offsetWidth;
+  list.classList.add('list-switching');
+ }
+}
+function selectedOptionLabels(id){
+ const el=$(id);
+ if(!el?.selectedOptions)return [];
+ return [...el.selectedOptions].filter(o=>o.value&&o.value!=='all').map(o=>({value:o.value,label:(o.textContent||o.value).replace(/\s*\(\d+\)\s*$/,'').trim()}));
+}
+function syncActiveFilters(){
+ const container=$('#active-filters');
+ if(!container||!data)return;
+ if(tab==='guides'||document.body?.classList?.contains?.('home-view')){
+  container.hidden=true;container.innerHTML='';return;
+ }
+ const chips=[];
+ for(const item of selectedOptionLabels('#topic'))chips.push({kind:'topic',value:item.value,label:`Topic: ${item.label}`});
+ for(const item of selectedOptionLabels('#status'))chips.push({kind:'status',value:item.value,label:`Status: ${item.label}`});
+ for(const item of selectedOptionLabels('#chem-family'))chips.push({kind:'family',value:item.value,label:`Concept: ${item.label}`});
+ if($('#mistakes-only')?.checked)chips.push({kind:'mistakes',value:'',label:'Mistakes only'});
+ const dirEl=$('#pols-direction');
+ const defaultDir=dirEl?.options?.[0]?.value??'all';
+ if(dirEl&&dirEl.value&&dirEl.value!==defaultDir&&dirEl.value!=='all'){
+  const dirLabel=dirEl.selectedOptions?.[0]?.textContent?.trim()||dirEl.value;
+  chips.push({kind:'direction',value:dirEl.value,label:dirLabel});
+ }
+ if(review==='final-review'&&finalQuestionSet){
+  chips.push({kind:'finalSet',value:finalQuestionSet,label:finalQuestionSet==='review-packets'?'Review packets':'Problem sets'});
+ }
+ if(testWrongOnly)chips.push({kind:'testWrongOnly',value:'',label:'Missed in test'});
+ const qStr=($('#search')?.value||'').trim();
+ if(qStr)chips.push({kind:'search',value:qStr,label:`Search: “${qStr}”`});
+ if(!chips.length){
+  container.hidden=true;container.innerHTML='';return;
+ }
+ container.hidden=false;
+ container.innerHTML=chips.map(c=>`<button type="button" class="filter-chip" data-clear-kind="${escapeHtml(c.kind)}" data-clear-val="${escapeHtml(c.value)}" title="Remove filter">${escapeHtml(c.label)}<span aria-hidden="true">×</span></button>`).join('')+(chips.length>1?'<button type="button" class="filter-chip filter-chip-clear" data-clear-kind="all" data-clear-val="">Clear all</button>':'');
+}
+function clearSingleFilter(kind,value){
+ const unselect=(id,val)=>{
+  const el=$(id);if(!el?.options)return;
+  for(const o of el.options){if(!val||o.value===val)o.selected=false}
+ };
+ if(kind==='topic'||kind==='all')unselect('#topic',kind==='all'?'':value);
+ if(kind==='status'||kind==='all')unselect('#status',kind==='all'?'':value);
+ if(kind==='family'||kind==='all')unselect('#chem-family',kind==='all'?'':value);
+ if((kind==='mistakes'||kind==='all')&&$('#mistakes-only'))$('#mistakes-only').checked=false;
+ if((kind==='direction'||kind==='all')&&$('#pols-direction'))$('#pols-direction').value=$('#pols-direction').options?.[0]?.value??'all';
+ if(kind==='finalSet'||kind==='all')finalQuestionSet='';
+ if(kind==='testWrongOnly'||kind==='all')testWrongOnly=false;
+ if((kind==='search'||kind==='all')&&$('#search'))$('#search').value='';
+ roundIds=null;clearRoundState();render();
+}
+if($('#active-filters')){
+ $('#active-filters').onclick=e=>{
+  const chip=e.target?.closest?.('[data-clear-kind]');
+  if(!chip)return;
+  clearSingleFilter(chip.dataset.clearKind,chip.dataset.clearVal||'');
+ };
+}
+function recordResumeSnapshot(explicitQuestionId=''){
+ if(!data||skipNextResumeSave||document.body?.classList?.contains?.('home-view'))return;
+ const prevQ=plannerState.resume?.review===review?plannerState.resume.questionId:'';
+ const qId=explicitQuestionId||(visibleQuestionIds.includes(prevQ)?prevQ:(visibleQuestionIds[0]||''));
+ const nextResume={
+  review,
+  tab,
+  unit:filterValues('#topic'),
+  status:filterValues('#status'),
+  family:filterValues('#chem-family'),
+  finalSet:finalQuestionSet||'',
+  polsDirection:$('#pols-direction')?.value||'',
+  mistakesOnly:!!$('#mistakes-only')?.checked,
+  search:($('#search')?.value||'').trim(),
+  testWrongOnly:!!testWrongOnly,
+  questionId:qId||'',
+  updatedAt:Date.now()
+ };
+ const prev=plannerState.resume;
+ const sameContent=prev&&prev.review===nextResume.review&&prev.tab===nextResume.tab&&prev.finalSet===nextResume.finalSet&&prev.polsDirection===nextResume.polsDirection&&prev.mistakesOnly===nextResume.mistakesOnly&&prev.search===nextResume.search&&prev.testWrongOnly===nextResume.testWrongOnly&&prev.questionId===nextResume.questionId&&JSON.stringify(prev.unit)===JSON.stringify(nextResume.unit)&&JSON.stringify(prev.status)===JSON.stringify(nextResume.status)&&JSON.stringify(prev.family)===JSON.stringify(nextResume.family);
+ if(sameContent)return;
+ plannerState.resume=nextResume;
+ plannerState.updatedAt=nextResume.updatedAt;
+ savePlannerData(true);
+}
+function restoreStudySession(res){
+ if(!res||!res.review)return;
+ skipNextResumeSave=true;
+ try{
+  const validReview=res.review==='easy'||res.review==='medium'||data?.reviews?.some(r=>r.id===res.review);
+  setReview(validReview?res.review:'easy');
+  tab=res.tab||'questions';
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList?.toggle?.('selected',b.dataset?.tab===tab));
+  const setMulti=(id,vals)=>{
+   const el=$(id);if(!el?.options)return;
+   const set=new Set(vals||[]);
+   for(const o of el.options)o.selected=set.has(o.value);
+  };
+  setMulti('#topic',res.unit);
+  setMulti('#status',res.status);
+  setMulti('#chem-family',res.family);
+  if($('#search'))$('#search').value=res.search||'';
+  if($('#mistakes-only'))$('#mistakes-only').checked=!!res.mistakesOnly;
+  if($('#pols-direction')&&res.polsDirection){
+   const ok=[...($('#pols-direction').options||[])].some(o=>o.value===res.polsDirection);
+   if(ok)$('#pols-direction').value=res.polsDirection;
+  }
+  finalQuestionSet=res.finalSet||'';
+  render();
+  if(res.questionId){
+   setTimeout(()=>{
+    const card=document.querySelector(`#list .card[data-id="${res.questionId}"]`);
+    if(card){
+     card.scrollIntoView?.({behavior:'smooth',block:'center'});
+     card.classList?.add?.('resume-highlight');
+     setTimeout(()=>card.classList?.remove?.('resume-highlight'),2200);
+    }
+   },60);
+  }
+ }finally{
+  skipNextResumeSave=false;
+  recordResumeSnapshot(res.questionId||'');
+ }
+}
+const _origSetReview=setReview;
+setReview=function(id){
+ hideUndoBar();
+ _origSetReview(id);
+ if(id==='easy'||id==='medium')$('#course-label').textContent=reviewDisplayTitle(id);
+ recordResumeSnapshot();
+};
+const _origSubmitTest=submitTest;
+submitTest=function(){
+ _origSubmitTest();
+ recordStudyActivity(Math.max(1,roundIds?.length||1));
+ render();
+};
+if($('#submit-test'))$('#submit-test').onclick=submitTest;
+$('#list')?.addEventListener?.('click',e=>{
+ const card=e.target?.closest?.('.card[data-id]');
+ if(!card)return;
+ const qId=card.dataset.id;
+ recordResumeSnapshot(qId);
+ const bookmarkBtn=e.target?.closest?.('.bookmark');
+ if(bookmarkBtn){
+  const saved=!!state[qId]?.saved;
+  flashControlFeedback(bookmarkBtn,saved?'✓':'Removed',saved?'saved-pulse':'removed-pulse',1300);
+  syncCardStatusPills(qId);
+  return;
+ }
+ const revealBtn=e.target?.closest?.('.reveal,.check-btn,[data-check]');
+ if(revealBtn){
+  setTimeout(()=>{syncCardStatusPills(qId)},0);
+ }
+});
+const _origMarkReviewed=markReviewed;
+markReviewed=function(card){
+ _origMarkReviewed(card);
+ const id=card?.dataset?.id;
+ if(id){recordStudyActivity(1);syncCardStatusPills(id);recordResumeSnapshot(id)}
+};
+$('#list')?.addEventListener?.('change',e=>{
+ const card=e.target?.closest?.('.card[data-id]');
+ if(!card)return;
+ const qId=card.dataset.id;
+ recordResumeSnapshot(qId);
+ if(e.target?.matches?.('.done input')){
+  if(e.target.checked)recordStudyActivity(1);
+  syncCardStatusPills(qId);
+  return;
+ }
+ if(e.target?.closest?.('.mcq-options')&&e.target?.matches?.('input[type="radio"],input[type="checkbox"]')){
+  recordStudyActivity(1);
+  syncCardStatusPills(qId);
+  return;
+ }
+ if(e.target?.matches?.('[data-draft]')){
+  if((e.target.value||'').trim())recordStudyActivity(1);
+  syncCardStatusPills(qId);
+  return;
+ }
+ syncCardStatusPills(qId);
+});
+function formatShortDate(dateKey){
+ const dt=parseLocalDate(dateKey);
+ return dt.toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short'});
+}
+function formatExamWhen(exam){
+ const base=formatShortDate(exam.date);
+ if(!exam.time)return base;
+ const[hh,mm]=exam.time.split(':').map(Number);
+ const dt=parseLocalDate(exam.date);dt.setHours(hh,mm,0,0);
+ return `${base} · ${dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;
+}
+function daysBadgeText(daysLeft){
+ if(daysLeft<0)return `${Math.abs(daysLeft)}d ago`;
+ if(daysLeft===0)return 'Today';
+ if(daysLeft===1)return 'Tomorrow';
+ return `${daysLeft} days left`;
+}
+function monthCalendarHtml(todayKey,examsByDate){
+ if(!plannerMonth)plannerMonth=todayKey.slice(0,7);
+ if(!plannerSelectedDay)plannerSelectedDay=todayKey;
+ const[yr,mo]=plannerMonth.split('-').map(Number);
+ const firstDay=new Date(yr,mo-1,1);
+ const startDow=firstDay.getDay();
+ const daysInMonth=new Date(yr,mo,0).getDate();
+ const monthTitle=firstDay.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const cells=[];
+ for(let i=0;i<startDow;i++)cells.push('<span class="cal-cell cal-pad" aria-hidden="true"></span>');
+ for(let d=1;d<=daysInMonth;d++){
+  const key=`${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const count=plannerState.activity[key]||0;
+  const lvl=count>=6?3:(count>=2?2:(count>=1?1:0));
+  const dayExams=examsByDate.get(key)||[];
+  const classes=['cal-cell'];
+  if(lvl)classes.push('cal-active','cal-lvl-'+lvl);
+  if(key===todayKey)classes.push('cal-today');
+  if(key===plannerSelectedDay)classes.push('cal-selected');
+  if(dayExams.length)classes.push('cal-has-exam');
+  const titleParts=[formatShortDate(key)];
+  if(count)titleParts.push(`${count} study action${count===1?'':'s'}`);
+  if(dayExams.length)titleParts.push(dayExams.map(x=>x.title).join(', '));
+  cells.push(`<button type="button" class="${classes.join(' ')}" data-cal-day="${key}" title="${escapeHtml(titleParts.join(' · '))}" aria-pressed="${key===plannerSelectedDay}"><span>${d}</span>${dayExams.length?'<i class="cal-exam-dot" aria-hidden="true"></i>':''}</button>`);
+ }
+ const selCount=plannerState.activity[plannerSelectedDay]||0;
+ const selExams=examsByDate.get(plannerSelectedDay)||[];
+ const selSummary=`
+  <div class="cal-day-detail">
+   <div class="cal-day-detail-head">
+    <strong>${escapeHtml(formatShortDate(plannerSelectedDay))}</strong>
+    <span>${selCount?`${selCount} study action${selCount===1?'':'s'}`:'No study activity yet'}</span>
+   </div>
+   ${selExams.length?`<div class="cal-day-exams">${selExams.map(ex=>`<div class="cal-day-exam-row"><span>${escapeHtml(ex.title)}</span><div class="cal-day-exam-btns">${ex.reviewId?`<button type="button" class="mini-link-btn" data-exam-study="${escapeHtml(ex.reviewId)}">Study →</button>`:''}<button type="button" class="mini-link-btn" data-exam-edit="${escapeHtml(ex.id)}">Edit</button></div></div>`).join('')}</div>`:''}
+   <button type="button" class="mini-add-on-day" data-add-on-day="${escapeHtml(plannerSelectedDay)}">+ Schedule exam on ${escapeHtml(plannerSelectedDay)}</button>
+  </div>`;
+ return `
+  <section class="planner-card calendar-card">
+   <div class="planner-card-head">
+    <h3>Study Calendar</h3>
+    <div class="cal-nav">
+     <button type="button" class="cal-nav-btn" data-cal-nav="-1" aria-label="Previous month">‹</button>
+     <span class="cal-month-label">${escapeHtml(monthTitle)}</span>
+     <button type="button" class="cal-nav-btn" data-cal-nav="1" aria-label="Next month">›</button>
+     <button type="button" class="cal-today-btn" data-cal-nav="0">Today</button>
+    </div>
+   </div>
+   <div class="cal-weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+   <div class="cal-grid">${cells.join('')}</div>
+   <div class="cal-legend"><span><i class="legend-dot study"></i>Studied</span><span><i class="legend-dot exam"></i>Exam</span></div>
+   ${selSummary}
+  </section>`;
+}
+function examFormHtml(){
+ if(!plannerFormState)return '';
+ const f=plannerFormState;
+ const options=['<option value="">No linked review</option>',...allLinkableReviews().map(r=>`<option value="${escapeHtml(r.id)}"${r.id===f.reviewId?' selected':''}>${escapeHtml(r.label)}</option>`)].join('');
+ return `
+  <form id="exam-form" class="exam-form">
+   <div class="exam-form-grid">
+    <label><span>Exam name</span><input type="text" id="exam-title" required maxlength="120" placeholder="e.g. CHEM 107 Final" value="${escapeHtml(f.title||'')}"></label>
+    <label><span>Date</span><input type="date" id="exam-date" required value="${escapeHtml(f.date||localDateKey())}"></label>
+    <label><span>Time (optional)</span><input type="time" id="exam-time" value="${escapeHtml(f.time||'')}"></label>
+    <label><span>Linked review</span><select id="exam-review">${options}</select></label>
+   </div>
+   <label class="exam-notes-field"><span>Notes (optional)</span><input type="text" id="exam-notes" maxlength="300" placeholder="Room, chapters, or focus topics" value="${escapeHtml(f.notes||'')}"></label>
+   <div class="exam-form-actions">
+    <button type="submit" class="primary-action">${f.mode==='edit'?'Save changes':'Save exam'}</button>
+    <button type="button" class="ghost-action" data-exam-cancel="1">Cancel</button>
+   </div>
+  </form>`;
+}
+function showHome(){
+ const wasHome=!!document.body.classList?.contains?.('home-view');
+ document.body.classList.add('home-view');
+ if(!wasHome){
+  try{if(typeof location!=='undefined'&&location.search)history.replaceState?.(null,'',location.pathname)}catch{}
+  window.scrollTo?.(0,0);
+ }
+ if($('#course-label'))$('#course-label').textContent='Study Hub';
+ const home=$('#home-page');if(!home)return;
+ const todayKey=localDateKey();
+ const streak=computeStreakStats(todayKey);
+ const nextExamInfo=getNextExam(todayKey);
+ const examsByDate=new Map();
+ for(const ex of plannerState.exams){
+  const list=examsByDate.get(ex.date)||[];list.push(ex);examsByDate.set(ex.date,list);
+ }
+ const subjectProgress=ids=>{
+  const unique=new Set();
+  for(const q of data?.questions||[]){if(ids.some(rid=>inReview(q,rid)))unique.add(q.id)}
+  const allIds=[...unique];
+  const total=allIds.length;
+  const reviewed=allIds.filter(id=>state[id]?.done).length;
+  return {reviewed,total,pct:total?Math.round((reviewed/total)*100):0};
+ };
+ const subjectCards=subjects=>subjects.map(([name,ids])=>{
+  const prog=subjectProgress(ids);
+  const progressText=prog.total?`${prog.reviewed} of ${prog.total} reviewed`:'Guide & study notes';
+  const buttons=ids.map(id=>{
+   const r=data.reviews.find(x=>x.id===id);
+   if(!r)return '';
+   const label=r.id==='chem-final-epic'?'Final Review EPIC':r.title;
+   return `<button data-home-review="${r.id}">${escapeHtml(label)}</button>`;
+  }).join('');
+  return `
+   <section class="home-subject">
+    <div class="home-subject-head">
+     <h3>${escapeHtml(name)}</h3>
+    </div>
+    <div class="home-subject-progress" aria-label="${escapeHtml(progressText)}">
+     <div class="home-progress-row"><span>${escapeHtml(progressText)}</span>${prog.total?`<span>${prog.pct}%</span>`:''}</div>
+     <div class="home-progress-track"><div class="home-progress-fill" style="width:${prog.pct}%"></div></div>
+    </div>
+    <div class="home-subject-reviews">${buttons}</div>
+   </section>`;
+ }).join('');
+ const res=plannerState.resume;
+ let continueCardHtml='';
+ if(res&&res.review){
+  const rTitle=reviewDisplayTitle(res.review)||res.review;
+  const tabLabel=res.tab==='guides'?'Study Guide':(res.tab==='notes'?'Notes':(res.tab==='answers'?'Answers':'Questions'));
+  const parts=[tabLabel];
+  if(res.unit?.length)parts.push(`${res.unit.length} topic${res.unit.length===1?'':'s'}`);
+  if(res.questionId){
+   const qObj=data?.questions?.find(x=>x.id===res.questionId);
+   if(qObj)parts.push(displayQuestionId(qObj));
+  }
+  continueCardHtml=`
+   <section class="continue-card">
+    <div class="continue-meta">
+     <span class="eyebrow">Continue Studying</span>
+     <h2>${escapeHtml(rTitle)}</h2>
+     <p>${escapeHtml(parts.join(' · '))}</p>
+    </div>
+    <button type="button" class="continue-btn" data-continue-study="1">Continue Studying →</button>
+   </section>`;
+ }else{
+  const fallbackReview=nextExamInfo?.exam?.reviewId||'easy';
+  const fallbackTitle=reviewDisplayTitle(fallbackReview)||'Integrals · Easy';
+  continueCardHtml=`
+   <section class="continue-card continue-card-empty">
+    <div class="continue-meta">
+     <span class="eyebrow">Ready to Practice</span>
+     <h2>Start with ${escapeHtml(fallbackTitle)}</h2>
+     <p>Your last review, filters, and active question will be saved here across sessions.</p>
+    </div>
+    <button type="button" class="continue-btn" data-home-review="${escapeHtml(fallbackReview)}">Start Studying →</button>
+   </section>`;
+ }
+ const integralsDone=['easy','medium'].map(id=>data?.questions?.filter(q=>inReview(q,id))||[]).flat();
+ const intUnique=[...new Set(integralsDone.map(q=>q.id))];
+ const intReviewed=intUnique.filter(id=>state[id]?.done).length;
+ const intTotal=intUnique.length;
+ const intPct=intTotal?Math.round((intReviewed/intTotal)*100):0;
+ const streakCardHtml=`
+  <section class="planner-card streak-card">
+   <div class="planner-card-head">
+    <h3>Study Streak</h3>
+    <span class="streak-pill">${streak.streak} day${streak.streak===1?'':'s'}</span>
+   </div>
+   <p class="streak-summary"><strong>${streak.weekDays} of 7</strong> days studied this week</p>
+   <div class="week-strip" role="list" aria-label="This week study activity">
+    ${streak.week.map(d=>`<div role="listitem" class="week-day${d.done?' done':''}${d.isToday?' today':''}${d.isFuture?' future':''}" title="${escapeHtml(formatShortDate(d.key))}: ${d.count} actions"><span class="week-day-label">${d.label}</span><span class="week-day-dot">${d.done?'✓':''}</span></div>`).join('')}
+   </div>
+  </section>`;
+ const nextExamHtml=nextExamInfo?`
+  <section class="planner-card next-exam-card">
+   <div class="planner-card-head">
+    <h3>Next Exam</h3>
+    <span class="countdown-badge${nextExamInfo.daysLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(nextExamInfo.daysLeft))}</span>
+   </div>
+   <div class="next-exam-title">${escapeHtml(nextExamInfo.exam.title)}</div>
+   <div class="next-exam-date">${escapeHtml(formatExamWhen(nextExamInfo.exam))}</div>
+   ${nextExamInfo.exam.notes?`<p class="next-exam-notes">${escapeHtml(nextExamInfo.exam.notes)}</p>`:''}
+   <div class="next-exam-actions">
+    ${nextExamInfo.exam.reviewId?`<button type="button" class="primary-action" data-exam-study="${escapeHtml(nextExamInfo.exam.reviewId)}">Study ${escapeHtml(reviewDisplayTitle(nextExamInfo.exam.reviewId))} →</button>`:''}
+    <a class="gcal-link" href="${escapeHtml(formatGCalUrl(nextExamInfo.exam))}" target="_blank" rel="noopener noreferrer">Add to Google Calendar ↗</a>
+   </div>
+  </section>`:`
+  <section class="planner-card next-exam-card next-exam-empty">
+   <div class="planner-card-head"><h3>Next Exam</h3></div>
+   <p class="muted-note">Add your upcoming exam dates to track countdowns and jump straight into practice.</p>
+   <button type="button" class="primary-action" data-planner-toggle-form="add">+ Add your first exam</button>
+  </section>`;
+ const examRowsHtml=plannerState.exams.length?plannerState.exams.map(ex=>{
+  const dLeft=Math.round((parseLocalDate(ex.date)-parseLocalDate(todayKey))/86400000);
+  return `
+   <article class="exam-item${dLeft<0?' past':''}">
+    <div class="exam-item-main">
+     <div class="exam-item-top">
+      <strong>${escapeHtml(ex.title)}</strong>
+      <span class="exam-days-chip${dLeft>=0&&dLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(dLeft))}</span>
+     </div>
+     <div class="exam-item-meta">${escapeHtml(formatExamWhen(ex))}${ex.reviewId?` · ${escapeHtml(reviewDisplayTitle(ex.reviewId))}`:''}</div>
+    </div>
+    <div class="exam-item-actions">
+     ${ex.reviewId?`<button type="button" class="mini-link-btn" data-exam-study="${escapeHtml(ex.reviewId)}">Study →</button>`:''}
+     <a class="mini-gcal-link" href="${escapeHtml(formatGCalUrl(ex))}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">GCal ↗</a>
+     <button type="button" class="mini-link-btn" data-exam-edit="${escapeHtml(ex.id)}">Edit</button>
+     <button type="button" class="mini-link-btn danger" data-exam-delete="${escapeHtml(ex.id)}">Remove</button>
+    </div>
+   </article>`;
+ }).join(''):'<p class="muted-note">No exams scheduled yet.</p>';
+ home.innerHTML=`
+  <div class="home-shell">
+   <div class="home-header">
+    <h1>Study Library</h1>
+    <p>Choose a course below, pick up where you left off, or manage your exam schedule.</p>
+   </div>
+   ${continueCardHtml}
+   <div class="home-dashboard">
+    <div class="home-subjects-col">
+     <details class="home-folder" open>
+      <summary>2026 First Semester</summary>
+      <div class="home-folder-content home-subjects">${subjectCards(firstSemesterSubjects)}</div>
+     </details>
+     <details class="home-folder" open>
+      <summary>2026 Second Semester</summary>
+      <div class="home-folder-content home-subjects">${subjectCards(secondSemesterSubjects)}</div>
+     </details>
+     <details class="home-folder" open>
+      <summary>Daily Integrals</summary>
+      <div class="home-folder-content home-subjects">
+       <section class="home-subject">
+        <div class="home-subject-head"><h3>Integrals Practice</h3></div>
+        <div class="home-subject-progress">
+         <div class="home-progress-row"><span>${intTotal?`${intReviewed} of ${intTotal} reviewed`:'Practice problems'}</span>${intTotal?`<span>${intPct}%</span>`:''}</div>
+         <div class="home-progress-track"><div class="home-progress-fill" style="width:${intPct}%"></div></div>
+        </div>
+        <div class="home-subject-reviews">
+         <button type="button" class="home-review-btn" data-home-review="easy">Easy</button>
+         <button type="button" class="home-review-btn" data-home-review="medium">Medium</button>
+        </div>
+       </section>
+      </div>
+     </details>
+    </div>
+    <div class="home-planner-col" role="complementary" aria-label="Study planner and calendar">
+     ${streakCardHtml}
+     ${nextExamHtml}
+     ${monthCalendarHtml(todayKey,examsByDate)}
+     <section class="planner-card exams-list-card">
+      <div class="planner-card-head">
+       <h3>Exam Schedule</h3>
+       <button type="button" class="mini-add-btn" data-planner-toggle-form="add">+ Add exam</button>
+      </div>
+      ${examFormHtml()}
+      <div class="exam-list">${examRowsHtml}</div>
+      <p class="gcal-sync-note">Google Calendar links open prefilled events directly. Automatic calendar import can be added later as an explicit opt-in.</p>
+     </section>
+    </div>
+   </div>
+  </div>`;
+ home.onclick=e=>{
+  const revBtn=e.target?.closest?.('[data-home-review]');
+  if(revBtn){setReview(revBtn.dataset.homeReview);return}
+  if(e.target?.closest?.('[data-continue-study]')){restoreStudySession(plannerState.resume);return}
+  const studyExBtn=e.target?.closest?.('[data-exam-study]');
+  if(studyExBtn){setReview(studyExBtn.dataset.examStudy);return}
+  const navBtn=e.target?.closest?.('[data-cal-nav]');
+  if(navBtn){
+   const step=Number(navBtn.dataset.calNav);
+   if(step===0){plannerMonth=todayKey.slice(0,7);plannerSelectedDay=todayKey}
+   else{
+    const[cy,cm]=(plannerMonth||todayKey.slice(0,7)).split('-').map(Number);
+    const dt=new Date(cy,cm-1+step,1);
+    plannerMonth=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
+   }
+   showHome();return;
+  }
+  const dayBtn=e.target?.closest?.('[data-cal-day]');
+  if(dayBtn){plannerSelectedDay=dayBtn.dataset.calDay;showHome();return}
+  const addOnDayBtn=e.target?.closest?.('[data-add-on-day]');
+  if(addOnDayBtn){
+   plannerFormState={mode:'add',title:'',date:addOnDayBtn.dataset.addOnDay,time:'',reviewId:'',notes:''};
+   showHome();return;
+  }
+  if(e.target?.closest?.('[data-planner-toggle-form]')){
+   plannerFormState=plannerFormState?null:{mode:'add',title:'',date:plannerSelectedDay||todayKey,time:'',reviewId:'',notes:''};
+   showHome();return;
+  }
+  if(e.target?.closest?.('[data-exam-cancel]')){plannerFormState=null;showHome();return}
+  const editBtn=e.target?.closest?.('[data-exam-edit]');
+  if(editBtn){
+   const found=plannerState.exams.find(x=>x.id===editBtn.dataset.examEdit);
+   if(found){plannerFormState={mode:'edit',...found};showHome()}
+   return;
+  }
+  const delBtn=e.target?.closest?.('[data-exam-delete]');
+  if(delBtn){
+   const targetId=delBtn.dataset.examDelete;
+   plannerState.exams=plannerState.exams.filter(x=>x.id!==targetId);
+   const now=Date.now();plannerState.examsUpdatedAt=now;plannerState.updatedAt=now;
+   if(plannerFormState?.id===targetId)plannerFormState=null;
+   savePlannerData(true);showHome();return;
+  }
+ };
+ const form=home.querySelector?.('#exam-form');
+ if(form){
+  form.onsubmit=e=>{
+   e.preventDefault();
+   const title=(home.querySelector('#exam-title')?.value||'').trim();
+   const date=(home.querySelector('#exam-date')?.value||'').trim();
+   if(!title||!date)return;
+   const time=(home.querySelector('#exam-time')?.value||'').trim();
+   const reviewId=(home.querySelector('#exam-review')?.value||'').trim();
+   const notes=(home.querySelector('#exam-notes')?.value||'').trim();
+   const now=Date.now();
+   const entry=normalizeExam({
+    id:plannerFormState?.mode==='edit'?plannerFormState.id:undefined,
+    title,date,time,reviewId,notes,updatedAt:now
+   });
+   if(!entry)return;
+   if(plannerFormState?.mode==='edit'){
+    plannerState.exams=sortExams(plannerState.exams.map(x=>x.id===entry.id?entry:x));
+   }else{
+    plannerState.exams=sortExams([...plannerState.exams,entry]);
+   }
+   plannerState.examsUpdatedAt=now;plannerState.updatedAt=now;
+   plannerSelectedDay=entry.date;
+   plannerMonth=entry.date.slice(0,7);
+   plannerFormState=null;
+   savePlannerData(true);
+   showHome();
+  };
+ }
+}

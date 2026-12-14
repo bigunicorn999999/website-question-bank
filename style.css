@@ -821,6 +821,10 @@ aside .course.active{
   --bg-line-soft:rgba(164,198,189,.08);
   --bg-line-strong:rgba(164,198,189,.16);
 }
+body{
+  position:relative;
+  min-height:100dvh;
+}
 body,
 :root[data-bg="dots"] body{
   background-color:var(--paper);
@@ -940,7 +944,7 @@ body.home-view #course-label{
   display:none !important;
 }
 #sidebar-toggle{
-  position:fixed;
+  position:absolute;
   top:12px;
   left:0;
   z-index:46;
@@ -976,7 +980,7 @@ body.sidebar-collapsed #sidebar-toggle:active{
   transform:translateX(14px) scale(.97) !important;
 }
 .header-right-actions{
-  position:fixed;
+  position:absolute;
   top:12px;
   right:16px;
   z-index:46;
@@ -987,6 +991,7 @@ body.sidebar-collapsed #sidebar-toggle:active{
   flex-shrink:0;
   pointer-events:auto;
 }
+.home-folder-content{contain:layout paint}
 .header-google-wrap{
   position:relative;
   display:inline-flex;

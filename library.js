@@ -707,25 +707,39 @@ if(typeof document!=='undefined'&&typeof Element!=='undefined'&&Element.prototyp
   const body=[...details.children].find(el=>el!==summary);
   if(!body)return;
   if(details._anim){details._anim.cancel();details._anim=null}
+  const cs=typeof getComputedStyle==='function'?getComputedStyle(body):null;
+  const padTop=cs?cs.paddingTop:'0px',padBot=cs?cs.paddingBottom:'0px';
+  const cleanup=()=>{body.style.overflow='';body.style.boxSizing='';details._anim=null};
   if(details.open){
    e.preventDefault();
    details.dataset.closing='1';
-   const startH=body.offsetHeight;
+   const startH=body.getBoundingClientRect().height;
    body.style.overflow='hidden';
-   const anim=body.animate([{height:startH+'px',opacity:1,transform:'translateY(0)'},{height:'0px',opacity:0,transform:'translateY(-4px)'}],{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
+   body.style.boxSizing='border-box';
+   const anim=body.animate([
+    {height:startH+'px',paddingTop:padTop,paddingBottom:padBot,opacity:1},
+    {height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0}
+   ],{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)',fill:'forwards'});
    details._anim=anim;
-   const done=()=>{details.open=false;delete details.dataset.closing;body.style.overflow='';details._anim=null};
-   anim.onfinish=done;
-   anim.oncancel=()=>{delete details.dataset.closing;body.style.overflow='';details._anim=null};
+   anim.onfinish=()=>{
+    details.open=false;
+    delete details.dataset.closing;
+    anim.cancel();
+    cleanup();
+   };
+   anim.oncancel=()=>{delete details.dataset.closing;cleanup()};
   }else{
-   requestAnimationFrame(()=>{
-    if(!details.open)return;
-    const endH=body.offsetHeight;
-    body.style.overflow='hidden';
-    const anim=body.animate([{height:'0px',opacity:0,transform:'translateY(-4px)'},{height:endH+'px',opacity:1,transform:'translateY(0)'}],{duration:200,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
-    details._anim=anim;
-    anim.onfinish=anim.oncancel=()=>{body.style.overflow='';details._anim=null};
-   });
+   e.preventDefault();
+   details.open=true;
+   const endH=body.getBoundingClientRect().height;
+   body.style.overflow='hidden';
+   body.style.boxSizing='border-box';
+   const anim=body.animate([
+    {height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0},
+    {height:endH+'px',paddingTop:padTop,paddingBottom:padBot,opacity:1}
+   ],{duration:240,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+   details._anim=anim;
+   anim.onfinish=anim.oncancel=cleanup;
   }
  });
 }

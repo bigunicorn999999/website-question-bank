@@ -257,7 +257,14 @@ function render(){if(review==='final-review'&&tab==='guides'){const pages=finalG
 function setReview(id){if(id==='chem-9')id='chem-6-8';document.body.classList.remove('home-view');clearRoundState();$('#mistakes-only').checked=false;$('#pols-direction').value='';$('#source-label-control').hidden=!chemExams.has(id);review=data.reviews.some(r=>r.id===id)?id:'easy';setActiveFolder(folderForReview(review));buildFolders();finalQuestionSet='';let r=data.reviews.find(r=>r.id===review);buildFamilyIndex();buildOrderIndex();$('#chem-family').innerHTML='<option value="">All concepts</option>';for(const f of r.families||[])$('#chem-family').add(new Option(f.title,f.id));$('#review-title').textContent=r.title;$('#periodic-container').hidden=!chemExams.has(review);document.body.classList.toggle('periodic-open',chemExams.has(review)&&!!document.querySelector('#periodic-container details[open]'));document.querySelectorAll('#status option[data-chemistry]').forEach(o=>o.hidden=!chemExams.has(review));$('#course-label').textContent=reviewDisplayTitle(review)||r.course;document.querySelectorAll('[data-review]').forEach(b=>{b.classList.toggle('active',b.dataset.review===review);b.setAttribute('aria-pressed',String(b.dataset.review===review))});$('#topic').innerHTML='<option value="">All topics</option>';let topics=sortSections([...new Set([...currentQuestions(),...data.guides.filter(q=>inReview(q))].map(q=>sectionOf(q)))]);for(let s of topics)$('#topic').add(new Option(data.topics[s]||s,s));$('#status').value='all';$('#search').value='';document.querySelectorAll('#status option[data-exam3]').forEach(o=>o.hidden=review!=='chapter15');document.querySelectorAll('#status option[data-engr-exam2]').forEach(o=>o.hidden=review!=='engr-exam2');$('#status option[value="chem-final-notes"]').hidden=review!=='chem-final'&&review!==EPIC;document.querySelectorAll('#status option[data-chem-epic]').forEach(o=>o.hidden=review!==EPIC);$('#status option[value="extension"]').hidden=review!=='chapter14';$('#status option[value="new"]').hidden=review!=='chapter14';$('#status option[value="exam"]').hidden=review!=='chapter14';$('#status option[value="mcq"]').hidden=!currentQuestions().some(q=>q.choices);$('#status option[value="frq"]').hidden=!['engr-module-8-9','chapter15','final-review',MATH_308_EXAM_1].includes(review);$('#status option[value="coding"]').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#engr-downloads').hidden=!['engr-module-8-9','engr-exam2'].includes(review);$('#status option[value="conceptual"]').hidden=!chemExams.has(review);$('#status option[value="wir56"]').hidden=review!=='chapter14';$('#status option[value="graphs"]').hidden=review!=='chapter14';$('#status option[value="linear"]').hidden=review!=='chapter14';tab=r.defaultTab||(r.guidesOnly?'guides':'questions');$('#search').placeholder=r.guidesOnly?'Search guides, formulas, or concepts…':'Search questions or topics…';document.body.classList.toggle('guides-only',!!r.guidesOnly);order=null;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===tab));try{localStorage.setItem('practice-selected-review',review)}catch{}history.replaceState(null,'','?review='+review);markUnit();render()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(isBlindTest()&&b.dataset.tab==='answers')return;tab=b.dataset.tab;if(review==='final-review'&&tab!=='guides'&&filterValues('#topic').some(unit=>!currentQuestions().some(q=>sectionOf(q)===unit)))$('#topic').value='';updateUnitUrl();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x===b));render()});$('#search').oninput=()=>{clearRoundState();render()};$('#topic').onchange=()=>{updateUnitUrl();render()};$('#status').onchange=()=>{if(chemExams.has(review))updateUnitUrl();render()};$('#shuffle').onclick=()=>{order=currentQuestions().map(q=>q.id);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()};$('#list').onclick=async e=>{const guideUnit=e.target.closest('[data-guide-unit]');if(guideUnit){$('#topic').value=guideUnit.dataset.guideUnit;updateUnitUrl();render();window.scrollTo({top:0});return}if(e.target.closest('#test-footer-submit')){submitTest();return}if(e.target.closest('#test-footer-wrong')){toggleTestWrongOnly();return}if(e.target.closest('#test-footer-new')){$('#start-practice-round')?.click();return}if(e.target.closest('#test-footer-end')){$('#end-practice-round')?.click();return}let card=e.target.closest('[data-id]');if(!card)return;let id=card.dataset.id;const strike=e.target.closest('.choice-strike');if(strike){const idx=Number(strike.dataset.strike),q=data.questions.find(x=>x.id===id);if(q){state[id]||={};const cur=new Set(crossedChoices(q));if(cur.has(idx))cur.delete(idx);else cur.add(idx);state[id].choiceVersion=q.choiceVersion;state[id].crossed=[...cur];const on=cur.has(idx),letter=String.fromCharCode(65+idx);strike.setAttribute('aria-pressed',String(on));strike.title=on?'Restore option '+letter:'Cross out option '+letter;strike.setAttribute('aria-label',strike.title);strike.closest('.mcq-row')?.classList.toggle('crossed',on);save()}return}const copy=e.target.closest('.copy-problem');if(copy){await copyProblem(id,copy);return}if(e.target.closest('.open-guide')){openGuideForQuestion(id);return}if(e.target.closest('.bookmark')){state[id]||={};state[id].saved=!state[id].saved;save();let b=card.querySelector('.bookmark');b.classList.toggle('on',state[id].saved);b.textContent=state[id].saved?'★ Saved':'☆ Save';b.setAttribute('aria-pressed',String(state[id].saved));if(tab==='saved')render()}if(e.target.closest('.reveal')){if(isBlindTest())return;let a=card.querySelector('.answer'),b=card.querySelector('.reveal');a.hidden=!a.hidden;b.textContent=a.hidden?'Reveal answer':'Hide answer';b.setAttribute('aria-expanded',String(!a.hidden));if(!a.hidden)gradeAttempt(card,data.questions.find(q=>q.id===id))}};$('#list').oninput=e=>{if(!e.target.matches('[data-draft]'))return;let id=e.target.closest('[data-id]').dataset.id;state[id]||={};state[id].draft=e.target.value;save()};$('#list').onchange=e=>{if(e.target.matches('[data-hide-question-labels]')){setQuestionLabelsHidden(e.target.checked);return}if(e.target.matches('[data-draft]'))return;let card=e.target.closest('[data-id]');if(!card)return;state[card.dataset.id]||={};if(e.target.matches('[data-choice]')){clearAttempt(card);state[card.dataset.id].choiceVersion=data.questions.find(q=>q.id===card.dataset.id)?.choiceVersion;state[card.dataset.id].choices=[...card.querySelectorAll('[data-choice]:checked')].map(el=>Number(el.dataset.choice));save();return}if(roundIds?.includes(card.dataset.id)){if(e.target.checked)roundReviewed.add(card.dataset.id);else roundReviewed.delete(card.dataset.id)}state[card.dataset.id].done=e.target.checked;save();if(filterValues('#status').some(s=>s==='done'||s==='todo'))render()};$('#export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=url;a.download='practice-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('#import').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(!s||Array.isArray(s)||typeof s!=='object')throw Error();for(let q of data.questions)if(s[q.id]&&typeof s[q.id]==='object')state[q.id]={done:!!s[q.id].done,saved:!!s[q.id].saved,mistake:s[q.id].mistake===true,lastResult:s[q.id].lastResult,...(q.kind==='frq'||q.kind==='coding'?{draft:typeof s[q.id].draft==='string'?s[q.id].draft:''}:{}),...(q.choices?{choices:validChoices(q,!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].choices:[]),crossed:validChoices({...q,multiple:true},!q.choiceVersion||s[q.id].choiceVersion===q.choiceVersion?s[q.id].crossed:[]),choiceVersion:q.choiceVersion}:{})};save();render()}catch{alert('Choose a valid progress file exported from this site.')}e.target.value=''};
 const questionDataReady=fetch('data.json?v=math-308-quick-ivps-2026-12-13').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;initializePolsChoiceShuffle();buildFolders();document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>chooseUnit(b.dataset.review,b.dataset.unit||''));let saved;try{saved=localStorage.getItem('practice-selected-review')}catch{}const params=new URLSearchParams(location.search);if(!params.get('review')){showHome();return}setReview(params.get('review'));if(review==='final-review'&&FINAL_QUESTION_SETS.has(params.get('set'))){finalQuestionSet=params.get('set');updateUnitUrl();render()}if(params.get('tab')==='guides'&&data.guides.some(g=>inReview(g))){tab='guides';document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));render()}if(review==='engr-exam2'&&params.get('set')==='everything'){$('#status').value='engr-everything';render()}if(review==='chapter15'&&['exam3-new','exam3-source'].includes(params.get('set'))){$('#status').value=params.get('set');render()}if(chemExams.has(review)&&params.get('set')==='chem-figures'){$('#status').value='chem-figures';$('#status').onchange()}if(review===EPIC){if(EPIC_LINK_SETS.includes(params.get('set')))$('#status').value=params.get('set');if([...$('#chem-family').options].some(o=>o.value&&o.value===params.get('family')))$('#chem-family').value=params.get('family');updateUnitUrl();render()}if(params.get('unit')&&[...$('#topic').options].some(o=>o.value===params.get('unit'))){$('#topic').value=params.get('unit');updateUnitUrl();render()}if(review==='chapter14'){const sets={'quiz-challenge-oct12':'new','exam-practice-oct13':'exam','wir56-practice':'wir56','level-curves':'graphs','linear-approximation':'linear'};const selectedSet=params.get('set');if(sets[selectedSet]){$('#status').value=sets[selectedSet];history.replaceState(null,'','?review=chapter14&set='+selectedSet);render()}}}).catch(()=>$('#list').innerHTML='<div class="empty">The review could not load. Please refresh to try again.</div>');
-const sidebarToggle=$('#sidebar-toggle');function setSidebar(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);$('#sidebar').hidden=collapsed;sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');try{localStorage.setItem('practice-sidebar-collapsed',String(collapsed))}catch{}}let sidebarCollapsed=false;try{const sc=localStorage.getItem('practice-sidebar-collapsed');sidebarCollapsed=sc===null?(typeof window!=='undefined'&&window.innerWidth<=900):sc==='true'}catch{}setSidebar(sidebarCollapsed);sidebarToggle.onclick=()=>setSidebar(!$('#sidebar').hidden);
+const sidebarToggle=$('#sidebar-toggle');function setSidebar(collapsed){document.body.classList.toggle('sidebar-collapsed',collapsed);if($('#sidebar')){$('#sidebar').hidden=false;$('#sidebar').setAttribute?.('aria-hidden',String(collapsed));try{$('#sidebar').inert=collapsed}catch{}}sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');try{localStorage.setItem('practice-sidebar-collapsed',String(collapsed))}catch{}}let sidebarCollapsed=false;try{const sc=localStorage.getItem('practice-sidebar-collapsed');sidebarCollapsed=sc===null?(typeof window!=='undefined'&&window.innerWidth<=900):sc==='true'}catch{}setSidebar(sidebarCollapsed);sidebarToggle.onclick=()=>setSidebar(!document.body.classList.contains('sidebar-collapsed'));
+if(typeof document!=='undefined'&&document.addEventListener){
+ document.addEventListener('click',e=>{
+  if(typeof window!=='undefined'&&window.innerWidth<=900&&!document.body.classList.contains('sidebar-collapsed')){
+   if(!e.target?.closest?.('#sidebar,#sidebar-toggle'))setSidebar(true);
+  }
+ });
+}
 
 
 const activeFolderKey='practice-active-folder-v1';
@@ -318,7 +325,8 @@ function buildFolders(){
  const unitButtons=(id,label)=>{const sections=sortSections([...new Set([...data.questions,...data.guides].filter(q=>inReview(q,id)).map(q=>sectionOf(q,id)))],id);return `<div class="unit-list"><button class="course" data-review="${id}" data-unit="">${esc(label)}</button>`+sections.map(s=>`<button class="course unit" data-review="${id}" data-unit="${esc(s)}">${esc(data.topics[s]||s)}</button>`).join('')+'</div>'};
  let bodyHtml='';
  if(folder.integrals){
-  bodyHtml=`<details class="subject-folder" open><summary>${esc(folder.title)}</summary><div class="folder-body"><div class="unit-list">${folder.integrals.map(([id,label])=>`<button class="course" data-review="${esc(id)}">${esc(label)}</button>`).join('')}</div></div></details>`;
+  const keepOpen=!document.body.classList?.contains?.('home-view');
+  bodyHtml=`<details class="subject-folder"${keepOpen?' open':''}><summary>${esc(folder.title)}</summary><div class="folder-body"><div class="unit-list">${folder.integrals.map(([id,label])=>`<button class="course" data-review="${esc(id)}">${esc(label)}</button>`).join('')}</div></div></details>`;
  }else{
   bodyHtml=folder.subjects.map(([name,units])=>{
    if(!units.length)return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body"><p class="sidebar-empty">No practice sets added yet.</p></div></details>`;
@@ -869,6 +877,7 @@ async function startProgressSync(){
    hasQuestion:id=>id===PLANNER_SYNC_ID||!!data?.questions.some(q=>q.id===id),
    whenReady:()=>questionDataReady,
    onSession:uid=>{
+    updateHeaderGoogleButton(!!uid);
     try{localStorage.setItem(syncPreference,String(!!uid))}catch{}
     const nextKey=uid?guestProgressKey+':'+uid:guestProgressKey;
     const nextPlannerKey=uid?guestPlannerKey+':'+uid:guestPlannerKey;
@@ -908,6 +917,42 @@ async function startProgressSync(){
   $('#sync-status').textContent='Sync unavailable. Progress is saved on this device.';
   progressSyncStarted=false;
  }
+}
+function updateHeaderGoogleButton(signedIn){
+ const btn=$('#header-google-btn');
+ if(!btn)return;
+ btn.classList?.toggle?.('signed-in',!!signedIn);
+ const label=btn.querySelector?.('.header-google-label');
+ if(label)label.textContent=signedIn?'Synced':'Sign in';
+ const title=signedIn?'Synced with Google — click to manage':'Sign in with Google';
+ btn.setAttribute?.('aria-label',title);
+ btn.setAttribute?.('title',title);
+}
+if($('#header-google-btn')){
+ $('#header-google-btn').onclick=async()=>{
+  const btn=$('#header-google-btn');
+  if(btn.classList?.contains?.('signed-in')){
+   $('#settings-dialog')?.showModal?.();
+   startProgressSync();
+   return;
+  }
+  btn.disabled=true;
+  try{
+   await startProgressSync();
+   if($('#sync-sign-out')&&!$('#sync-sign-out').hidden){
+    updateHeaderGoogleButton(true);
+    return;
+   }
+   const signInBtn=$('#sync-sign-in');
+   if(signInBtn&&!signInBtn.hidden&&signInBtn.onclick){
+    signInBtn.click();
+   }else{
+    $('#settings-dialog')?.showModal?.();
+   }
+  }finally{
+   btn.disabled=false;
+  }
+ };
 }
 try{if(localStorage.getItem(syncPreference)==='true')startProgressSync()}catch{}
 
@@ -1187,9 +1232,9 @@ function monthCalendarHtml(todayKey,examsByDate){
    ${selSummary}
   </section>`;
 }
+const homeFolderOpen={'2026 First Semester':true,'2026 Second Semester':true,'Daily Integrals':true};
 function examFormHtml(){
- if(!plannerFormState)return '';
- const f=plannerFormState;
+ const f=plannerFormState||{mode:'add',title:'',date:plannerSelectedDay||localDateKey(),time:'',reviewId:'',notes:''};
  const options=['<option value="">No linked review</option>',...allLinkableReviews().map(r=>`<option value="${escapeHtml(r.id)}"${r.id===f.reviewId?' selected':''}>${escapeHtml(r.label)}</option>`)].join('');
  return `
   <form id="exam-form" class="exam-form">
@@ -1201,20 +1246,12 @@ function examFormHtml(){
    </div>
    <label class="exam-notes-field"><span>Notes (optional)</span><input type="text" id="exam-notes" maxlength="300" placeholder="Room, chapters, or focus topics" value="${escapeHtml(f.notes||'')}"></label>
    <div class="exam-form-actions">
-    <button type="submit" class="primary-action">${f.mode==='edit'?'Save changes':'Save exam'}</button>
+    <button type="submit" id="exam-submit-btn" class="primary-action">${f.mode==='edit'?'Save changes':'Save exam'}</button>
     <button type="button" class="ghost-action" data-exam-cancel="1">Cancel</button>
    </div>
   </form>`;
 }
-function showHome(){
- const wasHome=!!document.body.classList?.contains?.('home-view');
- document.body.classList.add('home-view');
- if(!wasHome){
-  try{if(typeof location!=='undefined'&&location.search)history.replaceState?.(null,'',location.pathname)}catch{}
-  window.scrollTo?.(0,0);
- }
- if($('#course-label'))$('#course-label').textContent='Study Hub';
- const home=$('#home-page');if(!home)return;
+function buildHomePlannerHtml(){
  const todayKey=localDateKey();
  const streak=computeStreakStats(todayKey);
  const nextExamInfo=getNextExam(todayKey);
@@ -1222,6 +1259,149 @@ function showHome(){
  for(const ex of plannerState.exams){
   const list=examsByDate.get(ex.date)||[];list.push(ex);examsByDate.set(ex.date,list);
  }
+ const streakCardHtml=`
+  <section class="planner-card streak-card">
+   <div class="planner-card-head">
+    <h3>Study Streak</h3>
+    <span class="streak-pill">${streak.streak} day${streak.streak===1?'':'s'}</span>
+   </div>
+   <p class="streak-summary"><strong>${streak.weekDays} of 7</strong> days studied this week</p>
+   <div class="week-strip" role="list" aria-label="This week study activity">
+    ${streak.week.map(d=>`<div role="listitem" class="week-day${d.done?' done':''}${d.isToday?' today':''}${d.isFuture?' future':''}" title="${escapeHtml(formatShortDate(d.key))}: ${d.count} actions"><span class="week-day-label">${d.label}</span><span class="week-day-dot">${d.done?'✓':''}</span></div>`).join('')}
+   </div>
+  </section>`;
+ const nextExamStripHtml=nextExamInfo?`
+  <div class="next-exam-banner">
+   <div class="next-exam-banner-top">
+    <span class="next-exam-eyebrow">Next Exam</span>
+    <span class="countdown-badge${nextExamInfo.daysLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(nextExamInfo.daysLeft))}</span>
+   </div>
+   <div class="next-exam-title">${escapeHtml(nextExamInfo.exam.title)}</div>
+   <div class="next-exam-date">${escapeHtml(formatExamWhen(nextExamInfo.exam))}</div>
+   ${nextExamInfo.exam.notes?`<p class="next-exam-notes">${escapeHtml(nextExamInfo.exam.notes)}</p>`:''}
+   <div class="next-exam-actions">
+    ${nextExamInfo.exam.reviewId?`<button type="button" class="primary-action" data-exam-study="${escapeHtml(nextExamInfo.exam.reviewId)}">Study ${escapeHtml(reviewDisplayTitle(nextExamInfo.exam.reviewId))} →</button>`:''}
+    <a class="gcal-link" href="${escapeHtml(formatGCalUrl(nextExamInfo.exam))}" target="_blank" rel="noopener noreferrer">Add to Google Calendar ↗</a>
+   </div>
+  </div>`:`
+  <div class="next-exam-banner next-exam-empty">
+   <p class="muted-note">Add your upcoming exam dates to track countdowns, link reviews, and export to Google Calendar.</p>
+  </div>`;
+ const examRowsHtml=plannerState.exams.length?plannerState.exams.map(ex=>{
+  const dLeft=Math.round((parseLocalDate(ex.date)-parseLocalDate(todayKey))/86400000);
+  return `
+   <article class="exam-item${dLeft<0?' past':''}">
+    <div class="exam-item-main">
+     <div class="exam-item-top">
+      <strong>${escapeHtml(ex.title)}</strong>
+      <span class="exam-days-chip${dLeft>=0&&dLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(dLeft))}</span>
+     </div>
+     <div class="exam-item-meta">${escapeHtml(formatExamWhen(ex))}${ex.reviewId?` · ${escapeHtml(reviewDisplayTitle(ex.reviewId))}`:''}</div>
+    </div>
+    <div class="exam-item-actions">
+     ${ex.reviewId?`<button type="button" class="mini-link-btn" data-exam-study="${escapeHtml(ex.reviewId)}">Study →</button>`:''}
+     <a class="mini-gcal-link" href="${escapeHtml(formatGCalUrl(ex))}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">GCal ↗</a>
+     <button type="button" class="mini-link-btn" data-exam-edit="${escapeHtml(ex.id)}">Edit</button>
+     <button type="button" class="mini-link-btn danger" data-exam-delete="${escapeHtml(ex.id)}">Remove</button>
+    </div>
+   </article>`;
+ }).join(''):'<p class="muted-note">No exams scheduled yet.</p>';
+ return `
+  ${streakCardHtml}
+  ${monthCalendarHtml(todayKey,examsByDate)}
+  <section class="planner-card exams-hub-card">
+   <div class="planner-card-head exams-hub-head">
+    <h3>Exams & Schedule</h3>
+    <button type="button" id="toggle-exam-form-btn" class="mini-add-btn${plannerFormState?' is-open':''}" data-planner-toggle-form="add" aria-expanded="${!!plannerFormState}">${plannerFormState?'Close':'+ Add exam'}</button>
+   </div>
+   ${nextExamStripHtml}
+   <div id="exam-form-collapse" class="exam-form-collapse${plannerFormState?' is-open':''}" aria-hidden="${!plannerFormState}">
+    <div class="exam-form-collapse-inner">${examFormHtml()}</div>
+   </div>
+   <div class="exam-schedule-subhead">Scheduled exams</div>
+   <div class="exam-list">${examRowsHtml}</div>
+   <p class="gcal-sync-note">Google Calendar links open prefilled events directly. Automatic calendar import can be added later as an explicit opt-in.</p>
+  </section>`;
+}
+function syncExamFormUI(focusInput=false){
+ const wrap=document.getElementById('exam-form-collapse');
+ const toggleBtn=document.getElementById('toggle-exam-form-btn');
+ if(!wrap){refreshHomePlanner();return}
+ const isOpen=!!plannerFormState;
+ wrap.classList?.toggle?.('is-open',isOpen);
+ wrap.setAttribute?.('aria-hidden',String(!isOpen));
+ if(toggleBtn){
+  toggleBtn.classList?.toggle?.('is-open',isOpen);
+  toggleBtn.setAttribute?.('aria-expanded',String(isOpen));
+  toggleBtn.textContent=isOpen?'Close':'+ Add exam';
+ }
+ if(plannerFormState){
+  const f=plannerFormState;
+  const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v??''};
+  setVal('exam-title',f.title||'');
+  setVal('exam-date',f.date||localDateKey());
+  setVal('exam-time',f.time||'');
+  setVal('exam-review',f.reviewId||'');
+  setVal('exam-notes',f.notes||'');
+  const sub=document.getElementById('exam-submit-btn');
+  if(sub)sub.textContent=f.mode==='edit'?'Save changes':'Save exam';
+  if(focusInput)setTimeout(()=>document.getElementById('exam-title')?.focus?.(),80);
+ }
+}
+function bindExamFormSubmit(){
+ const home=$('#home-page');if(!home)return;
+ const form=home.querySelector?.('#exam-form');
+ if(!form)return;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const title=(home.querySelector('#exam-title')?.value||'').trim();
+  const date=(home.querySelector('#exam-date')?.value||'').trim();
+  if(!title||!date)return;
+  const time=(home.querySelector('#exam-time')?.value||'').trim();
+  const reviewId=(home.querySelector('#exam-review')?.value||'').trim();
+  const notes=(home.querySelector('#exam-notes')?.value||'').trim();
+  const now=Date.now();
+  const entry=normalizeExam({
+   id:plannerFormState?.mode==='edit'?plannerFormState.id:undefined,
+   title,date,time,reviewId,notes,updatedAt:now
+  });
+  if(!entry)return;
+  if(plannerFormState?.mode==='edit'){
+   plannerState.exams=sortExams(plannerState.exams.map(x=>x.id===entry.id?entry:x));
+  }else{
+   plannerState.exams=sortExams([...plannerState.exams,entry]);
+  }
+  plannerState.examsUpdatedAt=now;plannerState.updatedAt=now;
+  plannerSelectedDay=entry.date;
+  plannerMonth=entry.date.slice(0,7);
+  plannerFormState=null;
+  savePlannerData(true);
+  refreshHomePlanner();
+ };
+}
+function refreshHomePlanner(){
+ const col=$('#home-page')?.querySelector?.('.home-planner-col');
+ if(!col){showHome();return}
+ col.innerHTML=buildHomePlannerHtml();
+ bindExamFormSubmit();
+}
+function showHome(){
+ const wasHome=!!document.body.classList?.contains?.('home-view');
+ document.body.classList.add('home-view');
+ if(!wasHome){
+  try{if(typeof location!=='undefined'&&location.search)history.replaceState?.(null,'',location.pathname)}catch{}
+  window.scrollTo?.(0,0);
+  document.querySelectorAll('#sidebar [data-review]').forEach(b=>{
+   b.classList?.remove?.('active');
+   b.setAttribute?.('aria-pressed','false');
+  });
+  document.querySelectorAll('#subject-folders details[open]').forEach(d=>{d.open=false});
+  if(typeof window!=='undefined'&&window.innerWidth<=900)setSidebar(true);
+ }
+ if($('#course-label'))$('#course-label').textContent='Study Hub';
+ const home=$('#home-page');if(!home)return;
+ const todayKey=localDateKey();
+ const nextExamInfo=getNextExam(todayKey);
  const subjectProgress=ids=>{
   const unique=new Set();
   for(const q of data?.questions||[]){if(ids.some(rid=>inReview(q,rid)))unique.add(q.id)}
@@ -1289,55 +1469,6 @@ function showHome(){
  const intReviewed=intUnique.filter(id=>state[id]?.done).length;
  const intTotal=intUnique.length;
  const intPct=intTotal?Math.round((intReviewed/intTotal)*100):0;
- const streakCardHtml=`
-  <section class="planner-card streak-card">
-   <div class="planner-card-head">
-    <h3>Study Streak</h3>
-    <span class="streak-pill">${streak.streak} day${streak.streak===1?'':'s'}</span>
-   </div>
-   <p class="streak-summary"><strong>${streak.weekDays} of 7</strong> days studied this week</p>
-   <div class="week-strip" role="list" aria-label="This week study activity">
-    ${streak.week.map(d=>`<div role="listitem" class="week-day${d.done?' done':''}${d.isToday?' today':''}${d.isFuture?' future':''}" title="${escapeHtml(formatShortDate(d.key))}: ${d.count} actions"><span class="week-day-label">${d.label}</span><span class="week-day-dot">${d.done?'✓':''}</span></div>`).join('')}
-   </div>
-  </section>`;
- const nextExamHtml=nextExamInfo?`
-  <section class="planner-card next-exam-card">
-   <div class="planner-card-head">
-    <h3>Next Exam</h3>
-    <span class="countdown-badge${nextExamInfo.daysLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(nextExamInfo.daysLeft))}</span>
-   </div>
-   <div class="next-exam-title">${escapeHtml(nextExamInfo.exam.title)}</div>
-   <div class="next-exam-date">${escapeHtml(formatExamWhen(nextExamInfo.exam))}</div>
-   ${nextExamInfo.exam.notes?`<p class="next-exam-notes">${escapeHtml(nextExamInfo.exam.notes)}</p>`:''}
-   <div class="next-exam-actions">
-    ${nextExamInfo.exam.reviewId?`<button type="button" class="primary-action" data-exam-study="${escapeHtml(nextExamInfo.exam.reviewId)}">Study ${escapeHtml(reviewDisplayTitle(nextExamInfo.exam.reviewId))} →</button>`:''}
-    <a class="gcal-link" href="${escapeHtml(formatGCalUrl(nextExamInfo.exam))}" target="_blank" rel="noopener noreferrer">Add to Google Calendar ↗</a>
-   </div>
-  </section>`:`
-  <section class="planner-card next-exam-card next-exam-empty">
-   <div class="planner-card-head"><h3>Next Exam</h3></div>
-   <p class="muted-note">Add your upcoming exam dates to track countdowns and jump straight into practice.</p>
-   <button type="button" class="primary-action" data-planner-toggle-form="add">+ Add your first exam</button>
-  </section>`;
- const examRowsHtml=plannerState.exams.length?plannerState.exams.map(ex=>{
-  const dLeft=Math.round((parseLocalDate(ex.date)-parseLocalDate(todayKey))/86400000);
-  return `
-   <article class="exam-item${dLeft<0?' past':''}">
-    <div class="exam-item-main">
-     <div class="exam-item-top">
-      <strong>${escapeHtml(ex.title)}</strong>
-      <span class="exam-days-chip${dLeft>=0&&dLeft<=3?' soon':''}">${escapeHtml(daysBadgeText(dLeft))}</span>
-     </div>
-     <div class="exam-item-meta">${escapeHtml(formatExamWhen(ex))}${ex.reviewId?` · ${escapeHtml(reviewDisplayTitle(ex.reviewId))}`:''}</div>
-    </div>
-    <div class="exam-item-actions">
-     ${ex.reviewId?`<button type="button" class="mini-link-btn" data-exam-study="${escapeHtml(ex.reviewId)}">Study →</button>`:''}
-     <a class="mini-gcal-link" href="${escapeHtml(formatGCalUrl(ex))}" target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">GCal ↗</a>
-     <button type="button" class="mini-link-btn" data-exam-edit="${escapeHtml(ex.id)}">Edit</button>
-     <button type="button" class="mini-link-btn danger" data-exam-delete="${escapeHtml(ex.id)}">Remove</button>
-    </div>
-   </article>`;
- }).join(''):'<p class="muted-note">No exams scheduled yet.</p>';
  home.innerHTML=`
   <div class="home-shell">
    <div class="home-header">
@@ -1347,15 +1478,15 @@ function showHome(){
    ${continueCardHtml}
    <div class="home-dashboard">
     <div class="home-subjects-col">
-     <details class="home-folder" open>
+     <details class="home-folder" data-folder-key="2026 First Semester"${homeFolderOpen['2026 First Semester']?' open':''}>
       <summary>2026 First Semester</summary>
       <div class="home-folder-content home-subjects">${subjectCards(firstSemesterSubjects)}</div>
      </details>
-     <details class="home-folder" open>
+     <details class="home-folder" data-folder-key="2026 Second Semester"${homeFolderOpen['2026 Second Semester']?' open':''}>
       <summary>2026 Second Semester</summary>
       <div class="home-folder-content home-subjects">${subjectCards(secondSemesterSubjects)}</div>
      </details>
-     <details class="home-folder" open>
+     <details class="home-folder" data-folder-key="Daily Integrals"${homeFolderOpen['Daily Integrals']?' open':''}>
       <summary>Daily Integrals</summary>
       <div class="home-folder-content home-subjects">
        <section class="home-subject">
@@ -1365,29 +1496,24 @@ function showHome(){
          <div class="home-progress-track"><div class="home-progress-fill" style="width:${intPct}%"></div></div>
         </div>
         <div class="home-subject-reviews">
-         <button type="button" class="home-review-btn" data-home-review="easy">Easy</button>
-         <button type="button" class="home-review-btn" data-home-review="medium">Medium</button>
+         <button data-home-review="easy">Easy</button>
+         <button data-home-review="medium">Medium</button>
         </div>
        </section>
       </div>
      </details>
     </div>
     <div class="home-planner-col" role="complementary" aria-label="Study planner and calendar">
-     ${streakCardHtml}
-     ${nextExamHtml}
-     ${monthCalendarHtml(todayKey,examsByDate)}
-     <section class="planner-card exams-list-card">
-      <div class="planner-card-head">
-       <h3>Exam Schedule</h3>
-       <button type="button" class="mini-add-btn" data-planner-toggle-form="add">+ Add exam</button>
-      </div>
-      ${examFormHtml()}
-      <div class="exam-list">${examRowsHtml}</div>
-      <p class="gcal-sync-note">Google Calendar links open prefilled events directly. Automatic calendar import can be added later as an explicit opt-in.</p>
-     </section>
+     ${buildHomePlannerHtml()}
     </div>
    </div>
   </div>`;
+ home.addEventListener?.('toggle',e=>{
+  const d=e.target;
+  if(d?.classList?.contains?.('home-folder')&&d.dataset?.folderKey){
+   homeFolderOpen[d.dataset.folderKey]=!!d.open;
+  }
+ },true);
  home.onclick=e=>{
   const revBtn=e.target?.closest?.('[data-home-review]');
   if(revBtn){setReview(revBtn.dataset.homeReview);return}
@@ -1403,24 +1529,24 @@ function showHome(){
     const dt=new Date(cy,cm-1+step,1);
     plannerMonth=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
    }
-   showHome();return;
+   refreshHomePlanner();return;
   }
   const dayBtn=e.target?.closest?.('[data-cal-day]');
-  if(dayBtn){plannerSelectedDay=dayBtn.dataset.calDay;showHome();return}
+  if(dayBtn){plannerSelectedDay=dayBtn.dataset.calDay;refreshHomePlanner();return}
   const addOnDayBtn=e.target?.closest?.('[data-add-on-day]');
   if(addOnDayBtn){
    plannerFormState={mode:'add',title:'',date:addOnDayBtn.dataset.addOnDay,time:'',reviewId:'',notes:''};
-   showHome();return;
+   syncExamFormUI(true);return;
   }
   if(e.target?.closest?.('[data-planner-toggle-form]')){
    plannerFormState=plannerFormState?null:{mode:'add',title:'',date:plannerSelectedDay||todayKey,time:'',reviewId:'',notes:''};
-   showHome();return;
+   syncExamFormUI(!!plannerFormState);return;
   }
-  if(e.target?.closest?.('[data-exam-cancel]')){plannerFormState=null;showHome();return}
+  if(e.target?.closest?.('[data-exam-cancel]')){plannerFormState=null;syncExamFormUI(false);return}
   const editBtn=e.target?.closest?.('[data-exam-edit]');
   if(editBtn){
    const found=plannerState.exams.find(x=>x.id===editBtn.dataset.examEdit);
-   if(found){plannerFormState={mode:'edit',...found};showHome()}
+   if(found){plannerFormState={mode:'edit',...found};syncExamFormUI(true)}
    return;
   }
   const delBtn=e.target?.closest?.('[data-exam-delete]');
@@ -1429,36 +1555,8 @@ function showHome(){
    plannerState.exams=plannerState.exams.filter(x=>x.id!==targetId);
    const now=Date.now();plannerState.examsUpdatedAt=now;plannerState.updatedAt=now;
    if(plannerFormState?.id===targetId)plannerFormState=null;
-   savePlannerData(true);showHome();return;
+   savePlannerData(true);refreshHomePlanner();return;
   }
  };
- const form=home.querySelector?.('#exam-form');
- if(form){
-  form.onsubmit=e=>{
-   e.preventDefault();
-   const title=(home.querySelector('#exam-title')?.value||'').trim();
-   const date=(home.querySelector('#exam-date')?.value||'').trim();
-   if(!title||!date)return;
-   const time=(home.querySelector('#exam-time')?.value||'').trim();
-   const reviewId=(home.querySelector('#exam-review')?.value||'').trim();
-   const notes=(home.querySelector('#exam-notes')?.value||'').trim();
-   const now=Date.now();
-   const entry=normalizeExam({
-    id:plannerFormState?.mode==='edit'?plannerFormState.id:undefined,
-    title,date,time,reviewId,notes,updatedAt:now
-   });
-   if(!entry)return;
-   if(plannerFormState?.mode==='edit'){
-    plannerState.exams=sortExams(plannerState.exams.map(x=>x.id===entry.id?entry:x));
-   }else{
-    plannerState.exams=sortExams([...plannerState.exams,entry]);
-   }
-   plannerState.examsUpdatedAt=now;plannerState.updatedAt=now;
-   plannerSelectedDay=entry.date;
-   plannerMonth=entry.date.slice(0,7);
-   plannerFormState=null;
-   savePlannerData(true);
-   showHome();
-  };
- }
+ bindExamFormSubmit();
 }

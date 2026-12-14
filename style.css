@@ -882,10 +882,16 @@ aside,#sidebar{
   bottom:0;
   z-index:45;
   width:var(--sidebar-w);
+  justify-content:flex-start !important;
+  align-items:stretch;
   transform:translateX(0);
   opacity:1;
   visibility:visible;
   transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease,visibility .28s;
+}
+#subject-folders{
+  flex:0 0 auto !important;
+  justify-content:flex-start;
 }
 body.sidebar-collapsed aside,
 body.sidebar-collapsed #sidebar{

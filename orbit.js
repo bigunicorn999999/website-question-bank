@@ -1,3 +1,10 @@
+const orbitPalettes={
+ default:{name:'Default',stars:['#79baff','#e4a0ff','#ffc880'],planets:['#69dcff','#ff996c','#6ceac9','#b8a2ff','#ff8ac7']},
+ mono:{name:'Black & white',stars:['#ffffff','#dddddd','#adadad'],planets:['#e6e6e6','#a6a6a6','#ffffff','#c2c2c2','#989898']},
+ aurora:{name:'Aurora',stars:['#54ffc4','#73d4ff','#c2ff7d'],planets:['#73fada','#7ac3ff','#c1ff98','#46f3fd','#93ffa5']},
+ solar:{name:'Solar flare',stars:['#ff9d52','#ff6153','#ffe284'],planets:['#ffe198','#ff725b','#ffb567','#ff927d','#ffcc48']},
+ violet:{name:'Ultraviolet',stars:['#c29aff','#ff88de','#9586ff'],planets:['#b294ff','#ff8dc3','#e2acff','#918bff','#ff9bff']}
+};
 function mountOrbit(options){
  const controller=new AbortController(),{signal}=controller;
  const listen=(el,event,fn)=>el.addEventListener(event,fn,{signal});
@@ -5,7 +12,7 @@ function mountOrbit(options){
  const body=document.body,home=get('#home-page');
  const layer=document.createElement('div');
  layer.id='cosmos';
- layer.innerHTML='<canvas id="star-field" aria-label="Interactive universe. Choose a semester, course or review using the navigator."></canvas>';
+ layer.innerHTML='<div id="map-bounds" aria-hidden="true"></div><canvas id="star-field" aria-label="Interactive universe. Choose a semester, course or review using the navigator."></canvas>';
  body.prepend(layer);
  const panel=document.createElement('div');panel.id='mission';
  const icons={
@@ -34,26 +41,25 @@ function mountOrbit(options){
  body.append(panel);
  const ui=s=>panel.querySelector(s);
  const canvas=get('#star-field');
- const palette=['#69dcff','#ff996c','#6ceac9','#b8a2ff','#ff8ac7'];
  const flat=[];
  const systems=[firstSemesterSubjects,secondSemesterSubjects,[['Daily Integrals · Daily',['easy','medium']]]].map((subjects,i)=>{
-  const system={name:['Semester I','Semester II','Daily Integrals'][i],color:['#79baff','#e4a0ff','#ffc880'][i],children:[],key:flat.length};
+  const system={name:['Semester I','Semester II','Daily Integrals'][i],children:[],key:flat.length};
   flat.push(system);
   for(const [j,[label,ids]] of subjects.entries()){
    const [title,code]=label.split(' · ');
-   const planet={name:i===2?'Integrals':title,code,children:[],key:flat.length,color:palette[j],empty:!ids.length};
+   const planet={name:i===2?'Integrals':title,code,children:[],key:flat.length,empty:!ids.length};
    // Easy and Medium are separate planets in the daily system.
    if(i===2){
     ids.forEach((id,k)=>{
-     const p={name:k?'Medium':'Easy',code:k?'Medium':'Easy',children:[],key:flat.length,color:palette[k]};
+     const p={name:k?'Medium':'Easy',code:k?'Medium':'Easy',children:[],key:flat.length};
      system.children.push(p);flat.push(p);
-     const moon={id,name:p.name+' integrals',color:palette[k],key:flat.length};p.children.push(moon);flat.push(moon);
+     const moon={id,name:p.name+' integrals',key:flat.length};p.children.push(moon);flat.push(moon);
     });
     continue;
    }
    system.children.push(planet);flat.push(planet);
-   ids.forEach((id,k)=>{
-    const moon={id,color:palette[k%palette.length],key:flat.length};
+   ids.forEach(id=>{
+    const moon={id,key:flat.length};
     planet.children.push(moon);flat.push(moon);
    });
   }
@@ -105,8 +111,17 @@ function mountOrbit(options){
   }
   hud();
  }
- const universe=createUniverse(canvas,systems,select,directory,signal);
+ const universe=createUniverse(canvas,systems,select,directory,signal,get('#map-bounds'));
  function sync(){
+  const palette=orbitPalettes[options.palette]||orbitPalettes.default;
+  document.documentElement.dataset.orbitPalette=options.palette||'default';
+  systems.forEach((s,i)=>{
+   s.color=palette.stars[i];
+   s.children.forEach((planet,j)=>{
+    planet.color=palette.planets[j%palette.planets.length];
+    planet.children.forEach((moon,k)=>moon.color=palette.planets[k%palette.planets.length]);
+   });
+  });
   reading=!body.classList.contains('home-view');
   if(reading)plan=false;
   body.classList.toggle('orbit-plan',plan);
@@ -208,6 +223,7 @@ function mountOrbit(options){
   document.querySelectorAll('.orbit-hidden').forEach(c=>c.classList.remove('orbit-hidden'));
   fold.replaceWith(tools);[layer,panel,back,pager].forEach(el=>el.remove());
   body.classList.remove('orbit-nav','orbit-plan','space-off');delete body.dataset.immersion;
+  delete document.documentElement.dataset.orbitPalette;
   if(reading)setSidebar(originalSidebar,false);
  };
 }

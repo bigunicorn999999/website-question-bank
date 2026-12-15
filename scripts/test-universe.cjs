@@ -27,7 +27,7 @@ function check(width,height,reduced){
    children:[{name:'Chapter 15',color:'#ffaaff'}]}]
  }));
  let review;
- const galaxy=scope.createUniverse(canvas,systems,n=>n.level===2?review=n:galaxy.fly(n),()=>{},ctl.signal);
+ const galaxy=scope.createUniverse(canvas,systems,n=>n?.level===2?review=n:galaxy.fly(n),()=>{},ctl.signal);
  const advance=(count=48)=>{
   for(let n=0;n<count;n++){
    const work=Array.from(queue.values());queue.clear();clock+=33;
@@ -40,8 +40,29 @@ function check(width,height,reduced){
   const event={pointerId:1,clientX:label.x,clientY:label.y,button:0};
   handlers.pointerdown(event);handlers.pointerup(event);advance();
  }
+ const course=systems[0].children[0];
+ function distance(){
+  const angle=course.angle;
+  advance(10);
+  return Math.abs(Math.atan2(Math.sin(course.angle-angle),Math.cos(course.angle-angle)));
+ }
  advance();
+ const fast=distance();
  tap('Semester I');assert.equal(galaxy.current,systems[0]);
+ const slow=distance();
+ if(reduced)assert.equal(fast+slow,0);
+ else {
+  assert(fast>.45,'A planet should cover about half a radian in a third of a second');
+  assert(slow>0&&slow<fast*.15,'The selected system slows down');
+  assert(systems[1].children[0].rate>.99,'Other systems keep their speed');
+ }
+ const blank={pointerId:1,clientX:4,clientY:5,button:0};
+ handlers.pointerdown(blank);handlers.pointermove({...blank,clientX:36});handlers.pointerup({...blank,clientX:36});
+ assert.equal(galaxy.current,systems[0],'A drag must not leave the semester');
+ handlers.pointerdown(blank);handlers.pointerup(blank);
+ assert.equal(galaxy.current,null,'A single tap in empty space should return home');
+ advance();assert(Math.abs(distance()-fast)<.01,'The overview regains its speed');
+ tap('Semester I');
  tap('MATH 251');assert.equal(galaxy.current,systems[0].children[0]);
  tap('Chapter 15');assert.equal(review.name,'Chapter 15');
  galaxy.zoom(.55);advance();assert.equal(galaxy.current,systems[0]);
@@ -59,4 +80,4 @@ function check(width,height,reduced){
  ctl.abort();assert.equal(queue.size,0,'Theme change should stop the animation loop');
 }
 check(1080,650,false);check(380,630,true);check(768,860,false);
-console.log('PASS: map, planet and review taps, pinch, zoom out, motion settings, resize, teardown');
+console.log('PASS: orbital speeds, empty-space exit, drag, map, planet and review taps, pinch, zoom out, motion settings, resize, teardown');

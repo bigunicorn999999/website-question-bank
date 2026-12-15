@@ -1,6 +1,6 @@
 // Perspective orrery. All three levels share a world coordinate system.
 // The camera locks onto a moving parent during flight, including while zooming.
-function createUniverse(canvas, systems, onSelect, onLevel, signal) {
+function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  const ctx=canvas.getContext('2d');
  const tau=Math.PI*2, cos=Math.cos, sin=Math.sin;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -12,25 +12,28 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
  const camera={...origin,yaw:0,pitch:0,zoom:1};
  const goal={...camera};
  let focus=null,width=1,height=1,scale=1,time=0,frame=0,last=0;
- let hits=[],hover=null,mode='map',paused=false,dirty=true,visible=true;
+ let hits=[],hover=null,cursor=null,mode='map',paused=false,dirty=true,visible=true;
+ let skyWidth=1,skyHeight=1,left=0,top=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const pointers=new Map();
  let gesture=null;
  const listen=(target,event,fn,opts={})=>target.addEventListener(event,fn,{...opts,signal});
  const narrow=()=>width<height*.92;
  function resize(){
-  width=canvas.clientWidth||1;height=canvas.clientHeight||1;
+  skyWidth=canvas.clientWidth||1;skyHeight=canvas.clientHeight||1;
+  width=viewport?.clientWidth||skyWidth;height=viewport?.clientHeight||skyHeight;
+  left=viewport?.offsetLeft||0;top=viewport?.offsetTop||0;
   const dpr=Math.min(devicePixelRatio||1,1.8);
-  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  canvas.width=Math.round(skyWidth*dpr);canvas.height=Math.round(skyHeight*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);wake();
  }
- const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+ const observer=new ResizeObserver(resize);observer.observe(canvas);if(viewport)observer.observe(viewport);resize();
  const nodes=[];
  systems.forEach((sys,i)=>{
   sys.level=0;sys.index=i;nodes.push(sys);
   sys.children.forEach((planet,j)=>{
    Object.assign(planet,{parent:sys,level:1,phase:[3.38,5.54,1.09,4.38,.25][j]+.41*i,
-    orbit:i===2?68+j*24:68+25*j,tilt:[.47,-.87,.77,-.5,.9][j],turn:[.45,-.22,.62,-.68,-.4][j],speed:(j%2?-1:1)*(.113-j*.012)});
+    orbit:i===2?68+j*24:68+25*j,tilt:[.47,-.87,.77,-.5,.9][j],turn:[.45,-.22,.62,-.68,-.4][j],speed:(j%2?-1:1)*(1.66-j*.17),rate:1});
    nodes.push(planet);
    planet.children.forEach((moon,k)=>{
     Object.assign(moon,{parent:planet,level:2,phase:k*tau/planet.children.length+.23,orbit:7.6+(k%3)*2.25,
@@ -43,11 +46,16 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   const a=r*cos(t),b=r*sin(t);
   return {x:center.x+a*cos(turn)-b*sin(tilt)*sin(turn),y:center.y+a*sin(turn)+b*sin(tilt)*cos(turn),z:center.z+b*cos(tilt)};
  }
- function positions(){
+ function positions(dt){
   const roots=narrow()?[[-27,-235,0],[32,33,-34],[-30,253,10]]:[[-214,-52,20],[215,-48,-64],[12,157,22]];
   for(const n of nodes){
    if(!n.parent){[n.x,n.y,n.z]=roots[n.index];continue}
-   n.angle=n.phase+n.speed*time;
+   // Integrate phase to avoid jumping when the user enters or leaves a system.
+   if(n.level===1){
+    const selected=focus===n.parent||focus?.parent===n.parent;
+    n.rate+=((selected ? .09 : 1)-n.rate)*(1-Math.exp(-dt*8));
+   }
+   n.angle=((n.angle??n.phase)+n.speed*(n.rate??1)*dt)%tau;
    Object.assign(n,point(n.parent,n.orbit,n.angle,n.tilt,n.turn));
   }
  }
@@ -62,7 +70,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
  function fly(n,reset=true){
   focus=n||null;
   if(reset){goal.yaw=0;goal.pitch=0;goal.zoom=1;goal.x=goal.y=0}
-  hover=null;dirty=true;onLevel(focus);
+  cursor=hover=null;dirty=true;onLevel(focus);
  }
  function halo(x,y,r,color,alpha=1){
   const g=ctx.createRadialGradient(x,y,0,x,y,r);
@@ -78,16 +86,22 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.stroke();ctx.globalAlpha=1;
  }
  function orbit(n,alpha){
-  const path=[];
-  for(let k=0;k<=100;k++)path.push(project(point(n.parent,n.orbit,n.angle+tau*k/100,n.tilt,n.turn)));
-  stroke(path,n.color,.9,alpha*.4);
-  for(let k=0;k<6;k++){
-   const trail=[];
-   for(let j=0;j<=4;j++)trail.push(project(point(n.parent,n.orbit,n.angle-(k*4+j)*.034*Math.sign(n.speed),n.tilt,n.turn)));
-   stroke(trail,n.color,1.6,alpha*(6-k)*.091);
+  const path=[],sign=Math.sign(n.speed);
+  for(let k=0;k<=128;k++)path.push(project(point(n.parent,n.orbit,n.angle-sign*tau*k/128,n.tilt,n.turn)));
+  const moon=n.level===2;
+  stroke(path,n.color,.85,alpha*(moon ? .12 : .055));
+  const length=moon?18:Math.round(20+24*n.rate);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(let k=0;k<length;k+=2){
+   const trail=path.slice(k,k+3),strength=(1-k/length)**1.75;
+   stroke(trail,n.color,3+6*strength,alpha*.13*strength);
+   stroke(trail,n.color,.6+2.2*strength,alpha*.87*strength);
+   if(k<8)stroke(trail,'#ffffff',1,alpha*.65*(1-k/8));
   }
+  ctx.restore();
  }
  function sky(){
+  const width=skyWidth,height=skyHeight;
   ctx.clearRect(0,0,width,height);
   ctx.globalCompositeOperation='lighter';
   const wrap=x=>x-Math.floor(x);
@@ -120,8 +134,10 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   const {x,y}=p;
   ctx.save();ctx.translate(x,y);
   ctx.globalCompositeOperation='lighter';
-  halo(0,0,r*(star?5.7:4),n.color,alpha*(hot?.92:.54));
-  halo(0,0,r*1.82,n.color,alpha*.88);
+  const pulse=star?1+.04*sin(2*time+n.index):1;
+  halo(0,0,r*(star?8.5:5.8)*pulse,n.color,alpha*(hot?.94:.64));
+  halo(0,0,r*3.25,n.color,alpha*.76);
+  halo(0,0,r*1.85,'#ffffff',alpha*.66);
   if(star){
    for(let i=0;i<42;i++){
     const a=i*2.4+.018*time;
@@ -131,8 +147,8 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   }
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=alpha;
   const surface=ctx.createRadialGradient(-r*.26,-r*.32,0,0,0,r);
-  surface.addColorStop(0,'#ffffff');surface.addColorStop(star?.53:.26,star?'#fffdf5':n.color);
-  surface.addColorStop(.92,star?n.color:'#111b39');surface.addColorStop(1,n.color);
+  surface.addColorStop(0,'#ffffff');surface.addColorStop(star?.68:.38,'#fffefe');
+  surface.addColorStop(.88,n.color);surface.addColorStop(1,'#ffffff');
   ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.fillStyle=surface;ctx.fill();
   ctx.strokeStyle=n.color;ctx.lineWidth=1.2;ctx.stroke();
   if(hot||focus===n){
@@ -164,6 +180,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
  function scene(){
   sky();hits=[];
   if(mode==='subtle')return;
+  ctx.save();ctx.translate(left,top);
   const draw=[],area=[];
   if(!focus){
    const links=systems.map(project);
@@ -199,12 +216,16 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   for(const {n,p,r,alpha} of draw){
    drawBody(n,p,r,alpha);
    const d=Math.max(15,r+4);
-   hits.push({n,x:p.x-d,y:p.y-d,w:2*d,h:2*d});
+   if(!focus||focus===n||focus===n.parent)hits.push({n,x:p.x-d,y:p.y-d,w:2*d,h:2*d});
    area.push({x:p.x-r,y:p.y-r,w:2*r,h:2*r});
   }
   if(mode==='map'){
    draw.sort((a,b)=>Number(b.n===hover)-Number(a.n===hover)||a.n.level-b.n.level);
    for(const {n,p,r} of draw)if(n===hover||n===focus||(!focus&&!n.level)||n.parent===focus)label(n,p,r,area);
+   if(cursor){
+    hover=at(...cursor);
+    canvas.style.cursor=hover?'pointer':'grab';
+   }
    if(hover){
     const title=hover.name+(hover.empty?' · Coming soon':'');
     ctx.font='600 13px "Segoe UI",sans-serif';
@@ -213,14 +234,19 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
     ctx.fillStyle=hover.color;ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(title,width/2,18,w-18);
    }
   }
+  ctx.restore();
  }
  function step(stamp){
   const dt=Math.min(.06,(stamp-last)/1000||.016);
-  if(dt<.022&&!dirty){frame=requestAnimationFrame(step);return}
+  if(dt<.014&&!dirty){frame=requestAnimationFrame(step);return}
   last=stamp;
   const motion=!paused&&!reduce.matches&&mode!=='subtle';
-  if(motion&&!hover&&!pointers.size)time+=dt;
-  positions();
+  const delta=motion&&!pointers.size?dt:0;
+  const tracking=focus?.level===1&&Number.isFinite(focus.x)?{x:focus.x,y:focus.y,z:focus.z}:null;
+  time+=delta;
+  positions(delta);
+  // Move with the selected planet so its motion doesn't push the moons off center.
+  if(tracking)for(const axis of ['x','y','z'])camera[axis]+=focus[axis]-tracking[axis];
   const base=focus?.level===1?Math.min(width/33,height/28):focus?Math.min(width/428,height/370):narrow()?Math.min(width/425,height/735):Math.min(width/875,height/555);
   const target=focus||origin;
   const k=reduce.matches?1:1-Math.exp(-dt*6);
@@ -234,11 +260,11 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
   scale=camera.zoom;
   if(dirty||moving||motion){scene();dirty=false}
   frame=0;
-  if(visible&&mode!=='off'&&((motion&&!hover)||moving))frame=requestAnimationFrame(step);
+  if(visible&&mode!=='off'&&(motion||moving))frame=requestAnimationFrame(step);
  }
  function wake(){dirty=true;if(!frame&&visible&&mode!=='off'&&!signal.aborted)frame=requestAnimationFrame(step)}
  function at(x,y){return hits.slice().reverse().find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)?.n}
- function coords(e){const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+ function coords(e){const b=canvas.getBoundingClientRect();return [e.clientX-b.left-left,e.clientY-b.top-top]}
  function zoom(factor,x=width/2,y=height/2){
   goal.zoom=clamp(goal.zoom*factor,.5,4);
   if(goal.zoom<.67&&focus)fly(focus.parent);
@@ -253,13 +279,13 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
  listen(canvas,'pointerdown',e=>{
   canvas.setPointerCapture(e.pointerId);
   const pos=coords(e);pointers.set(e.pointerId,pos);
-  gesture={start:pos,moved:pointers.size>1,pan:e.shiftKey||e.button===2};
+  gesture={start:pos,target:at(...pos),moved:pointers.size>1,pan:e.shiftKey||e.button===2};
  });
  const span=()=>{const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])};
  listen(canvas,'pointermove',e=>{
   const [x,y]=coords(e),old=pointers.get(e.pointerId);
   if(!old){
-   hover=at(x,y);canvas.style.cursor=hover?'pointer':'grab';
+   cursor=[x,y];hover=at(x,y);canvas.style.cursor=hover?'pointer':'grab';
   }else if(pointers.size===2){
    const before=span();pointers.set(e.pointerId,[x,y]);if(before>1)zoom(span()/before,x,y);
   }else{
@@ -273,15 +299,15 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal) {
  });
  listen(canvas,'pointerup',e=>{
   pointers.delete(e.pointerId);
-  if(gesture&&!gesture.moved&&e.button===0){
-   const n=at(...coords(e));
-   if(n)onSelect(n);
+  if(gesture&&!gesture.moved&&e.button===0&&!gesture.pan){
+   if(gesture.target)onSelect(gesture.target);
+   else if(focus?.level===0)onSelect(null);
   }
   if(!pointers.size)gesture=null;
-  hover=null;wake();
+  cursor=hover=null;wake();
  });
  listen(canvas,'pointercancel',()=>{pointers.clear();gesture=null;wake()});
- listen(canvas,'pointerleave',()=>{hover=null;wake()});
+ listen(canvas,'pointerleave',()=>{cursor=hover=null;wake()});
  listen(canvas,'contextmenu',e=>e.preventDefault());
  listen(canvas,'dblclick',e=>{if(!at(...coords(e)))fly(focus?.parent);wake()});
  listen(document,'visibilitychange',()=>{visible=!document.hidden;wake()});

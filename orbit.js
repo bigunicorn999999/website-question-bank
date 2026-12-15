@@ -25,13 +25,26 @@ function mountOrbit(options){
   back:'M20 12H4m7-7-7 7 7 7'
  };
  const svg=name=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
- panel.innerHTML=`<div class="flight-nav">
+ panel.innerHTML=`<div class="flight-nav" id="orbit-navigation" role="navigation" aria-label="Orbit">
+   <div class="flight-head">
    <button class="orbit-brand" data-act="overview"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="11"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-38 20 20)"/><circle cx="33" cy="7" r="2.6" fill="currentColor"/></svg>ORBIT</button>
    <div class="pilot"><button data-act="overview">${svg('globe')} Universe</button><button data-act="planner">${svg('date')} Planner</button></div>
-   <div class="scroll-map" aria-label="Solar systems"></div>
+   </div>
+   <div class="flight-track">
+    <svg class="crescent-rim" viewBox="0 0 100 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
+     <defs><linearGradient id="crescent-light" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".2" stop-color="currentColor" stop-opacity=".65"/>
+      <stop offset=".5" stop-color="currentColor"/><stop offset=".8" stop-color="currentColor" stop-opacity=".65"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+     </linearGradient></defs>
+     <path d="M74 0 Q-30 500 74 1000" stroke="url(#crescent-light)" vector-effect="non-scaling-stroke"/>
+     <path d="M74 0 Q-30 500 74 1000 Q-55 500 74 0" fill="url(#crescent-light)" opacity=".12"/>
+    </svg>
+    <div class="scroll-map" aria-label="Solar systems"></div>
+   </div>
    <button class="jump-resume" data-act="resume"></button>
   </div>
-  <button class="nav-control" data-act="nav" aria-label="Toggle navigation">${svg('list')}</button>
+  <button class="nav-control" data-act="nav" aria-label="Toggle navigation" aria-controls="orbit-navigation">${svg('list')}</button>
   <div class="route-path"></div>
   <div class="map-hud">
    <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button></div>
@@ -69,10 +82,14 @@ function mountOrbit(options){
  let plan=options.inPlanner,reading=!body.classList.contains('home-view');
  const originalSidebar=body.classList.contains('sidebar-collapsed');
  const esc=escapeHtml;
+ const scroll=ui('.scroll-map');
+ const crescent=createCrescentNav(scroll,systems,flat,signal);
+ const curved=()=>options.sidebar==='crescent';
  function setNav(open){
   body.classList.toggle('orbit-nav',open);
   ui('.nav-control').setAttribute('aria-expanded',String(open));
   ui('.flight-nav').inert=!open;
+  if(curved()&&open)crescent.layout();
  }
  function hud(){
   if(!data)return;
@@ -98,7 +115,11 @@ function mountOrbit(options){
   const crumb=(n)=>`<button data-node="${n.key}">${esc(n.name)}</button>`;
   ui('.route-path').innerHTML=plan?`<button data-act="overview">${svg('back')} Universe</button> / Planner`:
    `<button data-act="overview">Universe</button>${trail.map(n=>' / '+crumb(n)).join('')}`;
-  const scroll=ui('.scroll-map');
+  if(curved()){
+   crescent.render(focus);
+   hud();
+   return;
+  }
   const oldScroll=scroll.scrollTop;
   scroll.innerHTML=systems.map(s=>`<section><button class="sys-title" style="--orb:${s.color}" data-node="${s.key}" aria-pressed="${trail.includes(s)}"><i></i>${s.name}<span>${s.children.filter(n=>!n.empty).length}</span></button>
    ${s.children.map(p=>`<button class="planet-row" data-node="${p.key}" aria-pressed="${focus===p}" style="--orb:${p.color}" ${p.empty?'disabled':''}>
@@ -113,6 +134,10 @@ function mountOrbit(options){
  }
  const universe=createUniverse(canvas,systems,select,directory,signal,get('#map-bounds'));
  function sync(){
+  body.classList.toggle('orbit-crescent',curved());
+  for(const button of panel.querySelectorAll('.pilot button')){
+   button.setAttribute('aria-pressed',String(plan===(button.dataset.act==='planner')));
+  }
   const palette=orbitPalettes[options.palette]||orbitPalettes.default;
   document.documentElement.dataset.orbitPalette=options.palette||'default';
   systems.forEach((s,i)=>{
@@ -137,13 +162,13 @@ function mountOrbit(options){
   if(reading)showHome();
   plan=false;sync();
  }
- function select(node){
+ function select(node,fromTree=false){
   if(node?.empty)return;
   if(node?.id){
    setReview(node.id);setSidebar(true,false);window.scrollTo(0,0);sync();return;
   }
   mapView();universe.fly(node);
-  if(narrow.matches)setNav(false);
+  if(narrow.matches&&!fromTree)setNav(false);
  }
  function run(action){
   switch(action){
@@ -165,7 +190,12 @@ function mountOrbit(options){
  }
  listen(panel,'click',e=>{
   const button=e.target.closest('button');if(!button||!data)return;
-  if(button.dataset.node!==undefined)select(flat[+button.dataset.node]);else run(button.dataset.act);
+  if(button.dataset.node!==undefined){
+   const node=flat[+button.dataset.node];
+   if(curved()&&scroll.contains(button)&&!node.id){
+    if(crescent.toggle(node))select(node,true);
+   }else select(node);
+  }else run(button.dataset.act);
  });
  listen(document,'keydown',e=>{
   if(get('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -176,7 +206,12 @@ function mountOrbit(options){
   if(!reading&&!plan&&['+','=','-'].includes(e.key))run(e.key==='-'?'minus':'plus');
  });
  listen(narrow,'change',()=>setNav(!narrow.matches));
- listen(document,'orbit-options',e=>{options=e.detail;sync()});
+ listen(document,'orbit-options',e=>{
+  const changed=options.sidebar!==e.detail.sidebar;
+  options=e.detail;
+  if(changed)crescent.reset();
+  sync();
+ });
  const changes=new MutationObserver(()=>{
   const active=!body.classList.contains('home-view');
   if(active!==reading){if(active)setSidebar(true,false);sync()}
@@ -222,8 +257,132 @@ function mountOrbit(options){
   controller.abort();[changes,refresh,mirror,redraw].forEach(o=>o.disconnect());
   document.querySelectorAll('.orbit-hidden').forEach(c=>c.classList.remove('orbit-hidden'));
   fold.replaceWith(tools);[layer,panel,back,pager].forEach(el=>el.remove());
-  body.classList.remove('orbit-nav','orbit-plan','space-off');delete body.dataset.immersion;
+  body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent');delete body.dataset.immersion;
   delete document.documentElement.dataset.orbitPalette;
   if(reading)setSidebar(originalSidebar,false);
  };
+}
+
+function createCrescentNav(scroll,systems,flat,signal){
+ const expanded=new Set([systems[0].key]);
+ let rows=[],lastFocus,frame=0,active=false;
+ const byKey=new Map();
+ const rowFor=node=>byKey.get(node?.key);
+ const nodeFor=button=>flat[Number(button.dataset.node)];
+ const esc=escapeHtml;
+
+ // Sample the same parabola as the SVG rim. Use untransformed offsets so
+ // measuring the next frame never feeds the previous translation back in.
+ function position(){
+  frame=0;
+  const height=scroll.clientHeight;
+  if(!height)return;
+  const start=scroll.scrollTop;
+  const offsets=rows.map(row=>row.offsetHeight?row.offsetTop+row.offsetHeight/2-start:null);
+  offsets.forEach((y,i)=>{
+   if(y===null||y< -80||y>height+80)return;
+   const t=Math.max(-1,Math.min(1,2*y/height-1));
+   rows[i].style.setProperty('--arc-x',(22+52*t*t).toFixed(2)+'px');
+  });
+ }
+ function layout(){
+  if(active&&!frame&&!signal.aborted)frame=requestAnimationFrame(position);
+ }
+ function reset(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;active=false;rows=[];lastFocus=undefined;byKey.clear();
+ }
+ const size=new ResizeObserver(layout);
+ size.observe(scroll);
+ scroll.addEventListener('scroll',layout,{passive:true,signal});
+ signal.addEventListener('abort',()=>{reset();size.disconnect()},{once:true});
+
+ function branch(n){
+  const group=n.children?.length>0;
+  const code=n.level===1&&n.name!==n.code?n.code:'';
+  const detail=n.empty?'Coming soon':code;
+  const name=n.empty?n.code:n.name;
+  return `<button class="arc-item depth-${n.level}" data-node="${n.key}"
+    ${group?`aria-controls="arc-group-${n.key}"`:''} ${n.empty?'disabled':''}>
+    <i aria-hidden="true"></i>
+    <span>${esc(name)}${detail?`<small>${esc(detail)}</small>`:''}</span>
+    ${group?'<b aria-hidden="true"></b>':''}
+    <svg viewBox="0 0 210 12" preserveAspectRatio="none" fill="none" aria-hidden="true">
+     <path d="M1 1 Q72 18 209 2" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+    </svg>
+   </button>${group?`<div id="arc-group-${n.key}" role="group" aria-label="${esc(name)}">${n.children.map(branch).join('')}</div>`:''}`;
+ }
+ function disclose(node){
+  const row=rowFor(node);
+  if(!row||!node.children?.length)return;
+  const open=expanded.has(node.key);
+  row.setAttribute('aria-expanded',String(open));
+  row.nextElementSibling.hidden=!open;
+  row.nextElementSibling.inert=!open;
+ }
+ function toggle(node){
+  if(expanded.has(node.key))expanded.delete(node.key);
+  else expanded.add(node.key);
+  disclose(node);
+  layout();
+  return expanded.has(node.key);
+ }
+ function render(focus){
+  if(!active){
+   active=true;
+   scroll.innerHTML=systems.map(branch).join('');
+   rows=Array.from(scroll.querySelectorAll('.arc-item'));
+   rows.forEach(row=>byKey.set(nodeFor(row).key,row));
+   scroll.scrollTop=0;
+  }
+  // Reveal a destination selected on the map without reopening manually
+  // collapsed branches on palette, planner or progress updates.
+  const changed=focus!==lastFocus;
+  if(changed&&focus){
+   expanded.add(focus.key);
+   if(focus.parent)expanded.add(focus.parent.key);
+  }
+  lastFocus=focus;
+  for(const row of rows){
+   const n=nodeFor(row);
+   row.style.setProperty('--orb',n.color);
+   if(n.level<2)row.setAttribute('aria-pressed',String(n===focus||n===focus?.parent));
+   disclose(n);
+  }
+  const selected=rowFor(focus);
+  if(changed&&selected&&scroll.clientHeight){
+   const y=selected.offsetTop-scroll.scrollTop;
+   if(y<0||y+selected.offsetHeight+80>scroll.clientHeight)scroll.scrollTop=selected.offsetTop-48;
+  }
+  layout();
+ }
+ scroll.addEventListener('keydown',e=>{
+  if(!active||e.altKey||e.ctrlKey||e.metaKey)return;
+  const item=e.target.closest('.arc-item');
+  if(!item)return;
+  const n=nodeFor(item);
+  const visible=rows.filter(b=>!b.disabled&&!b.closest('[hidden]'));
+  const i=visible.indexOf(item);
+  let target;
+  switch(e.key){
+   case 'ArrowDown':target=visible[i+1];break;
+   case 'ArrowUp':target=visible[i-1];break;
+   case 'Home':target=visible[0];break;
+   case 'End':target=visible.at(-1);break;
+   case 'ArrowRight':
+    if(n.children?.length){
+     if(!expanded.has(n.key))toggle(n);
+     else target=visible[i+1];
+    }
+    break;
+   case 'ArrowLeft':
+    if(expanded.has(n.key))toggle(n);
+    else target=rowFor(n.parent);
+    break;
+   default:return;
+  }
+  e.preventDefault();
+  target?.focus();
+ },{signal});
+ return {render,toggle,layout,reset};
 }

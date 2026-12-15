@@ -2,6 +2,7 @@
 (() => {
  const root=document.documentElement, picker=document.querySelector('#skin-options');
  const immersion=document.querySelector('#immersion'),pause=document.querySelector('#pause-space');
+ const sidebar=document.querySelector('#orbit-sidebar');
  const layouts={classic:()=>()=>{},orbit:mountOrbit,shanshui:mountShanshui};
  function load(key,fallback){try{return localStorage.getItem('study-ui-'+key)||fallback}catch{return fallback}}
  function save(key,value){try{localStorage.setItem('study-ui-'+key,value)}catch{}}
@@ -15,8 +16,13 @@
   `<button type="button" data-palette="${key}" aria-pressed="${key===palette}"><span aria-hidden="true">${p.stars.map(c=>`<i style="--sample:${c}"></i>`).join('')}</span>${p.name}</button>`
  ).join('');
  document.querySelector('#orbit-options').prepend(colors);
- const settings=()=>({immersion:immersion.value,paused:pause.checked,palette});
+ sidebar.value=load('orbit-sidebar','original')==='crescent'?'crescent':'original';
+ const settings=()=>({immersion:immersion.value,paused:pause.checked,palette,sidebar:sidebar.value});
  const notify=()=>document.dispatchEvent(new CustomEvent('orbit-options',{detail:settings()}));
+ sidebar.onchange=()=>{
+  save('orbit-sidebar',sidebar.value);
+  notify();
+ };
  colors.onclick=e=>{
   const target=e.target.closest('[data-palette]');
   if(!target)return;

@@ -169,3 +169,102 @@ body .reference-panel {background:var(--surface);border:1px solid var(--edge);bo
  html body {--bottom:0px}
  .map-actions {top:52%;bottom:auto;transform:translateY(-50%)}
 }
+
+/* Optional crescent. The shared controls keep their original layout by default. */
+.flight-head,.flight-track {display:contents}
+.crescent-rim {display:none}
+@media(min-width:821px){
+ body.orbit-crescent.orbit-nav {--side:clamp(314px,25vw,368px)}
+}
+body.orbit-crescent #mission .flight-nav {
+ left:12px;top:12px;bottom:14px;width:calc(var(--side) - 12px);
+ background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ border-radius:0;isolation:isolate
+}
+body.orbit-crescent #mission .flight-nav::after {display:none}
+.orbit-crescent .flight-nav::before {
+ content:'';position:absolute;inset:-12px -6px -14px -12px;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 102% 80% at 0 48%,#05091ac2,#05091787 61%,transparent)
+}
+.orbit-crescent .flight-head {
+ display:flex;align-items:center;flex:none;padding:4px;gap:3px;min-height:46px;
+ border:1px solid #e3f2ff30;border-radius:17px;background:var(--pane-fill);
+ backdrop-filter:blur(15px) saturate(155%);box-shadow:var(--pane-shadow)
+}
+.orbit-crescent #mission .orbit-brand {
+ padding:0 10px;flex:0 0 auto;font-size:14px;letter-spacing:.15em;gap:7px;height:38px
+}
+.orbit-crescent .orbit-brand svg {width:26px;height:26px}
+.orbit-crescent .pilot {
+ flex:1;margin:0;padding:0 0 0 4px;background:none;border:none;border-left:1px solid #ffffff29;
+ border-radius:0;grid-template-columns:1.12fr 1fr;gap:2px
+}
+.orbit-crescent #mission .pilot button {border-radius:12px;font-size:13px;gap:5px;min-width:0}
+.orbit-crescent .pilot svg {width:15px;height:15px}
+.orbit-crescent .flight-track {display:block;position:relative;min-height:0;flex:1;margin:8px 0 4px}
+.orbit-crescent .crescent-rim {
+ display:block;position:absolute;left:0;top:0;width:100px;height:100%;
+ color:var(--ice);filter:drop-shadow(0 0 5px var(--ice));opacity:.76;pointer-events:none
+}
+.orbit-crescent .scroll-map {
+ position:absolute;inset:0;padding:18px 0 24px;overflow-x:hidden;scroll-padding-block:18px;
+ scrollbar-color:rgb(var(--tint)/.3) transparent;
+ mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)
+}
+.orbit-crescent #mission .arc-item {
+ --arc-x:22px;--inset:24px;position:relative;transform:translateX(calc(var(--arc-x) - 12px));
+ width:calc(100% - 74px);padding:11px 22px 12px var(--inset);min-height:48px;
+ text-align:left;text-shadow:0 1px 4px #000,0 0 10px #040714;line-height:1.28;
+ color:#ebf2ff;border-radius:12px;overflow-wrap:anywhere;isolation:isolate
+}
+.orbit-crescent #mission .arc-item.depth-0 {
+ font-size:16px;font-weight:600;letter-spacing:.025em;min-height:60px
+}
+.orbit-crescent #mission .arc-item.depth-1 {--inset:35px;font-size:14px;min-height:54px}
+.orbit-crescent #mission .arc-item.depth-2 {--inset:49px;font-size:13px;color:#c2d3ef;padding-right:6px}
+.orbit-crescent .arc-item small {display:block;font:11px/1.55 var(--mono);letter-spacing:.055em;color:#adbedb}
+.orbit-crescent #mission .arc-item:is([aria-pressed=true],:hover,:focus-visible) {
+ background:linear-gradient(90deg,transparent 3%,color-mix(in srgb,var(--orb) 14%,transparent),transparent);
+ color:var(--orb)
+}
+.orbit-crescent #mission .arc-item:disabled {opacity:.55;cursor:default}
+.orbit-crescent .arc-item i {
+ position:absolute;left:12px;top:50%;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#fff 15%,var(--orb) 74%);box-shadow:0 0 5px 1px var(--orb),0 0 15px 2px var(--orb)
+}
+.orbit-crescent .depth-0 i {width:10px;height:10px}
+.orbit-crescent .depth-2 i {width:4px;height:4px}
+.orbit-crescent .arc-item i::before,.orbit-crescent .arc-item i::after {
+ content:'';position:absolute;top:50%;left:50%;width:340%;height:1px;
+ background:linear-gradient(90deg,transparent,#fffe,transparent);transform:translate(-50%,-50%)
+}
+.orbit-crescent .arc-item i::after {transform:translate(-50%,-50%) rotate(90deg)}
+.orbit-crescent .arc-item svg {
+ position:absolute;pointer-events:none;bottom:0;left:13px;width:calc(100% - 13px);height:11px;
+ color:var(--orb);opacity:.48;mask-image:linear-gradient(90deg,transparent,currentColor 16%,transparent)
+}
+.orbit-crescent .arc-item:is([aria-pressed=true],:hover,:focus-visible) svg {opacity:1;filter:drop-shadow(0 0 3px var(--orb))}
+.orbit-crescent .arc-item b {
+ position:absolute;right:7px;top:calc(50% - 5px);width:7px;height:7px;
+ border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)
+}
+.orbit-crescent [aria-expanded=true] b {transform:rotate(45deg)}
+.orbit-crescent #mission .jump-resume {
+ margin:0 6px 0 26px;padding:12px 17px;background:var(--pane-fill);border-radius:19px;
+ backdrop-filter:blur(14px);box-shadow:var(--pane-shadow)
+}
+@media(max-width:820px){
+ body.orbit-crescent #mission .flight-nav {width:min(357px,calc(100vw - 24px))}
+ .orbit-crescent.orbit-nav .route-path {display:none}
+ .orbit-crescent.orbit-nav #mission .nav-control {left:min(325px,calc(100vw - 56px));top:18px}
+ .orbit-crescent .flight-head {padding-right:46px}
+ .orbit-crescent .flight-nav::before {background:linear-gradient(90deg,#040815ed,#05091acd 78%,#05091a77);box-shadow:0 0 0 100vw #02071666}
+}
+@media(max-width:375px),(min-width:821px) and (max-width:1350px){
+ .orbit-crescent #mission .orbit-brand {font-size:12px;letter-spacing:.075em;gap:4px;padding:0 6px}
+ .orbit-crescent .pilot svg {display:none}
+}
+@media(max-height:490px){
+ .orbit-crescent #mission .jump-resume {margin:0 10px;padding:7px 12px}
+ .orbit-crescent .jump-resume span {display:none}
+}

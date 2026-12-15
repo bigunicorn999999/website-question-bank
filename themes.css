@@ -9,6 +9,6 @@
 #skin-options [data-skin=orbit] i {background:radial-gradient(circle at 74% 34%,white 1px,#ffa470 2px,transparent 7px),radial-gradient(circle at 34% 54%,#fff 3px,#9ccaff 4px,#528fda66 9px,transparent 17px),url("assets/nebula.png") center/cover}
 #settings-dialog #orbit-options {margin-top:14px}
 #settings-dialog #orbit-options label {display:block;padding:0;background:none;border:0;font-size:14px;color:var(--ink)}
-#settings-dialog #immersion {width:100%;margin:7px 0 12px;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+#settings-dialog :is(#immersion,#orbit-sidebar) {width:100%;margin:7px 0 12px;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
 #settings-dialog .pause-option input {width:16px;vertical-align:middle}
 [data-layout=orbit] #settings-dialog fieldset:has(#appearance-mode),[data-layout=orbit] #settings-dialog .bg-pattern-fieldset {display:none}

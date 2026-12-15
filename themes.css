@@ -6,7 +6,9 @@
 #skin-options i {display:block;height:49px;border-radius:4px;margin-bottom:6px;overflow:hidden}
 #skin-options [data-skin=classic] i {background:linear-gradient(90deg,#b6cce9 0 20%,transparent 20%),repeating-linear-gradient(#e0eaf4 0 8px,#fafcff 8px 16px)}
 #skin-options [data-skin=shanshui] i {background:#dbc59c url("assets/river.png") 90% center/cover}
-#skin-options [data-skin=orbit] i {background:radial-gradient(circle at 74% 34%,white 1px,#ffa470 2px,transparent 7px),radial-gradient(circle at 34% 54%,#fff 3px,#9ccaff 4px,#528fda66 9px,transparent 17px),url("assets/nebula.png") center/cover}
+#skin-options [data-skin=orbit] i {position:relative;background:radial-gradient(circle at 82% 24%,#fff 1px,#9ccaff 2px,transparent 5px),radial-gradient(circle at 18% 76%,#fff 1px,#ffbb85 2px,transparent 4px),radial-gradient(ellipse at 50% 52%,rgba(255,159,102,.32),rgba(143,124,255,.16) 44%,transparent 72%),#040712 url("assets/nebula.png") center/cover}
+#skin-options [data-skin=orbit] i::before {content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;transform:translate(-50%,-50%) rotate(-19deg);border-radius:50%;border:1.75px solid #ffb076;box-shadow:0 0 8px #ff9658,inset 0 0 5px #ffe5bd;opacity:.92}
+#skin-options [data-skin=orbit] i::after {content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#020308 58%,#ffd8a6 78%,#ff9a64 94%,transparent 100%);box-shadow:0 0 10px 1px rgba(255,180,115,.65)}
 #settings-dialog #orbit-options {margin-top:14px}
 #settings-dialog #orbit-options label {display:block;padding:0;background:none;border:0;font-size:14px;color:var(--ink)}
 #settings-dialog :is(#immersion,#orbit-sidebar) {width:100%;margin:7px 0 12px;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}

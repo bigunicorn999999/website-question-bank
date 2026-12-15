@@ -89,7 +89,7 @@ function mountOrbit(options){
   body.classList.toggle('orbit-nav',open);
   ui('.nav-control').setAttribute('aria-expanded',String(open));
   ui('.flight-nav').inert=!open;
-  if(curved()&&open)crescent.layout();
+  if(curved()&&open){crescent.layout();requestAnimationFrame(()=>crescent.layout())}
  }
  function hud(){
   if(!data)return;
@@ -133,12 +133,55 @@ function mountOrbit(options){
   hud();
  }
  const universe=createUniverse(canvas,systems,select,directory,signal,get('#map-bounds'));
+ function hexToRgb(hex){
+  const m=String(hex||'').match(/^#?([0-9a-f]{6})$/i);
+  if(!m)return [132,180,255];
+  const n=parseInt(m[1],16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+ }
+ function hexHueDeg(hex){
+  const [r,g,b]=hexToRgb(hex).map(v=>v/255);
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  if(!d)return 215;
+  let h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;
+  return Math.round(((h*60)+360)%360);
+ }
+ function shiftHex(hex,deltaHue){
+  const [r,g,b]=hexToRgb(hex).map(v=>v/255);
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),l=(max+min)/2,d=max-min;
+  if(!d)return hex;
+  const s=d/(1-Math.abs(2*l-1));
+  let h=(max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4)*60;
+  h=((h+deltaHue)%360+360)%360;
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const[r1,g1,b1]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return '#'+[r1+m,g1+m,b1+m].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+ }
+ function clearCustomPaletteVars(){
+  const style=document.documentElement.style;
+  for(const k of ['--ice','--theme-accent','--tint','--sky-filter'])style.removeProperty(k);
+ }
  function sync(){
   body.classList.toggle('orbit-crescent',curved());
   for(const button of panel.querySelectorAll('.pilot button')){
    button.setAttribute('aria-pressed',String(plan===(button.dataset.act==='planner')));
   }
-  const palette=orbitPalettes[options.palette]||orbitPalettes.default;
+  let palette;
+  if(options.palette==='custom'&&options.customColors){
+   const cc=options.customColors;
+   palette={
+    stars:[cc.star,shiftHex(cc.star,45),shiftHex(cc.star,-45)],
+    planets:[cc.planet,cc.accent,shiftHex(cc.planet,50),shiftHex(cc.accent,-45),shiftHex(cc.planet,-55)]
+   };
+   const style=document.documentElement.style;
+   style.setProperty('--ice',cc.accent);
+   style.setProperty('--theme-accent',cc.accent);
+   style.setProperty('--tint',hexToRgb(cc.accent).join(' '));
+   style.setProperty('--sky-filter',`hue-rotate(${Math.round(hexHueDeg(cc.accent)-215)}deg) saturate(1.3)`);
+  }else{
+   clearCustomPaletteVars();
+   palette=orbitPalettes[options.palette]||orbitPalettes.default;
+  }
   document.documentElement.dataset.orbitPalette=options.palette||'default';
   systems.forEach((s,i)=>{
    s.color=palette.stars[i];
@@ -232,31 +275,58 @@ function mountOrbit(options){
  };
  get('.hero').before(back);
  const heading=get('.list-heading');
+ const controlsBar=get('.controls');
+ const focusBtn=document.createElement('button');
+ focusBtn.type='button';
+ focusBtn.id='orbit-focus-btn';
+ focusBtn.className='orbit-focus-btn';
+ focusBtn.textContent='Focus';
+ focusBtn.setAttribute('aria-pressed','false');
+ const shuffleAnchor=get('#reshuffle')||get('#shuffle');
+ if(shuffleAnchor?.after)shuffleAnchor.after(focusBtn);
+ else controlsBar?.append(focusBtn);
  const pager=document.createElement('div');pager.className='orbit-pages';
- pager.innerHTML='<button aria-pressed="false">Focus</button><button aria-label="Previous question">←</button><output></output><button aria-label="Next question">→</button>';
+ pager.innerHTML='<button type="button" aria-label="Previous question">←</button><output></output>';
  heading.append(pager);
+ const cardNext=document.createElement('button');
+ cardNext.type='button';
+ cardNext.className='orbit-card-next';
+ cardNext.innerHTML='Next question <span aria-hidden="true">→</span>';
  let focused=false,current='';
- const [mode,prev,next]=pager.querySelectorAll('button');
+ const [prev]=pager.querySelectorAll('button');
  function pages(step=0){
   const cards=Array.from(get('#list').querySelectorAll('article.card[data-id]'));
-  pager.hidden=!cards.length;
+  focusBtn.hidden=!cards.length||tab==='guides'||tab==='answers';
+  pager.hidden=!cards.length||!focused;
   const i=Math.max(0,Math.min(cards.length-1,Math.max(0,cards.findIndex(c=>c.dataset.id===current))+step));
   current=cards[i]?.dataset.id||'';
   cards.forEach((c,j)=>c.classList.toggle('orbit-hidden',focused&&i!==j));
-  mode.setAttribute('aria-pressed',String(focused));
+  focusBtn.setAttribute('aria-pressed',String(focused));
+  focusBtn.classList.toggle('active',focused);
   const out=pager.querySelector('output');
-  prev.hidden=next.hidden=out.hidden=!focused;
-  out.textContent=(i+1)+' / '+cards.length;next.disabled=i===cards.length-1;prev.disabled=!i;
+  prev.hidden=out.hidden=!focused;
+  out.textContent=(i+1)+' / '+cards.length;prev.disabled=!i;
+  cardNext.hidden=!focused||!cards.length;
+  cardNext.disabled=i>=cards.length-1;
+  const activeCard=cards[i];
+  if(focused&&activeCard){
+   const slot=activeCard.querySelector('.card-bottom')||activeCard;
+   if(cardNext.parentElement!==slot)slot.append(cardNext);
+  }else if(cardNext.parentElement){
+   cardNext.remove();
+  }
   if(step&&current)recordResumeSnapshot(current);
  }
- mode.onclick=()=>{focused=!focused;pages()};
- prev.onclick=()=>pages(-1);next.onclick=()=>pages(1);
+ focusBtn.onclick=()=>{focused=!focused;pages()};
+ prev.onclick=()=>pages(-1);
+ cardNext.onclick=()=>pages(1);
  const redraw=new MutationObserver(()=>pages());redraw.observe(get('#list'),{childList:true});pages();
  setNav(!narrow.matches);if(reading)setSidebar(true,false);sync();
  return ()=>{
   controller.abort();[changes,refresh,mirror,redraw].forEach(o=>o.disconnect());
   document.querySelectorAll('.orbit-hidden').forEach(c=>c.classList.remove('orbit-hidden'));
-  fold.replaceWith(tools);[layer,panel,back,pager].forEach(el=>el.remove());
+  clearCustomPaletteVars();
+  fold.replaceWith(tools);[layer,panel,back,pager,focusBtn,cardNext].forEach(el=>el.remove());
   body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent');delete body.dataset.immersion;
   delete document.documentElement.dataset.orbitPalette;
   if(reading)setSidebar(originalSidebar,false);
@@ -352,7 +422,9 @@ function createCrescentNav(scroll,systems,flat,signal){
   const selected=rowFor(focus);
   if(changed&&selected&&scroll.clientHeight){
    const y=selected.offsetTop-scroll.scrollTop;
-   if(y<0||y+selected.offsetHeight+80>scroll.clientHeight)scroll.scrollTop=selected.offsetTop-48;
+   if(y<0||y+selected.offsetHeight+80>scroll.clientHeight){
+    scroll.scrollTop=Math.max(0,selected.offsetTop-scroll.clientHeight/2+selected.offsetHeight/2);
+   }
   }
   layout();
  }

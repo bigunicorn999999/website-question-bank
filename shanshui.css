@@ -150,6 +150,10 @@ body main nav button[data-tab] {color:var(--muted);font:18px var(--reading);bord
 body main nav button[data-tab].selected {background:none;color:var(--stamp);border-color:currentColor}
 body main nav button[data-tab].selected span {color:var(--stamp)}
 body main .controls {background:none;box-shadow:none;padding:9px 0;margin:0;border:0}
+body main .controls :is(button,select,.search,#strike-control,.multi-filter>summary) {background:var(--surface);border-color:var(--line);color:var(--ink)}
+body main .controls .search {overflow:hidden}
+body main .controls .search input {background:transparent!important;border:0!important;box-shadow:none!important;outline:none;color:var(--ink)}
+body .answer {background:color-mix(in srgb,var(--surface) 88%,var(--paper) 12%);border-top-color:var(--line)}
 body main .list-heading {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
 body #list-title {font:26px var(--reading)}
 .leaf-index {margin-left:auto;max-width:100%;font-size:14px}

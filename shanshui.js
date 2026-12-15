@@ -1,5 +1,9 @@
 // Shanshui — a reading room layered over the shared review and planner engine.
-(() => {
+function mountShanshui({inPlanner=false}={}){
+ const controller=new AbortController();
+ const observers=[];
+ function watch(fn){const observer=new MutationObserver(fn);observers.push(observer);return observer}
+ const oldClose=document.querySelector('#sidebar-close').hidden;
  const one=(s,root=document)=>root.querySelector(s);
  const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
  const home=one('#home-page');
@@ -24,7 +28,7 @@
   one('span',balance).textContent=dark?'Paper':'Ink';
   balance.setAttribute('aria-label',dark?'Switch to paper mode':'Switch to ink mode');
  }
- new MutationObserver(reflectMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+ watch(reflectMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
  reflectMode();balance.onclick=()=>applyAppearance(document.documentElement.dataset.mode==='dark'?'light':'dark');
 
  const modal=document.createElement('dialog');modal.id='scroll-dialog';
@@ -44,7 +48,7 @@
  const txt=escapeHtml;
  const ordinal=n=>String(n).padStart(2,'0');
  const labels=['微積分','化學','實驗','工程','政治','微分方程','積分'];
- let page='library',semester=0;
+ let page=inPlanner?'planner':'library',semester=0;
  const courses=()=>[...firstSemesterSubjects,...secondSemesterSubjects,['Daily Integrals · Practice',['easy','medium']]].filter(([,ids])=>ids.length);
  const bookInfo=([name,ids])=>{
   const [title,code]=name.split(' · ');
@@ -139,7 +143,7 @@
   one('.room-planner',shell).append(planner);
   books();selectPage();
  }
- new MutationObserver(assemble).observe(home,{childList:true});
+ watch(assemble).observe(home,{childList:true});
  if(typeof data!=='undefined'&&data)assemble();
  function visit(dest){
   if(!data)return;
@@ -159,7 +163,7 @@
    setSidebar(true,false);window.scrollTo(0,0);
   }
   if(b.matches('[data-continue-study],[data-exam-study]'))setSidebar(true,false);
- });
+ },{signal:controller.signal});
  const hero=one('.hero');
  const bar=document.createElement('div');bar.className='reading-bar';
  bar.innerHTML=`<button data-return>${icon('back')} Bookshelf</button><button data-outline>${icon('index')} Contents</button>`;
@@ -168,7 +172,7 @@
  const outline=one('[data-outline]',bar);
  outline.setAttribute('aria-controls','sidebar');
  const updateOutline=()=>outline.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')));
- new MutationObserver(updateOutline).observe(document.body,{attributes:true,attributeFilter:['class']});
+ watch(updateOutline).observe(document.body,{attributes:true,attributeFilter:['class']});
  updateOutline();
  outline.onclick=e=>{e.stopPropagation();setSidebar(!document.body.classList.contains('sidebar-collapsed'),false)};
  one('#sidebar-close').hidden=false;
@@ -180,7 +184,7 @@
   sessionFold.hidden=session.hidden;
   if(!one('#end-practice-round').hidden)sessionFold.open=true;
  };
- new MutationObserver(sessionState).observe(session,{subtree:true,attributes:true,attributeFilter:['hidden']});sessionState();
+ watch(sessionState).observe(session,{subtree:true,attributes:true,attributeFilter:['hidden']});sessionState();
  const list=one('#list');
  const jump=document.createElement('select');jump.className='leaf-index';jump.setAttribute('aria-label','Jump to a question');
  one('.list-heading').append(jump);
@@ -195,8 +199,16 @@
   if(card){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'});recordResumeSnapshot(card.dataset.id)}
   jump.value='';
  };
- new MutationObserver(leaves).observe(list,{childList:true});leaves();
+ watch(leaves).observe(list,{childList:true});leaves();
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!one('dialog[open]')&&!document.body.classList.contains('sidebar-collapsed'))setSidebar(true,false);
- });
-})();
+ },{signal:controller.signal});
+ return ()=>{
+  controller.abort();
+  observers.forEach(o=>o.disconnect());
+  sessionFold.replaceWith(session);
+  for(const el of [rail,modal,bar,jump])el.remove();
+  delete home.dataset.room;
+  one('#sidebar-close').hidden=oldClose;
+ };
+}

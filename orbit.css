@@ -1,19 +1,42 @@
 /* Orbit. The canvas owns the map, while the navigator remains keyboard accessible. */
-:root[data-layout=orbit] {
+ :root[data-layout=orbit] {
  color-scheme:dark;--paper:#060914;--surface:#101728;--ink:#f1f4fe;--line:#283249;
- --muted:#adb9cf;--ice:#99dbff;
- --glass:color-mix(in srgb,var(--surface) 86%,transparent);
- --edge:color-mix(in srgb,var(--ice) 24%,transparent);
+ --muted:#adb9cf;--ice:#99dbff;--accent:var(--ice);--theme-accent:var(--ice);
+ --glass-k:0;--void:#010204;
+ --optics:none;
+ --edge:rgb(188 209 230/.21);
  --mono:'Cascadia Mono',Consolas,monospace;
  --tint:132 180 255;--space-filter:none;--sky-filter:none;
- --pane-fill:linear-gradient(122deg,rgb(255 255 255/.115),transparent 28%,rgb(var(--tint)/.035) 68%,rgb(255 255 255/.085)),rgb(7 10 21/.43);
- --pane-shadow:inset 0 1px 0 #ffffff35,inset 1px 0 0 #ffffff0f,inset 0 -1px 0 #ffffff15,inset 0 0 28px rgb(var(--tint)/.06),0 12px 36px #01031245
+ --bevel:inset 0 1px #ffffff18,inset 0 -1px #0009;
+ --brush:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px,#00000012 3px 4px,transparent 4px 7px);
+ --pane-fill:var(--brush),linear-gradient(115deg,#ffffff08,transparent 28%,#ffffff04 65%,transparent),linear-gradient(#151b22,#0a0e13);
+ --pane-shadow:var(--bevel),0 9px 24px #0006;
+ --radius:7px;--key-radius:5px;
+ --field:#060a0fc9;--panel-solid:#0c1118;
+ --tool-line:linear-gradient(90deg,transparent,rgb(var(--tint)/.68),transparent);
+}
+:root[data-orbit-finish=glass] {
+ --glass-k:var(--glass-strength,.65);
+ --optics:blur(calc(4px + 16px * var(--glass-k))) saturate(var(--glass-sat));
+ --glass-sat:calc(100% + 45% * var(--glass-k));
+ --pane-fill:linear-gradient(125deg,#ffffff0d,transparent 54%,rgb(var(--tint)/.045)),rgb(8 14 23 / calc(.27 + .41 * var(--glass-k)));
+ --pane-shadow:inset 0 1px 1px #ffffff2c,inset 0 -1px rgb(var(--tint)/.12),0 12px 30px #0005;
+ --radius:16px;--key-radius:10px;--edge:rgb(207 226 249/.23);
+ --field:#04081266;--panel-solid:rgb(8 13 21/.82);
+}
+:root[data-orbit-finish=minimal] {
+ --pane-fill:rgb(3 6 10/.26);--pane-shadow:none;--edge:#c3d7f223;
+ --field:#090d14a6;--radius:4px;--key-radius:4px;--panel-solid:#080c11;
 }
 :root[data-orbit-palette=mono] {--tint:215 215 215;--ice:#fff;--theme-accent:#eee;--theme-hue:0;--sky-filter:grayscale(1);--space-filter:grayscale(1);--paper:#050505;--surface:#161616;--ink:#fafafa;--line:#353535;--muted:#bbb}
 :root[data-orbit-palette=aurora] {--tint:105 255 199;--ice:#8fffd4;--theme-accent:#73efcb;--theme-hue:165;--sky-filter:hue-rotate(-67deg) saturate(1.45);--paper:#041510;--surface:#0d2624}
 :root[data-orbit-palette=solar] {--tint:255 170 98;--ice:#ffd095;--theme-accent:#ffb579;--theme-hue:26;--sky-filter:hue-rotate(151deg) saturate(1.6);--paper:#160b09;--surface:#271914}
 :root[data-orbit-palette=violet] {--tint:202 145 255;--ice:#e7bbff;--theme-accent:#d0a8ff;--theme-hue:276;--sky-filter:hue-rotate(49deg) saturate(1.55);--paper:#10091b;--surface:#211832}
-[data-orbit-palette=mono] :is(#star-field,.flight-nav,.telemetrics,.map-actions,.instruction,.route-path,.nav-control,.header-right-actions,.planner-card,#sidebar,main>.hero,main>.controls,main>nav) {filter:grayscale(1)}
+:root[data-orbit-palette=crimson] {--tint:255 123 137;--ice:#ff9ea8;--theme-accent:#ff8a97;--theme-hue:352;--sky-filter:hue-rotate(138deg) saturate(1.7);--paper:#18080c;--surface:#2a1319}
+:root[data-orbit-palette=oceanic] {--tint:102 216 255;--ice:#8fe4ff;--theme-accent:#75daff;--theme-hue:202;--sky-filter:hue-rotate(-14deg) saturate(1.5);--paper:#04101a;--surface:#0b1f31}
+:root[data-orbit-palette=emerald] {--tint:107 255 179;--ice:#92ffc7;--theme-accent:#73f2b2;--theme-hue:150;--sky-filter:hue-rotate(-85deg) saturate(1.4);--paper:#05140d;--surface:#0d251b}
+:root[data-orbit-palette=dusk] {--tint:255 213 107;--ice:#ffe094;--theme-accent:#ffd275;--theme-hue:40;--sky-filter:hue-rotate(165deg) saturate(1.45);--paper:#151007;--surface:#271f11}
+[data-orbit-palette=mono] :is(.flight-nav,.telemetrics,.map-actions,.instruction,.route-path,.nav-control,.header-right-actions,.planner-card,#sidebar,main>.hero,main>.controls,main>nav) {filter:grayscale(1)}
 #settings-dialog fieldset:has(input[name="site-theme"]){display:none}
 #settings-dialog #space-colors {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:7px;margin-bottom:14px}
 #space-colors strong {grid-column:1/-1;font-size:14px;font-weight:500}
@@ -24,22 +47,39 @@
 #space-colors i {width:9px;height:9px;border-radius:100%;background:var(--sample);box-shadow:0 0 7px color-mix(in srgb,var(--sample) 55%,transparent)}
 #orbit-custom-chart {grid-column:1/-1;padding:10px 12px;border:1px solid var(--edge);border-radius:10px;background:#ffffff08;display:flex;flex-direction:column;gap:10px}
 #orbit-custom-chart[hidden] {display:none}
-#orbit-custom-chart .custom-color-inputs {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#orbit-custom-chart .custom-color-inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #orbit-custom-chart label {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border:1px solid var(--edge);border-radius:7px;background:#0a1122a6;font-size:12px;color:var(--ink)}
 #orbit-custom-chart input[type=color] {width:26px;height:22px;padding:0;border:0;background:none;cursor:pointer}
 #orbit-custom-chart .custom-hue-swatches {display:flex;flex-wrap:wrap;gap:6px}
 #orbit-custom-chart .hue-swatch {width:20px;height:20px;min-height:0;padding:0;border-radius:999px;border:1.5px solid #ffffff44;background:var(--sample);box-shadow:0 0 8px color-mix(in srgb,var(--sample) 45%,transparent)}
 #orbit-custom-chart .hue-swatch:hover {transform:scale(1.12);border-color:#fff}
-html body {--side:0px;--bottom:128px;background:#060914!important;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif}
+html body {--side:0px;--bottom:108px;background:var(--void)!important;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif}
+html[data-layout=orbit] body::after {content:none}
 body.orbit-nav {--side:clamp(235px,20vw,296px)}
 body.home-view:not(.orbit-plan){overflow:hidden}
-#cosmos {position:fixed;inset:0;z-index:0;overflow:hidden;background:#02040c}
-#cosmos:before {content:'';position:absolute;inset:0;background:#02040c url("assets/nebula.png") center/cover no-repeat;filter:var(--sky-filter)}
+#cosmos,#star-field,#mission {user-select:none;-webkit-user-select:none}
+#cosmos {position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--void)}
+/* One continuous sky behind the live map and its transition canvas. */
+#cosmos::before,#orbit-entry::before {
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse 90% 80% at 50% 50%,rgba(1,2,4,.58),rgba(1,2,4,.76) 72%,rgba(1,2,4,.88)),url("assets/nebula.png") center/cover no-repeat;
+ filter:brightness(.58) contrast(1.12) var(--sky-filter);
+}
+#cosmos::before {transition:opacity .45s ease}
+:is([data-space-backdrop=nebula],[data-space-backdrop=nebula-shower]) :is(#cosmos,#orbit-entry)::before {opacity:.42}
+@media(orientation:portrait) {
+ #cosmos::before,#orbit-entry::before {
+  inset:50% auto auto 50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)
+ }
+}
+@media(prefers-reduced-motion:reduce){#cosmos::before {transition:none}}
 #star-field {position:absolute;top:0;left:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #star-field:active {cursor:grabbing}
 /* Reserve a camera viewport, but let the sky and orbit trails extend beneath the glass. */
 #map-bounds {position:absolute;inset:0;pointer-events:none}
 body.home-view:not(.orbit-plan) #map-bounds {inset:62px 0 var(--bottom) var(--side)}
+body.home-view:not(.orbit-plan):has(#map-hud:not([hidden])) #map-bounds {right:98px}
+@media(max-width:820px){body.home-view:not(.orbit-plan):has(#map-hud:not([hidden])) #map-bounds {right:78px}}
 body:not(.home-view) #cosmos,.orbit-plan #cosmos {pointer-events:none}
 body:not(.home-view) #cosmos {opacity:.84}
 body[data-immersion=subtle]:not(.home-view) #cosmos {opacity:.4}
@@ -48,18 +88,75 @@ body.home-view:not(.orbit-plan) #home-page,body.home-view #sidebar,body.home-vie
 body.home-view:not(.orbit-plan) main {pointer-events:none;padding:0!important;height:0}
 body main {isolation:auto;position:relative;z-index:1}
 body main>header .header-right-actions {pointer-events:auto;top:14px;right:20px;z-index:46}
-body main>header :is(#settings-open,#header-google-btn),body #sidebar-toggle {background:var(--surface)!important;border:1px solid var(--edge)!important;border-radius:10px;color:var(--ink)}
+html body main>header :is(#settings-open,#header-google-btn),html body #sidebar-toggle {background:var(--pane-fill)!important;border:1px solid var(--edge)!important;border-radius:12px;color:#fff;backdrop-filter:var(--optics);box-shadow:var(--pane-shadow)}
+html body #settings-dialog {
+ background:var(--pane-fill)!important;border:1px solid var(--edge)!important;color:#fff;
+ backdrop-filter:var(--optics);
+ -webkit-backdrop-filter:var(--optics);
+ box-shadow:var(--pane-shadow),0 22px 60px rgba(0,0,0,.55)!important;
+}
+html body #settings-dialog :is(button:not(#settings-close):not(.hue-swatch):not([data-palette][aria-pressed=true]),select,input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),label:not(:has(input:checked))) {
+ background:var(--field)!important;border-color:var(--edge)!important;color:var(--ink)!important;
+}
+html body #settings-dialog #settings-close {background:transparent!important;border-color:transparent!important;color:var(--ink)!important}
+html:not([data-orbit-finish=minimal]) body #settings-dialog #settings-close:hover {background:rgba(255,255,255,.1)!important}
+html body #settings-dialog #orbit-custom-chart label,html body #settings-dialog .layout-choice,html body #settings-dialog :is(#orbit-options,#orbit-entry-options,.glass-slider-row) label:not(.pause-option) {
+ background:transparent!important;border:0!important;box-shadow:none!important;margin:10px 0 4px!important;padding:0!important;
+}
+/* The account card must clear the mission layer, even at mobile widths. */
+html[data-layout=orbit] body main:has(.header-google-wrap:is(.hover-open,.dropdown-open)) {
+ z-index:8;overflow:visible
+}
+#header-google-btn {position:relative}
+html body main>header #header-google-btn:is(:hover,:focus-visible,[aria-expanded=true]) {
+ border-color:var(--ice)!important;box-shadow:0 0 12px rgb(var(--tint)/.18)
+}
+html[data-layout=orbit] body #cloud-sync.header-sync-dropdown {
+ box-sizing:border-box;right:-46px;top:calc(100% + 9px);width:min(310px,calc(100vw - 30px));
+ background:var(--panel-solid);color:var(--ink);border:1px solid var(--edge);
+ border-radius:var(--radius);padding:16px;isolation:isolate;
+ transform:none;box-shadow:0 12px 40px #0005;backdrop-filter:var(--optics);
+ transition:opacity .075s ease,transform .085s ease,visibility 0s linear .085s
+}
+html[data-layout=orbit] body .header-google-wrap:is(.hover-open,.dropdown-open) #cloud-sync.header-sync-dropdown {
+ visibility:visible;opacity:1;pointer-events:auto;transition:opacity .12s ease,transform .14s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
+}
+#cloud-sync.header-sync-dropdown .sync-card {min-width:0;overflow-wrap:anywhere;gap:13px}
+#cloud-sync.header-sync-dropdown :is(.sync-copy strong,.sync-copy span,.sync-actions span,#sync-status) {
+ background:none;white-space:normal;line-height:1.5;overflow:visible;text-shadow:none
+}
+#cloud-sync.header-sync-dropdown .sync-actions button {
+ box-sizing:border-box;min-width:0;min-height:42px;white-space:normal;transform:none;
+ color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:var(--key-radius)
+}
+#cloud-sync.header-sync-dropdown .sync-actions button:is(:hover,:focus-visible):not(:disabled) {
+ background:rgb(var(--tint)/.13);border-color:var(--ice);box-shadow:none
+}
+#cloud-sync.header-sync-dropdown #sync-status {border:0;padding:0}
+#settings-dialog #orbit-finish {width:100%;margin:7px 0 12px;padding:10px}
+#settings-dialog .glass-slider-row[hidden] {display:none}
+#settings-dialog #orbit-options {border-top:1px solid var(--edge);padding-top:14px}
+#settings-dialog #space-colors strong,.telemetrics small,#settings-dialog legend {
+ font:11px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)
+}
+#settings-dialog #space-colors [aria-pressed=true] {box-shadow:inset 2px 0 var(--ice);color:var(--ice)}
+#settings-dialog #space-colors button {border-radius:var(--key-radius);min-height:36px}
 #mission {position:fixed;inset:0;pointer-events:none;z-index:4;color:var(--ink)}
-#mission button,body .back-space {background:none;box-shadow:none;border:none;border-radius:7px;color:inherit;padding:0;font:500 14px 'Segoe UI',sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .17s,color .17s}
-#mission button:hover {background:#a0c3ff14;color:white}
+html body #mission button,html body .orbit-review-route button {background:none;box-shadow:none;border:none;border-radius:7px;color:inherit;padding:0;font:500 14px 'Segoe UI',sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .17s,color .17s}
+html body #mission button:hover {background:rgba(210,235,255,.14);color:#fff}
 #mission button:focus-visible,body :focus-visible {outline:2px solid var(--ice);outline-offset:2px}
 #mission .flight-nav {pointer-events:auto;position:absolute;left:10px;top:10px;bottom:10px;width:calc(var(--side) - 10px);display:flex;flex-direction:column;border-radius:24px}
-body:not(.orbit-crescent):not(.orbit-nav) .flight-nav,#mission [hidden],body:not(.home-view) #mission,body.orbit-plan .map-hud {display:none!important}
+body:not(.orbit-crescent):not(.orbit-nav) .flight-nav,#mission [hidden]:not(.time-lens,.telemetrics,.map-hud),body:not(.home-view):not(.orbit-crescent) #mission,body:not(.home-view) #mission :is(.map-hud,.route-path,.jump-resume),body.orbit-plan #mission :is(.map-hud,.telemetrics,.time-lens) {display:none!important}
+html[data-layout=orbit][data-mode=light]:not([data-orbit-palette=mono]) #header-google-btn .google-g-icon {filter:brightness(.76) saturate(1.18)}
+html[data-layout=orbit][data-mode=light][data-orbit-palette=mono] #header-google-btn .google-g-icon {filter:brightness(.28)}
+@keyframes bhDiskSpin {to{stroke-dashoffset:-64}}
 #mission .orbit-brand {flex:0 0 76px;padding-left:24px;letter-spacing:.24em;font-weight:600;font-size:20px;color:#eef5ff}
-.orbit-brand svg {color:var(--ice);filter:drop-shadow(0 0 8px #58b9ff9c)}
-.pilot {display:grid;grid-template-columns:1fr 1fr;margin:0 14px 14px;padding:4px;border:1px solid #ffffff20;border-radius:14px;background:#04081847}
-#mission .pilot button {height:37px;justify-content:center;font-size:13px;gap:7px;color:#b7c4dc}
-body:not(.orbit-plan) #mission .pilot button:first-child,body.orbit-plan #mission .pilot button:last-child {color:var(--ice);background:rgb(var(--tint)/.14);box-shadow:inset 0 1px 0 #ffffff2b;border-radius:10px}
+.orbit-brand svg {color:var(--ice);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ice) 68%,transparent))}
+.orbit-brand .bh-disk-outer {animation:bhDiskSpin 5.5s linear infinite}
+.orbit-brand .bh-disk-inner {animation:bhDiskSpin 3.2s linear infinite reverse}
+.pilot {display:grid;grid-template-columns:1fr 1fr;margin:0 14px 14px;padding:4px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 1px 2px rgba(255,255,255,.22)}
+#mission .pilot button {height:37px;justify-content:center;font-size:13px;gap:7px;color:#d6e1f2}
+body:not(.orbit-plan) #mission .pilot button:first-child,body.orbit-plan #mission .pilot button:last-child {color:#fff;background:rgba(255,255,255,.12);box-shadow:var(--pane-shadow);border-radius:10px}
 .scroll-map {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#35405b transparent;overscroll-behavior:contain;min-height:0;flex:1;padding:0 12px 18px}
 .scroll-map section {border-top:1px solid var(--edge);padding:9px 0}
 #mission .sys-title,#mission .planet-row,#mission .moons button {width:100%;text-align:left;padding:10px 12px}
@@ -81,33 +178,73 @@ body:not(.orbit-plan) #mission .pilot button:first-child,body.orbit-plan #missio
 #mission .nav-control,.route-path,.map-actions,.telemetrics {pointer-events:auto;position:absolute}
 #mission .nav-control {width:36px;height:36px;top:15px;left:calc(var(--side) + 16px);justify-content:center;background:#0e1626d9;border:1px solid var(--edge);transition:left .34s cubic-bezier(.22,1,.36,1),background .17s,border-color .17s,color .17s}
 .route-path {top:14px;left:calc(var(--side) + 65px);right:116px;display:flex;align-items:center;gap:6px;color:#7d92ad;font-size:14px;overflow:hidden;white-space:nowrap;transition:left .34s cubic-bezier(.22,1,.36,1)}
+.route-path[hidden] {display:none!important}
 #mission .route-path button {padding:9px;color:#afc0db;white-space:nowrap}
 #mission .route-path button:last-child {color:#fff}
-.map-actions {right:21px;top:46%;transform:translateY(-50%);background:var(--glass);border:1px solid var(--edge);border-radius:12px;padding:4px;backdrop-filter:blur(10px)}
-#mission .map-actions button {width:39px;height:42px;justify-content:center;font-size:20px;color:#dfebff}
-.instruction {position:absolute;left:var(--side);right:0;bottom:108px;text-align:center;font:12px/1.5 'Segoe UI';color:#afbed7;letter-spacing:.024em}
-.telemetrics {display:grid;grid-template-columns:1.3fr .8fr 1fr 1.45fr;align-items:center;bottom:18px;left:calc(var(--side) + 4%);right:4%;max-width:1000px;margin:auto;min-height:79px;border-radius:13px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px);box-shadow:0 14px 60px #01031499}
-#mission .telemetrics>* {min-width:0;display:grid;gap:4px;padding:0 14%;text-align:left;border-right:1px solid var(--edge);border-radius:0}
+.map-actions {
+ right:21px;top:46%;transform:translateY(-50%);width:68px;
+ display:flex;flex-direction:column;align-items:stretch;overflow:hidden;
+ background:var(--pane-fill);border:1px solid var(--edge);border-radius:12px;padding:4px;
+ opacity:1;visibility:visible;
+ transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
+}
+#mission .map-actions button {width:100%;height:39px;justify-content:center;font-size:20px;color:#dfebff;transition:height .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1),background .17s,color .17s,border-color .17s}
+#mission .map-actions .map-back-btn.is-hidden {height:0;min-height:0;opacity:0;transform:translateY(-6px) scale(.9);border-bottom-color:transparent!important;pointer-events:none;overflow:hidden}
+#mission .map-actions .map-back-btn svg {width:18px;height:18px}
+#mission .map-pan {
+ display:flex;flex-direction:column;gap:5px;padding:7px 4px 5px;
+ border-top:1px solid var(--edge);cursor:ew-resize
+}
+#mission .map-pan-axis {
+ display:flex;align-items:center;justify-content:space-between;padding-inline:3px;
+ color:#b4c6e0;pointer-events:none;user-select:none
+}
+#mission .map-pan-slider {
+ width:100%;min-width:0;height:14px;margin:0;padding:0;appearance:none;-webkit-appearance:none;
+ background:linear-gradient(var(--edge),var(--edge)) center/100% 2px no-repeat;
+ border:0;box-shadow:none;cursor:ew-resize;accent-color:var(--ice)
+}
+#mission .map-pan-slider::-webkit-slider-thumb {
+ -webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:50%;
+ background:#fff;border:1.5px solid var(--ice);box-shadow:0 0 7px rgb(var(--tint)/.65);cursor:ew-resize
+}
+#mission .map-pan-slider::-moz-range-thumb {
+ width:11px;height:11px;border-radius:50%;
+ background:#fff;border:1.5px solid var(--ice);box-shadow:0 0 7px rgb(var(--tint)/.65);cursor:ew-resize
+}
+.telemetrics {
+ display:grid;grid-template-columns:1.2fr .8fr 1.1fr 1.45fr;align-items:center;bottom:18px;left:calc(var(--side) + 4%);right:4%;max-width:1000px;margin:auto;min-height:79px;border-radius:13px;background:var(--pane-fill);border:1px solid var(--edge);
+ opacity:1;visibility:visible;
+ transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
+}
+#mission .telemetrics>* {min-width:0;display:grid;gap:4px;padding:0 12%;text-align:left;border-right:1px solid var(--edge);border-radius:0}
 #mission .telemetrics button {border:none;padding:8px 12%;display:block}
 .telemetrics small {display:block;text-transform:uppercase;color:#a9bad4;font:11px var(--mono);letter-spacing:.1em}
 .telemetrics strong {font-size:20px;font-weight:500;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.streak-hud-row {display:flex;align-items:center;gap:8px;min-width:0}
+.streak-hud-row strong {display:inline-flex;align-items:baseline;gap:4px}
 .telemetrics button strong {display:block;margin-top:5px;color:var(--ice);font-size:15px}
-.telemetrics svg {vertical-align:middle;width:15px}
+.telemetrics svg.sun-emblem {width:auto;vertical-align:middle;flex:none}
+.telemetrics button svg {vertical-align:middle;width:15px}
 .telemetrics em {font:13px 'Segoe UI';color:#bdcbe0}
 .telemetrics i {height:3px;background:#354160;border-radius:2px}
 .telemetrics b {display:block;height:100%;background:var(--ice);box-shadow:0 0 9px var(--ice)}
 #mission :is(.flight-nav,.telemetrics,.map-actions) {
  background:var(--pane-fill);
- border:1px solid #ffffff2b;
+ border:1px solid var(--edge);
  box-shadow:var(--pane-shadow);
- -webkit-backdrop-filter:blur(10px) saturate(165%) brightness(1.12);
- backdrop-filter:blur(10px) saturate(165%) brightness(1.12)
+ -webkit-backdrop-filter:var(--optics);
+ backdrop-filter:var(--optics)
 }
-#mission :is(.flight-nav,.telemetrics,.map-actions)::after {
- content:'';pointer-events:none;position:absolute;inset:-1px;border-radius:inherit;padding:1.25px;
- background:linear-gradient(127deg,#ffffffb5,transparent 22%,transparent 51%,rgb(var(--tint)/.39) 78%,#ffffff79);
- mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude
+/* Machined registration marks on the instrument housing. */
+[data-orbit-finish=instrument] #mission :is(.telemetrics,.flight-head,.map-actions)::after,
+[data-orbit-finish=instrument] body.orbit-plan .planner-card::after {
+ content:'';position:absolute;inset:4px;pointer-events:none;
+ --stud:radial-gradient(circle at center,#090c10 0 1px,#71808b 1.25px,#05070a 1.9px,transparent 2.3px);
+ background:var(--stud) left top,var(--stud) right top,var(--stud) left bottom,var(--stud) right bottom;
+ background-size:5px 5px;background-repeat:no-repeat;
 }
+#mission .nav-control {background:var(--pane-fill);border:1px solid var(--edge);backdrop-filter:var(--optics);box-shadow:var(--pane-shadow)}
 #mission .telemetrics {border-radius:23px}
 #mission .map-actions {border-radius:19px}
 #mission .jump-resume small {color:var(--ice)}
@@ -118,11 +255,44 @@ body.home-view.orbit-plan main,body.home-view.orbit-plan.sidebar-collapsed main 
 body.orbit-plan .home-shell {margin:auto;max-width:1180px}
 body.orbit-plan :is(.home-subjects-col,.home-header,.continue-card) {display:none}
 body.orbit-plan .home-dashboard {display:block;margin:0}
-body.orbit-plan .home-planner-col {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));align-items:start}
+body.orbit-plan .home-planner-col {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));align-items:start;gap:16px}
 body.orbit-plan .calendar-card {grid-row:span 2}
-body.orbit-plan .planner-card {background:var(--glass);border:1px solid var(--edge);border-radius:12px}
+body.orbit-plan .planner-card {
+ position:relative;isolation:isolate;
+ background:var(--pane-fill)!important;
+ border:1px solid var(--edge)!important;
+ box-shadow:var(--pane-shadow)!important;
+ border-radius:20px;
+ backdrop-filter:var(--optics);
+ -webkit-backdrop-filter:var(--optics);
+}
+body.orbit-plan :is(.week-day,.cal-cell:not(.cal-pad),.next-exam-banner,.exam-item,.cal-day-exam-row) {
+ background:var(--field)!important;
+ border-color:var(--edge)!important;
+ box-shadow:inset 0 1px 2px rgba(255,255,255,calc(.08 + .18 * var(--glass-k)));
+}
+body.orbit-plan .cal-cell.cal-lvl-1{background:rgb(var(--tint)/calc(.08 + .14 * var(--glass-k)))!important}
+body.orbit-plan .cal-cell.cal-lvl-2{background:rgb(var(--tint)/calc(.14 + .20 * var(--glass-k)))!important}
+body.orbit-plan .cal-cell.cal-lvl-3{background:rgb(var(--tint)/calc(.22 + .24 * var(--glass-k)))!important}
+body.orbit-plan .cal-cell.cal-today{border-color:var(--ice)!important;box-shadow:inset 0 -2px var(--ice)}
+body.orbit-plan :is(.cal-nav-btn,.cal-today-btn,.mini-add-btn,.mini-link-btn,.exam-form input,.exam-form select,.ghost-action) {
+ background:rgba(255,255,255,calc(.04 + .08 * var(--glass-k)))!important;
+ border:1px solid var(--edge)!important;
+ color:var(--ink)!important;
+ backdrop-filter:var(--optics);
+}
+body.orbit-plan .primary-action {
+ background:rgba(150,215,255,calc(.16 + .16 * var(--glass-k)))!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ color:#fff!important;
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.4);
+}
 .planner-card-head {flex-wrap:wrap}
 body.orbit-plan .cal-nav-btn {min-height:39px;min-width:39px}
+body.orbit-plan .mini-add-on-day {
+ background:none!important;border:0!important;box-shadow:none!important;
+ color:var(--ice);padding:4px 2px;white-space:normal;overflow:visible
+}
 
 /* Shared review controls, in front of the live sky */
 body:not(.home-view) main {padding-top:64px;padding-bottom:90px;background:none;overflow-x:clip}
@@ -137,38 +307,58 @@ body:not(.home-view) #sidebar .course:hover {background:rgb(var(--tint)/.16);bor
 body:not(.home-view) #sidebar .course.active {
  background:rgb(var(--tint)/.22);border-color:var(--ice);color:#fff;box-shadow:inset 3px 0 0 var(--ice);
 }
-body .back-space {
- color:var(--ice);
- background:var(--glass);
- border:1px solid var(--edge);
- border-radius:10px;
- padding:8px 14px;
- margin:0 0 18px;
- backdrop-filter:blur(10px);
- box-shadow:0 4px 16px rgba(2,6,18,.35);
+html body .orbit-review-route {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:6px;
  width:fit-content;
+ max-width:100%;
+ margin:0 0 14px;
+ padding:0;
+ color:#7d92ad;
+ background:none;
+ border:0;
+ box-shadow:none;
+ font-size:14px;
 }
-body .back-space:hover {background:rgb(var(--tint)/.16);border-color:var(--ice);color:#fff}
-body main .hero {display:flex;align-items:start;flex-wrap:wrap;gap:14px;margin:0 0 16px}
-.hero-copy {flex:1 1 320px}
+html body .orbit-review-route[hidden] {display:none}
+html body .orbit-review-route button {padding:4px 3px;color:#afc0db;white-space:nowrap;background:transparent!important;border:0!important;box-shadow:none!important}
+html body .orbit-review-route button:hover {background:rgba(165,220,255,.12)!important;color:#fff}
+html body .orbit-review-route button:last-child {color:#fff}
+body .orbit-review-route .route-sep {user-select:none;opacity:.7}
+html body main .hero,html body.sidebar-collapsed main .hero {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 18px;margin:0 0 16px}
+.hero-copy {min-width:0}
+.orbit-hero-side {display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:4px;justify-self:end}
+body #reset-page-progress {margin-top:0;background:var(--pane-fill);border:1px solid var(--edge);backdrop-filter:var(--optics);box-shadow:var(--pane-shadow);border-radius:10px}
 body #review-title {font:500 clamp(28px,3.4vw,45px)/1.15 'Segoe UI',sans-serif;letter-spacing:-.04em;color:var(--ink)}
-.orbit-tools {flex:0 1 230px}
-.orbit-tools[open] {flex-basis:100%}
-.orbit-tools summary {padding:12px 16px;border:1px solid var(--edge);border-radius:9px;background:var(--glass);cursor:pointer;font-size:14px}
-body .orbit-tools #practice-tools {width:100%;max-width:none;background:var(--surface);border-color:var(--edge);box-shadow:none}
+.orbit-tools {grid-column:1 / -1;width:100%;margin-top:2px}
+.orbit-tools[hidden] {display:none!important}
+.orbit-tools-summary {width:fit-content;padding:10px 15px;border:1px solid var(--edge);border-radius:12px;background:var(--pane-fill);backdrop-filter:var(--optics);box-shadow:var(--pane-shadow);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.orbit-tools-summary::after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-2px;transition:transform .22s ease}
+.orbit-tools.is-open .orbit-tools-summary::after {transform:rotate(-135deg);margin-top:2px}
+.orbit-tools-panel {display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;visibility:hidden;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease,margin-top .22s ease,visibility 0s linear .26s}
+.orbit-tools.is-open .orbit-tools-panel {grid-template-rows:1fr;opacity:1;margin-top:10px;visibility:visible;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .22s ease,margin-top .22s ease,visibility 0s linear 0s}
+.orbit-tools-inner {overflow:hidden;min-height:0}
+body .orbit-tools #practice-tools {width:100%;max-width:none;margin-top:0;background:var(--surface);border-color:var(--edge);box-shadow:none}
+@media(max-width:650px){
+ html body main .hero,html body.sidebar-collapsed main .hero {grid-template-columns:1fr}
+ .orbit-hero-side {justify-self:start;align-items:flex-start}
+}
 body main .controls {background:none;box-shadow:none;border:0;padding-inline:0}
 body main .controls :is(button,.search,#strike-control,.multi-filter>summary) {
- background:var(--glass);
+ background:var(--pane-fill);
  border:1px solid var(--edge);
  color:var(--ink);
- backdrop-filter:blur(8px);
+ backdrop-filter:var(--optics);
+ box-shadow:var(--pane-shadow);
 }
 body main .controls select {
  background:var(--surface);
  border:1px solid var(--edge);
  color:var(--ink);
 }
-body main .controls .search {overflow:hidden}
+body main .controls .search {min-width:0;max-width:100%;overflow:visible}
 body main .controls .search input {
  background:transparent!important;
  border:0!important;
@@ -181,39 +371,95 @@ body main .controls .search:focus-within {
  box-shadow:0 0 0 2px rgb(var(--tint)/.22);
  outline:none;
 }
-body main .controls :is(#shuffle,#strike-control,#orbit-focus-btn):is(.active,[aria-pressed=true],:has(input:checked)) {
+body main .controls :is(#shuffle,#strike-control):is(.active,[aria-pressed=true],:has(input:checked)) {
  border-color:var(--ice);
  background:rgb(var(--tint)/.16);
  color:var(--ice);
 }
-body .answer {background:color-mix(in srgb,var(--surface) 86%,#040712);border-top:1px solid var(--edge);color:var(--ink)}
+body .choice-strike {
+ background:color-mix(in srgb,var(--surface) 90%,#040712);
+ border-color:var(--edge);
+ color:var(--muted);
+}
+body .choice-strike:hover {background:rgb(var(--tint)/.12);border-color:var(--ice);color:#fff}
+body .choice-strike[aria-pressed="true"] {
+ background:rgb(var(--tint)/.24);border-color:var(--ice);color:var(--ice);
+}
+body:not(.hide-strike-controls) .mcq-row.crossed .mcq-option {
+ opacity:.45;background:color-mix(in srgb,var(--surface) 72%,#040712);
+}
+/* Harmonize question bank buttons, badges, progress, tabs, and reference rail in Orbit */
+body:not(.home-view) .progress {background:rgba(255,255,255,.11)}
+body:not(.home-view) .progress div {background:var(--ice);box-shadow:0 0 8px rgb(var(--tint)/.45)}
+body:not(.home-view) .extension {background:rgb(var(--tint)/.14);color:var(--ice);border:1px solid rgb(var(--tint)/.28)}
+body:not(.home-view) .filter-chip {background:var(--field);border-color:var(--edge);color:var(--ink)}
+body:not(.home-view) .filter-chip:hover {border-color:var(--ice);background:rgb(var(--tint)/.16)}
+body:not(.home-view) main>nav[aria-label="Library views"] button {color:var(--muted)}
+body:not(.home-view) main>nav[aria-label="Library views"] button:hover {color:#fff}
+body:not(.home-view) main>nav[aria-label="Library views"] button.selected {color:var(--ice);border-bottom-color:var(--ice)}
+body:not(.home-view) main>nav[aria-label="Library views"] span {background:rgb(var(--tint)/.14);color:var(--muted)}
+body:not(.home-view) main>nav[aria-label="Library views"] button.selected span {background:rgb(var(--tint)/.22);color:var(--ice)}
+body:not(.home-view) :is(.reveal,#start-practice-round,#submit-test,.undo-reset-btn) {
+ background:var(--ice);color:#060c14;border-color:var(--ice);font-weight:600;
+}
+body:not(.home-view) :is(.open-guide,.copy-problem,.bookmark,.guide-jump-btn,.formula-page-controls button,#final-question-sets button,.final-guide-pages button,#engr-downloads a,#end-practice-round,#test-wrong-only,.test-footer button,.active-filter-chip) {
+ background:var(--field);border-color:var(--edge);color:var(--ink);
+}
+body:not(.home-view) :is(.open-guide,.copy-problem,.bookmark,.guide-jump-btn,.formula-page-controls button,#final-question-sets button,.final-guide-pages button,#engr-downloads a):hover {
+ border-color:var(--ice);color:var(--ice);background:rgb(var(--tint)/.14);
+}
+body:not(.home-view) #periodic-container .periodic-reference>summary {
+ background:var(--pane-fill);border-color:var(--edge);color:var(--ink);backdrop-filter:var(--optics);
+}
+body:not(.home-view) #periodic-container .periodic-reference>summary:hover {
+ border-color:var(--ice);color:var(--ice);
+}
+body:not(.home-view) #periodic-container .periodic-reference[open]>summary {
+ background:var(--ice);color:#060c14;border-color:var(--ice);
+}
+body:not(.home-view) :is(.empty,.reset-undo-bar,.test-footer,.key-card,.guide-drawer-card) {
+ background:var(--panel-solid);border-color:var(--edge);color:var(--ink);
+}
+body:not(.home-view) .guide-drawer-nav {background:var(--surface);border-color:var(--edge)}
+body:not(.home-view) :is(.key-card,.card) .answer .tag {color:var(--ice)}
+body:not(.home-view) .answer {background:color-mix(in srgb,var(--surface) 86%,#040712);border-top:1px solid var(--edge);color:var(--ink)}
 body .bookmark {background:transparent;border-color:var(--edge);color:var(--ink)}
 body .bookmark.on {background:rgb(var(--tint)/.2);border-color:var(--ice);color:var(--ice)}
 body .multi-menu,body #settings-dialog {background:var(--surface);border-color:var(--edge);color:var(--ink)}
+body select option {background:#0c1426;color:#eef5ff}
 body main .list-heading {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .orbit-pages {display:flex;align-items:center;gap:7px;margin-left:auto}
-body .orbit-pages button,
-body .orbit-card-next {
- background:var(--glass);
+.orbit-card-nav {display:inline-flex;align-items:center;gap:8px;margin-right:auto}
+body .orbit-card-nav button {
+ background:var(--pane-fill);
  border:1px solid var(--edge);
- border-radius:8px;
- padding:8px 13px;
+ border-radius:var(--key-radius);
+ padding:8px 15px;
  min-height:38px;
- color:var(--ice);
+ color:#fff;
  font-weight:600;
  font-size:13px;
  display:inline-flex;
  align-items:center;
  gap:6px;
+ backdrop-filter:var(--optics);
+ box-shadow:var(--pane-shadow);
 }
-body .orbit-card-next {margin-left:auto;background:rgb(var(--tint)/.14);border-color:color-mix(in srgb,var(--ice) 45%,var(--edge))}
-body .orbit-card-next:hover:not(:disabled) {background:rgb(var(--tint)/.24);border-color:var(--ice)}
-body .orbit-card-next:disabled {opacity:.42;cursor:default}
-#list article.card > .orbit-card-next {margin:14px 24px 18px auto;display:flex}
-.orbit-pages output {font:13px var(--mono)}
-body .orbit-pages button[aria-pressed=true] {color:var(--ice);border-color:var(--ice)}
-#list article.card {background:var(--glass);box-shadow:0 12px 44px #0003;border:1px solid var(--edge);border-radius:15px;padding:clamp(16px,2.1vw,32px)}
-body:not([data-immersion=full]) #list article.card {background:var(--surface)}
+body .orbit-card-nav .orbit-card-next {color:var(--ice);border-color:rgb(var(--tint)/.46)}
+body .orbit-card-nav button:hover:not(:disabled) {background:rgb(var(--tint)/.24);border-color:#fff}
+body .orbit-card-nav button:disabled {opacity:.42;cursor:default}
+#list .card-bottom {flex-wrap:wrap;gap:10px 14px}
+
+.orbit-pages output {font:13px var(--mono);color:var(--muted)}
+#list article.card {
+ background:var(--panel-solid);box-shadow:var(--pane-shadow);border:1px solid var(--edge);
+ border-radius:var(--radius);padding:clamp(16px,2.1vw,32px)
+}
+body[data-immersion=full] #list article.card {background:rgb(7 11 17/.76);backdrop-filter:var(--optics)}
+#list .card-top {position:relative}
+#list .card-top::after {content:'';position:absolute;left:0;bottom:-1px;width:38px;height:1px;background:var(--ice)}
+#list .card-bottom .orbit-card-nav {margin-left:auto;margin-right:0;flex-wrap:wrap}
+#list article.card > .orbit-card-nav {display:flex;margin:16px 0 0;justify-content:flex-end;flex-wrap:wrap}
 #list article.orbit-hidden,.orbit-pages[hidden],.orbit-pages [hidden] {display:none!important}
 #list .card-top {border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
 #list .card-top .tag {background:none;color:var(--ice);font:13px/1.45 var(--mono);padding:0}
@@ -230,7 +476,7 @@ body .reference-panel {background:var(--surface);border:1px solid var(--edge);bo
  body.orbit-nav {--side:0px}
  #mission .flight-nav {width:min(320px,calc(100vw - 62px));z-index:4;box-shadow:var(--pane-shadow),0 0 0 100vw #02071699}
  #mission .nav-control {z-index:5}
- body.orbit-nav #mission .nav-control {left:min(266px,calc(100vw - 115px))}
+ body.orbit-nav:not(.orbit-crescent) #mission .nav-control {left:min(266px,calc(100vw - 115px));top:30px}
  .route-path {left:59px;gap:0;right:98px}
  #mission .route-path button {font-size:12px;padding:10px 5px}
  .telemetrics {left:12px;right:12px;bottom:12px;min-height:68px;grid-template-columns:1fr .9fr 1fr}
@@ -239,8 +485,8 @@ body .reference-panel {background:var(--surface);border:1px solid var(--edge);bo
  #mission .telemetrics>div:nth-child(2) {display:none}
  #mission .telemetrics>* {padding:0 9%}
  .telemetrics button strong {font-size:13px}
- #mission .map-actions button {height:35px;width:35px}
- .map-actions {right:9px;top:auto;bottom:118px;transform:none}
+ #mission .map-actions button {height:33px;width:100%}
+ .map-actions {width:62px;right:9px;top:auto;bottom:118px;transform:none}
  .instruction {bottom:87px;font-size:0}
  .instruction:before {content:'Drag to rotate · Pinch to zoom · Tap to explore';font-size:12px}
  body .header-right-actions {right:9px!important}
@@ -251,16 +497,35 @@ body .reference-panel {background:var(--surface);border:1px solid var(--edge);bo
  .map-actions {top:52%;bottom:auto;transform:translateY(-50%)}
 }
 
-/* Optional crescent. The shared controls keep their original layout by default. */
+/* Crescent navigation */
 .flight-head,.flight-track {display:contents}
 .crescent-rim {display:none}
-@keyframes orbitArcReveal {
- from {opacity:0;transform:translateY(4px) scale(.98)}
- to {opacity:1;transform:none}
-}
 body.orbit-crescent {--crescent-w:clamp(314px,25vw,368px)}
-@media(min-width:821px){
+@media(min-width:680px){
  body.orbit-crescent.orbit-nav {--side:var(--crescent-w)}
+ body.orbit-crescent.orbit-nav:not(.home-view) #mission .nav-control {
+  left:calc(var(--side) - 42px);top:18px;z-index:5
+ }
+ body.orbit-crescent.orbit-nav:not(.home-view) .flight-head {padding-right:42px;gap:4px}
+ body.orbit-crescent.orbit-nav:not(.home-view) .pilot {margin-inline:8px;min-width:0}
+ body.orbit-crescent.orbit-nav:not(.home-view) #mission .orbit-brand {
+  font-size:12px;letter-spacing:.075em;gap:5px;padding-inline:6px
+ }
+ body.orbit-crescent.orbit-nav:not(.home-view) .pilot svg {display:none}
+ body.orbit-crescent.orbit-nav .telemetrics {left:calc(var(--side) + 2%);right:2%}
+}
+@media(min-width:680px) and (prefers-reduced-motion:no-preference){
+ body.orbit-crescent :is(.telemetrics,.route-path,.nav-control) {
+  transition:left .36s cubic-bezier(.22,1,.36,1),right .36s cubic-bezier(.22,1,.36,1)
+ }
+ html[data-layout=orbit] body.orbit-crescent main {
+  transition:margin-left .36s cubic-bezier(.22,1,.36,1),padding-inline .28s ease
+ }
+}
+/* On tablets the map may switch from rows to a vertical stack. Use the
+   final bounds immediately so the systems don't shrink twice mid-slide. */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+ body.orbit-crescent #map-bounds {transition:left .36s cubic-bezier(.22,1,.36,1)}
 }
 body.orbit-crescent #mission .flight-nav {
  left:12px;top:12px;bottom:14px;width:calc(var(--crescent-w) - 12px);
@@ -275,94 +540,120 @@ body.orbit-crescent:not(.orbit-nav) #mission .flight-nav {
 }
 body.orbit-crescent #mission .flight-nav::after {display:none}
 .orbit-crescent .flight-nav::before {
- content:'';position:absolute;inset:-12px -6px -14px -12px;pointer-events:none;z-index:-1;
- background:radial-gradient(ellipse 102% 80% at 0 48%,#05091ac2,#05091787 61%,transparent)
+ content:'';position:absolute;inset:-12px -45px -14px -12px;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 97% 70% at 0 49%,#010205d9,#0102055e 66%,transparent);
 }
 .orbit-crescent .flight-head {
- display:flex;align-items:center;flex:none;padding:4px;gap:3px;min-height:46px;
- border:1px solid #e3f2ff30;border-radius:17px;background:var(--pane-fill);
- backdrop-filter:blur(15px) saturate(155%);box-shadow:var(--pane-shadow)
+ position:relative;display:flex;align-items:center;flex:none;padding:4px;gap:3px;min-height:46px;
+ border:1px solid var(--edge);border-radius:19px;background:var(--pane-fill);
+ backdrop-filter:var(--optics);box-shadow:var(--pane-shadow)
 }
 .orbit-crescent #mission .orbit-brand {
  padding:0 10px;flex:0 0 auto;font-size:14px;letter-spacing:.15em;gap:7px;height:38px
 }
 .orbit-crescent .orbit-brand svg {width:26px;height:26px}
 .orbit-crescent .pilot {
- flex:1;margin:0;padding:0 0 0 4px;background:none;border:none;border-left:1px solid #ffffff29;
+ flex:1;margin:0;padding:0 0 0 4px;background:none;box-shadow:none;border:none;border-left:1px solid rgba(255,255,255,.28);
  border-radius:0;grid-template-columns:1.12fr 1fr;gap:2px
 }
 .orbit-crescent #mission .pilot button {border-radius:12px;font-size:13px;gap:5px;min-width:0}
 .orbit-crescent .pilot svg {width:15px;height:15px}
-.orbit-crescent .flight-track {display:block;position:relative;min-height:0;flex:1;margin:8px 0 4px}
-.orbit-crescent .crescent-rim {
- display:block;position:absolute;left:0;top:0;width:100px;height:100%;
- color:var(--ice);filter:drop-shadow(0 0 5px var(--ice));opacity:.76;pointer-events:none
+.orbit-crescent .flight-track {display:block;position:relative;min-height:0;flex:1;margin:8px 0 10px}
+.arc-links,.arc-marker {display:none}
+.orbit-crescent .crescent-rim,.orbit-crescent .arc-links {
+ display:block;position:absolute;inset:0;width:100px;height:100%;pointer-events:none;
+ color:var(--ice);opacity:.74;filter:drop-shadow(0 0 3px rgb(var(--tint)/.38));
+}
+.orbit-crescent .arc-links {
+ width:100%;stroke:currentColor;stroke-width:.8;opacity:.58;
+ mask-image:linear-gradient(transparent,#000 24px,#000 calc(100% - 28px),transparent)
+}
+.orbit-crescent .arc-marker {
+ display:block;position:absolute;top:-4px;left:-18px;width:0;height:0;
+ border:4px solid transparent;border-left:6px solid currentColor;
+ pointer-events:none;filter:drop-shadow(0 0 4px currentColor);
 }
 .orbit-crescent .scroll-map {
  display:flex;flex-direction:column;justify-content:safe center;
- position:absolute;inset:0;padding:24px 0 28px;overflow-x:hidden;overflow-y:auto;scroll-padding-block:24px;
+ position:absolute;inset:0;padding:24px 0 36px;overflow-x:hidden;overflow-y:auto;scroll-padding-block:24px;
  scrollbar-color:rgb(var(--tint)/.3) transparent;
- mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)
+ mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 22px),transparent)
 }
 .orbit-crescent .scroll-map > * {flex:none}
 .orbit-crescent .scroll-map [role="group"]:not([hidden]) {
- display:flex;flex-direction:column;animation:orbitArcReveal .24s cubic-bezier(.22,1,.36,1)
+ display:flex;flex-direction:column
 }
 .orbit-crescent #mission .arc-item {
- --arc-x:22px;--inset:24px;position:relative;transform:translateX(calc(var(--arc-x) - 12px));
- width:calc(100% - 74px);padding:11px 22px 12px var(--inset);min-height:48px;
+ --arc-x:22px;--inset:35px;position:relative;transform:translateX(calc(var(--arc-x) - 12px));
+ width:calc(100% - var(--arc-x) - 4px);max-width:calc(100% - 14px);box-sizing:border-box;
+ padding:11px 22px 12px var(--inset);min-height:48px;
  text-align:left;text-shadow:0 1px 4px #000,0 0 10px #040714;line-height:1.28;
  color:#ebf2ff;border-radius:12px;overflow-wrap:anywhere;isolation:isolate;
- transition:transform .26s cubic-bezier(.22,1,.36,1),background .17s,color .17s
+ transition:background .17s,color .17s
 }
 .orbit-crescent #mission .arc-item.depth-0 {
  font-size:16px;font-weight:600;letter-spacing:.025em;min-height:60px
 }
-.orbit-crescent #mission .arc-item.depth-1 {--inset:35px;font-size:14px;min-height:54px}
-.orbit-crescent #mission .arc-item.depth-2 {--inset:49px;font-size:13px;color:#c2d3ef;padding-right:6px}
+.orbit-crescent #mission .arc-item.depth-1 {--inset:31px;--branch:13px;font-size:14px;min-height:54px}
+.orbit-crescent #mission .arc-item.depth-2 {--inset:27px;--branch:28px;font-size:13px;color:#c2d3ef;padding-right:6px}
 .orbit-crescent .arc-item small {display:block;font:11px/1.55 var(--mono);letter-spacing:.055em;color:#adbedb}
 .orbit-crescent #mission .arc-item:is([aria-pressed=true],:hover,:focus-visible) {
  background:linear-gradient(90deg,transparent 3%,color-mix(in srgb,var(--orb) 14%,transparent),transparent);
  color:var(--orb)
 }
-.orbit-crescent #mission .arc-item:disabled {opacity:.55;cursor:default}
+.orbit-crescent #mission .arc-item:disabled {cursor:default}
 .orbit-crescent .arc-item i {
- position:absolute;left:12px;top:50%;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
- background:radial-gradient(circle,#fff 15%,var(--orb) 74%);box-shadow:0 0 5px 1px var(--orb),0 0 15px 2px var(--orb)
+ position:absolute;left:12px;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);
+ pointer-events:none;filter:drop-shadow(0 0 3px #ffffff8a) drop-shadow(0 0 7px #ffffff32)
 }
-.orbit-crescent .depth-0 i {width:10px;height:10px}
-.orbit-crescent .depth-2 i {width:4px;height:4px}
-.orbit-crescent .arc-item i::before,.orbit-crescent .arc-item i::after {
- content:'';position:absolute;top:50%;left:50%;width:340%;height:1px;
- background:linear-gradient(90deg,transparent,#fffe,transparent);transform:translate(-50%,-50%)
+.orbit-crescent .arc-item .lunar {display:block;width:100%;height:100%;overflow:visible}
+.orbit-crescent .depth-0 i {width:30px;height:30px;filter:drop-shadow(0 0 5px #fffd) drop-shadow(0 0 12px #fff7)}
+.orbit-crescent .depth-2 i {width:5px;height:5px;border-radius:50%;background:#fff}
+.orbit-crescent .arc-item.depth-2[data-current] i::after {
+ content:'';position:absolute;inset:-3px;border:1px solid #ffffffa6;border-radius:50%
 }
-.orbit-crescent .arc-item i::after {transform:translate(-50%,-50%) rotate(90deg)}
-.orbit-crescent .arc-item svg {
+.orbit-crescent #mission .arc-item:disabled span {opacity:.66}
+.orbit-crescent .arc-item span {min-width:0}
+.orbit-crescent .depth-0 span {padding-left:5px}
+.orbit-crescent .arc-item > svg {
  position:absolute;pointer-events:none;bottom:0;left:13px;width:calc(100% - 13px);height:11px;
  color:var(--orb);opacity:.48;mask-image:linear-gradient(90deg,transparent,currentColor 16%,transparent)
 }
-.orbit-crescent .arc-item:is([aria-pressed=true],:hover,:focus-visible) svg {opacity:1;filter:drop-shadow(0 0 3px var(--orb))}
+.orbit-crescent .arc-item:is([aria-pressed=true],:hover,:focus-visible) > svg {opacity:1;filter:drop-shadow(0 0 3px var(--orb))}
 .orbit-crescent .arc-item b {
  position:absolute;right:7px;top:calc(50% - 5px);width:7px;height:7px;
  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)
 }
 .orbit-crescent [aria-expanded=true] b {transform:rotate(45deg)}
 .orbit-crescent #mission .jump-resume {
- margin:0 6px 0 26px;padding:12px 17px;background:var(--pane-fill);border-radius:19px;
- backdrop-filter:blur(14px);box-shadow:var(--pane-shadow)
+ margin:0 6px 0 26px;padding:12px 17px;background:var(--pane-fill);border:1px solid var(--edge);border-radius:20px;
+ backdrop-filter:var(--optics);box-shadow:var(--pane-shadow)
 }
-@media(max-width:820px){
+@media(max-width:650px){
+ .orbit-hero-side {align-items:flex-start}
+}
+@media(min-width:680px) and (max-width:820px){
+ body.orbit-crescent {--crescent-w:282px}
+ .orbit-crescent .pilot svg,.orbit-crescent.orbit-nav .route-path {display:none}
+ .orbit-crescent.orbit-nav #mission .telemetrics>* {padding-inline:5px}
+ .orbit-crescent.orbit-nav #mission .telemetrics small {letter-spacing:0;font-size:9px}
+ .orbit-crescent.orbit-nav .telemetrics em {font-size:11px}
+}
+@media(max-width:679px){
  body.orbit-crescent {--crescent-w:min(357px,calc(100vw - 24px))}
  body.orbit-crescent #mission .flight-nav {width:var(--crescent-w)}
  .orbit-crescent.orbit-nav .route-path {display:none}
- .orbit-crescent.orbit-nav #mission .nav-control {left:min(325px,calc(100vw - 56px));top:18px}
+ .orbit-crescent.orbit-nav #mission .nav-control {top:19px;left:min(324px,calc(100vw - 58px))}
  .orbit-crescent .flight-head {padding-right:46px}
  .orbit-crescent .flight-nav::before {background:linear-gradient(90deg,#040815ed,#05091acd 78%,#05091a77);box-shadow:0 0 0 100vw #02071666}
 }
 @media(prefers-reduced-motion:reduce){
+ .orbit-brand .bh-disk-outer,
+ .orbit-brand .bh-disk-inner {animation:none}
  body.orbit-crescent #mission .flight-nav,
  #mission .nav-control,
  .route-path,
+ .orbit-tools-panel,
  .orbit-crescent #mission .arc-item {transition:none!important}
  .orbit-crescent .scroll-map [role="group"]:not([hidden]) {animation:none}
 }
@@ -373,4 +664,463 @@ body.orbit-crescent #mission .flight-nav::after {display:none}
 @media(max-height:490px){
  .orbit-crescent #mission .jump-resume {margin:0 10px;padding:7px 12px}
  .orbit-crescent .jump-resume span {display:none}
+}
+
+/* Panel finishes share dimensions so changing materials leaves the map in place. */
+#mission :is(.telemetrics,.map-actions,.flight-head,.jump-resume),
+body:not(.orbit-crescent) #mission .flight-nav,
+body.orbit-plan .planner-card,html body #settings-dialog {border-radius:var(--radius)}
+html body main>header :is(#settings-open,#header-google-btn),html body #sidebar-toggle,
+#mission .nav-control,#mission .pilot button,body .orbit-card-nav button,
+#settings-dialog #orbit-options select,body .orbit-tools-summary,
+body main .controls :is(button,.search,#strike-control,.multi-filter>summary) {border-radius:var(--key-radius)}
+body #mission .pilot button[aria-pressed=true] {
+ color:var(--ice);background:rgb(var(--tint)/.075);box-shadow:inset 0 -1px var(--ice)
+}
+#mission .pilot button {min-width:0;white-space:nowrap}
+html body #mission .route-path button {overflow:hidden;text-overflow:ellipsis;display:block;min-width:0;max-width:100%}
+html body #mission .route-path button:first-child {flex:none}
+#mission .route-path button svg {vertical-align:middle}
+#mission .sys-title {min-width:0;overflow-wrap:anywhere}
+#mission .sys-title span {flex:none}
+#mission .map-actions button:not(:last-of-type) {border-bottom:1px solid var(--edge);border-radius:0}
+#mission .map-actions button:hover,#mission .nav-control:hover {color:var(--ice)}
+#mission .telemetrics strong {font-variant-numeric:tabular-nums}
+#mission .telemetrics button {position:relative}
+#mission .telemetrics i {
+ height:4px;background:rgb(var(--tint)/.2);overflow:hidden;
+ mask-image:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px)
+}
+#mission .telemetrics b {box-shadow:none}
+#mission .telemetrics small {font-size:10px;line-height:1.4;white-space:nowrap}
+#mission .planet-row[aria-pressed=true],#mission .sys-title[aria-pressed=true] {
+ box-shadow:inset 2px 0 var(--orb);background:linear-gradient(90deg,color-mix(in srgb,var(--orb) 14%,transparent),transparent)
+}
+#mission .planet-row span,#mission .moons button {overflow-wrap:anywhere}
+#mission .moons button:hover,#mission .planet-row:hover {color:#fff}
+#mission .jump-resume {border-color:var(--edge);box-shadow:var(--pane-shadow);background:var(--pane-fill)}
+#mission .jump-resume:hover {border-color:var(--ice)}
+#mission .jump-resume svg {flex:none}
+#mission .jump-resume span {color:#afbecc}
+.orbit-paused .bh-logo .bh-disk {animation-play-state:paused}
+body.orbit-plan :is(.cal-cell,.exam-item,.week-day) {border-radius:var(--key-radius);font-variant-numeric:tabular-nums}
+body.orbit-plan .calendar-card .cal-cell:not(.cal-pad):hover {border-color:var(--ice)!important}
+body.orbit-plan .planner-card-head {border-bottom:1px solid var(--edge);padding-bottom:12px;gap:10px}
+body.orbit-plan .planner-card-head :is(h2,h3) {font-size:17px;letter-spacing:.015em}
+html body #settings-dialog :is(input[type=checkbox],input[type=range]) {accent-color:var(--ice)}
+html body #settings-dialog select option {background:#0a0f15;color:#f0f5fa}
+#settings-dialog #orbit-options :is(.glass-slider-row,#orbit-entry-options) {margin-bottom:10px}
+#settings-dialog #orbit-options label.pause-option {display:flex;align-items:center;gap:8px;color:var(--ink)}
+#settings-dialog #orbit-options label.pause-option input {margin:0}
+#settings-dialog #space-colors i {box-shadow:none}
+html:not([data-orbit-finish=minimal]) #settings-dialog #space-colors button:hover {outline:1px solid var(--ice);outline-offset:-1px}
+#settings-dialog #orbit-options .entry-speed label {margin:0!important}
+#settings-dialog #orbit-options .entry-speed {grid-template-columns:minmax(75px,1fr) minmax(0,2fr)}
+
+[data-orbit-finish=instrument] #mission .telemetrics::before {
+ content:'';position:absolute;top:0;left:4%;right:4%;height:4px;opacity:.47;
+ background:repeating-linear-gradient(90deg,#c4d0dc 0 1px,transparent 1px 12px);
+ mask-image:var(--tool-line)
+}
+[data-orbit-finish=instrument] #mission :is(.nav-control,.map-actions,.flight-head,.jump-resume,.telemetrics) {
+ border-color:#414a54 #28323d #222933 #353d49
+}
+[data-orbit-finish=instrument] #mission :is(.map-actions,.nav-control,.pilot,.orbit-brand) svg {
+ filter:drop-shadow(0 1px 0 #000);color:#c4d3de
+}
+[data-orbit-finish=instrument] #mission .pilot button[aria-pressed=true] svg {color:var(--ice)}
+[data-orbit-finish=instrument] #mission .pilot {box-shadow:inset 0 1px 3px #0008;background:#03070a66;border-color:var(--edge)}
+[data-orbit-finish=instrument] .orbit-crescent #mission .pilot {border-radius:4px;padding:2px}
+[data-orbit-finish=instrument] .orbit-crescent .flight-head {padding-left:8px}
+[data-orbit-finish=instrument] #mission .sys-title {font-family:var(--mono)}
+[data-orbit-finish=instrument] .telemetrics strong {text-shadow:0 1px 2px #000}
+[data-orbit-finish=instrument] body:not(.home-view) #sidebar {background:var(--panel-solid)}
+[data-orbit-finish=instrument] body:not(.home-view) #sidebar :is(.subject-folder,.unit-folder) {border-radius:var(--radius);background:#090d13}
+[data-orbit-finish=instrument] #list article.card {background-image:linear-gradient(#ffffff04,transparent 85px)}
+
+/* Keep feedback on the glyphs. Swatches, status and keyboard focus retain their colors. */
+html[data-orbit-finish=minimal] #mission :is(.telemetrics,.time-lens,.map-actions,.flight-head,.pilot,button,.arc-item),
+html[data-orbit-finish=minimal] body:not(.orbit-crescent) #mission .flight-nav,
+html[data-orbit-finish=minimal] body :is(#settings-open,#header-google-btn,#sidebar-toggle,#settings-close),
+html[data-orbit-finish=minimal] body #cloud-sync .sync-actions button,
+html[data-orbit-finish=minimal] body #settings-dialog #space-colors button:not(.hue-swatch),
+html[data-orbit-finish=minimal] body #settings-dialog :is(button:not(.hue-swatch),select),
+html[data-orbit-finish=minimal] body #sidebar :is(.course,.subject-folder,.unit-folder,.subject-folder>summary,.unit-folder>summary),
+html[data-orbit-finish=minimal] body.orbit-plan :is(.week-day,.cal-cell:not(.cal-pad),.next-exam-banner,.exam-item,.cal-day-exam-row,.cal-nav-btn,.cal-today-btn,.mini-add-btn,.mini-link-btn,.ghost-action,.primary-action),
+html[data-orbit-finish=minimal] body main :is(.orbit-review-route button,.orbit-tools-summary,
+ #reset-page-progress,.orbit-card-nav button,.bookmark,.copy-problem,.open-guide,.choice-strike,.reveal,
+ #start-practice-round,#end-practice-round,#submit-test,#test-wrong-only,.test-footer button,.undo-reset-btn,.dismiss-reset-btn,.active-filter-chip,.filter-chip,.filter-chip-clear,
+ .guide-jump-btn,.formula-page-controls button,#final-question-sets button,.final-guide-pages button,#engr-downloads a,
+ #periodic-container details>summary,.controls button,.controls select,.controls .search,.controls #strike-control,.controls .multi-filter>summary) {
+ background:none!important;border-color:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html[data-orbit-finish=minimal] #settings-dialog #space-colors .hue-swatch {
+ background:var(--sample)!important;border-radius:50%;min-height:20px;padding:0;
+}
+html[data-orbit-finish=minimal] #settings-dialog #space-colors .hue-swatch:hover {
+ filter:drop-shadow(0 0 4px var(--sample))
+}
+html[data-orbit-finish=minimal] body :is(main nav button,.practice-tools button,.filter-chip):hover {
+ background:none!important;box-shadow:none!important;color:var(--ice)
+}
+html[data-orbit-finish=minimal] body main>header #header-google-btn:is(:hover,:focus-visible,[aria-expanded=true]) {
+ border-color:transparent!important;box-shadow:none!important;color:var(--ice)!important;
+}
+html[data-orbit-finish=minimal] #mission :is(button,.arc-item):is(:hover,:focus-visible,[aria-pressed=true],[aria-current=page]),
+html[data-orbit-finish=minimal] body :is(#settings-open,#header-google-btn,#sidebar-toggle,#settings-close):hover,
+html[data-orbit-finish=minimal] body #settings-dialog button:hover,
+html[data-orbit-finish=minimal] body #cloud-sync .sync-actions button:hover:not(:disabled),
+html[data-orbit-finish=minimal] body #sidebar :is(.course,.subject-folder>summary,.unit-folder>summary):is(:hover,:focus-visible,.active),
+html[data-orbit-finish=minimal] body.orbit-plan :is(.cal-nav-btn,.cal-today-btn,.mini-add-btn,.mini-link-btn,.ghost-action,.primary-action,.cal-cell:not(.cal-pad)):is(:hover,:focus-visible),
+html[data-orbit-finish=minimal] body main :is(.orbit-review-route button,.orbit-tools-summary,
+ #reset-page-progress,.orbit-card-nav button,.bookmark,.copy-problem,.open-guide,.choice-strike,.reveal,
+ #start-practice-round,#end-practice-round,#submit-test,#test-wrong-only,.test-footer button,.undo-reset-btn,.dismiss-reset-btn,.filter-chip,.filter-chip-clear,
+ .guide-jump-btn,.formula-page-controls button,#final-question-sets button,.final-guide-pages button,#engr-downloads a,
+ #periodic-container details>summary,.controls button,.controls #strike-control,.controls .multi-filter>summary):is(:hover,:focus-visible):not(:disabled) {
+ text-shadow:0 0 10px rgb(var(--tint)/.78);color:var(--ice)!important;transform:none;
+}
+html[data-orbit-finish=minimal] :is(#mission,main>header,main) button:hover svg {
+ filter:drop-shadow(0 0 5px rgb(var(--tint)/.82))
+}
+html[data-orbit-finish=minimal] #mission .pilot button[aria-pressed=true],
+html[data-orbit-finish=minimal] #settings-dialog :is(#skin-options,#space-colors,#orbit-figures) button[aria-pressed=true],
+html[data-orbit-finish=minimal] body main :is(.bookmark.on,.controls .active,.controls [aria-pressed=true],
+ .choice-strike[aria-pressed=true],.controls #strike-control:has(input:checked),.multi-filter[open]>summary,#final-question-sets button[aria-pressed=true],#periodic-container details[open]>summary) {
+ color:var(--ice)!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px
+}
+html[data-orbit-finish=minimal] body #settings-dialog,
+html[data-orbit-finish=minimal] body.orbit-plan .planner-card {background:#060a11f0!important;border-color:transparent!important;box-shadow:none!important}
+html[data-orbit-finish=minimal] body #settings-dialog :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),#orbit-options select,#space-backdrop,#immersion,#orbit-sidebar,#orbit-finish,#orbit-reading) {
+ border-color:transparent!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;background:transparent!important;
+}
+html[data-orbit-finish=minimal] body :is(button,select,summary,a):focus-visible {
+ outline:2px solid var(--ice)!important;outline-offset:-2px
+}
+
+@media(max-width:1000px) {
+ #mission .telemetrics>* {padding-inline:8%}
+ #mission .telemetrics small {letter-spacing:.045em}
+ #mission .telemetrics button {padding-inline:8%}
+ #mission .telemetrics svg.sun-emblem {max-width:22px;max-height:22px}
+}
+@media(max-width:820px) {
+ html[data-orbit-finish=minimal] body:not(.orbit-crescent) #mission .flight-nav {background:#04070bf7!important}
+}
+@media(max-width:410px) {
+ .orbit-crescent #mission .orbit-brand {font-size:11px;letter-spacing:.055em;gap:3px;padding-inline:3px}
+ .orbit-crescent #mission .pilot button {font-size:12px}
+ .orbit-crescent #mission .pilot svg {display:none}
+ #mission .telemetrics small {font-size:9px}
+ #mission .telemetrics .streak-hud-row {gap:2px}
+}
+
+/* Auto width accounts for both Crescent and any open reference panel. */
+html[data-layout=orbit] body.home-view.orbit-plan main,
+html[data-layout=orbit] body.orbit-crescent:not(.home-view):has(#mission) main {
+ box-sizing:border-box;margin-left:var(--side)!important;width:auto!important;
+ max-width:none!important;min-width:0
+}
+@media(max-width:679px){
+ html[data-layout=orbit] body.orbit-crescent,
+ html[data-layout=orbit] body.orbit-crescent.orbit-nav {--side:0px}
+}
+html[data-layout=orbit] body.orbit-plan main {padding:80px clamp(18px,3vw,56px) 64px!important}
+body.orbit-plan .home-planner-col {grid-template-columns:repeat(auto-fit,minmax(min(100%,348px),1fr))}
+body.orbit-plan .calendar-card .planner-card-head {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+body.orbit-plan .cal-nav {justify-content:space-between;flex-wrap:wrap}
+body.orbit-plan .cal-month-label {font:500 16px 'Segoe UI',sans-serif}
+.calendar-sky {display:none}
+body.orbit-plan .calendar-sky {
+ display:block;position:relative;overflow:hidden;border-radius:var(--key-radius);
+ background:radial-gradient(ellipse at 42% 65%,rgb(var(--tint)/.11),transparent 70%),#010408;
+ box-shadow:inset 0 0 0 1px #d7e7ff18;color:#e6f2ff
+}
+.calendar-sky svg {display:block;width:100%;height:clamp(98px,10vw,148px)}
+.calendar-sky span {position:absolute;right:10px;bottom:8px;color:#c3d6ed;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 4px black}
+.calendar-sky .primary-stars {filter:drop-shadow(0 0 3px var(--ice))}
+#settings-dialog #orbit-reading {width:100%;padding:10px;margin:7px 0 12px}
+body.orbit-crescent:not(.home-view) :is(#sidebar,#sidebar-toggle){display:none!important}
+body.orbit-crescent:not(.home-view) #mission .pilot button:first-child {
+ color:var(--ink);background:none;box-shadow:none
+}
+.orbit-crescent #mission .arc-item[aria-current=page] {
+ color:#fff;text-shadow:0 0 8px #ffffff9c;background:linear-gradient(90deg,transparent,#ffffff16,transparent)
+}
+.orbit-crescent #mission .arc-item.depth-2:is(:hover,:focus-visible),
+#mission .arc-units button:is(:hover,:focus-visible,[aria-pressed=true]),
+#mission .moons button:is(:hover,:focus-visible) {
+ background:transparent;color:#fff;text-shadow:0 0 5px #fff9,0 0 13px #b7dbffcb
+}
+.arc-units {margin:0 10px 10px 78px;border-left:1px solid #ffffff26;padding-left:8px}
+#mission .arc-units button {text-align:left;font-size:12px;padding:7px 8px;width:100%;color:#b9c8da;line-height:1.5;overflow-wrap:anywhere}
+.orbit-crescent .flight-track {color:#fff}
+.orbit-crescent .scroll-map {padding-block:26px;scroll-padding-block:28px}
+.orbit-crescent .arc-links {stroke:#e0ebfc}
+/* Keep the instruments dark and switch only the reading surface. */
+html:root[data-layout=orbit][data-mode=light] {
+ color-scheme:light;--paper:#eef2f6;--surface:#fff;--panel-solid:#fff;--ink:#172436;
+ --muted:#465971;--line:#ced7e1;--edge:#bccbdb;--ice:#195080!important;--tint:34 88 148!important;
+ --theme-accent:#195080!important;--pane-fill:#fff;--pane-shadow:0 2px 8px #192d4510;--field:#f3f6f9
+}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) {background:var(--paper)!important}
+html[data-layout=orbit][data-mode=light] #cosmos {opacity:0;visibility:hidden}
+html[data-layout=orbit][data-mode=light] :is(#mission,#orbit-entry) {
+ color-scheme:dark;--ice:#d4e6fa;--ink:#fff;--edge:#ffffff30;--tint:180 210 244;
+ --pane-fill:linear-gradient(#17212e,#0d1520);--pane-shadow:inset 0 1px #ffffff12;--muted:#a6b2ca
+}
+html[data-layout=orbit][data-mode=light] .flight-nav {background:#0b111c;border-radius:0 14px 14px 0}
+html[data-layout=orbit][data-mode=light] body.orbit-crescent #mission .flight-nav {
+ background:#0a111b;left:0;top:0;bottom:0;padding:12px 0 12px 12px;
+ width:var(--crescent-w);box-sizing:border-box;box-shadow:0 0 16px #0d213227
+}
+html[data-layout=orbit][data-mode=light] .flight-nav::before {display:none}
+html[data-orbit-finish=minimal][data-mode=light] body:not(.orbit-nav) #mission .nav-control {
+ --ink:#172436;--ice:#195080;--tint:34 88 148;color:var(--ink)
+}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) main :is(#review-title,h1,h2,h3,.controls button,.controls select,.search input,.multi-filter>summary,.orbit-tools-summary,.orbit-card-nav button,.orbit-review-route button,.answer,.choice-strike,.bookmark,.open-guide,.copy-problem,#reset-page-progress,#strike-control,#settings-open,#sidebar-toggle,#header-google-btn){color:var(--ink)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) :is(.reveal,#start-practice-round,#submit-test,.undo-reset-btn){background:var(--ice);color:#fff;border-color:var(--ice)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) .progress{background:#d4dce6}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) .progress div{background:var(--ice);box-shadow:none}
+html[data-layout=orbit][data-mode=light] #list article.card,
+html[data-layout=orbit][data-mode=light] body:not(.home-view) #practice-tools {background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) :is(.answer,.choice-strike,.multi-menu,.mcq-row.crossed .mcq-option,.guide-drawer-nav,.test-footer,.filter-chip) {background:#f1f5fa}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) :is(.open-guide,.copy-problem,.bookmark,.guide-jump-btn,.formula-page-controls button,#final-question-sets button,.final-guide-pages button,#engr-downloads a) {background:#fff;border-color:var(--line);color:var(--ink)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) #periodic-container .periodic-reference>summary {background:#fff;border-color:var(--line);color:var(--ink)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) #periodic-container .periodic-reference[open]>summary {background:var(--ice);color:#fff;border-color:var(--ice)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) .extension {background:#e7eff8;color:#195080;border-color:#c6d7eb}
+html[data-layout=orbit][data-mode=light] :is(#sidebar,#sidebar .subject-folder,#sidebar .unit-folder,#sidebar .course,#sidebar .sidebar-folder-banner,#sidebar .key-card) {background:var(--surface);color:var(--ink)}
+html[data-layout=orbit][data-mode=light] body:not(.home-view) #sidebar button.active {background:#daeafb;color:#103e6a}
+html[data-layout=orbit][data-mode=light] body :is(#settings-dialog,#cloud-sync.header-sync-dropdown) {color:var(--ink)}
+html[data-layout=orbit][data-mode=light] body select option {background:#fff;color:var(--ink)}
+@media(max-width:679px){
+ body.orbit-crescent.orbit-nav:not(.home-view) #mission .flight-nav {background:#080e17f7;box-shadow:0 0 0 100vw #01030b75}
+ body.orbit-crescent.orbit-nav:not(.home-view) #mission {pointer-events:auto}
+}
+
+/* Fit the question tools to the available column when Crescent crops main. */
+body.orbit-crescent:not(.home-view) main :is(.controls,.hero,.card,.card-body,.chapter-body,.integral-body,.answer,.image-wrap,pre,table) {min-width:0;max-width:100%}
+body.orbit-crescent:not(.home-view) main .controls {container-type:inline-size;position:relative;z-index:2}
+body.orbit-crescent:not(.home-view) main .multi-filter {min-width:0;max-width:100%}
+body.orbit-crescent:not(.home-view) main .multi-menu {max-width:min(330px,100cqi)}
+@container (max-width:670px) {
+ body.orbit-crescent main .controls .search {flex:1 1 100%;max-width:none;min-width:0}
+ body.orbit-crescent main .controls .multi-filter {position:static}
+ body.orbit-crescent main .controls .multi-menu {left:0;right:auto}
+}
+@media(min-width:680px) and (max-width:1520px){
+ body.orbit-crescent.orbit-nav.periodic-open:has(#periodic-container:not([hidden])) main {margin-right:0!important}
+ body.orbit-crescent.orbit-nav #periodic-container:has(.periodic-reference[open]) {transform:none}
+ body.orbit-crescent.orbit-nav #periodic-container .periodic-reference[open]>.reference-panel {position:fixed;inset:10px 10px auto auto;transform:none;z-index:100;width:min(540px,calc(100vw - 24px))!important;max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain}
+}
+@media(min-width:680px) and (max-width:1240px) {
+ html body.orbit-crescent.orbit-nav:not(.home-view) main {padding-inline:clamp(16px,2.4vw,28px)!important}
+ html body.orbit-crescent:not(.home-view):has(#periodic-container:not([hidden])) main {padding-right:max(48px,5%)!important}
+ html body.orbit-crescent.orbit-nav main .hero {grid-template-columns:minmax(0,1fr)}
+ body.orbit-crescent.orbit-nav .orbit-hero-side {align-items:flex-start;justify-self:start}
+ body.orbit-crescent.orbit-nav #list article.card {padding-inline:16px}
+ body.orbit-crescent.orbit-nav .orbit-review-route button {white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Borderless reading surface */
+html[data-orbit-finish=minimal] body:not(.home-view) main {
+ --reading-rule:color-mix(in srgb,var(--ink) 16%,transparent);
+ --reading-glow:rgb(var(--tint)/.45);
+ background:none;
+}
+html[data-orbit-finish=minimal][data-mode=dark] body:not(.home-view) #cosmos {opacity:.1}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-cell.cal-selected {
+ border-bottom:1.5px solid var(--ice)!important;border-radius:0!important;color:var(--ice)!important;
+}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-today .cal-day-num {
+ color:var(--ice);font-weight:700;text-shadow:0 0 9px rgb(var(--tint)/.85)
+}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-lvl-1 {--activity:.08}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-lvl-2 {--activity:.16}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-lvl-3 {--activity:.29}
+html[data-orbit-finish=minimal] body.orbit-plan .cal-cell.cal-active {
+ background:radial-gradient(ellipse closest-side,rgb(var(--tint)/var(--activity)),transparent)!important
+}
+html[data-orbit-finish=minimal] body:not(.home-view) .orbit-tools #practice-tools {
+ background:none!important;border:0!important;border-inline-start:2px solid var(--edge)!important;
+ border-radius:0!important;padding:4px 0 6px 18px!important;box-shadow:none!important;
+}
+html[data-orbit-finish=minimal] body:not(.home-view) :is(.reveal,#start-practice-round,#submit-test,.undo-reset-btn) {
+ color:var(--ice)!important;border-bottom:1.5px solid var(--ice)!important;padding:6px 2px!important;
+}
+html[data-orbit-finish=minimal] body:not(.home-view) #list article.card {
+ background:none!important;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
+ margin:0;padding:24px 0 28px;
+}
+html[data-orbit-finish=minimal] #list article.card + article.card {border-top:1px solid var(--reading-rule)}
+html[data-orbit-finish=minimal] #list article.card > :is(.card-top-toggles,.card-top,.card-bottom,.chapter-body,.integral-body,.integral-bottom) {
+ padding-inline:0
+}
+html[data-orbit-finish=minimal] #list .card-top-toggles {padding-block:0 12px}
+html[data-orbit-finish=minimal] #list .card-top {padding-block:4px 8px;margin-bottom:12px;border-bottom:0}
+html[data-orbit-finish=minimal] #list .card-top::after {display:none}
+html[data-orbit-finish=minimal] #list .card-bottom {border-top:0;padding-top:14px;padding-bottom:0}
+html[data-orbit-finish=minimal] #list .disclosure summary {
+ background:none;border-color:transparent;padding:12px 0;color:var(--ink)
+}
+html[data-orbit-finish=minimal] #list .disclosure summary span {background:none;color:var(--muted)}
+html[data-orbit-finish=minimal] #list .disclosure summary:is(:hover,:focus-visible),
+html[data-orbit-finish=minimal] #list .disclosure[open] summary {
+ color:var(--ice);text-shadow:0 0 9px var(--reading-glow)
+}
+html[data-orbit-finish=minimal] #list article.card > .answer,
+html[data-orbit-finish=minimal] #list .key-card {
+ padding:14px 0 14px 18px;border:0;border-inline-start:2px solid var(--ice);
+ background:rgb(var(--tint)/.04)!important;border-radius:0
+}
+html[data-orbit-finish=minimal] body:not(.home-view) :is(.empty,.reset-undo-bar,.test-footer) {
+ background:none!important;border:0!important;border-top:1px solid var(--reading-rule)!important;border-radius:0!important;padding-inline:0
+}
+html[data-orbit-finish=minimal] main :is(.hero,.controls) {margin-block:0 14px;padding-block:8px}
+html[data-orbit-finish=minimal] main :is(.orbit-tools-summary,#reset-page-progress,.controls .search) {padding-inline:0}
+html[data-orbit-finish=minimal] body main .controls :is(.search,select,.multi-filter>summary) {
+ border-radius:0!important;border-bottom:1px solid var(--reading-rule)!important;padding-inline:2px
+}
+html[data-orbit-finish=minimal] body main .controls .search:focus-within {border-bottom-color:var(--ice)!important}
+html[data-orbit-finish=minimal] main .controls .search input::placeholder {color:var(--muted)}
+html[data-orbit-finish=minimal] #list .mcq-row {gap:10px;align-items:center}
+html[data-orbit-finish=minimal] #list .mcq-option:not(.choice-correct,.choice-wrong) {
+ border:0!important;border-inline-start:2px solid transparent!important;background:none!important;border-radius:0!important;padding:8px 10px!important
+}
+html[data-orbit-finish=minimal] #list .mcq-option:not(.choice-correct,.choice-wrong):hover {
+ border-inline-start-color:var(--reading-rule)!important;text-shadow:0 0 8px var(--reading-glow)
+}
+html[data-orbit-finish=minimal] #list .mcq-option:not(.choice-correct,.choice-wrong):has(input:checked) {
+ border-inline-start-color:var(--ice)!important;background:rgb(var(--tint)/.05)!important
+}
+html[data-orbit-finish=minimal] body:not(.home-view) #periodic-container .periodic-reference>summary {
+ border-inline-start:1px solid var(--reading-rule)!important;border-radius:0!important;
+}
+html[data-orbit-finish=minimal][data-mode=light] body:not(.home-view) main {
+ --reading-glow:transparent;background:none
+}
+html[data-orbit-finish=minimal][data-mode=light] body #settings-dialog {background:var(--panel-solid)!important}
+html[data-orbit-finish=minimal][data-mode=light] body:not(.home-view) .orbit-tools #practice-tools {border-inline-start-color:var(--line)!important}
+html[data-orbit-finish=minimal][data-mode=light] body.orbit-crescent:not(.home-view) #mission .flight-nav {
+ box-shadow:none;border-radius:0
+}
+
+/* Map controls remain available when the HUD is hidden. */
+body:not(.home-view) .sky-tools,body.orbit-plan .sky-tools {display:none}
+body.home-view:not(.orbit-plan) #mission .route-path {right:208px}
+.sky-tools {
+ position:absolute;right:113px;top:14px;display:flex;gap:8px;pointer-events:auto
+}
+html body #mission .sky-tools button {
+ background:var(--pane-fill);border:1px solid var(--edge);box-shadow:var(--pane-shadow);
+ backdrop-filter:var(--optics);border-radius:var(--key-radius)
+}
+html body #mission .sky-tools button[aria-expanded=true] {color:var(--ice);border-color:var(--ice)}
+html body #mission .sky-tools button {
+ width:38px;height:38px;min-width:38px;justify-content:center;padding:0;font-size:13px
+}
+#mission .sky-tools button svg {width:18px;height:18px}
+html body #mission .sky-tools button:hover {
+ color:var(--ice);border-color:var(--ice)
+}
+#mission .time-lens {
+ pointer-events:auto;position:absolute;bottom:18px;left:calc(var(--side) + 4%);right:4%;max-width:1000px;margin:auto;
+ min-height:79px;padding:11px 18px;border-radius:13px;box-sizing:border-box;
+ background:var(--pane-fill);border:1px solid var(--edge);box-shadow:var(--pane-shadow);
+ -webkit-backdrop-filter:var(--optics);backdrop-filter:var(--optics);
+ display:grid;gap:8px;opacity:1;visibility:visible;
+ transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
+}
+#mission .map-hud {display:block;visibility:visible;transition:visibility 0s linear 0s}
+#mission .map-hud[hidden] {display:block;pointer-events:none;visibility:hidden;transition:visibility 0s linear .28s}
+#mission :is(.telemetrics,.time-lens)[hidden] {display:grid}
+#mission :is(.telemetrics,.time-lens)[hidden],
+#mission .map-hud[hidden] :is(.telemetrics,.time-lens) {
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(22px) scale(.975);
+ transition:opacity .22s ease,transform .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s
+}
+#mission .map-hud[hidden] .map-actions {
+ opacity:0;visibility:hidden;pointer-events:none;transform:translate(28px,-50%) scale(.96);
+ transition:opacity .22s ease,transform .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s
+}
+@media(prefers-reduced-motion:reduce){#mission :is(.map-hud,.map-actions,.map-actions button,.telemetrics,.time-lens) {transition:none}}
+@media(min-width:680px){body.orbit-crescent.orbit-nav #mission .time-lens {left:calc(var(--side) + 2%);right:2%}}
+#mission .lens-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mission .lens-meta {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+#mission .lens-date {font-size:15px;font-weight:600;color:#fff;white-space:nowrap}
+#mission .lens-sub {font:12px var(--mono);color:#b7cae6;white-space:nowrap}
+#mission .lens-actions {display:flex;align-items:center;gap:6px}
+html body #mission .lens-actions button {
+ height:28px;padding:0 9px;font-size:12px;gap:4px;border:1px solid var(--edge);
+ border-radius:var(--key-radius);background:var(--field);color:var(--ink)
+}
+html body #mission .lens-actions button:disabled {opacity:.42;cursor:default}
+html body #mission .lens-actions button:hover:not(:disabled) {border-color:var(--ice);color:var(--ice)}
+#mission .lens-actions button svg {width:13px;height:13px}
+#mission .lens-track {display:flex;align-items:center;gap:10px;cursor:ew-resize}
+#mission .lens-edge {font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);flex:none}
+#mission .lens-scrubber {
+ flex:1;min-width:0;height:18px;margin:0;padding:0;appearance:none;-webkit-appearance:none;
+ background:linear-gradient(90deg,var(--ice) var(--filled,100%),var(--edge) var(--filled,100%)) center/100% 2.5px no-repeat;
+ border:0;box-shadow:none;cursor:ew-resize;accent-color:var(--ice)
+}
+#mission .lens-scrubber::-webkit-slider-thumb {
+ -webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;
+ background:#fff;border:1.5px solid var(--ice);box-shadow:0 0 8px rgb(var(--tint)/.75);cursor:ew-resize
+}
+#mission .lens-scrubber::-moz-range-thumb {
+ width:13px;height:13px;border-radius:50%;
+ background:#fff;border:1.5px solid var(--ice);box-shadow:0 0 8px rgb(var(--tint)/.75);cursor:ew-resize
+}
+#mission .lens-scrubber:disabled {opacity:.45;cursor:default}
+body.home-view:not(.orbit-plan):has(#map-hud[hidden]) {--bottom:12px}
+body.orbit-crescent.home-view:not(.orbit-plan):has(#map-hud[hidden]) #map-bounds {right:0}
+@media(max-width:1000px){
+ .sky-tools span {display:none}
+ body.home-view:not(.orbit-plan) #mission .route-path {right:198px}
+}
+@media(max-width:820px){
+ .sky-tools {right:100px}
+ body.orbit-nav .sky-tools {display:none}
+ #mission .time-lens {left:12px;right:12px;bottom:12px;padding:9px 12px}
+ #mission .lens-actions button {height:26px;padding:0 7px;font-size:11px}
+}
+@media(max-height:510px){
+ #mission .time-lens {display:none}
+}
+@media(min-width:680px) and (max-width:820px){
+ body.orbit-crescent.orbit-nav .sky-tools {display:flex}
+}
+@media(max-width:440px){
+ #mission .route-path {display:none}
+}
+
+/* Galaxy colors are independent of the course palette. */
+#orbit-figures {border-block:1px solid var(--edge);padding:13px 0;margin:12px 0 16px}
+#orbit-figures strong {grid-column:1/-1;font:11px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+#orbit-figures .figure-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+html body #settings-dialog #orbit-options #orbit-figures label {
+ display:flex;align-items:center;gap:7px;margin:0!important;font:13px 'Segoe UI',sans-serif;
+ min-height:31px;cursor:pointer
+}
+#orbit-figures input[type=checkbox] {margin:0;width:16px;height:16px;accent-color:var(--ice);cursor:pointer}
+#orbit-figures .galaxy-colors {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+html body #settings-dialog #orbit-figures button {
+ display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;padding:6px 0;
+ color:var(--muted);font-size:12px;background:transparent;border:1px solid transparent;border-radius:var(--key-radius)
+}
+#orbit-figures i {
+ display:block;width:48px;height:30px;
+ background:radial-gradient(ellipse 49% 20%,#fff 4%,var(--dust) 27%,transparent 97%),
+ radial-gradient(ellipse 9% 45% at 50% 36%,var(--north),transparent),
+ radial-gradient(ellipse 9% 45% at 50% 64%,var(--south),transparent),
+ radial-gradient(ellipse 52% 45%,color-mix(in srgb,var(--dust) 42%,transparent),transparent);
+ transform:rotate(18deg)
+}
+html body #settings-dialog #orbit-figures button:is(:hover,[aria-pressed=true]) {color:var(--ice);border-color:var(--edge)}
+html body #settings-dialog #orbit-figures button[aria-pressed=true] {border-color:var(--ice)}
+#orbit-figures .galaxy-mix {grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap}
+#orbit-figures input[type=color] {width:26px;height:26px;padding:0;background:transparent;border:none;cursor:pointer}
+@media(max-width:385px){
+ #orbit-figures .figure-list {grid-template-columns:1fr}
 }

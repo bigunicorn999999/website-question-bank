@@ -11,6 +11,13 @@
 #skin-options [data-skin=orbit] i::after {content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#020308 58%,#ffd8a6 78%,#ff9a64 94%,transparent 100%);box-shadow:0 0 10px 1px rgba(255,180,115,.65)}
 #settings-dialog #orbit-options {margin-top:14px}
 #settings-dialog #orbit-options label {display:block;padding:0;background:none;border:0;font-size:14px;color:var(--ink)}
-#settings-dialog :is(#immersion,#orbit-sidebar) {width:100%;margin:7px 0 12px;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+#settings-dialog :is(#immersion,#orbit-sidebar,#space-backdrop) {width:100%;margin:7px 0 12px;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+#settings-dialog .glass-slider-row {margin:4px 0 14px;transition:opacity .15s}
+#settings-dialog .glass-slider-row:has(input:disabled) {opacity:.45}
+#settings-dialog .glass-slider-row label {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:0;background:none;border:0;font-size:14px;color:var(--ink)}
+#settings-dialog #glass-pct {font-size:12.5px;font-weight:600;color:var(--theme-accent,var(--accent))}
+#settings-dialog #glass-strength {width:100%;margin:0;padding:0;accent-color:var(--theme-accent,var(--accent))}
 #settings-dialog .pause-option input {width:16px;vertical-align:middle}
 [data-layout=orbit] #settings-dialog fieldset:has(#appearance-mode),[data-layout=orbit] #settings-dialog .bg-pattern-fieldset {display:none}
+
+.calendar-sky {display:none}

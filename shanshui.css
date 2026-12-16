@@ -7,10 +7,10 @@
  --cream:#f3e9d4;
 }
 :root:not([data-mode=dark]){
- --paper:#f6f0e3;--ink:#242923;--muted:#635c51;--surface:#fffbf1;--line:#d4c9b6
+ --paper:#f6f0e3;--ink:#242923;--muted:#635c51;--surface:#fffbf1;--line:#d4c9b6;--g-ink:#a53424
 }
 :root[data-mode=dark]{
- --paper:#131b19;--ink:#f1e7cf;--muted:#c2bbab;--surface:#202b27;--line:#43504a;--stamp:#f28d73;--tea:#232c29
+ --paper:#131b19;--ink:#f1e7cf;--muted:#c2bbab;--surface:#202b27;--line:#43504a;--stamp:#f28d73;--tea:#232c29;--g-ink:#f28d73
 }
 html body {font:16px/1.5 'Segoe UI',sans-serif;color:var(--ink);background-color:var(--paper)}
 html body.home-view {background:var(--paper)!important}
@@ -38,6 +38,7 @@ html body.home-view main,html body.home-view.sidebar-collapsed main {
 [data-mode=dark] #balance svg {transform:rotate(180deg)}
 body .header-right-actions {top:15px;right:21px;gap:7px}
 body.home-view :is(#settings-open,#header-google-btn){background:#f8f1e1ec;color:#2b2a24;border:1px solid #b6a991;border-radius:50%;box-shadow:none}
+body.home-view #header-google-btn{--g-ink:#a53424}
 #home-page:not([data-room=planner]) .room-planner,#home-page:not([data-room=library]) .room-library,#home-page:not([data-room=saved]) .room-saved {display:none}
 
 /* The landscape keeps its entire horizon visible on wide screens. */

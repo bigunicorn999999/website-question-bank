@@ -2,10 +2,12 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { collection, doc, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, runTransaction, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-const fields = ['answer', 'reviewed', 'bookmarked', 'result', 'draft'];
+const fields = ['answer', 'reviewed', 'reviewedOn', 'bookmarked', 'result', 'draft'];
+const validDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
 const pack = value => ({
   answer: value.choices?.length ? JSON.stringify([value.choices, value.choiceVersion ?? null]) : null,
   reviewed: value.done === true,
+  reviewedOn: value.done === true ? validDate(value.reviewedOn) : null,
   bookmarked: value.saved === true,
   result: value.mistake === true ? 'incorrect' : value.lastResult === 'correct' ? 'correct' : null,
   draft: value.draft || ''
@@ -19,7 +21,15 @@ function unpack(target, record) {
     if (version == null) delete target.choiceVersion;
     else target.choiceVersion = version;
   }
-  if ('reviewed' in record) target.done = record.reviewed;
+  if ('reviewed' in record) {
+    target.done = record.reviewed;
+    if (!record.reviewed) delete target.reviewedOn;
+  }
+  if ('reviewedOn' in record) {
+    const d = validDate(record.reviewedOn);
+    if (d && target.done !== false) target.reviewedOn = d;
+    else delete target.reviewedOn;
+  }
   if ('bookmarked' in record) target.saved = record.bookmarked;
   if ('result' in record) {
     target.mistake = record.result === 'incorrect';

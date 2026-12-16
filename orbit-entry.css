@@ -4,29 +4,28 @@
  border-block:1px solid var(--edge,var(--line));
 }
 .entry-speed {
- display:grid;grid-template-columns:auto minmax(50px,1fr) 44px;
+ display:grid;grid-template-columns:auto 1fr;
  gap:10px;align-items:center;margin-top:8px
 }
-#settings-dialog #entry-duration {width:100%;padding:0;margin:0;accent-color:var(--ice)}
-#entry-seconds {font:13px var(--mono);text-align:right;color:var(--ice)}
+#settings-dialog #entry-duration {width:100%;padding:8px 10px;margin:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px}
 #entry-notice {display:block;margin-top:6px;color:var(--muted)}
 #entry-notice[hidden] {display:none}
-.entry-speed:has(input:disabled) {opacity:.52}
+.entry-speed:has(select:disabled) {opacity:.52}
 html[data-layout=orbit] body:not(.home-view) .warp-veil {display:none}
 html[data-layout=orbit] main.course-entering {animation:none}
 #orbit-entry[open] {
  margin:0;padding:0;border:none;border-radius:0;box-shadow:none;overflow:hidden;
  position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
  animation:none;transition:none;outline:none;cursor:pointer;touch-action:none;
- background:#03040b url("assets/nebula.png") center/cover no-repeat;
+ background:var(--void,#010204);
 }
 #orbit-entry::backdrop {background:transparent;backdrop-filter:none}
-#orbit-entry canvas {display:block;width:100%;height:100%;pointer-events:none}
+#orbit-entry canvas {position:relative;display:block;width:100%;height:100%;pointer-events:none}
 [data-orbit-palette=mono] #orbit-entry {filter:grayscale(1)}
 #orbit-entry button {
  position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:22px;
- color:#f0f6ff;background:#080d1e9c;border:1px solid #edf4ff40;border-radius:18px;
- padding:8px 15px;font:13px 'Segoe UI',sans-serif;opacity:.74
+ color:#f0f6ff;background:var(--pane-fill);border:1px solid var(--edge);border-radius:var(--key-radius);
+ padding:9px 16px;font:12px var(--mono);opacity:.86;backdrop-filter:var(--optics)
 }
 #orbit-entry button:is(:hover,:focus-visible) {opacity:1;border-color:var(--ice)}
 @media(prefers-reduced-motion:reduce){#orbit-entry[open]{display:none}}

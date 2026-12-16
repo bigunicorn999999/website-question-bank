@@ -3,11 +3,15 @@ const orbitPalettes={
  mono:{name:'Black & white',stars:['#ffffff','#dddddd','#adadad'],planets:['#e6e6e6','#a6a6a6','#ffffff','#c2c2c2','#989898']},
  aurora:{name:'Aurora',stars:['#54ffc4','#73d4ff','#c2ff7d'],planets:['#73fada','#7ac3ff','#c1ff98','#46f3fd','#93ffa5']},
  solar:{name:'Solar flare',stars:['#ff9d52','#ff6153','#ffe284'],planets:['#ffe198','#ff725b','#ffb567','#ff927d','#ffcc48']},
- violet:{name:'Ultraviolet',stars:['#c29aff','#ff88de','#9586ff'],planets:['#b294ff','#ff8dc3','#e2acff','#918bff','#ff9bff']}
+ violet:{name:'Ultraviolet',stars:['#c29aff','#ff88de','#9586ff'],planets:['#b294ff','#ff8dc3','#e2acff','#918bff','#ff9bff']},
+ crimson:{name:'Red giant',stars:['#ff7b89','#ffb07a','#ff64aa'],planets:['#ff8a95','#ffbe7d','#ff70c8','#ffc4a0','#ff6b6b']},
+ oceanic:{name:'Abyssal',stars:['#66d8ff','#5c9cff','#85fff5'],planets:['#7ae4ff','#6aaeff','#8cfbe8','#9eb8ff','#58c9ff']},
+ emerald:{name:'Deep forest',stars:['#6bffb3','#b8ff72','#4ee8cf'],planets:['#7cffbe','#c7ff8c','#5ff2d6','#9bff8a','#64e5ff']},
+ dusk:{name:'Supernova',stars:['#ffd56b','#ff94b8','#ffad66'],planets:['#ffe084','#ffa4c2','#ffb97c','#ffd1a3','#d9a4ff']}
 };
 function mountOrbit(options){
  const controller=new AbortController(),{signal}=controller;
- const listen=(el,event,fn)=>el.addEventListener(event,fn,{signal});
+ const listen=(el,event,fn)=>el?.addEventListener?.(event,fn,{signal});
  const get=s=>document.querySelector(s);
  const body=document.body,home=get('#home-page');
  const layer=document.createElement('div');
@@ -16,7 +20,10 @@ function mountOrbit(options){
  body.prepend(layer);
  const panel=document.createElement('div');panel.id='mission';
  const icons={
-  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z',
+  hud:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 16h8m1-8v5',
+  show:'M8 3v5H3m13-5v5h5m-5 13v-5h5M8 21v-5H3',
+  lens:'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l3.5 2',
+  globe:'<circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="3.7" transform="rotate(-28 12 12)"/><path d="M18.2 4.3v2.6M16.9 5.6h2.6M6 16.8v2.2M4.9 17.9h2.2"/>',
   date:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',
   list:'M3 5h18M3 12h18M3 19h18',
   arrow:'M4 12h16m-7-7 7 7-7 7',
@@ -24,10 +31,10 @@ function mountOrbit(options){
   pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z',
   back:'M20 12H4m7-7-7 7 7 7'
  };
- const svg=name=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+ const svg=name=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]?.startsWith('<')?icons[name]:`<path d="${icons[name]}"/>`}</svg>`;
  panel.innerHTML=`<div class="flight-nav" id="orbit-navigation" role="navigation" aria-label="Orbit">
    <div class="flight-head">
-   <button class="orbit-brand" data-act="overview"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="11"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-38 20 20)"/><circle cx="33" cy="7" r="2.6" fill="currentColor"/></svg>ORBIT</button>
+   <button class="orbit-brand" data-act="overview"><svg class="bh-logo" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><defs><radialGradient id="bh-halo" cx="50%" cy="50%" r="50%"><stop offset="35%" stop-color="currentColor" stop-opacity=".42"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="16" fill="url(#bh-halo)"/><ellipse class="bh-disk bh-disk-outer" cx="20" cy="20" rx="18" ry="5.5" transform="rotate(-24 20 20)" stroke="currentColor" stroke-width="1.35" stroke-dasharray="16 6 24 6"/><circle cx="20" cy="20" r="7.5" fill="#03060f" stroke="#eef6ff" stroke-width="1.4"/><ellipse class="bh-disk bh-disk-inner" cx="20" cy="20" rx="13.5" ry="4" transform="rotate(-24 20 20)" stroke="#fff" stroke-width="1.15" stroke-dasharray="12 10 14 10" opacity=".88"/></svg>ORBIT</button>
    <div class="pilot"><button data-act="overview">${svg('globe')} Universe</button><button data-act="planner">${svg('date')} Planner</button></div>
    </div>
    <div class="flight-track">
@@ -37,26 +44,57 @@ function mountOrbit(options){
       <stop offset=".5" stop-color="currentColor"/><stop offset=".8" stop-color="currentColor" stop-opacity=".65"/>
       <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
      </linearGradient></defs>
-     <path d="M74 0 Q-30 500 74 1000" stroke="url(#crescent-light)" vector-effect="non-scaling-stroke"/>
-     <path d="M74 0 Q-30 500 74 1000 Q-55 500 74 0" fill="url(#crescent-light)" opacity=".12"/>
+     <g stroke="url(#crescent-light)">
+      <path d="M74 0 Q-30 500 74 1000" vector-effect="non-scaling-stroke"/>
+      <path d="M63 0 Q-41 500 63 1000" opacity=".46" vector-effect="non-scaling-stroke"/>
+      <path d="M59 0 Q-45 500 59 1000" opacity=".2" vector-effect="non-scaling-stroke"/>
+      <path d="${Array.from({length:81},(_,i)=>{
+       const t=i/40-1,x=22+52*t*t;
+       return 'M'+(x-10)+' '+(i*12.5)+'h'+(i%5?3:8);
+      }).join(' ')}" vector-effect="non-scaling-stroke" stroke-width=".85"/>
+     </g>
     </svg>
+    <svg class="arc-links" width="100%" height="100%" aria-hidden="true" fill="none"><path/></svg>
+    <i class="arc-marker" hidden aria-hidden="true"></i>
     <div class="scroll-map" aria-label="Solar systems"></div>
    </div>
    <button class="jump-resume" data-act="resume"></button>
   </div>
   <button class="nav-control" data-act="nav" aria-label="Toggle navigation" aria-controls="orbit-navigation">${svg('list')}</button>
-  <div class="route-path"></div>
-  <div class="map-hud">
-   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button></div>
-   <div class="instruction">Drag to rotate · Scroll to zoom · Shift-drag to pan</div>
+  <div class="route-path" hidden></div>
+  <div class="sky-tools">
+   <button data-act="lens" title="Time Lens — replay study history" aria-label="Time Lens" aria-controls="time-lens" aria-expanded="false">${svg('lens')}</button>
+   <button data-act="hud" aria-label="Hide map controls" aria-controls="map-hud" aria-expanded="true">${svg('hud')}</button>
+  </div>
+  <div class="map-hud" id="map-hud">
+   <div class="map-actions"><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button><label class="map-pan" title="Move view left or right"><span class="map-pan-axis" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></span><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></label></div>
    <div class="telemetrics"></div>
+   <div class="time-lens" id="time-lens" hidden inert role="region" aria-label="Time Lens history playback">
+    <div class="lens-head">
+     <div class="lens-meta">
+      <strong class="lens-date">Live</strong>
+      <span class="lens-sub">All time · 0 · Week · 0</span>
+     </div>
+     <div class="lens-actions">
+      <button type="button" data-act="lens-prev-week" title="Previous week" aria-label="Previous week">‹ Week</button>
+      <button type="button" data-act="lens-next-week" title="Next week" aria-label="Next week">Week ›</button>
+      <button type="button" data-act="lens-play" title="Replay growth from first question" aria-label="Replay growth">${svg('play')}</button>
+      <button type="button" data-act="lens-live" title="Return to live progress">Live</button>
+     </div>
+    </div>
+    <label class="lens-track">
+     <span class="lens-edge" aria-hidden="true">Start</span>
+     <input type="range" class="lens-scrubber" min="0" max="0" value="0" step="1" aria-label="Replay study history from first question to today">
+     <span class="lens-edge" aria-hidden="true">Today</span>
+    </label>
+   </div>
   </div>`;
  body.append(panel);
  const ui=s=>panel.querySelector(s);
  const canvas=get('#star-field');
  const flat=[];
  const systems=[firstSemesterSubjects,secondSemesterSubjects,[['Daily Integrals · Daily',['easy','medium']]]].map((subjects,i)=>{
-  const system={name:['Semester I','Semester II','Daily Integrals'][i],children:[],key:flat.length};
+  const system={figure:['first','second','daily'][i],name:['Semester I','Semester II','Daily Integrals'][i],children:[],key:flat.length};
   flat.push(system);
   for(const [j,[label,ids]] of subjects.entries()){
    const [title,code]=label.split(' · ');
@@ -78,12 +116,87 @@ function mountOrbit(options){
   }
   return system;
  });
+ const baseFlatLen=flat.length;
+ const navFlat=[...flat];
+ const weeklySystem={key:baseFlatLen,level:0,figure:'week',name:'Weekly History',color:'#ffd480',weekly:true,hidden:false,children:[]};
+ navFlat[baseFlatLen]=weeklySystem;
+ const navSystems=[...systems,weeklySystem];
+ let weeklySig='',weeklyFolderOpen=true,expandedWeeklyCourse='';
+ function planetForCourse(fullName,reviewId){
+  for(const s of systems){
+   for(const p of s.children){
+    if(p.name+' · '+p.code===fullName||(fullName==='Daily Integrals'&&s.figure==='daily'))return p;
+    if(reviewId&&p.children.some(m=>m.id===reviewId))return p;
+   }
+  }
+  return null;
+ }
+ function rebuildWeeklyNav(){
+  if(!data?.questions)return false;
+  const worked=typeof getWeeklyWorkedSubjects==='function'?getWeeklyWorkedSubjects():[];
+  const dayKey=typeof localDateKey==='function'?localDateKey():'';
+  const nextSig=dayKey+'|'+(worked.length
+   ?worked.map(w=>w.fullName+':'+w.totalWeekly+':'+w.reviews.map(r=>r.id+'='+r.count).join(',')).join('|')
+   :'EMPTY');
+  const paletteInk=systems[2]?.color||systems[0]?.color||'#ffd480';
+  weeklySystem.color=paletteInk;
+  if(nextSig===weeklySig)return false;
+  weeklySig=nextSig;
+  const wasCourseOpen=new Map();
+  for(const oldC of weeklySystem.children){
+   if(oldC.weeklyCourse)wasCourseOpen.set(oldC.weeklyCourse,crescent.hasExpanded?.(oldC.key));
+  }
+  crescent.clearAfter?.(baseFlatLen);
+  navFlat.length=baseFlatLen+1;
+  navFlat[baseFlatLen]=weeklySystem;
+  if(!worked.length){
+   const emptyNode={
+    key:navFlat.length,level:1,empty:true,emptyName:'No courses yet',
+    code:'Review a question this week',detail:'Review a question this week',
+    color:'#8ea8cf',parent:weeklySystem,children:[]
+   };
+   navFlat.push(emptyNode);
+   weeklySystem.children=[emptyNode];
+  }else{
+   weeklySystem.children=worked.map(sub=>{
+    const planet=planetForCourse(sub.fullName,sub.id);
+    const color=planet?.color||weeklySystem.color;
+    const cKey=navFlat.length;
+    const courseNode={
+     key:cKey,level:1,name:sub.name,code:sub.code,
+     detail:`${sub.code===sub.name?'Daily Integrals':sub.code} · ${sub.totalWeekly} this week`,
+     weekly:true,weeklyCourse:sub.fullName,totalWeekly:sub.totalWeekly,
+     color,parent:weeklySystem,children:[]
+    };
+    navFlat.push(courseNode);
+    courseNode.children=sub.reviews.map(r=>{
+     const rKey=navFlat.length;
+     const rNode={
+      key:rKey,level:2,name:`${r.label} · ${r.count}`,
+      reviewId:r.id,color,weekly:true,weeklyReview:r.id,
+      parent:courseNode,children:[]
+     };
+     navFlat.push(rNode);
+     return rNode;
+    });
+    if(wasCourseOpen.get(sub.fullName))crescent.setExpanded?.(cKey,true);
+    return courseNode;
+   });
+  }
+  crescent.invalidate?.();
+  return true;
+ }
  const narrow=matchMedia('(max-width: 820px)');
  let plan=options.inPlanner,reading=!body.classList.contains('home-view');
  const originalSidebar=body.classList.contains('sidebar-collapsed');
  const esc=escapeHtml;
  const scroll=ui('.scroll-map');
- const crescent=createCrescentNav(scroll,systems,flat,signal);
+ const crescent=createCrescentNav(scroll,navSystems,navFlat,signal,(node,allClosed)=>{
+  if(reading||plan)return;
+  if(allClosed)universe.fly(null);
+  else if(node?.weekly&&node===weeklySystem&&universe.historyTarget==='week')universe.fly(null);
+  else if(node===universe.current||node===universe.current?.parent)universe.fly(node.parent||null);
+ });
  const curved=()=>options.sidebar==='crescent';
  function setNav(open){
   body.classList.toggle('orbit-nav',open);
@@ -102,29 +215,57 @@ function mountOrbit(options){
   const count=questions.filter(q=>state[q.id]?.done).length;
   const saved=questions.filter(q=>state[q.id]?.saved).length;
   const ratio=questions.length?Math.round(100*count/questions.length):0;
+  const sunHtml=typeof streakSunSvg==='function'?streakSunSvg(streak,'hud'):'';
   ui('.telemetrics').innerHTML=`<div><small>Reviewed</small><strong>${count} <em>/ ${questions.length}</em></strong><i><b style="width:${ratio}%"></b></i></div>
    <div><small>Saved</small><strong>${saved}</strong></div>
-   <div><small>Study streak</small><strong>${streak} <em>day${streak===1?'':'s'}</em></strong></div>
+   <div><small>Daily streak</small><div class="streak-hud-row"><strong>${streak} <em>day${streak===1?'':'s'}</em></strong>${sunHtml}</div></div>
    <button data-act="planner"><small>Next exam</small><strong>${next?esc(next.exam.title):'Add an exam'} ${svg('arrow')}</strong>${next?'<em>'+esc(daysBadgeText(next.daysLeft))+'</em>':''}</button>`;
   ui('.jump-resume').innerHTML=`<small>${res?.review?'Continue studying':'Start practice'} ${svg('arrow')}</small><span>${esc(reviewDisplayTitle(res?.review||'easy'))}</span>`;
  }
  function directory(focus){
   if(!data)return;
+  const backBtn=ui('[data-act=back]');
+  if(backBtn){
+   const showBack=!!(universe?.canBack??(focus||universe?.historyTarget));
+   backBtn.classList?.toggle?.('is-hidden',!showBack);
+   backBtn.setAttribute?.('aria-hidden',String(!showBack));
+   backBtn.tabIndex=showBack?0:-1;
+   backBtn.inert=!showBack;
+  }
   for(const n of flat)if(n.id)n.name=data.reviews.find(r=>r.id===n.id)?.title||n.id;
+  rebuildWeeklyNav();
   const trail=focus?.parent?[focus.parent,focus]:focus?[focus]:[];
   const crumb=(n)=>`<button data-node="${n.key}">${esc(n.name)}</button>`;
-  ui('.route-path').innerHTML=plan?`<button data-act="overview">${svg('back')} Universe</button> / Planner`:
-   `<button data-act="overview">Universe</button>${trail.map(n=>' / '+crumb(n)).join('')}`;
+  const routeEl=ui('.route-path');
+  if(plan){
+   routeEl.hidden=false;
+   routeEl.innerHTML=`<button data-act="overview">${svg('back')} Universe</button> / Planner`;
+  }else if(trail.length){
+   routeEl.hidden=false;
+   routeEl.innerHTML=`<button data-act="overview">Universe</button>${trail.map(n=>' / '+crumb(n)).join('')}`;
+  }else{
+   routeEl.hidden=true;
+   routeEl.innerHTML='';
+  }
   if(curved()){
-   crescent.render(focus);
+   crescent.render(focus,reading);
    hud();
    return;
   }
   const oldScroll=scroll.scrollTop;
-  scroll.innerHTML=systems.map(s=>`<section><button class="sys-title" style="--orb:${s.color}" data-node="${s.key}" aria-pressed="${trail.includes(s)}"><i></i>${s.name}<span>${s.children.filter(n=>!n.empty).length}</span></button>
-   ${s.children.map(p=>`<button class="planet-row" data-node="${p.key}" aria-pressed="${focus===p}" style="--orb:${p.color}" ${p.empty?'disabled':''}>
-    <i></i><span>${esc(p.empty?p.code:p.name)}<small>${p.empty?'Coming soon':p.code===p.name?'Daily Integrals':esc(p.code)}</small></span>
-   </button>${focus===p?`<div class="moons">${p.children.map((m,j)=>`<button data-node="${m.key}"><small>${String(j+1).padStart(2,'0')}</small>${esc(m.name)}</button>`).join('')}</div>`:''}`).join('')}</section>`).join('');
+  scroll.innerHTML=navSystems.filter(s=>!s.hidden).map(s=>{
+   const isWeekly=!!s.weekly;
+   const body=!isWeekly||weeklyFolderOpen?s.children.map(p=>{
+    const activeRow=isWeekly?expandedWeeklyCourse===p.weeklyCourse:focus===p;
+    const sub=p.empty?(p.detail||'Coming soon'):(p.detail||(p.code===p.name?'Daily Integrals':p.code));
+    const title=p.empty?(p.emptyName||p.code):p.name;
+    return `<button class="planet-row" data-node="${p.key}" aria-pressed="${activeRow}" style="--orb:${orbitInk(p.color)}" ${p.empty?'disabled':''}>
+    <i></i><span>${esc(title)}<small>${esc(sub)}</small></span>
+   </button>${activeRow&&p.children?.length?`<div class="moons">${p.children.map((m,j)=>`<button data-node="${m.key}"><small>${String(j+1).padStart(2,'0')}</small>${esc(m.name)}</button>`).join('')}</div>`:''}`;
+   }).join(''):'';
+   return `<section${isWeekly?' class="weekly-section"':''}><button class="sys-title" style="--orb:${orbitInk(s.color)}" data-node="${s.key}" aria-pressed="${isWeekly?weeklyFolderOpen:trail.includes(s)}"${isWeekly?` aria-expanded="${weeklyFolderOpen}"`:''}><i></i>${esc(s.name)}<span>${s.children.filter(n=>!n.empty).length}</span></button>
+   ${body}</section>`;
+  }).join('');
   scroll.scrollTop=oldScroll;
   if(focus){
    const active=ui('.scroll-map [data-node="'+focus.key+'"]');
@@ -133,6 +274,132 @@ function mountOrbit(options){
   hud();
  }
  const universe=createUniverse(canvas,systems,select,directory,signal,get('#map-bounds'));
+ const panSlider=ui('.map-pan-slider');
+ if(panSlider){
+  let draggingPan=false;
+  const fromSlider=raw=>Math.sign(raw)*Math.pow(Math.abs(raw),1.65);
+  const toSlider=norm=>Math.sign(norm)*Math.pow(Math.abs(norm),1/1.65);
+  universe.onPan?.(norm=>{if(!draggingPan)panSlider.value=String(Math.round(toSlider(norm)*100))});
+  listen(panSlider,'pointerdown',()=>{draggingPan=true});
+  const syncFromSlider=()=>{universe.pan?.(fromSlider(Number(panSlider.value)/100))};
+  listen(panSlider,'input',syncFromSlider);
+  const stopPan=()=>{draggingPan=false};
+  listen(panSlider,'change',()=>{stopPan();syncFromSlider()});
+  listen(panSlider,'pointerup',stopPan);
+  listen(panSlider,'pointercancel',stopPan);
+ }
+ let lensOpen=false,timeline=null,lensStep=null,lensTimer=0;
+ const lensEl=ui('#time-lens'),scrubber=ui('.lens-scrubber'),playLensBtn=ui('[data-act=lens-play]');
+ function stopLensPlay(){
+  if(lensTimer){clearInterval(lensTimer);lensTimer=0}
+  if(playLensBtn){
+   playLensBtn.innerHTML=svg('play');
+   playLensBtn.setAttribute('aria-label','Replay growth');
+   playLensBtn.title='Replay growth from first question';
+  }
+ }
+ function activeHistoryFrame(){
+  const todayKey=localDateKey();
+  const weekFn=d=>computeStreakStats(d).week.map(day=>day.key);
+  timeline=typeof orbitHistoryTimeline==='function'
+   ?orbitHistoryTimeline(data.questions,state,todayKey,weekFn)
+   :{frames:[{step:0,date:todayKey,...orbitReviewCounts(data.questions,state,new Set(weekFn(todayKey))),questionNum:0,isLive:true,isStart:true,weekStart:todayKey}],weekIndices:[0],hasHistory:false,todayKey};
+  const maxStep=Math.max(0,timeline.frames.length-1);
+  if(!lensOpen||lensStep===null||lensStep>=maxStep){
+   if(lensStep!==null&&lensStep>=maxStep)lensStep=null;
+   return timeline.frames[maxStep];
+  }
+  lensStep=Math.max(0,Math.min(lensStep,maxStep));
+  return timeline.frames[lensStep];
+ }
+ function syncLensControls(activeFrame){
+  if(!lensEl||!timeline)return;
+  const maxStep=Math.max(0,timeline.frames.length-1);
+  const hudVisible=!ui('.map-hud').hidden;
+  const open=lensOpen&&!reading&&!plan;
+  lensEl.hidden=!open;
+  lensEl.inert=!open;
+  const teleEl=ui('.telemetrics');
+  if(teleEl){teleEl.hidden=open;teleEl.inert=open}
+  ui('[data-act=lens]')?.setAttribute('aria-expanded',String(open&&hudVisible));
+  if(!open)return;
+  if(scrubber){
+   scrubber.max=String(maxStep);
+   scrubber.disabled=maxStep<=0;
+   scrubber.value=String(activeFrame.step);
+   scrubber.style.setProperty('--filled',(maxStep?100*activeFrame.step/maxStep:100)+'%');
+  }
+  const dateText=activeFrame.isLive
+   ?(typeof formatShortDate==='function'?`Live · ${formatShortDate(activeFrame.date)}`:'Live')
+   :activeFrame.isStart
+    ?(activeFrame.total?`Baseline · ${activeFrame.total} undated`:'Start · Before 1st question')
+    :(typeof formatShortDate==='function'?`${formatShortDate(activeFrame.date)} · Q${activeFrame.questionNum}`:`${activeFrame.date} · Q${activeFrame.questionNum}`);
+  ui('.lens-date').textContent=dateText;
+  ui('.lens-sub').textContent=`All time · ${activeFrame.total.toLocaleString()}   ·   Week · ${activeFrame.week.toLocaleString()}`;
+  const liveBtn=ui('[data-act=lens-live]');
+  if(liveBtn)liveBtn.disabled=!!activeFrame.isLive;
+  const prevBtn=ui('[data-act=lens-prev-week]'),nextBtn=ui('[data-act=lens-next-week]');
+  if(prevBtn)prevBtn.disabled=!timeline.hasHistory||activeFrame.step<=0;
+  if(nextBtn)nextBtn.disabled=!timeline.hasHistory||!!activeFrame.isLive;
+  if(playLensBtn)playLensBtn.disabled=!timeline.hasHistory||maxStep<=0;
+ }
+ function displayCounts(){
+  if(!data)return;
+  const frame=activeHistoryFrame();
+  universe.setHistory({total:frame.total,week:frame.week});
+  syncLensControls(frame);
+ }
+ if(scrubber){
+  const onScrub=()=>{
+   stopLensPlay();
+   if(!timeline?.frames?.length)return;
+   const maxStep=timeline.frames.length-1;
+   const val=Math.max(0,Math.min(maxStep,Number(scrubber.value)||0));
+   lensStep=val>=maxStep?null:val;
+   displayCounts();
+  };
+  listen(scrubber,'input',onScrub);
+  listen(scrubber,'change',onScrub);
+ }
+ function showHud(show){
+  const hudEl=ui('.map-hud');
+  hudEl.hidden=!show;
+  hudEl.inert=!show;
+  const toggle=ui('[data-act=hud]');
+  toggle.setAttribute('aria-expanded',String(show));
+  toggle.setAttribute('aria-label',show?'Hide map controls':'Show map controls');
+  toggle.innerHTML=svg(show?'hud':'show');
+  ui('[data-act=lens]')?.setAttribute('aria-expanded',String(show&&lensOpen));
+ }
+ let lastKnownDay=typeof localDateKey==='function'?localDateKey():'';
+ function handleDayOrWake(fromTimer=false){
+  if(!data)return;
+  const nowDay=typeof localDateKey==='function'?localDateKey():lastKnownDay;
+  const dayChanged=nowDay!==lastKnownDay;
+  if(dayChanged)lastKnownDay=nowDay;
+  if(dayChanged||fromTimer){
+   weeklySig='';
+   clearTimeout(rollover);
+   scheduleRefresh();
+  }
+  displayCounts();
+  if(!reading){
+   directory(universe.current);
+   if(dayChanged&&plan&&typeof refreshHomePlanner==='function')refreshHomePlanner();
+  }else if(curved()){
+   showReviewTree(flat.find(n=>n.id===review));
+  }
+ }
+ listen(document,'visibilitychange',()=>{if(!document.hidden)handleDayOrWake(false)});
+ listen(window,'focus',()=>{if(!document.hidden&&typeof localDateKey==='function'&&localDateKey()!==lastKnownDay)handleDayOrWake(false)});
+ // Refresh after a local day boundary even when the map remains open.
+ let rollover;
+ function scheduleRefresh(){
+  const tomorrow=new Date();tomorrow.setHours(24,0,1,0);
+  rollover=setTimeout(()=>{handleDayOrWake(true)},Math.max(1000,tomorrow-Date.now()));
+ }
+ scheduleRefresh();
+ signal.addEventListener('abort',()=>{clearTimeout(rollover);stopLensPlay()},{once:true});
  function hexToRgb(hex){
   const m=String(hex||'').match(/^#?([0-9a-f]{6})$/i);
   if(!m)return [132,180,255];
@@ -159,13 +426,59 @@ function mountOrbit(options){
  }
  function clearCustomPaletteVars(){
   const style=document.documentElement.style;
-  for(const k of ['--ice','--theme-accent','--tint','--sky-filter'])style.removeProperty(k);
+  for(const k of ['--ice','--accent','--theme-accent','--tint','--sky-filter','--g-ink'])style.removeProperty(k);
+ }
+ function mapTooltips(){
+  const borderless=document.documentElement.dataset.orbitFinish==='minimal';
+  for(const button of panel.querySelectorAll('.map-actions button')){
+   if(borderless)button.removeAttribute('title');
+   else button.title=button.getAttribute('aria-label');
+  }
+ }
+ listen(get('#orbit-finish'),'change',mapTooltips);
+ function syncFigures(){
+  const excluded=options.excluded||[];
+  const changed=systems.some(s=>!!s.hidden!==excluded.includes(s.figure));
+  if(changed)crescent.reset();
+  universe.setFigures(excluded,options.galaxyColors,options.palette==='mono');
  }
  function sync(){
   body.classList.toggle('orbit-crescent',curved());
+  body.classList.toggle('orbit-paused',options.paused);
   for(const button of panel.querySelectorAll('.pilot button')){
-   button.setAttribute('aria-pressed',String(plan===(button.dataset.act==='planner')));
+   button.setAttribute('aria-pressed',String(body.classList.contains('home-view')&&plan===(button.dataset.act==='planner')));
   }
+  syncFigures();
+  applyPalette();
+  const wasReading=reading;
+  reading=!body.classList.contains('home-view');
+  if(reading)plan=false;
+  if(wasReading!==reading)setNav(!narrow.matches);
+  document.documentElement.dataset.mode=reading&&options.reading==='light'?'light':'dark';
+  body.classList.toggle('orbit-plan',plan);
+  if((plan||reading)&&universe.historyTarget)universe.fly(null);
+  if((plan||reading)&&lensOpen){lensOpen=false;lensStep=null;stopLensPlay()}
+  if(!plan&&!reading)displayCounts();
+  else{
+   if(lensEl){lensEl.hidden=true;lensEl.inert=true}
+   const teleEl=ui('.telemetrics');
+   if(teleEl){teleEl.hidden=false;teleEl.inert=false}
+  }
+  // An offline data bundle can finish building the calendar before Orbit loads.
+  if(plan&&plannerMonth&&!home.querySelector('.calendar-sky')){
+   home.querySelector('.calendar-card h3')?.insertAdjacentHTML('afterend',orbitConstellation(Number(plannerMonth.slice(5,7))-1));
+  }
+  body.dataset.immersion=options.immersion;
+  body.classList.toggle('space-off',reading&&options.immersion==='off');
+  const stop=ui('[data-act=pause]');
+  stop.setAttribute('aria-label',options.paused?'Resume motion':'Pause motion');
+  mapTooltips();
+  stop.innerHTML=svg(options.paused?'play':'pause');
+  universe.update(reading?options.immersion:plan?'subtle':'map',options.paused,options.backdrop||'plain-stars');
+  updateReviewRoute();
+  if(!reading)directory(universe.current);
+ }
+ function applyPalette(){
   let palette;
   if(options.palette==='custom'&&options.customColors){
    const cc=options.customColors;
@@ -174,85 +487,195 @@ function mountOrbit(options){
     planets:[cc.planet,cc.accent,shiftHex(cc.planet,50),shiftHex(cc.accent,-45),shiftHex(cc.planet,-55)]
    };
    const style=document.documentElement.style;
-   style.setProperty('--ice',cc.accent);
-   style.setProperty('--theme-accent',cc.accent);
-   style.setProperty('--tint',hexToRgb(cc.accent).join(' '));
-   style.setProperty('--sky-filter',`hue-rotate(${Math.round(hexHueDeg(cc.accent)-215)}deg) saturate(1.3)`);
+   const ink=orbitInk(cc.accent);
+   style.setProperty('--ice',ink);
+   style.setProperty('--accent',ink);
+   style.setProperty('--theme-accent',ink);
+   style.setProperty('--tint',hexToRgb(ink).join(' '));
+   const sky=cc.nebula||'#627dde',rgb=hexToRgb(sky);
+   const saturation=(Math.max(...rgb)-Math.min(...rgb))/150;
+   style.setProperty('--sky-filter',`hue-rotate(${Math.round(hexHueDeg(sky)-225)}deg) saturate(${saturation}) brightness(${.34+Math.max(...rgb)/310})`);
   }else{
    clearCustomPaletteVars();
    palette=orbitPalettes[options.palette]||orbitPalettes.default;
   }
+  const style=document.documentElement.style;
+  style.setProperty('--g-ink',options.palette==='mono'?'#ffffff':(palette.stars[0]||'#79baff'));
   document.documentElement.dataset.orbitPalette=options.palette||'default';
-  systems.forEach((s,i)=>{
-   s.color=palette.stars[i];
-   s.children.forEach((planet,j)=>{
-    planet.color=palette.planets[j%palette.planets.length];
-    planet.children.forEach((moon,k)=>moon.color=palette.planets[k%palette.planets.length]);
+  document.documentElement.dataset.spaceBackdrop=options.backdrop||'plain-stars';
+   systems.forEach((s,i)=>{
+    s.color=palette.stars[i];
+    s.children.forEach((planet,j)=>{
+     planet.color=palette.planets[j%palette.planets.length];
+     planet.children.forEach((moon,k)=>moon.color=palette.planets[k%palette.planets.length]);
+    });
    });
-  });
-  reading=!body.classList.contains('home-view');
-  if(reading)plan=false;
-  body.classList.toggle('orbit-plan',plan);
-  body.dataset.immersion=options.immersion;
-  body.classList.toggle('space-off',reading&&options.immersion==='off');
-  const stop=ui('[data-act=pause]');
-  stop.title=options.paused?'Resume motion':'Pause motion';stop.setAttribute('aria-label',stop.title);
-  stop.innerHTML=svg(options.paused?'play':'pause');
-  universe.update(reading?options.immersion:plan?'subtle':'map',options.paused);
-  if(!reading)directory(universe.current);
- }
+   weeklySystem.color=palette.stars[2]||'#ffd480';
+   for(const c of weeklySystem.children){
+    if(c.empty)continue;
+    const p=planetForCourse(c.weeklyCourse,c.children[0]?.reviewId);
+    c.color=p?.color||weeklySystem.color;
+    for(const r of c.children)r.color=c.color;
+   }
+  }
+  function showReviewTree(moon){
+   if(!curved()||!data)return;
+   for(const n of flat)if(n.id)n.name=data.reviews.find(r=>r.id===n.id)?.title||n.id;
+   rebuildWeeklyNav();
+   crescent.render(moon,true);
+  }
  function mapView(){
   if(reading)showHome();
   plan=false;sync();
  }
  function select(node,fromTree=false){
   if(node?.empty)return;
+  if(node?.hidden||node?.parent?.hidden)node=null;
   if(node?.id){
-   setReview(node.id);setSidebar(true,false);window.scrollTo(0,0);sync();return;
+   const open=()=>{
+    setReview(node.id);setSidebar(true,false);window.scrollTo(0,0);sync();
+    if(narrow.matches)setNav(false);
+   };
+   if(!window.orbitEnter?.(node.id,open))open();
+   return;
   }
   mapView();universe.fly(node);
   if(narrow.matches&&!fromTree)setNav(false);
  }
  function run(action){
   switch(action){
+   case 'hud':showHud(ui('.map-hud').hidden);break;
+   case 'lens':{
+    lensOpen=!lensOpen;
+    if(lensOpen&&ui('.map-hud').hidden)showHud(true);
+    if(!lensOpen){stopLensPlay();lensStep=null}
+    displayCounts();
+    break;
+   }
+   case 'lens-live':
+    stopLensPlay();lensStep=null;displayCounts();break;
+   case 'lens-prev-week':
+   case 'lens-next-week':{
+    stopLensPlay();
+    if(!timeline?.frames?.length)break;
+    const maxStep=timeline.frames.length-1;
+    const cur=lensStep===null?maxStep:lensStep;
+    const stops=[0,...(timeline.weekIndices||[])].filter((v,i,a)=>a.indexOf(v)===i);
+    if(stops[stops.length-1]!==maxStep)stops.push(maxStep);
+    const targetStep=action==='lens-prev-week'
+     ?[...stops].reverse().find(s=>s<cur)??0
+     :stops.find(s=>s>cur)??maxStep;
+    lensStep=targetStep>=maxStep?null:targetStep;
+    displayCounts();
+    break;
+   }
+   case 'lens-play':{
+    if(!timeline?.frames?.length||timeline.frames.length<=1)break;
+    if(lensTimer){stopLensPlay();break}
+    const maxStep=timeline.frames.length-1;
+    if(lensStep===null||lensStep>=maxStep)lensStep=0;
+    displayCounts();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){lensStep=null;displayCounts();break}
+    if(playLensBtn){
+     playLensBtn.innerHTML=svg('pause');
+     playLensBtn.setAttribute('aria-label','Pause playback');
+     playLensBtn.title='Pause history playback';
+    }
+    const ms=Math.max(24,Math.min(180,Math.round(3200/Math.max(1,maxStep))));
+    lensTimer=setInterval(()=>{
+     if(!lensOpen||plan||reading||signal.aborted){stopLensPlay();return}
+     const next=(lensStep??0)+1;
+     if(next>=timeline.frames.length-1){stopLensPlay();lensStep=null;displayCounts();return}
+     lensStep=next;
+     displayCounts();
+    },ms);
+    break;
+   }
    case 'overview':select(null);break;
+   case 'back':universe.back?.();break;
    case 'planner':if(reading)showHome();plan=true;sync();setNav(!narrow.matches);window.scrollTo(0,0);break;
    case 'nav':setNav(!body.classList.contains('orbit-nav'));break;
    case 'plus':universe.zoom(1.32);break;
    case 'minus':universe.zoom(.76);break;
-   case 'reset':universe.fly(universe.current);break;
+   case 'reset':if(universe.historyTarget)universe.visit(universe.historyTarget);else universe.fly(universe.current);break;
    case 'pause':get('#pause-space').click();break;
-   case 'resume':
-    if(plannerState.resume?.review){
-     current=plannerState.resume.questionId||'';
-     restoreStudySession(plannerState.resume);
-    }
-    else setReview('easy');
-    setSidebar(true,false);sync();break;
+   case 'resume':{
+    const res=plannerState.resume;
+    const resume=()=>{
+     if(res?.review){current=res.questionId||'';restoreStudySession(res)}
+     else setReview('easy');
+     setSidebar(true,false);sync();
+    };
+    if(res?.tab==='guides'||res?.tab==='answers'||!window.orbitEnter?.(res?.review||'easy',resume))resume();
+    break;
+   }
   }
  }
  listen(panel,'click',e=>{
   const button=e.target.closest('button');if(!button||!data)return;
-  if(button.dataset.node!==undefined){
-   const node=flat[+button.dataset.node];
+  if(button.dataset.unit!==undefined){
+   chooseUnit(review,button.dataset.unit);
+   if(narrow.matches)setNav(false);
+  }else if(button.dataset.node!==undefined){
+   const node=navFlat[+button.dataset.node];
+   if(!node||node.empty)return;
+   if(node.reviewId){
+    const canonical=flat.find(x=>x.id===node.reviewId&&!x.unit);
+    select(canonical||{id:node.reviewId,name:node.name,color:node.color,parent:planetForCourse('',node.reviewId)});
+    return;
+   }
+   if(node.weekly){
+    if(node===weeklySystem){
+     if(curved()&&scroll.contains(button)){
+      const opened=crescent.toggle(node);
+      if(opened&&!reading){mapView();universe.visit('week')}
+     }else{
+      weeklyFolderOpen=!weeklyFolderOpen;
+      directory(universe.current);
+      if(!reading){
+       if(weeklyFolderOpen){mapView();universe.visit('week')}
+       else if(universe.historyTarget==='week')universe.fly(null);
+      }
+     }
+     return;
+    }
+    if(curved()&&scroll.contains(button))crescent.toggle(node);
+    else{
+     expandedWeeklyCourse=expandedWeeklyCourse===node.weeklyCourse?'':node.weeklyCourse;
+     directory(universe.current);
+    }
+    return;
+   }
    if(curved()&&scroll.contains(button)&&!node.id){
-    if(crescent.toggle(node))select(node,true);
+    if(crescent.toggle(node)&&!reading)select(node,true);
    }else select(node);
   }else run(button.dataset.act);
  });
  listen(document,'keydown',e=>{
   if(get('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'&&reading&&curved()&&narrow.matches)setNav(false);
   if(e.key==='Escape'&&!reading){
    if(narrow.matches&&body.classList.contains('orbit-nav'))setNav(false);
+   else if(lensOpen&&!universe.historyTarget){lensOpen=false;lensStep=null;stopLensPlay();displayCounts()}
    else if(plan)run('overview');else select(universe.current?.parent);
   }
   if(!reading&&!plan&&['+','=','-'].includes(e.key))run(e.key==='-'?'minus':'plus');
  });
  listen(narrow,'change',()=>setNav(!narrow.matches));
+ listen(panel,'pointerdown',event=>{
+  if(reading&&narrow.matches&&event.target===panel)setNav(false);
+ });
  listen(document,'orbit-options',e=>{
   const changed=options.sidebar!==e.detail.sidebar;
   options=e.detail;
-  if(changed)crescent.reset();
+  if(options.preview){
+   syncFigures();applyPalette();universe.repaint();
+   if(!curved())scroll.querySelectorAll('[data-node]').forEach(row=>{
+    const n=navFlat[+row.dataset.node];if(n?.color)row.style.setProperty('--orb',orbitInk(n.color));
+   });
+   return;
+  }
+  if(changed){crescent.reset();setNav(!narrow.matches)}
   sync();
  });
  const changes=new MutationObserver(()=>{
@@ -260,83 +683,166 @@ function mountOrbit(options){
   if(active!==reading){if(active)setSidebar(true,false);sync()}
  });
  changes.observe(body,{attributes:true,attributeFilter:['class']});
- const refresh=new MutationObserver(()=>{if(!reading)directory(universe.current)});
+ const refresh=new MutationObserver(()=>{if(!reading){displayCounts();directory(universe.current)}});
  refresh.observe(home,{childList:true});
+ listen(document,'practice:progress-changed',()=>{
+  if(!data)return;
+  if(!reading){displayCounts();directory(universe.current);}
+  else if(curved())showReviewTree(flat.find(n=>n.id===review));
+ });
+ const settingsBtn=get('#settings-open');
+ const origSettingsHtml=settingsBtn?.innerHTML;
+ if(settingsBtn){
+  settingsBtn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-28 12 12)"/><circle cx="19" cy="6.2" r="1.3" fill="currentColor" stroke="none"/></svg>';
+ }
+ const hero=get('.hero');
+ const heroCopy=hero?.querySelector('.hero-copy');
+ const progressEl=heroCopy?.querySelector('.progress');
+ const resetBtn=get('#reset-page-progress');
+ const undoBar=get('#reset-undo-bar');
+ const heroSide=document.createElement('div');
+ heroSide.className='orbit-hero-side';
+ if(resetBtn)heroSide.append(resetBtn);
+ if(undoBar)heroSide.append(undoBar);
+ if(hero)hero.append(heroSide);
  const tools=get('#practice-tools');
- const fold=document.createElement('details');fold.className='orbit-tools';
- fold.innerHTML='<summary>Session settings</summary>';tools.before(fold);fold.append(tools);
- function reflect(){fold.hidden=tools.hidden;if(!get('#end-practice-round').hidden)fold.open=true}
+ const fold=document.createElement('div');fold.className='orbit-tools';
+ fold.innerHTML='<button type="button" class="orbit-tools-summary" aria-expanded="false">Session settings</button><div class="orbit-tools-panel" inert><div class="orbit-tools-inner"></div></div>';
+ if(hero)hero.append(fold);else tools.before(fold);
+ const foldSummary=fold.querySelector('.orbit-tools-summary');
+ const foldPanel=fold.querySelector('.orbit-tools-panel');
+ fold.querySelector('.orbit-tools-inner').append(tools);
+ function setFoldOpen(open){
+  fold.classList.toggle('is-open',!!open);
+  foldSummary.setAttribute('aria-expanded',String(!!open));
+  foldPanel.inert=!open;
+ }
+ foldSummary.onclick=()=>setFoldOpen(!fold.classList.contains('is-open'));
+ function reflect(){
+  fold.hidden=tools.hidden;
+  if(!get('#end-practice-round').hidden&&!fold.classList.contains('is-open'))setFoldOpen(true);
+ }
  const mirror=new MutationObserver(reflect);mirror.observe(tools,{attributes:true,subtree:true,attributeFilter:['hidden']});reflect();
- const back=document.createElement('button');back.className='back-space';
- back.innerHTML=svg('back')+' Return to orbit';
- back.onclick=()=>{
-  const planet=flat.find(n=>n.id===review)?.parent;
-  select(planet||null);
+ const reviewRoute=document.createElement('div');
+ reviewRoute.className='orbit-review-route';
+ reviewRoute.setAttribute('role','navigation');
+ reviewRoute.setAttribute('aria-label','Orbit navigation');
+ reviewRoute.onclick=e=>{
+  const btn=e.target.closest('button[data-route]');
+  if(!btn)return;
+  if(btn.dataset.route==='overview')select(null);
+  else select(flat[Number(btn.dataset.route)]);
  };
- get('.hero').before(back);
+ function updateReviewRoute(){
+  const inReading=!body.classList.contains('home-view');
+  reviewRoute.hidden=!inReading;
+  if(!inReading)return;
+  const currentId=typeof review==='string'?review:'';
+  const moon=flat.find(n=>n.id===currentId);
+  showReviewTree(moon);
+  const planet=moon?.parent;
+  const star=planet?.parent;
+  const crumbs=[`<button type="button" data-route="overview">Universe</button>`];
+  if(star)crumbs.push(`<button type="button" data-route="${star.key}">${esc(star.name)}</button>`);
+  if(planet)crumbs.push(`<button type="button" data-route="${planet.key}">${esc(planet.name)}</button>`);
+  reviewRoute.innerHTML=crumbs.join('<span class="route-sep" aria-hidden="true">/</span>');
+ }
+ get('.hero').before(reviewRoute);
  const heading=get('.list-heading');
- const controlsBar=get('.controls');
- const focusBtn=document.createElement('button');
- focusBtn.type='button';
- focusBtn.id='orbit-focus-btn';
- focusBtn.className='orbit-focus-btn';
- focusBtn.textContent='Focus';
- focusBtn.setAttribute('aria-pressed','false');
- const shuffleAnchor=get('#reshuffle')||get('#shuffle');
- if(shuffleAnchor?.after)shuffleAnchor.after(focusBtn);
- else controlsBar?.append(focusBtn);
  const pager=document.createElement('div');pager.className='orbit-pages';
- pager.innerHTML='<button type="button" aria-label="Previous question">←</button><output></output>';
+ pager.innerHTML='<output></output>';
  heading.append(pager);
+ const cardNav=document.createElement('div');
+ cardNav.className='orbit-card-nav';
+ const cardPrev=document.createElement('button');
+ cardPrev.type='button';
+ cardPrev.className='orbit-card-prev';
+ cardPrev.innerHTML='<span aria-hidden="true">←</span> Previous';
  const cardNext=document.createElement('button');
  cardNext.type='button';
  cardNext.className='orbit-card-next';
- cardNext.innerHTML='Next question <span aria-hidden="true">→</span>';
+ cardNext.innerHTML='Next <span aria-hidden="true">→</span>';
+ cardNav.append(cardPrev,cardNext);
  let focused=false,current='';
- const [prev]=pager.querySelectorAll('button');
+ function syncCardFocusCheckboxes(cards){
+  const showToggle=tab!=='guides'&&tab!=='answers';
+  for(const card of cards){
+   const bar=card.querySelector('.card-top-toggles');
+   if(!bar)continue;
+   let lbl=bar.querySelector('.orbit-focus-toggle');
+   if(showToggle&&!lbl){
+    lbl=document.createElement('label');
+    lbl.className='orbit-focus-toggle';
+    lbl.innerHTML='<input type="checkbox" data-orbit-single-view> Single-question view';
+    bar.append(lbl);
+   }
+   if(lbl){
+    lbl.hidden=!showToggle;
+    const inp=lbl.querySelector('input');
+    if(inp)inp.checked=focused;
+   }
+  }
+ }
  function pages(step=0){
   const cards=Array.from(get('#list').querySelectorAll('article.card[data-id]'));
-  focusBtn.hidden=!cards.length||tab==='guides'||tab==='answers';
+  syncCardFocusCheckboxes(cards);
   pager.hidden=!cards.length||!focused;
   const i=Math.max(0,Math.min(cards.length-1,Math.max(0,cards.findIndex(c=>c.dataset.id===current))+step));
   current=cards[i]?.dataset.id||'';
   cards.forEach((c,j)=>c.classList.toggle('orbit-hidden',focused&&i!==j));
-  focusBtn.setAttribute('aria-pressed',String(focused));
-  focusBtn.classList.toggle('active',focused);
   const out=pager.querySelector('output');
-  prev.hidden=out.hidden=!focused;
-  out.textContent=(i+1)+' / '+cards.length;prev.disabled=!i;
-  cardNext.hidden=!focused||!cards.length;
+  out.hidden=!focused;
+  out.textContent=(i+1)+' / '+cards.length;
+  cardNav.hidden=!focused||!cards.length;
+  cardPrev.disabled=i<=0;
   cardNext.disabled=i>=cards.length-1;
   const activeCard=cards[i];
   if(focused&&activeCard){
    const slot=activeCard.querySelector('.card-bottom')||activeCard;
-   if(cardNext.parentElement!==slot)slot.append(cardNext);
-  }else if(cardNext.parentElement){
-   cardNext.remove();
+   if(cardNav.parentElement!==slot)slot.prepend(cardNav);
+  }else if(cardNav.parentElement){
+   cardNav.remove();
   }
   if(step&&current)recordResumeSnapshot(current);
+  updateReviewRoute();
  }
- focusBtn.onclick=()=>{focused=!focused;pages()};
- prev.onclick=()=>pages(-1);
+ listen(get('#list'),'change',e=>{
+  if(!e.target.matches('[data-orbit-single-view]'))return;
+  const card=e.target.closest('article.card[data-id]');
+  focused=!!e.target.checked;
+  if(focused&&card)current=card.dataset.id;
+  pages();
+  if(!focused&&card)requestAnimationFrame(()=>card.scrollIntoView({block:'nearest'}));
+ });
+ cardPrev.onclick=()=>pages(-1);
  cardNext.onclick=()=>pages(1);
  const redraw=new MutationObserver(()=>pages());redraw.observe(get('#list'),{childList:true});pages();
  setNav(!narrow.matches);if(reading)setSidebar(true,false);sync();
  return ()=>{
   controller.abort();[changes,refresh,mirror,redraw].forEach(o=>o.disconnect());
   document.querySelectorAll('.orbit-hidden').forEach(c=>c.classList.remove('orbit-hidden'));
+  document.querySelectorAll('.orbit-focus-toggle').forEach(el=>el.remove());
   clearCustomPaletteVars();
-  fold.replaceWith(tools);[layer,panel,back,pager,focusBtn,cardNext].forEach(el=>el.remove());
-  body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent');delete body.dataset.immersion;
+  if(settingsBtn&&origSettingsHtml)settingsBtn.innerHTML=origSettingsHtml;
+  if(heroCopy&&progressEl){
+   if(undoBar)progressEl.after(undoBar);
+   if(resetBtn)progressEl.after(resetBtn);
+  }
+  if(tools)hero?.append(tools);
+  [fold,heroSide,layer,panel,reviewRoute,pager,cardNav].forEach(el=>el?.remove());
+  body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent','orbit-paused');delete body.dataset.immersion;
   delete document.documentElement.dataset.orbitPalette;
+  delete document.documentElement.dataset.spaceBackdrop;
   if(reading)setSidebar(originalSidebar,false);
  };
 }
 
-function createCrescentNav(scroll,systems,flat,signal){
+function createCrescentNav(scroll,systems,flat,signal,onCollapse){
  const expanded=new Set([systems[0].key]);
- let rows=[],lastFocus,frame=0,active=false;
+ let rows=[],lastFocus,frame=0,active=false,restoreTop=null;
  const byKey=new Map();
+ const links=scroll.parentElement.querySelector?.('.arc-links path');
+ const marker=scroll.parentElement.querySelector?.('.arc-marker');
  const rowFor=node=>byKey.get(node?.key);
  const nodeFor=button=>flat[Number(button.dataset.node)];
  const esc=escapeHtml;
@@ -349,32 +855,67 @@ function createCrescentNav(scroll,systems,flat,signal){
   if(!height)return;
   const start=scroll.scrollTop;
   const offsets=rows.map(row=>row.offsetHeight?row.offsetTop+row.offsetHeight/2-start:null);
+  const paths=[];
+  let previous;
+  let selected;
   offsets.forEach((y,i)=>{
-   if(y===null||y< -80||y>height+80)return;
+   if(y===null)return;
+   const row=rows[i],n=nodeFor(row);
    const t=Math.max(-1,Math.min(1,2*y/height-1));
-   rows[i].style.setProperty('--arc-x',(22+52*t*t).toFixed(2)+'px');
+   const rim=22+52*t*t,x=rim+[0,13,28][n.level];
+   if(n.parent&&previous&&y>=-90&&previous.y<=height+90){
+    paths.push('M'+previous.x+' '+previous.y+'L'+x+' '+y);
+   }
+   previous={x,y};
+   if(y< -90||y>height+90)return;
+   row.style.setProperty('--arc-x',x.toFixed(2)+'px');
+   if(n===lastFocus&&y>=4&&y<=height-4)selected={x:rim,y,color:'#fff'};
   });
+  links?.setAttribute('d',paths.join(' '));
+  if(marker){
+   marker.hidden=!selected;
+   if(selected){
+    marker.style.transform='translate('+selected.x+'px,'+selected.y+'px)';
+    marker.style.color=selected.color;
+   }
+  }
  }
  function layout(){
   if(active&&!frame&&!signal.aborted)frame=requestAnimationFrame(position);
  }
  function reset(){
   if(frame)cancelAnimationFrame(frame);
+  for(const animation of animations.values())animation.cancel();
+  animations.clear();
   frame=0;active=false;rows=[];lastFocus=undefined;byKey.clear();
+  links?.removeAttribute?.('d');
+  if(marker)marker.hidden=true;
  }
  const size=new ResizeObserver(layout);
  size.observe(scroll);
  scroll.addEventListener('scroll',layout,{passive:true,signal});
  signal.addEventListener('abort',()=>{reset();size.disconnect()},{once:true});
 
+ function lunarIcon(n){
+  if(n.level===2)return '';
+  // The two semicircles meet at the poles. The inner ellipse is the terminator.
+  const phase=n.level===0?0:n.parent.children.indexOf(n)%6+1;
+  const inner=[0,6,0,6,6,0,6][phase];
+  const side=phase===1||phase===6?0:1;
+  const half=inner?`A${inner} 10 0 0 ${side} 12 2`:'L12 2';
+  const shape=phase?'M12 2A10 10 0 0 1 12 22'+half+'Z':'M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2Z';
+  return `<svg class="lunar" viewBox="0 0 24 24" aria-hidden="true">
+   <path d="${shape}" transform="${phase>3?'translate(24 0) scale(-1 1)':''}" fill="#fff"/>
+  </svg>`;
+ }
  function branch(n){
   const group=n.children?.length>0;
   const code=n.level===1&&n.name!==n.code?n.code:'';
-  const detail=n.empty?'Coming soon':code;
-  const name=n.empty?n.code:n.name;
+  const detail=n.empty?(n.detail||'Coming soon'):(n.detail||code);
+  const name=n.empty?(n.emptyName||n.code):n.name;
   return `<button class="arc-item depth-${n.level}" data-node="${n.key}"
     ${group?`aria-controls="arc-group-${n.key}"`:''} ${n.empty?'disabled':''}>
-    <i aria-hidden="true"></i>
+    <i aria-hidden="true">${lunarIcon(n)}</i>
     <span>${esc(name)}${detail?`<small>${esc(detail)}</small>`:''}</span>
     ${group?'<b aria-hidden="true"></b>':''}
     <svg viewBox="0 0 210 12" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -387,39 +928,79 @@ function createCrescentNav(scroll,systems,flat,signal){
   if(!row||!node.children?.length)return;
   const open=expanded.has(node.key);
   row.setAttribute('aria-expanded',String(open));
-  row.nextElementSibling.hidden=!open;
-  row.nextElementSibling.inert=!open;
+  const group=row.nextElementSibling;
+  group.inert=!open;
+  if(group.hidden===open&&!animations.has(group))group.hidden=!open;
+ }
+ const animations=new Map();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function animate(group,open){
+  if(!group.animate||reduced.matches||document.body.classList.contains('orbit-paused'))return;
+  const height=group.offsetHeight;
+  animations.get(group)?.cancel();
+  group.hidden=false;
+  group.style.overflow='hidden';
+  const effect=group.animate([{height:height+'px',opacity:open?.25:1},{height:(open?group.scrollHeight:0)+'px',opacity:open?1:0}],
+   {duration:180,easing:'cubic-bezier(.25,.75,.2,1)'});
+  animations.set(group,effect);
+  const follow=()=>{if(animations.get(group)===effect&&!signal.aborted){layout();requestAnimationFrame(follow)}};
+  follow();
+  effect.onfinish=()=>{
+   if(animations.get(group)!==effect)return;
+   animations.delete(group);group.style.overflow='';group.hidden=!open;layout();
+  };
  }
  function toggle(node){
   if(expanded.has(node.key))expanded.delete(node.key);
   else expanded.add(node.key);
+  const open=expanded.has(node.key);
+  animate(rowFor(node).nextElementSibling,open);
   disclose(node);
+  if(!open)onCollapse(node,!systems.some(s=>!s.hidden&&expanded.has(s.key)));
   layout();
   return expanded.has(node.key);
  }
- function render(focus){
+ function render(focus,inBank=false){
+  let rebuilt=false;
   if(!active){
    active=true;
-   scroll.innerHTML=systems.map(branch).join('');
+   rebuilt=true;
+   scroll.innerHTML=systems.filter(s=>!s.hidden).map(branch).join('');
    rows=Array.from(scroll.querySelectorAll('.arc-item'));
    rows.forEach(row=>byKey.set(nodeFor(row).key,row));
-   scroll.scrollTop=0;
+   scroll.scrollTop=restoreTop??0;
+   restoreTop=null;
   }
   // Reveal a destination selected on the map without reopening manually
   // collapsed branches on palette, planner or progress updates.
   const changed=focus!==lastFocus;
   if(changed&&focus){
-   expanded.add(focus.key);
-   if(focus.parent)expanded.add(focus.parent.key);
+   for(let n=focus;n;n=n.parent)if(n.children?.length)expanded.add(n.key);
   }
   lastFocus=focus;
   for(const row of rows){
    const n=nodeFor(row);
-   row.style.setProperty('--orb',n.color);
+   row.style.setProperty('--orb','#f7f9ff');
+   if(n.level===2){
+    if(inBank&&focus===n)row.setAttribute('aria-current','page');
+    else row.removeAttribute('aria-current');
+   }
+   row.toggleAttribute('data-current',n===focus);
    if(n.level<2)row.setAttribute('aria-pressed',String(n===focus||n===focus?.parent));
    disclose(n);
   }
   const selected=rowFor(focus);
+  if(changed||rebuilt)scroll.querySelector('.arc-units')?.remove();
+  if(inBank&&selected&&(changed||rebuilt)){
+   const topics=Array.from(document.querySelector('#topic').options||[]);
+   if(topics.length>1){
+    const units=document.createElement('div');
+    units.className='arc-units';
+    units.innerHTML=topics.map(t=>`<button type="button" data-unit="${esc(t.value)}">${esc(t.textContent||t.text)}</button>`).join('');
+    selected.after(units);
+   }
+  }
+  if(inBank)scroll.querySelectorAll('[data-unit]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.unit===document.querySelector('#topic').value)));
   if(changed&&selected&&scroll.clientHeight){
    const y=selected.offsetTop-scroll.scrollTop;
    if(y<0||y+selected.offsetHeight+80>scroll.clientHeight){
@@ -456,5 +1037,41 @@ function createCrescentNav(scroll,systems,flat,signal){
   e.preventDefault();
   target?.focus();
  },{signal});
- return {render,toggle,layout,reset};
+ const invalidate=()=>{if(active){restoreTop=scroll.scrollTop;active=false;byKey.clear();rows=[]}};
+ const hasExpanded=key=>expanded.has(key);
+ const setExpanded=(key,on)=>{if(on)expanded.add(key);else expanded.delete(key)};
+ const clearAfter=minKey=>{for(const k of [...expanded])if(k>minKey)expanded.delete(k)};
+ return {render,toggle,layout,reset,invalidate,hasExpanded,setExpanded,clearAfter};
+}
+
+// Twelve original miniature star charts, one for each calendar page.
+// Points are illustrative chart coordinates, with shared vertices for branches.
+function orbitConstellation(month){
+ const charts=[
+  ['Orion',[[100,17],[176,25],[141,52],[126,58],[112,63],[90,105],[168,101],[140,9]],[[0,7,1,2,3,4,0],[4,5,6,2]]],
+  ['Gemini',[[67,24],[91,37],[110,65],[137,102],[173,95],[176,76],[139,51],[116,17],[202,83],[67,61],[141,33]],[[0,1,2,3],[2,4],[1,9],[1,6,10],[7,6,5,8],[5,4]]],
+  ['Leo',[[62,81],[104,48],[126,69],[183,90],[165,53],[147,39],[160,16],[189,13],[201,28]],[[0,1,2,0],[1,4,3,2],[4,5,6,7,8]]],
+  ['Ursa Major',[[37,31],[76,24],[103,41],[135,50],[193,40],[183,85],[138,92]],[[0,1,2,3,4,5,6,3]]],
+  ['Boötes',[[73,96],[126,76],[111,39],[151,13],[188,31],[179,60],[161,109]],[[0,1,2,3,4,5,1,6]]],
+  ['Corona Borealis',[[57,35],[75,64],[99,82],[135,88],[166,76],[188,47],[197,18]],[[0,1,2,3,4,5,6]]],
+  ['Scorpius',[[47,20],[70,38],[43,58],[108,43],[138,61],[146,92],[180,103],[212,93],[215,63],[197,59],[79,12]],[[0,1,2],[10,1,3,4,5,6,7,8,9]]],
+  ['Lyra',[[85,26],[121,15],[111,44],[155,44],[188,89],[140,92]],[[0,1,2,0],[2,3,4,5,2]]],
+  ['Cygnus',[[58,96],[98,74],[138,52],[191,26],[110,14],[165,84],[184,101],[90,20]],[[0,1,2,3],[7,4,2,5,6]]],
+  ['Pegasus',[[38,71],[69,53],[97,74],[130,82],[130,28],[194,26],[199,88],[83,29],[66,13]],[[0,1,2,3,4,5,6,3],[4,7,8]]],
+  ['Cassiopeia',[[38,32],[78,83],[123,43],[170,79],[211,17]],[[0,1,2,3,4]]],
+  ['Taurus',[[32,17],[112,53],[158,82],[175,49],[104,18],[128,61],[192,92],[208,65]],[[0,1,5,2,3,4],[2,6],[3,7]]]
+ ];
+ const [name,stars,paths]=charts[month];
+ const dust=Array.from({length:112},(_,i)=>{
+  const x=(i*193+month*47)%366,y=(i*i*23+i*37+month*31)%113;
+  return `<circle cx="${x}" cy="${y}" r="${i%7===0?.84:.48}" opacity="${.15+(i%11)*.047}"/>`;
+ }).join('');
+ const lines=paths.map(ids=>`<polyline points="${ids.map(i=>stars[i].join(',')).join(' ')}"/>`).join('');
+ const lights=stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.85:2.65}"/>${i%3?'':`<path d="M${x-6} ${y}h12m-6 -6v12" stroke="white" stroke-width=".64"/>`}`).join('');
+ return `<div class="calendar-sky">
+  <svg viewBox="0 0 366 116" fill="currentColor" aria-hidden="true">${dust}
+   <g transform="translate(22 0)"><g stroke="currentColor" fill="none" opacity=".65" stroke-width=".85">${lines}</g>
+   <g class="primary-stars">${lights}</g></g>
+  </svg><span>${name}</span>
+ </div>`;
 }

@@ -134,3 +134,8 @@ html body #practice-tools .round-fine input {writing-mode:vertical-lr;direction:
  .round-presets {padding-inline:1px}
 }
 @media(prefers-reduced-motion:reduce){.round-options,.round-trigger::after {transition:none}}
+
+#sidebar .bank-folder>summary {cursor:pointer;padding:11px 10px;font-size:14px;font-weight:650;color:var(--ink);border-radius:var(--key-radius,9px)}
+#sidebar .bank-folder>summary:hover {background:color-mix(in srgb,currentColor 9%,transparent)}
+#sidebar .bank-folder>.subject-folder {margin:5px 0 5px 6px}
+#sidebar .bank-folder {min-width:0}

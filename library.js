@@ -531,7 +531,7 @@ function wireSidebarClicks(){
 function buildFolders(){
  const container=$('#subject-folders');
  if(!container)return;
- const folder=HOME_FOLDERS.find(f=>f.id===activeFolderId)||HOME_FOLDERS[0];
+ const renderFolder=folder=>{
  const unitButtons=(id,label)=>{const sections=sortSections([...new Set([...data.questions,...data.guides].filter(q=>inReview(q,id)).map(q=>sectionOf(q,id)))],id);return `<div class="unit-list"><button class="course" data-review="${id}" data-unit="">${esc(label)}</button>`+sections.map(s=>`<button class="course unit" data-review="${id}" data-unit="${esc(s)}">${esc(data.topics[s]||s)}</button>`).join('')+'</div>'};
  let bodyHtml='';
  if(folder.weekly){
@@ -552,12 +552,14 @@ function buildFolders(){
    return `<details class="subject-folder"><summary>${esc(name)}</summary><div class="folder-body">${inner}</div></details>`;
   }).join('');
  }
+ return bodyHtml;
+ };
  const folderLink=$('#sidebar-folder-link');
- if(folderLink)folderLink.textContent=folder.title;
- container.innerHTML=bodyHtml;
+ if(folderLink)folderLink.textContent='All folders';
+ container.innerHTML=HOME_FOLDERS.map(folder=>'<details class="bank-folder" data-folder="'+esc(folder.id)+'"'+(folder.id===activeFolderId?' open':'')+'><summary>'+esc(folder.title)+'</summary>'+renderFolder(folder)+'</details>').join('');
  wireSidebarClicks();
 }
-function markUnit(){const unit=$('#topic').value;document.querySelectorAll('[data-review]').forEach(b=>{const active=b.dataset.review===review&&(b.dataset.unit||'')===unit;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));if(active){let parent=b.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}}})}
+function markUnit(){const unit=$('#topic').value;document.querySelectorAll('[data-review]').forEach(b=>{const active=b.dataset.review===review&&(b.dataset.unit||'')===unit;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));if(active){let parent=b.parentElement;while(parent){if(parent.classList?.contains?.('bank-folder')&&parent.dataset.folder!==activeFolderId)break;if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement}}})}
 function updateUnitUrl(){const params=new URLSearchParams({review});if(review==='final-review'&&finalQuestionSet)params.set('set',finalQuestionSet);if(tab==='guides')params.set('tab','guides');if($('#topic').value)params.set('unit',$('#topic').value);if(chemExams.has(review)&&$('#status').value==='chem-figures')params.set('set',$('#status').value);if(review===EPIC){const sets=filterValues('#status').filter(v=>EPIC_LINK_SETS.includes(v)),fams=filterValues('#chem-family');if(sets.length===1)params.set('set',sets[0]);if(fams.length===1)params.set('family',fams[0])}if(review==='chapter15'&&$('#status').value.startsWith('exam3-'))params.set('set',$('#status').value);if(review==='engr-exam2'&&$('#status').value==='engr-everything')params.set('set','everything');history.replaceState(null,'','?'+params);markUnit()}
 function chooseUnit(id,unit){
  const previous=tab,previousSet=finalQuestionSet,same=id===review;

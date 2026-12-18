@@ -191,6 +191,8 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   home.span=Math.max(portrait?490:1280,!portrait&&mapped?2*Math.max(home.x-x0,x1-home.x):x1-x0);
   if(portrait&&mapped)home.span+=52; // reserve space for the outer belt
   home.rise=Math.max(465,y1-y0);
+  // Offset the shared camera target so drawing, hit tests and pan limits agree.
+  if(!portrait&&mapped)home.x-=Math.min(64,home.span*.045);
   const hs=Math.min(width/home.span,height/home.rise);
   if(sx0<Infinity){
    systemsFrame.x=(sx0+sx1)/2;systemsFrame.y=(sy0+sy1)/2;
@@ -438,11 +440,25 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   stroke(path,n.color,.85,alpha*(moon ? .12 : .055));
   const length=moon?11:Math.round(12+14*n.rate);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-  for(let k=0;k<length;k+=2){
-   const trail=path.slice(k,k+3),strength=(1-k/length)**1.75;
-   stroke(trail,n.color,3+6*strength,alpha*.14*strength);
-   stroke(trail,n.color,.6+2.2*strength,alpha*.88*strength);
-   if(k<6)stroke(trail,'#ffffff',1,alpha*.68*(1-k/6));
+  // Interpolate opacity along each chord, sharing stops at the vertices.
+  ctx.lineCap='butt';
+  const fade=t=>Math.round(255*Math.max(0,1-t)**1.75).toString(16).padStart(2,'0');
+  for(let k=0;k<length;k++){
+   const a=path[k],b=path[k+1];
+   if(a.f<=0||b.f<=0)continue;
+   const ramp=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+   ramp.addColorStop(0,n.color+fade(k/length));
+   ramp.addColorStop(1,n.color+fade((k+1)/length));
+   const strength=1-(k+.5)/length;
+   const segment=[a,b];
+   stroke(segment,ramp,3+6*strength,alpha*.14);
+   stroke(segment,ramp,.65+2*strength,alpha*.88);
+   if(k<6){
+    const core=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    core.addColorStop(0,'#ffffff'+fade(k/6));
+    core.addColorStop(1,'#ffffff'+fade((k+1)/6));
+    stroke(segment,core,1,alpha*.68);
+   }
   }
   ctx.restore();
  }
@@ -511,6 +527,12 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   const sparse=mode==='subtle';
   const plain=backdrop!=='nebula'&&backdrop!=='nebula-shower';
   const shower=backdrop==='meteor-shower'||backdrop==='nebula-shower';
+  if(!plain&&canvas.parentElement?.style&&!reduce.matches){
+   const dx=-.093*Math.tanh(camera.yaw*.68+camera.x*.00135);
+   const dy=-.087*Math.tanh(camera.pitch*.9+camera.y*.0017);
+   const zoom=1.22+.07*Math.tanh(Math.log(Math.max(.01,camera.zoom/homeScale())));
+   canvas.parentElement.style.setProperty('--sky-motion','translate3d('+(dx*width).toFixed(2)+'px,'+(dy*height).toFixed(2)+'px,0) scale('+zoom.toFixed(4)+')');
+  }
   if(!plain&&!sparse){
    // Keep nebula dust dark enough that buttons, cards, and math stay crisp.
    for(let pass=0;pass<2;pass++){

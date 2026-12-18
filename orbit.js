@@ -64,13 +64,14 @@ const orbitPalettes={
    <button class="jump-resume" data-act="resume"></button>
   </div>
   <button class="nav-control" data-act="nav" aria-label="Toggle navigation" aria-controls="orbit-navigation">${svg('list')}</button>
+  <button class="nav-control universal-back" data-act="back" aria-label="Back" disabled>${svg("back")}</button>
   <div class="route-path" hidden></div>
   <div class="sky-tools">
    <button data-act="lens" title="Time Lens — replay study history" aria-label="Time Lens" aria-controls="time-lens" aria-expanded="false">${svg('lens')}</button>
    <button data-act="hud" aria-label="Hide map controls" aria-controls="map-hud" aria-expanded="true">${svg('hud')}</button>
   </div>
   <div class="map-hud" id="map-hud">
-   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Home" aria-label="Home">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button></div>
+   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Home" aria-label="Home">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div></div>
    <div class="telemetrics"></div>
    <div class="time-lens" id="time-lens" hidden inert role="region" aria-label="Time Lens history playback">
     <div class="lens-head">
@@ -201,15 +202,55 @@ const orbitPalettes={
   else if(node?.weekly&&node===weeklySystem&&universe.historyTarget==='week')universe.fly(null);
   else if(node===universe.current||node===universe.current?.parent)universe.fly(node.parent||null);
  });
- const curved=()=>options.sidebar==='crescent';
- function setNav(open){
-  const main=reading&&curved()&&!narrow.matches?get('main'):null;
-  const before=main?.getBoundingClientRect?.().left;
-  body.classList.toggle('orbit-nav',open);
-  if(main?.animate&&before!=null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const dx=before-main.getBoundingClientRect().left;
-   if(dx)main.animate([{translate:dx+'px 0'},{translate:'0 0'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
+ const curved=()=>body.classList.contains('home-view')&&options.sidebar==='crescent';
+ const closedSystems=new Set();
+ const bankBack=document.createElement('button');
+ bankBack.className='bank-back';
+ bankBack.type='button';
+ bankBack.innerHTML=svg('back');
+ bankBack.setAttribute('aria-label','Back');
+ get('#sidebar-toggle')?.after?.(bankBack);
+ listen(bankBack,'click',goBack);
+ const visits=reading?[]:[{kind:plan?'planner':'map'}];
+ let restoring=false;
+ function recordPage(){
+  if(restoring||(!data&&!body.classList.contains('home-view')))return;
+  const page=body.classList.contains('home-view')?{kind:plan?'planner':'map'}:
+   {kind:'bank',review,tab,unit:get('#topic')?.value||'',set:finalQuestionSet};
+  if(JSON.stringify(visits.at(-1))!==JSON.stringify(page)){
+   visits.push(page);
+   if(visits.length>100)visits.shift();
   }
+  updateBack();
+ }
+ function updateBack(){
+  const disabled=visits.length<2&&(reading||plan||!universe.canBack);
+  bankBack.disabled=disabled;
+  const back=ui('[data-act=back]');
+  if(back)back.disabled=disabled;
+ }
+ function goBack(){
+  if(!reading&&!plan&&universe.canBack){universe.back();return}
+  if(visits.length<2)return;
+  visits.pop();
+  const page=visits.at(-1);
+  restoring=true;
+  try{
+   if(page.kind==='bank'){
+    if(!reading||review!==page.review)setReview(page.review);
+    tab=page.tab;finalQuestionSet=page.set;
+    get('#topic').value=page.unit;
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));
+    updateUnitUrl();render();sync();
+   }else{
+    if(reading)showHome();
+    plan=page.kind==='planner';sync();
+   }
+   window.scrollTo(0,0);
+  }finally{restoring=false;updateBack()}
+ }
+ function setNav(open){
+  body.classList.toggle('orbit-nav',open);
   ui('.nav-control').setAttribute('aria-expanded',String(open));
   ui('.flight-nav').inert=!open;
   if(curved()&&open){crescent.layout();requestAnimationFrame(()=>crescent.layout())}
@@ -234,14 +275,7 @@ const orbitPalettes={
  }
  function directory(focus){
   if(!data)return;
-  const backBtn=ui('[data-act=back]');
-  if(backBtn){
-   const showBack=!!(universe?.canBack??(focus||universe?.historyTarget));
-   backBtn.classList?.toggle?.('is-hidden',!showBack);
-   backBtn.setAttribute?.('aria-hidden',String(!showBack));
-   backBtn.tabIndex=showBack?0:-1;
-   backBtn.inert=!showBack;
-  }
+  updateBack();
   for(const n of flat)if(n.id)n.name=data.reviews.find(r=>r.id===n.id)?.title||n.id;
   rebuildWeeklyNav();
   const trail=focus?.parent?[focus.parent,focus]:focus?[focus]:[];
@@ -262,18 +296,20 @@ const orbitPalettes={
    hud();
    return;
   }
+  if(focus)closedSystems.delete((focus.parent||focus).key);
   const oldScroll=scroll.scrollTop;
   scroll.innerHTML=navSystems.filter(s=>!s.hidden).map(s=>{
    const isWeekly=!!s.weekly;
-   const body=!isWeekly||weeklyFolderOpen?s.children.map(p=>{
+   const expanded=isWeekly?weeklyFolderOpen:!closedSystems.has(s.key);
+   const body=expanded?s.children.map(p=>{
     const activeRow=isWeekly?expandedWeeklyCourse===p.weeklyCourse:focus===p;
     const sub=p.empty?(p.detail||'Coming soon'):(p.detail||(p.code===p.name?'Daily Integrals':p.code));
     const title=p.empty?(p.emptyName||p.code):p.name;
-    return `<button class="planet-row" data-node="${p.key}" aria-pressed="${activeRow}" style="--orb:${orbitInk(p.color)}" ${p.empty?'disabled':''}>
+    return `<button class="planet-row" data-node="${p.key}" aria-pressed="${activeRow}" aria-expanded="${!!activeRow}" style="--orb:${orbitInk(p.color)}" ${p.empty?'disabled':''}>
     <i></i><span>${esc(title)}<small>${esc(sub)}</small></span>
    </button>${activeRow&&p.children?.length?`<div class="moons">${p.children.map((m,j)=>`<button data-node="${m.key}"><small>${String(j+1).padStart(2,'0')}</small>${esc(m.name)}</button>`).join('')}</div>`:''}`;
    }).join(''):'';
-   return `<section${isWeekly?' class="weekly-section"':''}><button class="sys-title" style="--orb:${orbitInk(s.color)}" data-node="${s.key}" aria-pressed="${isWeekly?weeklyFolderOpen:trail.includes(s)}"${isWeekly?` aria-expanded="${weeklyFolderOpen}"`:''}><i></i>${esc(s.name)}<span>${s.children.filter(n=>!n.empty).length}</span></button>
+   return `<section${isWeekly?' class="weekly-section"':''}><button class="sys-title" style="--orb:${orbitInk(s.color)}" data-node="${s.key}" aria-pressed="${isWeekly?weeklyFolderOpen:trail.includes(s)}" aria-expanded="${expanded}"><i></i>${esc(s.name)}<span>${s.children.filter(n=>!n.empty).length}</span></button>
    ${body}</section>`;
   }).join('');
   scroll.scrollTop=oldScroll;
@@ -426,8 +462,6 @@ const orbitPalettes={
   if(!reading){
    directory(universe.current);
    if(dayChanged&&plan&&typeof refreshHomePlanner==='function')refreshHomePlanner();
-  }else if(curved()){
-   showReviewTree(flat.find(n=>n.id===review));
   }
  }
  listen(document,'visibilitychange',()=>{if(!document.hidden)handleDayOrWake(false)});
@@ -496,7 +530,7 @@ const orbitPalettes={
   if(wasReading!==reading)setNav(!narrow.matches);
   document.documentElement.dataset.mode=reading&&options.reading==='light'?'light':'dark';
   body.classList.toggle('orbit-plan',plan);
-  if((plan||reading)&&universe.historyTarget)universe.fly(null);
+
   if((plan||reading)&&lensOpen){lensOpen=false;lensStep=null;stopLensPlay()}
   if(!plan&&!reading)displayCounts();
   else{
@@ -559,12 +593,7 @@ const orbitPalettes={
     for(const r of c.children)r.color=c.color;
    }
   }
-  function showReviewTree(moon){
-   if(!curved()||!data)return;
-   for(const n of flat)if(n.id)n.name=data.reviews.find(r=>r.id===n.id)?.title||n.id;
-   rebuildWeeklyNav();
-   crescent.render(moon,true);
-  }
+
  function mapView(){
   if(reading)showHome();
   plan=false;sync();
@@ -574,7 +603,7 @@ const orbitPalettes={
   if(node?.hidden||node?.parent?.hidden)node=null;
   if(node?.id){
    const open=()=>{
-    setReview(node.id);setSidebar(true,false);window.scrollTo(0,0);sync();
+    setReview(node.id);setSidebar(narrow.matches,false);window.scrollTo(0,0);sync();
     if(narrow.matches)setNav(false);
    };
    if(!window.orbitEnter?.(node.id,open))open();
@@ -633,7 +662,7 @@ const orbitPalettes={
     break;
    }
    case 'overview':select(null);break;
-   case 'back':universe.back?.();break;
+   case 'back':goBack();break;
    case 'planner':if(reading)showHome();plan=true;sync();setNav(!narrow.matches);window.scrollTo(0,0);break;
    case 'nav':setNav(!body.classList.contains('orbit-nav'));break;
    case 'plus':universe.zoom(1.32);break;
@@ -655,7 +684,7 @@ const orbitPalettes={
     const resume=()=>{
      if(res?.review){current=res.questionId||'';restoreStudySession(res)}
      else setReview('easy');
-     setSidebar(true,false);sync();
+     setSidebar(narrow.matches,false);sync();
     };
     if(res?.tab==='guides'||res?.tab==='answers'||!window.orbitEnter?.(res?.review||'easy',resume))resume();
     break;
@@ -697,6 +726,18 @@ const orbitPalettes={
     }
     return;
    }
+   if(!curved()&&scroll.contains(button)&&!node.id){
+    if(!node.parent){
+     if(closedSystems.has(node.key)){closedSystems.delete(node.key);select(node,true)}
+     else{
+      closedSystems.add(node.key);
+      if(universe.current===node||universe.current?.parent===node)universe.fly(null);
+      else directory(universe.current);
+     }
+    }else select(universe.current===node?node.parent:node,true);
+    ui('.scroll-map [data-node="'+node.key+'"]')?.focus?.({preventScroll:true});
+    return;
+   }
    if(curved()&&scroll.contains(button)&&!node.id){
     if(crescent.toggle(node)&&!reading)select(node,true);
    }else select(node);
@@ -731,7 +772,7 @@ const orbitPalettes={
  });
  const changes=new MutationObserver(()=>{
   const active=!body.classList.contains('home-view');
-  if(active!==reading){if(active)setSidebar(true,false);sync()}
+  if(active!==reading){if(active)setSidebar(narrow.matches,false);sync()}
  });
  changes.observe(body,{attributes:true,attributeFilter:['class']});
  const refresh=new MutationObserver(()=>{if(!reading){displayCounts();directory(universe.current)}});
@@ -739,7 +780,6 @@ const orbitPalettes={
  listen(document,'practice:progress-changed',()=>{
   if(!data)return;
   if(!reading){displayCounts();directory(universe.current);}
-  else if(curved())showReviewTree(flat.find(n=>n.id===review));
  });
  const settingsBtn=get('#settings-open');
  const origSettingsHtml=settingsBtn?.innerHTML;
@@ -786,11 +826,12 @@ const orbitPalettes={
  };
  function updateReviewRoute(){
   const inReading=!body.classList.contains('home-view');
+  recordPage();
   reviewRoute.hidden=!inReading;
   if(!inReading)return;
   const currentId=typeof review==='string'?review:'';
   const moon=flat.find(n=>n.id===currentId);
-  showReviewTree(moon);
+
   const planet=moon?.parent;
   const star=planet?.parent;
   const crumbs=[`<button type="button" data-route="overview">Universe</button>`];
@@ -867,8 +908,8 @@ const orbitPalettes={
  });
  cardPrev.onclick=()=>pages(-1);
  cardNext.onclick=()=>pages(1);
- const redraw=new MutationObserver(()=>pages());redraw.observe(get('#list'),{childList:true});pages();
- setNav(!narrow.matches);if(reading)setSidebar(true,false);sync();
+ const redraw=new MutationObserver(()=>{pages();recordPage()});redraw.observe(get('#list'),{childList:true});pages();
+ setNav(!narrow.matches);if(reading)setSidebar(narrow.matches,false);sync();
  return ()=>{
   controller.abort();[changes,refresh,mirror,redraw].forEach(o=>o.disconnect());
   document.querySelectorAll('.orbit-hidden').forEach(c=>c.classList.remove('orbit-hidden'));
@@ -880,7 +921,7 @@ const orbitPalettes={
    if(resetBtn)progressEl.after(resetBtn);
   }
   if(tools)hero?.append(tools);
-  [fold,heroSide,layer,panel,reviewRoute,pager,cardNav].forEach(el=>el?.remove());
+  [bankBack,fold,heroSide,layer,panel,reviewRoute,pager,cardNav].forEach(el=>el?.remove());
   body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent','orbit-paused');delete body.dataset.immersion;
   delete document.documentElement.dataset.orbitPalette;
   delete document.documentElement.dataset.spaceBackdrop;

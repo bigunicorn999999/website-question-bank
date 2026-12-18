@@ -79,7 +79,9 @@ setImmediate(async()=>{try{
  run(`state[q.id]={choices:[${q.correctChoices[0]}],choiceVersion:q.choiceVersion};gradeAttempt(card,q)`);assert.equal(run('state[q.id].lastResult'),'correct');assert(!opts.some(o=>o.s.kids.length));
  // Sidebar and home page list EPIC; other chemistry tabs behave as before.
  run('buildFolders()');const folders=get('#subject-folders').innerHTML;assert(folders.includes('<summary>Final Review EPIC</summary>'));
- const epicUnits=[...folders.matchAll(/data-review="chem-final-epic" data-unit="([^"]*)"/g)].map(m=>m[1]);assert.deepEqual(epicUnits,['',...Array.from({length:12},(_,i)=>`CHEM ${i+1}`)]);
+ for(const id of ['semester-1','semester-2','daily-integrals','weekly-history'])assert(folders.includes('data-folder="'+id+'"'));
+ const semester=folders.split('data-folder="semester-1"')[1].split('data-folder=')[0];
+ const epicUnits=[...semester.matchAll(/data-review="chem-final-epic" data-unit="([^"]*)"/g)].map(m=>m[1]);assert.deepEqual(epicUnits,['',...Array.from({length:12},(_,i)=>`CHEM ${i+1}`)]);
  run('showHome()');assert(get('#home-page').innerHTML.includes('data-home-review="chem-final-epic"'));
  for(const [rid,n] of [['chem-1-5',20],['chem-6-8',20],['chem-final',66],['chem-mock-final',45],['chem-final-hard',121]]){run(`setReview('${rid}')`);assert.equal(count(),n,rid);assert(get('#chem-family').hidden,rid+' has no concept filter');
   for(const o of statusOptions)if('chem-epic' in o.dataset)assert(o.hidden,rid+' hides '+o.value)}

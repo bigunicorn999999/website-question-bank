@@ -9,7 +9,7 @@ function check(width,height,reduced,probe){
  const ctx=new Proxy({
   createRadialGradient:()=>gradient,
   createLinearGradient(x,y,u,v){
-   if(y>v){meteorCount++;longestTail=Math.max(longestTail,u-x)}
+   if(y>v)return {addColorStop(offset,color){if(offset===0&&color==='#fffef8'){meteorCount++;longestTail=Math.max(longestTail,u-x)}}}
    return gradient;
   },
   clearRect(){labels.length=grains.length=0;images++},

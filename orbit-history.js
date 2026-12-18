@@ -367,7 +367,7 @@ function createOrbitHistory(ctx){
  }
  function galaxy(r,t,count,pitch,pointer,[cloud,north,south]){
   const growth=orbitGrowth(count),size=r*(.024+1.13*growth);
-  const length=r*(.115+1.23*growth+2.35*growth**3);
+  const length=r*(.19+1.155*growth+2.35*growth**3);
   const tilt=.34+.075*sin(t*.16)+.15*sin(pitch);
   ctx.rotate(.34);ctx.globalCompositeOperation='lighter';
   jet(1,length*.95,Math.max(1.1,size*.105),t,growth,south);

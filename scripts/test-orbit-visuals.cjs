@@ -19,7 +19,7 @@ function load(){
   const select=querySelector('#'+id);
   const markup=html.split('<select id="'+id+'">')[1].split('</select>')[0];
   const values=[...markup.matchAll(/value="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(values,id==='orbit-finish'?['instrument','glass','minimal']:['plain-stars','meteor-shower','nebula','nebula-shower']);
+  assert.deepEqual(values,id==='orbit-finish'?['instrument','glass','liquid','minimal']:['plain-stars','meteor-shower','nebula','nebula-shower']);
   let value;
   Object.defineProperty(select,'value',{set:v=>value=values.includes(v)?v:'',get:()=>value});
  }
@@ -32,7 +32,7 @@ function load(){
   mountOrbit(options){mounted=options},mountShanshui(){}
  };
  vm.runInNewContext(read('orbit-history.js')+'\n'+settings,env);
- return {mounted,figures:querySelector('#orbit-options').children[1],root:root.dataset,reading:querySelector('#orbit-reading'),finish:querySelector('#orbit-finish'),slider:querySelector('#glass-strength'),sky:querySelector('#space-backdrop')};
+ return {mounted,immersion:querySelector('#immersion'),figures:querySelector('#orbit-options').children[1],root:root.dataset,reading:querySelector('#orbit-reading'),finish:querySelector('#orbit-finish'),slider:querySelector('#glass-strength'),sky:querySelector('#space-backdrop')};
 }
 assert.equal(load().root.orbitFinish,'instrument');
 const {figures}=load();
@@ -45,18 +45,20 @@ assert.equal(load().mounted.galaxyColors[0],'#b384ff');
 figures.onchange({target:{dataset:{figure:'second'},checked:true}});
 assert.equal(load().mounted.excluded.length,0);
 for(const mode of ['light','dark']){
- const {reading}=load();
+ const {reading,immersion}=load();
  reading.value=mode;reading.onchange();
  assert.equal(load().reading.value,mode);
+ assert.equal(immersion.disabled,mode==='light');
+ assert.equal(load().immersion.disabled,mode==='light');
  assert.equal(load().root.mode,'dark');
 }
-for(const choice of ['glass','minimal','instrument']){
+for(const choice of ['glass','liquid','minimal','instrument']){
  const {finish}=load();
  finish.value=choice;finish.onchange();
  const {root,slider}=load();
  assert.equal(root.orbitFinish,choice);
- assert.equal(slider.parentElement.hidden,choice!=='glass');
- assert.equal(slider.disabled,choice!=='glass');
+ assert.equal(slider.parentElement.hidden,!['glass','liquid'].includes(choice));
+ assert.equal(slider.disabled,!['glass','liquid'].includes(choice));
 }
 for(const choice of ['pure-stars','twilight','meteor-shower','nebula','nebula-shower']){
  storage.set('study-ui-space-backdrop',choice);

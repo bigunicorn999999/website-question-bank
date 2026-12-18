@@ -107,7 +107,9 @@
   }
  }
  readingMode.value=load('orbit-reading','light')==='dark'?'dark':'light';
- readingMode.onchange=()=>{save('orbit-reading',readingMode.value);notify()};
+ const syncImmersion=()=>{immersion.disabled=readingMode.value==='light'};
+ syncImmersion();
+ readingMode.onchange=()=>{syncImmersion();save('orbit-reading',readingMode.value);notify()};
  let pausedState=load('pause','false')==='true';
  const isPaused=()=>pause?!!pause.checked:pausedState;
  const settings=()=>({excluded:[...excluded],galaxyColors:[...galaxyColors],reading:readingMode.value,immersion:immersion.value,paused:isPaused(),palette,sidebar:sidebar.value,backdrop:backdrop?.value||'plain-stars',customColors:{...customColors}});
@@ -124,7 +126,7 @@
  function applyFinish(){
   if(!finish.value)finish.value='instrument';
   root.dataset.orbitFinish=finish.value;
-  const glass=finish.value==='glass';
+  const glass=['glass','liquid'].includes(finish.value);
   glassRange.disabled=!glass;
   glassRange.parentElement.hidden=!glass;
  }

@@ -189,6 +189,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   home.x=!portrait&&mapped&&sx0<Infinity?(sx0+sx1)/2:(x0+x1)/2;
   home.y=(y0+y1)/2;
   home.span=Math.max(portrait?490:1280,!portrait&&mapped?2*Math.max(home.x-x0,x1-home.x):x1-x0);
+  if(portrait&&mapped)home.span+=52; // reserve space for the outer belt
   home.rise=Math.max(465,y1-y0);
   const hs=Math.min(width/home.span,height/home.rise);
   if(sx0<Infinity){
@@ -216,7 +217,11 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  const pointers=new Map();
  let gesture=null;
  const listen=(target,event,fn,opts={})=>target.addEventListener(event,fn,{...opts,signal});
- const narrow=()=>width<height*(counts?1.08:.92);
+ // HUD edges animate independently. Choose the projection from the stable
+ // sky and sidebar dimensions so that hiding controls never rearranges systems.
+ const narrow=()=>counts&&viewport
+  ?skyWidth-left<(skyHeight-top)*1.08
+  :width<height*(counts?1.08:.92);
  function homeScale(){
   if(counts)return Math.min(width/home.span,height/home.rise);
   return narrow()?Math.min(width/422,height/690):Math.min(width/796,height/466);
@@ -607,6 +612,15 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
    halo(0,0,r*2.15,'#ffffff',.82);
   }
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=surfaceAlpha;
+  // Preserve the silhouette where the planet passes over its star.
+  if(planet){
+   const sun=project(n.parent);
+   const near=clamp((72-Math.hypot(p.x-sun.x,p.y-sun.y))/38,0,1);
+   if(near>0){
+    ctx.fillStyle='rgba(4,10,22,'+(.78*near)+')';
+    ctx.beginPath();ctx.arc(0,0,r+1.65,0,tau);ctx.fill();
+   }
+  }
   ctx.save();
   ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.clip();
   if(star){

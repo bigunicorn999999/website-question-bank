@@ -1036,10 +1036,17 @@ function createCrescentNav(scroll,systems,flat,signal,onCollapse){
   if(changed||rebuilt)scroll.querySelector('.arc-units')?.remove();
   if(inBank&&selected&&(changed||rebuilt)){
    const topics=Array.from(document.querySelector('#topic').options||[]);
+   // Keep non-section links in their original slots, including All topics.
+   const sectionKey=t=>/^\s*(\d+)\.(\d+)\b/.exec(t.textContent||t.text);
+   const ordered=topics.filter(sectionKey).sort((a,b)=>{
+    const x=sectionKey(a),y=sectionKey(b);
+    return x[1]-y[1]||x[2]-y[2];
+   });
+   let nextSection=0;
    if(topics.length>1){
     const units=document.createElement('div');
     units.className='arc-units';
-    units.innerHTML=topics.map(t=>`<button type="button" data-unit="${esc(t.value)}">${esc(t.textContent||t.text)}</button>`).join('');
+    units.innerHTML=topics.map(t=>sectionKey(t)?ordered[nextSection++]:t).map(t=>`<button type="button" data-unit="${esc(t.value)}">${esc(t.textContent||t.text)}</button>`).join('');
     selected.after(units);
    }
   }

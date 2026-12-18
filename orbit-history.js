@@ -248,8 +248,24 @@ function createOrbitHistory(ctx){
   const a=(i%3)*tau/3-3.1*Math.log(.13+r)+(rand()+rand()-1)*.81;
   return {r,a,h:(rand()+rand()-1)*(.13-.069*r),w:rand()**4,phase:rand()*tau};
  });
+ const glowSprites=new Map();
+ function glowSprite(color){
+  if(glowSprites.has(color))return glowSprites.get(color);
+  const c=typeof document!=='undefined'?document.createElement?.('canvas'):null;
+  const gCtx=c?.getContext?.('2d');
+  if(!gCtx?.createRadialGradient){glowSprites.set(color,null);return null}
+  c.width=c.height=96;
+  const g=gCtx.createRadialGradient(48,48,0,48,48,48);
+  g.addColorStop(0,color);g.addColorStop(.22,color+'90');g.addColorStop(.57,color+'32');g.addColorStop(1,color+'00');
+  gCtx.fillStyle=g;gCtx.fillRect(0,0,96,96);
+  if(glowSprites.size>=32)glowSprites.delete(glowSprites.keys().next().value);
+  glowSprites.set(color,c);
+  return c;
+ }
  function glow(x,y,r,color,alpha){
   if(r<=0||alpha<=0)return;
+  const sprite=glowSprite(color);
+  if(sprite){ctx.globalAlpha=Math.min(1,alpha);ctx.drawImage(sprite,x-r,y-r,2*r,2*r);return}
   const g=ctx.createRadialGradient(x,y,0,x,y,r);
   g.addColorStop(0,color);g.addColorStop(.22,color+'90');g.addColorStop(.57,color+'32');g.addColorStop(1,color+'00');
   ctx.fillStyle=g;ctx.globalAlpha=Math.min(1,alpha);ctx.fillRect(x-r,y-r,2*r,2*r);
@@ -386,8 +402,9 @@ function createOrbitHistory(ctx){
    ctx.save();ctx.scale(1,tilt*1.14);ctx.rotate(t*.119+.36);
    ctx.globalAlpha=.24;ctx.drawImage(disk.tile,-size*.97,-size*.97,size*1.94,size*1.94);
    ctx.restore();
-   const n=Math.min(stars.length,Math.ceil(120+3630*growth));
-   const wisps=Math.min(n,Math.ceil(96+460*growth));
+   const n=Math.min(2400,Math.ceil(120+2280*growth));
+   const wisps=Math.min(n,Math.ceil(64+280*growth));
+   let lastGalColor='';
    for(let i=0;i<n;i++){
     const p=stars[i],a=p.a+angle+.17*sin(t*.46+p.phase);
     let x=size*p.r*cos(a),y=size*(p.r*sin(a)*tilt+p.h*(1.36+.37*sin(t*.29+p.phase)));
@@ -406,9 +423,10 @@ function createOrbitHistory(ctx){
      ctx.globalAlpha=(.055+.19*p.r)*(.7+.3*sin(p.phase+t*.5));
      ctx.drawImage(mist,x-width*.5,y-height*.5,width,height);
     }
-    const grain=(.36+1.24*p.w)*Math.min(1.37,.49+size/255);
-    ctx.globalAlpha=(.35+.25*sin(t*1.45+p.phase)+.29*p.w)*(1-p.r**4);
-    ctx.fillStyle=i%9===0?south:i%4?cloud:'#fffaff';
+    const grain=(.46+1.3*p.w)*Math.min(1.4,.52+size/255);
+    ctx.globalAlpha=(.38+.25*sin(t*1.45+p.phase)+.29*p.w)*(1-p.r**4);
+    const tint=i<n*.12?south:i<n*.82?cloud:'#fffaff';
+    if(tint!==lastGalColor){ctx.fillStyle=lastGalColor=tint}
     ctx.fillRect(x,y,grain,grain);
    }
    ctx.save();ctx.scale(1,tilt);glow(0,0,size*.62,cloud,.47);ctx.restore();
@@ -482,12 +500,12 @@ function createOrbitHistory(ctx){
     }
    }
    ctx.fillStyle='#eff7ff';
-   for(let i=0;i<480;i++){
+   for(let i=0;i<320;i++){
     const p=stars[i+lane*480],f=.41+.58*p.r,a=p.a+t*dir*(.35+.65/f);
     const depth=sin(a);
     if((depth>=0)!==near)continue;
-    const grain=Math.max(.5,r*.004)*(1+1.6*p.w);
-    ctx.globalAlpha=light*(.11+p.w*.76);
+    const grain=Math.max(.55,r*.0044)*(1+1.6*p.w);
+    ctx.globalAlpha=light*(.13+p.w*.78);
     const x=r*f*cos(a),y=r*(f*depth*tilt+p.h*.22);
     const ray=orbitLens(x,y,hole,t,angle);
     ctx.fillRect(ray?.x??x,ray?.y??y,grain,grain);

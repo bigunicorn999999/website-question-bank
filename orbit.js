@@ -9,7 +9,8 @@ const orbitPalettes={
  emerald:{name:'Deep forest',stars:['#6bffb3','#b8ff72','#4ee8cf'],planets:['#7cffbe','#c7ff8c','#5ff2d6','#9bff8a','#64e5ff']},
  dusk:{name:'Supernova',stars:['#ffd56b','#ff94b8','#ffad66'],planets:['#ffe084','#ffa4c2','#ffb97c','#ffd1a3','#d9a4ff']}
 };
-function mountOrbit(options){
+ function mountOrbit(options){
+ const rf=document.querySelector?.('#orbit-reading-fieldset');if(rf)rf.hidden=false;
  const controller=new AbortController(),{signal}=controller;
  const listen=(el,event,fn)=>el?.addEventListener?.(event,fn,{signal});
  const get=s=>document.querySelector(s);
@@ -67,7 +68,7 @@ function mountOrbit(options){
    <button data-act="hud" aria-label="Hide map controls" aria-controls="map-hud" aria-expanded="true">${svg('hud')}</button>
   </div>
   <div class="map-hud" id="map-hud">
-   <div class="map-actions"><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button><label class="map-pan" title="Move view left or right"><span class="map-pan-axis" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></span><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></label></div>
+   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button></div>
    <div class="telemetrics"></div>
    <div class="time-lens" id="time-lens" hidden inert role="region" aria-label="Time Lens history playback">
     <div class="lens-head">
@@ -275,6 +276,7 @@ function mountOrbit(options){
  }
  const universe=createUniverse(canvas,systems,select,directory,signal,get('#map-bounds'));
  const panSlider=ui('.map-pan-slider');
+ let stepSlider=()=>{};
  if(panSlider){
   let draggingPan=false;
   const fromSlider=raw=>Math.sign(raw)*Math.pow(Math.abs(raw),1.65);
@@ -282,6 +284,35 @@ function mountOrbit(options){
   universe.onPan?.(norm=>{if(!draggingPan)panSlider.value=String(Math.round(toSlider(norm)*100))});
   listen(panSlider,'pointerdown',()=>{draggingPan=true});
   const syncFromSlider=()=>{universe.pan?.(fromSlider(Number(panSlider.value)/100))};
+  stepSlider=dir=>{
+   const nextRaw=Math.max(-100,Math.min(100,(Number(panSlider.value)||0)+dir*3));
+   panSlider.value=String(nextRaw);
+   syncFromSlider();
+  };
+  // Discrete increments avoid rounding the range value on every animation frame.
+  let holdTimer=0,activePointer=null;
+  const stopHold=e=>{
+   if(e?.pointerId!=null&&activePointer!==e.pointerId)return;
+   clearTimeout(holdTimer);
+   activePointer=null;
+  };
+  signal.addEventListener('abort',stopHold,{once:true});
+  listen(panel,'pointerdown',e=>{
+   const arrow=e.target.closest?.('.map-pan-step');
+   if(!arrow||e.button!==0||activePointer!==null)return;
+   activePointer=e.pointerId;
+   arrow.setPointerCapture?.(activePointer);
+   const dir=arrow.dataset.act==='pan-right'?1:-1;
+   stepSlider(dir);
+   const repeat=()=>{
+    if(activePointer===null||signal.aborted||ui('.map-hud').hidden||reading||plan)return stopHold();
+    stepSlider(dir/3);
+    holdTimer=setTimeout(repeat,50);
+   };
+   holdTimer=setTimeout(repeat,300);
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])listen(panel,event,stopHold);
+  if(typeof window!=='undefined')listen(window,'blur',stopHold);
   listen(panSlider,'input',syncFromSlider);
   const stopPan=()=>{draggingPan=false};
   listen(panSlider,'change',()=>{stopPan();syncFromSlider()});
@@ -474,7 +505,8 @@ function mountOrbit(options){
   stop.setAttribute('aria-label',options.paused?'Resume motion':'Pause motion');
   mapTooltips();
   stop.innerHTML=svg(options.paused?'play':'pause');
-  universe.update(reading?options.immersion:plan?'subtle':'map',options.paused,options.backdrop||'plain-stars');
+  const cosmosMode=reading&&options.reading!=='dark'?'off':reading?options.immersion:plan?'subtle':'map';
+  universe.update(cosmosMode,options.paused,options.backdrop||'plain-stars');
   updateReviewRoute();
   if(!reading)directory(universe.current);
  }
@@ -542,7 +574,7 @@ function mountOrbit(options){
   mapView();universe.fly(node);
   if(narrow.matches&&!fromTree)setNav(false);
  }
- function run(action){
+ function run(action,event){
   switch(action){
    case 'hud':showHud(ui('.map-hud').hidden);break;
    case 'lens':{
@@ -597,8 +629,18 @@ function mountOrbit(options){
    case 'nav':setNav(!body.classList.contains('orbit-nav'));break;
    case 'plus':universe.zoom(1.32);break;
    case 'minus':universe.zoom(.76);break;
+   case 'pan-left':
+   case 'pan-right':{
+    if(!event?.detail)stepSlider(action==='pan-right'?1:-1);
+    break;
+   }
    case 'reset':if(universe.historyTarget)universe.visit(universe.historyTarget);else universe.fly(universe.current);break;
-   case 'pause':get('#pause-space').click();break;
+   case 'pause':{
+    const p=get('#pause-space');
+    if(p)p.click();
+    else document.dispatchEvent?.(new CustomEvent('orbit-pause-toggle'));
+    break;
+   }
    case 'resume':{
     const res=plannerState.resume;
     const resume=()=>{
@@ -649,7 +691,7 @@ function mountOrbit(options){
    if(curved()&&scroll.contains(button)&&!node.id){
     if(crescent.toggle(node)&&!reading)select(node,true);
    }else select(node);
-  }else run(button.dataset.act);
+  }else run(button.dataset.act,e);
  });
  listen(document,'keydown',e=>{
   if(get('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -833,6 +875,7 @@ function mountOrbit(options){
   body.classList.remove('orbit-nav','orbit-plan','space-off','orbit-crescent','orbit-paused');delete body.dataset.immersion;
   delete document.documentElement.dataset.orbitPalette;
   delete document.documentElement.dataset.spaceBackdrop;
+  const rfOut=document.querySelector?.('#orbit-reading-fieldset');if(rfOut)rfOut.hidden=true;
   if(reading)setSidebar(originalSidebar,false);
  };
 }

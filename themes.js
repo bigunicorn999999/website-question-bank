@@ -7,6 +7,7 @@
  const backdrop=document.querySelector('#space-backdrop');
  const finish=document.querySelector('#orbit-finish');
  const glassRange=document.querySelector('#glass-strength'),glassOut=document.querySelector('#glass-pct');
+ const readingGroup=document.querySelector('#orbit-reading-fieldset');
  const layouts={classic:()=>()=>{},orbit:mountOrbit,shanshui:mountShanshui};
  function load(key,fallback){try{return localStorage.getItem('study-ui-'+key)||fallback}catch{return fallback}}
  function save(key,value){try{localStorage.setItem('study-ui-'+key,value)}catch{}}
@@ -105,9 +106,11 @@
    save('space-backdrop',backdrop.value);
   }
  }
- readingMode.value=load('orbit-reading','dark')==='light'?'light':'dark';
+ readingMode.value=load('orbit-reading','light')==='dark'?'dark':'light';
  readingMode.onchange=()=>{save('orbit-reading',readingMode.value);notify()};
- const settings=()=>({excluded:[...excluded],galaxyColors:[...galaxyColors],reading:readingMode.value,immersion:immersion.value,paused:pause.checked,palette,sidebar:sidebar.value,backdrop:backdrop?.value||'plain-stars',customColors:{...customColors}});
+ let pausedState=load('pause','false')==='true';
+ const isPaused=()=>pause?!!pause.checked:pausedState;
+ const settings=()=>({excluded:[...excluded],galaxyColors:[...galaxyColors],reading:readingMode.value,immersion:immersion.value,paused:isPaused(),palette,sidebar:sidebar.value,backdrop:backdrop?.value||'plain-stars',customColors:{...customColors}});
  let previewFrame=0;
  function notify(){
   if(previewFrame)cancelAnimationFrame(previewFrame);
@@ -184,7 +187,7 @@
  document.addEventListener('input',keepDraft);
  document.addEventListener('change',keepDraft);
  immersion.value=load('immersion','subtle');if(!immersion.value)immersion.value='subtle';
- pause.checked=load('pause','false')==='true';
+ if(pause)pause.checked=pausedState;
  let remove=null,layout='';
  function change(next){
   if(next===layout||!Object.hasOwn(layouts,next))return;
@@ -201,6 +204,7 @@
   if(next==='orbit')root.dataset.mode='dark';
   picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===next)));
   document.querySelector('#orbit-options').hidden=next!=='orbit';
+  if(readingGroup)readingGroup.hidden=next!=='orbit';
   if(isHome&&layout&&data)showHome();
   layout=next;save('layout',next);
   remove=layouts[next]({...settings(),inPlanner});
@@ -208,16 +212,143 @@
   if(anchor)requestAnimationFrame(()=>window.scrollBy(0,anchor.getBoundingClientRect().top-offset));
  }
  picker.addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)change(b.dataset.skin)});
- immersion.onchange=pause.onchange=()=>{
-  save('immersion',immersion.value);save('pause',String(pause.checked));
+ const togglePause=()=>{
+  pausedState=!isPaused();
+  if(pause)pause.checked=pausedState;
+  save('pause',String(pausedState));
   notify();
  };
+ immersion.onchange=()=>{
+  save('immersion',immersion.value);
+  notify();
+ };
+ if(pause)pause.onchange=()=>{
+  pausedState=!!pause.checked;
+  save('pause',String(pausedState));
+  notify();
+ };
+ document.addEventListener('orbit-pause-toggle',togglePause);
  if(backdrop){
   backdrop.onchange=()=>{
    save('space-backdrop',backdrop.value);
    notify();
   };
  }
+ function enhanceSettingsDropdowns(){
+  const dlg=document.querySelector?.('#settings-dialog');
+  const selects=dlg?.querySelectorAll?.('select');
+  if(!selects?.length)return;
+  const openMenus=[];
+  const closeAll=except=>{
+   for(const item of openMenus)if(item!==except)item.setOpen(false);
+  };
+  for(const select of selects){
+   if(typeof select.after!=='function'||!select.options?.length||select.dataset.enhanced==='1')continue;
+   select.dataset.enhanced='1';
+   select.classList.add('native-select-hidden');
+   select.tabIndex=-1;
+   select.setAttribute('aria-hidden','true');
+   const wrap=document.createElement('div');
+   wrap.className='ui-select';
+   wrap.dataset.for=select.id||'';
+   const trigger=document.createElement('button');
+   trigger.type='button';
+   trigger.className='ui-select-trigger';
+   trigger.setAttribute('aria-haspopup','listbox');
+   trigger.setAttribute('aria-expanded','false');
+   const caption=select.getAttribute('aria-label')||select.labels?.[0]?.textContent.trim()||select.id;
+   trigger.setAttribute('aria-controls',select.id+'-menu');
+   const labelSpan=document.createElement('span');
+   labelSpan.className='ui-select-label';
+   const chev=document.createElement('span');
+   chev.className='ui-select-chevron';
+   chev.setAttribute('aria-hidden','true');
+   chev.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>';
+   trigger.append(labelSpan,chev);
+   const panel=document.createElement('div');
+   panel.className='ui-select-panel';
+   panel.inert=true;
+   const list=document.createElement('div');
+   list.className='ui-select-menu';
+   list.id=select.id+'-menu';
+   list.setAttribute('aria-label',caption);
+   list.setAttribute('role','listbox');
+   const buttons=Array.from(select.options).map(opt=>{
+    const item=document.createElement('button');
+    item.type='button';
+    item.className='ui-select-opt';
+    item.setAttribute('role','option');
+    item.tabIndex=-1;
+    item.dataset.value=opt.value;
+    item.textContent=opt.textContent;
+    item.onclick=()=>{
+     if(select.value!==opt.value){
+      select.value=opt.value;
+      select.dispatchEvent(new Event('input',{bubbles:true}));
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+     }else sync();
+     setOpen(false);
+     trigger.focus();
+    };
+    list.append(item);
+    return item;
+   });
+   panel.append(list);
+   wrap.append(trigger,panel);
+   select.after(wrap);
+   const sync=()=>{
+    const active=Array.from(select.options).find(o=>o.value===select.value)||select.options[0];
+    labelSpan.textContent=active?active.textContent:'';
+    trigger.setAttribute('aria-label',caption+', '+labelSpan.textContent);
+    trigger.disabled=!!select.disabled;
+    if(select.disabled)setOpen(false);
+    wrap.classList.toggle('is-disabled',!!select.disabled);
+    buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.value===select.value)));
+   };
+   const setOpen=open=>{
+    if(open)closeAll(ctrl);
+    const next=!!open&&!select.disabled;
+    wrap.classList.toggle('is-open',next);
+    trigger.setAttribute('aria-expanded',String(next));
+    panel.inert=!next;
+   };
+   const ctrl={wrap,setOpen,sync};
+   openMenus.push(ctrl);
+   trigger.onclick=()=>setOpen(!wrap.classList.contains('is-open'));
+   wrap.addEventListener('keydown',e=>{
+    const open=wrap.classList.contains('is-open');
+    if(e.key==='Escape'&&open){
+     e.preventDefault();e.stopPropagation();setOpen(false);trigger.focus();return;
+    }
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    e.preventDefault();e.stopPropagation();
+    if(!open)setOpen(true);
+    let i=buttons.indexOf(e.target);
+    if(e.key==='Home')i=0;
+    else if(e.key==='End')i=buttons.length-1;
+    else if(i<0)i=select.selectedIndex;
+    else i+=e.key==='ArrowDown'?1:-1;
+    buttons[Math.max(0,Math.min(buttons.length-1,i))].focus();
+   });
+   wrap.addEventListener('focusout',e=>{
+    if(e.relatedTarget&&!wrap.contains(e.relatedTarget))setOpen(false);
+   });
+   select.addEventListener('change',sync);
+   if(typeof MutationObserver==='function'){
+    new MutationObserver(sync).observe(select,{attributes:true,attributeFilter:['disabled']});
+   }
+   if(select.id&&dlg){
+    const lbl=dlg.querySelector(`label[for="${select.id}"]`);
+    if(lbl)lbl.onclick=e=>{e.preventDefault();trigger.focus();setOpen(!wrap.classList.contains('is-open'))};
+   }
+   sync();
+  }
+  document.addEventListener('click',e=>{
+   if(!e.target?.closest?.('.ui-select')&&!e.target?.closest?.('label[for]'))closeAll(null);
+  });
+  dlg?.addEventListener?.('close',()=>closeAll(null));
+ }
  const preferred=load('layout',document.documentElement.dataset.preview||'classic');
  change(Object.hasOwn(layouts,preferred)?preferred:'classic');
+ enhanceSettingsDropdowns();
 })();

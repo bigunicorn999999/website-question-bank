@@ -8,7 +8,9 @@ const html = read('index.html');
 const speeds = html.match(/<select id="entry-duration"[^>]*>(.*?)<\/select>/s)[1];
 const initial = speeds.match(/value="([\d.]+)" selected/)[1];
 assert.ok(Number(initial) >= 2 && Number(initial) <= 3);
-assert.ok(html.indexOf('src="orbit-entry.js"') > html.indexOf('src="themes.js"'));
+const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"?]+)(?:\?[^"]*)?"/g), match => match[1]);
+assert.ok(scripts.includes('themes.js'));
+assert.ok(scripts.indexOf('orbit-entry.js') > scripts.indexOf('themes.js'));
 
 function setup(saved = new Map(), portrait = false) {
  const frames = new Map(), timers = new Map(), tasks = [];

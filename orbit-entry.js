@@ -255,12 +255,14 @@ function createOrbitEntryRenderer(canvas,source,colors){
   }
  }catch{}
  function refresh(){
-  const limited=reduced.matches||pause.checked;
+  const limited=reduced.matches||(pause?pause.checked:optionsPaused);
   duration.disabled=!enabled.checked||limited;
   notice.hidden=!limited||!enabled.checked;
   notice.textContent=reduced.matches?'Reduced motion is on.':'Space motion is paused.';
   if(limited||!enabled.checked)stop?.();
  }
+ let optionsPaused=false;
+ try{optionsPaused=localStorage.getItem('study-ui-pause')==='true'}catch{}
  function warmSprites(){
   if(!allowed())return;
   try{for(const c of [...colors(),'#fffdf8'])getOrbitEntrySprite(c)}
@@ -270,6 +272,8 @@ function createOrbitEntryRenderer(canvas,source,colors){
  else setTimeout(warmSprites,60);
  let warmTimer;
  document.addEventListener('orbit-options',event=>{
+  optionsPaused=!!event.detail?.paused;
+  refresh();
   if(event.detail?.preview)return;
   clearTimeout(warmTimer);
   warmTimer=setTimeout(warmSprites,60);
@@ -282,10 +286,10 @@ function createOrbitEntryRenderer(canvas,source,colors){
  enabled.addEventListener('change',save);
  duration.addEventListener('change',save);
  duration.addEventListener('input',save);
- pause.addEventListener('change',refresh);
+ pause?.addEventListener('change',refresh);
  reduced.addEventListener('change',refresh);
  function allowed(){
-  return root.dataset.layout==='orbit'&&enabled.checked&&!pause.checked&&!reduced.matches&&!document.hidden;
+  return root.dataset.layout==='orbit'&&enabled.checked&&!(pause?pause.checked:optionsPaused)&&!reduced.matches&&!document.hidden;
  }
  function colors(){
   const palette=root.dataset.orbitPalette;

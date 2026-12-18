@@ -17,7 +17,7 @@
 }
 :root[data-orbit-finish=glass] {
  --glass-k:var(--glass-strength,.65);
- --optics:blur(calc(4px + 16px * var(--glass-k))) saturate(var(--glass-sat));
+ --optics:blur(calc(3px + 10px * var(--glass-k))) saturate(var(--glass-sat));
  --glass-sat:calc(100% + 45% * var(--glass-k));
  --pane-fill:linear-gradient(125deg,#ffffff0d,transparent 54%,rgb(var(--tint)/.045)),rgb(8 14 23 / calc(.27 + .41 * var(--glass-k)));
  --pane-shadow:inset 0 1px 1px #ffffff2c,inset 0 -1px rgb(var(--tint)/.12),0 12px 30px #0005;
@@ -61,12 +61,14 @@ body.home-view:not(.orbit-plan){overflow:hidden}
 #cosmos {position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--void)}
 /* One continuous sky behind the live map and its transition canvas. */
 #cosmos::before,#orbit-entry::before {
- content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:0;display:none;
+}
+#cosmos::before {transition:opacity .45s ease}
+:is([data-space-backdrop=nebula],[data-space-backdrop=nebula-shower]) :is(#cosmos,#orbit-entry)::before {
+ display:block;opacity:.42;
  background:radial-gradient(ellipse 90% 80% at 50% 50%,rgba(1,2,4,.58),rgba(1,2,4,.76) 72%,rgba(1,2,4,.88)),url("assets/nebula.png") center/cover no-repeat;
  filter:brightness(.58) contrast(1.12) var(--sky-filter);
 }
-#cosmos::before {transition:opacity .45s ease}
-:is([data-space-backdrop=nebula],[data-space-backdrop=nebula-shower]) :is(#cosmos,#orbit-entry)::before {opacity:.42}
 @media(orientation:portrait) {
  #cosmos::before,#orbit-entry::before {
   inset:50% auto auto 50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)
@@ -186,7 +188,7 @@ body:not(.orbit-plan) #mission .pilot button:first-child,body.orbit-plan #missio
  display:flex;flex-direction:column;align-items:stretch;overflow:hidden;
  background:var(--pane-fill);border:1px solid var(--edge);border-radius:12px;padding:4px;
  opacity:1;visibility:visible;
- transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
+ transition:opacity .28s cubic-bezier(.22,1,.36,1),translate .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
 }
 #mission .map-actions button {width:100%;height:39px;justify-content:center;font-size:20px;color:#dfebff;transition:height .24s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1),background .17s,color .17s,border-color .17s}
 #mission .map-actions .map-back-btn.is-hidden {height:0;min-height:0;opacity:0;transform:translateY(-6px) scale(.9);border-bottom-color:transparent!important;pointer-events:none;overflow:hidden}
@@ -197,7 +199,7 @@ body:not(.orbit-plan) #mission .pilot button:first-child,body.orbit-plan #missio
 }
 #mission .map-pan-axis {
  display:flex;align-items:center;justify-content:space-between;padding-inline:3px;
- color:#b4c6e0;pointer-events:none;user-select:none
+ color:#b4c6e0;user-select:none;cursor:default
 }
 #mission .map-pan-slider {
  width:100%;min-width:0;height:14px;margin:0;padding:0;appearance:none;-webkit-appearance:none;
@@ -455,7 +457,7 @@ body .orbit-card-nav button:disabled {opacity:.42;cursor:default}
  background:var(--panel-solid);box-shadow:var(--pane-shadow);border:1px solid var(--edge);
  border-radius:var(--radius);padding:clamp(16px,2.1vw,32px)
 }
-body[data-immersion=full] #list article.card {background:rgb(7 11 17/.76);backdrop-filter:var(--optics)}
+body[data-immersion=full] #list article.card {background:rgb(7 11 17/.86)}
 #list .card-top {position:relative}
 #list .card-top::after {content:'';position:absolute;left:0;bottom:-1px;width:38px;height:1px;background:var(--ice)}
 #list .card-bottom .orbit-card-nav {margin-left:auto;margin-right:0;flex-wrap:wrap}
@@ -506,8 +508,9 @@ body.orbit-crescent {--crescent-w:clamp(314px,25vw,368px)}
  body.orbit-crescent.orbit-nav:not(.home-view) #mission .nav-control {
   left:calc(var(--side) - 42px);top:18px;z-index:5
  }
- body.orbit-crescent.orbit-nav:not(.home-view) .flight-head {padding-right:42px;gap:4px}
- body.orbit-crescent.orbit-nav:not(.home-view) .pilot {margin-inline:8px;min-width:0}
+ body.orbit-crescent.orbit-nav:not(.home-view) .flight-head {padding-right:48px;gap:3px}
+ body.orbit-crescent.orbit-nav:not(.home-view) .pilot {margin-inline:4px 2px;min-width:0;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+ body.orbit-crescent.orbit-nav:not(.home-view) #mission .pilot button {font-size:12px;padding-inline:4px;overflow:hidden}
  body.orbit-crescent.orbit-nav:not(.home-view) #mission .orbit-brand {
   font-size:12px;letter-spacing:.075em;gap:5px;padding-inline:6px
  }
@@ -672,7 +675,7 @@ body:not(.orbit-crescent) #mission .flight-nav,
 body.orbit-plan .planner-card,html body #settings-dialog {border-radius:var(--radius)}
 html body main>header :is(#settings-open,#header-google-btn),html body #sidebar-toggle,
 #mission .nav-control,#mission .pilot button,body .orbit-card-nav button,
-#settings-dialog #orbit-options select,body .orbit-tools-summary,
+#settings-dialog :is(#orbit-options,#orbit-reading-fieldset) select,body .orbit-tools-summary,
 body main .controls :is(button,.search,#strike-control,.multi-filter>summary) {border-radius:var(--key-radius)}
 body #mission .pilot button[aria-pressed=true] {
  color:var(--ice);background:rgb(var(--tint)/.075);box-shadow:inset 0 -1px var(--ice)
@@ -683,7 +686,16 @@ html body #mission .route-path button:first-child {flex:none}
 #mission .route-path button svg {vertical-align:middle}
 #mission .sys-title {min-width:0;overflow-wrap:anywhere}
 #mission .sys-title span {flex:none}
-#mission .map-actions button:not(:last-of-type) {border-bottom:1px solid var(--edge);border-radius:0}
+#mission .map-actions>button {border-radius:9px}
+#mission .map-actions>button+button {position:relative}
+#mission .map-actions>button+button::before {content:"";position:absolute;inset:0 12% auto;border-top:1px solid var(--edge)}
+#mission .map-pan-axis {padding:0;gap:2px}
+#mission .map-pan-axis .map-pan-step {
+ flex:1;min-width:0;height:26px;cursor:pointer;touch-action:none;border-radius:8px
+}
+#mission .map-pan-step svg {width:14px;height:14px;pointer-events:none}
+#mission .map-pan-step:active {transform:scale(.9);color:var(--ice)}
+#mission .map-actions button:focus-visible {outline-offset:-2px}
 #mission .map-actions button:hover,#mission .nav-control:hover {color:var(--ice)}
 #mission .telemetrics strong {font-variant-numeric:tabular-nums}
 #mission .telemetrics button {position:relative}
@@ -821,6 +833,10 @@ html[data-layout=orbit] body.orbit-crescent:not(.home-view):has(#mission) main {
  box-sizing:border-box;margin-left:var(--side)!important;width:auto!important;
  max-width:none!important;min-width:0
 }
+@media(min-width:901px){
+ html[data-layout=orbit] body.orbit-crescent.orbit-nav:not(.home-view):has(#mission) main {padding-inline:clamp(22px,2.8vw,44px)!important}
+ html[data-layout=orbit] body.orbit-crescent.orbit-nav:not(.home-view):has(#mission):has(#periodic-container:not([hidden])) main {padding-right:max(56px,5%)!important}
+}
 @media(max-width:679px){
  html[data-layout=orbit] body.orbit-crescent,
  html[data-layout=orbit] body.orbit-crescent.orbit-nav {--side:0px}
@@ -839,7 +855,8 @@ body.orbit-plan .calendar-sky {
 .calendar-sky svg {display:block;width:100%;height:clamp(98px,10vw,148px)}
 .calendar-sky span {position:absolute;right:10px;bottom:8px;color:#c3d6ed;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 4px black}
 .calendar-sky .primary-stars {filter:drop-shadow(0 0 3px var(--ice))}
-#settings-dialog #orbit-reading {width:100%;padding:10px;margin:7px 0 12px}
+#settings-dialog #orbit-reading-fieldset[hidden] {display:none}
+#settings-dialog #orbit-reading {width:100%;padding:10px;margin:6px 0 2px}
 body.orbit-crescent:not(.home-view) :is(#sidebar,#sidebar-toggle){display:none!important}
 body.orbit-crescent:not(.home-view) #mission .pilot button:first-child {
  color:var(--ink);background:none;box-shadow:none
@@ -1032,18 +1049,18 @@ html body #mission .sky-tools button:hover {
  transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s
 }
 #mission .map-hud {display:block;visibility:visible;transition:visibility 0s linear 0s}
-#mission .map-hud[hidden] {display:block;pointer-events:none;visibility:hidden;transition:visibility 0s linear .28s}
-#mission :is(.telemetrics,.time-lens)[hidden] {display:grid}
+body.home-view:not(.orbit-plan) #mission .map-hud[hidden] {display:block!important;pointer-events:none;visibility:hidden;transition:visibility 0s linear .28s}
+body.home-view:not(.orbit-plan) #mission :is(.telemetrics,.time-lens)[hidden] {display:grid!important}
 #mission :is(.telemetrics,.time-lens)[hidden],
 #mission .map-hud[hidden] :is(.telemetrics,.time-lens) {
  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(22px) scale(.975);
  transition:opacity .22s ease,transform .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s
 }
 #mission .map-hud[hidden] .map-actions {
- opacity:0;visibility:hidden;pointer-events:none;transform:translate(28px,-50%) scale(.96);
- transition:opacity .22s ease,transform .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s
+ opacity:0;visibility:hidden;pointer-events:none;translate:28px 0;
+ transition:opacity .22s ease,translate .28s cubic-bezier(.4,0,1,1),visibility 0s linear .28s
 }
-@media(prefers-reduced-motion:reduce){#mission :is(.map-hud,.map-actions,.map-actions button,.telemetrics,.time-lens) {transition:none}}
+@media(prefers-reduced-motion:reduce){#mission :is(.map-hud,.map-actions,.map-actions button,.telemetrics,.time-lens) {transition:none!important}}
 @media(min-width:680px){body.orbit-crescent.orbit-nav #mission .time-lens {left:calc(var(--side) + 2%);right:2%}}
 #mission .lens-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #mission .lens-meta {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
@@ -1086,7 +1103,8 @@ body.orbit-crescent.home-view:not(.orbit-plan):has(#map-hud[hidden]) #map-bounds
  #mission .lens-actions button {height:26px;padding:0 7px;font-size:11px}
 }
 @media(max-height:510px){
- #mission .time-lens {display:none}
+ #mission .time-lens {bottom:6px;max-height:45vh;overflow:auto}
+ #mission .map-actions {top:50%;bottom:auto;transform:translateY(-50%);max-height:94vh;overflow:auto}
 }
 @media(min-width:680px) and (max-width:820px){
  body.orbit-crescent.orbit-nav .sky-tools {display:flex}
@@ -1123,4 +1141,14 @@ html body #settings-dialog #orbit-figures button[aria-pressed=true] {border-colo
 #orbit-figures input[type=color] {width:26px;height:26px;padding:0;background:transparent;border:none;cursor:pointer}
 @media(max-width:385px){
  #orbit-figures .figure-list {grid-template-columns:1fr}
+}
+
+html body #settings-dialog :is(#orbit-options label[for],#orbit-reading-fieldset legend,.layout-choice legend) {
+ background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+ font:11px/1.5 var(--mono)!important;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)!important
+}
+html body #settings-dialog .ui-select .ui-select-trigger {border-radius:12px!important}
+html body #settings-dialog .ui-select .ui-select-menu button.ui-select-opt {background:transparent!important}
+html body #settings-dialog .ui-select .ui-select-menu button.ui-select-opt:is(:hover,:focus-visible,[aria-selected=true]) {
+ background:color-mix(in srgb,var(--ice) 16%,transparent)!important;color:var(--ink)!important
 }

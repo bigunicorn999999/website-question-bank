@@ -249,7 +249,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
    if(scale&&previousScale)camera.zoom*=fitScale()/previousScale;
    cursor=hover=null;
   }
-  const dpr=Math.min(devicePixelRatio||1,1.8);
+  const dpr=Math.min(devicePixelRatio||1,1.35);
   // The sidebar animates the camera bounds, not the full sky buffer.
   const w=Math.round(skyWidth*dpr),h=Math.round(skyHeight*dpr);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -396,7 +396,24 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   if(!counts)return;
   fly(null,true,view);wake();
  }
+ const haloSprites=new Map();
+ function haloSprite(color){
+  if(haloSprites.has(color))return haloSprites.get(color);
+  const c=typeof document!=='undefined'?document.createElement?.('canvas'):null;
+  const gCtx=c?.getContext?.('2d');
+  if(!gCtx?.createRadialGradient){haloSprites.set(color,null);return null}
+  c.width=c.height=96;
+  const g=gCtx.createRadialGradient(48,48,0,48,48,48);
+  g.addColorStop(0,color);g.addColorStop(.27,color+'66');g.addColorStop(1,color+'00');
+  gCtx.fillStyle=g;gCtx.fillRect(0,0,96,96);
+  if(haloSprites.size>=48)haloSprites.delete(haloSprites.keys().next().value);
+  haloSprites.set(color,c);
+  return c;
+ }
  function halo(x,y,r,color,alpha=1){
+  if(alpha<=0||r<=0)return;
+  const sprite=haloSprite(color);
+  if(sprite){ctx.globalAlpha=Math.min(1,alpha);ctx.drawImage(sprite,x-r,y-r,r*2,r*2);ctx.globalAlpha=1;return}
   const g=ctx.createRadialGradient(x,y,0,x,y,r);
   g.addColorStop(0,color);g.addColorStop(.27,color+'66');g.addColorStop(1,color+'00');
   ctx.fillStyle=g;ctx.globalAlpha=alpha;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;
@@ -411,16 +428,16 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  }
  function orbit(n,alpha){
   const path=[],sign=Math.sign(n.speed);
-  for(let k=0;k<=128;k++)path.push(project(point(n.parent,n.orbit,n.angle-sign*tau*k/128,n.tilt,n.turn)));
+  for(let k=0;k<=72;k++)path.push(project(point(n.parent,n.orbit,n.angle-sign*tau*k/72,n.tilt,n.turn)));
   const moon=n.level===2;
   stroke(path,n.color,.85,alpha*(moon ? .12 : .055));
-  const length=moon?18:Math.round(20+24*n.rate);
+  const length=moon?11:Math.round(12+14*n.rate);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
   for(let k=0;k<length;k+=2){
    const trail=path.slice(k,k+3),strength=(1-k/length)**1.75;
-   stroke(trail,n.color,3+6*strength,alpha*.13*strength);
-   stroke(trail,n.color,.6+2.2*strength,alpha*.87*strength);
-   if(k<8)stroke(trail,'#ffffff',1,alpha*.65*(1-k/8));
+   stroke(trail,n.color,3+6*strength,alpha*.14*strength);
+   stroke(trail,n.color,.6+2.2*strength,alpha*.88*strength);
+   if(k<6)stroke(trail,'#ffffff',1,alpha*.68*(1-k/6));
   }
   ctx.restore();
  }
@@ -491,32 +508,39 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   const shower=backdrop==='meteor-shower'||backdrop==='nebula-shower';
   if(!plain&&!sparse){
    // Keep nebula dust dark enough that buttons, cards, and math stay crisp.
-   for(const [u,v,z,phase] of dust){
-    const a=u+.008*sin(time*.036+phase);
-    const b=1-a+.12*sin(a*9+z)+.38*(v-.5);
-    ctx.globalAlpha=.018+.075*z*z;
-    ctx.fillStyle=mono?'#676767':z>.48?'#4b6194':'#5a457c';
-    const d=.35+z*.46;
-    if(height>width)ctx.fillRect((1-b)*width,a*height,d,d);
-    else ctx.fillRect(a*width,b*height,d,d);
+   for(let pass=0;pass<2;pass++){
+    ctx.fillStyle=mono?'#676767':pass?'#4b6194':'#5a457c';
+    for(let i=pass;i<dust.length;i+=2){
+     const [u,v,z,phase]=dust[i];
+     if(!mono&&(z>.48)!==Boolean(pass))continue;
+     const a=u+.008*sin(time*.036+phase);
+     const b=1-a+.12*sin(a*9+z)+.38*(v-.5);
+     ctx.globalAlpha=.024+.082*z*z;
+     const d=.46+z*.55;
+     if(height>width)ctx.fillRect((1-b)*width,a*height,d,d);
+     else ctx.fillRect(a*width,b*height,d,d);
+    }
    }
   }
-  const count=Math.min(dust.length,Math.ceil(width*height/(sparse?1800:shower?390:450)));
+  const count=Math.min(dust.length,Math.ceil(width*height/(sparse?2200:shower?540:640)));
+  let lastFill='';
   for(let i=0;i<count;i++){
    const [a,b,z,phase]=dust[i];
    const d=.3+z*z*1.7;
    const x=wrap(a-(camera.yaw*.09+camera.x*.00022-time*.0014)*d)*width;
    const y=wrap(b-(camera.pitch*.13+camera.y*.00026-time*.00048)*d)*height;
    const r=.45+1.0*z**3;
-   ctx.fillStyle=mono?'#eeeeee':plain
-    ?(i%5===0?'#dbe2ee':i%7===0?'#fff8eb':'#ffffff')
-    :(i%4===0?'#89afe0':i%6===0?'#a28edb':'#dce7f7');
+   const tone=mono?'#eeeeee':plain
+    ?(i<count*.72?'#ffffff':i<count*.87?'#dbe2ee':'#fff8eb')
+    :(i<count*.5?'#dce7f7':i<count*.78?'#89afe0':'#a28edb');
+   if(tone!==lastFill){ctx.fillStyle=lastFill=tone}
    ctx.globalAlpha=(.13+.09*sin(time*(.4+z)+phase)+.42*z**3)*(sparse?.42:1);
    ctx.fillRect(x,y,r,r);
    if(i%71===0&&!sparse){
     const ray=1.3+3.6*z*z;
     ctx.fillRect(x-ray,y,2*ray,.5);ctx.fillRect(x,y-ray,.5,2*ray);
     halo(x,y,ray*1.9,mono?'#ffffff':plain?'#f7f9ff':'#8da7e6',.11+.15*z);
+    lastFill='';
    }
   }
   ctx.globalAlpha=1;
@@ -676,21 +700,24 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  const belts=new WeakMap();
  function makeBelt(n){
   const radius=n.level?13.3:n.index===2?101:146;
-  const baseCount=n.level?1750:n.index===2?2000:2750;
-  const count=n.level?baseCount:n.index===2?6200:8800;
+  const baseCount=n.level?1300:n.index===2?1200:1650;
+  const count=n.level?baseCount:n.index===2?3900:5400;
   const bands=[
    {radius:.83,width:.034,rate:.043},
    {radius:1,width:.095,rate:.032},
    {radius:1.13,width:.029,rate:.026}
   ];
+  const lights=[.24,.42,.60,.80];
   const rocks=Array.from({length:count},(_,i)=>{
    const dense=!n.level&&i>=baseCount;
    const lane=i%7===0?0:i%5===0?2:1;
    const band=bands[lane],angle=rand()*tau;
    const r=radius*(band.radius+band.width*(dense?.85:1)*(rand()+rand()-1));
    const grit=rand();
+   const lum=dense?.16+rand()*.62:.18+rand()*.56;
+   const alphaIdx=Math.min(3,(lum*4)|0);
    return {lane,u:r*cos(angle),v:r*sin(angle),w:(rand()-.5)*radius*(dense?.034:.043),
-    size:dense?.34+grit**3*.84:.4+grit**3*.92,light:dense?.16+rand()*.62:.18+rand()*.56,
+    size:dense?.4+grit**3*.92:.46+grit**3*1.02,light:lights[alphaIdx],alphaIdx,
     spin:3.4+rand()*2.5,vel:0,ring:.11+rand()*.16,dx:0,dy:0,phase:0,caught:false};
   });
   return {rocks,bands,baseCount};
@@ -728,6 +755,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   const count=Math.min(belt.rocks.length,Math.round(pool*clamp(width*height/340000,.68,1)));
   const ink=orbitInk(n.color);
   ctx.fillStyle=ink;
+  let lastRockAlpha=-1;
   for(let i=0;i<count;i++){
    const p=belt.rocks[i],lane=belt.bands[p.lane],a=lane.x,b=lane.y;
    const f=lens/(lens-center[2]-p.u*a[2]-p.v*b[2]-p.w*normal[2]);
@@ -742,10 +770,10 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
     if(!p.caught)p.phase=Math.atan2(oy,ox);
     p.caught=true;
     const weight=Math.min(1,5.5*(1-distance2/(reach*reach)));
-    // Microsoft-loader style asymmetric oscillation: brisk slow glide followed by fast accelerating whip.
-    const osc=Math.pow(.5+.5*sin(time*4.4+p.ring*1.1),2.8);
-    const targetSpin=p.spin*(2.1+10.9*osc);
-    p.vel=(p.vel||p.spin*2.1)+(targetSpin-(p.vel||p.spin*2.1))*Math.min(1,(6+24*osc)*dt);
+    // Microsoft-loader style asymmetric oscillation: rapid pulsing cycle with fast accelerating whip.
+    const osc=Math.pow(.5+.5*sin(time*7.2+p.ring*1.4),2.0);
+    const targetSpin=p.spin*(2.8+13.2*osc);
+    p.vel=(p.vel||p.spin*2.8)+(targetSpin-(p.vel||p.spin*2.8))*Math.min(1,(10+30*osc)*dt);
     p.phase+=dt*p.vel;
     const r=(focus?clamp(reach*(.2+p.ring*.88),12,35):clamp(reach*(.12+p.ring*.58),5.5,16))*(.9+.18*osc);
     p.dx+=(weight*(r*cos(p.phase)-ox)-p.dx)*grab;
@@ -759,7 +787,8 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
    const px=x+p.dx,py=y+p.dy;
    if(px< -left||px>skyWidth-left||py< -top||py>skyHeight-top)continue;
    const size=p.size*clamp(f,.68,1.53)*(p.caught?1.24:1);
-   ctx.globalAlpha=alpha*Math.min(1,p.light+(p.caught?.4:0));
+   const rockAlpha=alpha*Math.min(1,p.light+(p.caught?.4:0));
+   if(Math.abs(rockAlpha-lastRockAlpha)>.015){ctx.globalAlpha=lastRockAlpha=rockAlpha}
    ctx.fillRect(px-size*.5,py-size*.5,size,size);
   }
   ctx.globalAlpha=1;

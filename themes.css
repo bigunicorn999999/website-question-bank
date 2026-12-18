@@ -18,6 +18,55 @@
 #settings-dialog #glass-pct {font-size:12.5px;font-weight:600;color:var(--theme-accent,var(--accent))}
 #settings-dialog #glass-strength {width:100%;margin:0;padding:0;accent-color:var(--theme-accent,var(--accent))}
 #settings-dialog .pause-option input {width:16px;vertical-align:middle}
+html:not([data-layout=orbit]) #settings-dialog :is(#orbit-options,#orbit-reading-fieldset) {display:none!important}
 [data-layout=orbit] #settings-dialog fieldset:has(#appearance-mode),[data-layout=orbit] #settings-dialog .bg-pattern-fieldset {display:none}
+#settings-dialog #orbit-reading-fieldset[hidden],#settings-dialog #orbit-options[hidden] {display:none!important}
+#settings-dialog .native-select-hidden {position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important;margin:0!important}
+#settings-dialog .ui-select {position:relative;margin:6px 0 12px}
+#settings-dialog fieldset:has(#appearance-mode) .ui-select {margin-top:0}
+#settings-dialog .entry-speed .ui-select {margin:0}
+#settings-dialog .ui-select-trigger {
+ display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;
+ border:1px solid var(--edge,var(--line));border-radius:12px;background:var(--field,var(--surface));color:var(--ink);
+ font-size:14px;text-align:left;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease
+}
+#settings-dialog .ui-select-trigger:hover:not(:disabled) {border-color:var(--ice,var(--theme-accent,var(--accent)))}
+#settings-dialog .ui-select.is-open .ui-select-trigger {
+ border-color:var(--ice,var(--theme-accent,var(--accent)));
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--ice,var(--theme-accent,var(--accent))) 38%,transparent)
+}
+#settings-dialog .ui-select-trigger:disabled {opacity:.48;cursor:default}
+#settings-dialog .ui-select-chevron {flex:none;display:inline-flex;opacity:.8;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+#settings-dialog .ui-select.is-open .ui-select-chevron {transform:rotate(180deg)}
+#settings-dialog .ui-select-panel {
+ display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;visibility:hidden;
+ transform:translateY(-4px) scale(.985);transform-origin:top center;
+ transition:grid-template-rows .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,transform .22s cubic-bezier(.22,1,.36,1),margin-top .22s ease,visibility 0s linear .24s
+}
+#settings-dialog .ui-select.is-open .ui-select-panel {
+ grid-template-rows:1fr;opacity:1;margin-top:6px;visibility:visible;transform:none;
+ transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease .03s,transform .24s cubic-bezier(.22,1,.36,1),margin-top .22s ease,visibility 0s linear 0s
+}
+#settings-dialog .ui-select-menu {
+ overflow:hidden;min-height:0;display:grid;gap:2px;
+ border-radius:12px;border:1px solid var(--edge,var(--line));
+ background:var(--panel-solid,var(--surface));box-shadow:0 10px 26px rgba(0,0,0,.22);padding:0
+}
+#settings-dialog .ui-select.is-open .ui-select-menu {padding:5px}
+#settings-dialog .ui-select-opt {
+ display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;
+ border:0!important;border-radius:9px!important;background:transparent!important;color:var(--ink)!important;
+ font-size:13.5px;text-align:left;cursor:pointer;box-shadow:none!important;
+ transition:background-color .14s ease,color .14s ease
+}
+#settings-dialog .ui-select-opt:hover {background:color-mix(in srgb,var(--ice,var(--theme-accent,var(--accent))) 14%,transparent)!important}
+#settings-dialog .ui-select-opt[aria-selected=true] {
+ background:color-mix(in srgb,var(--ice,var(--theme-accent,var(--accent))) 18%,transparent)!important;
+ color:var(--ice,var(--theme-accent,var(--accent)))!important;font-weight:600
+}
+#settings-dialog .ui-select-opt[aria-selected=true]::after {content:'✓';font-size:12px;opacity:.9}
+@media(prefers-reduced-motion:reduce){
+ #settings-dialog .ui-select-panel,#settings-dialog .ui-select-chevron {transition:none}
+}
 
 .calendar-sky {display:none}

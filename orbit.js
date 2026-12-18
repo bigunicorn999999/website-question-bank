@@ -28,7 +28,7 @@ const orbitPalettes={
   date:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',
   list:'M3 5h18M3 12h18M3 19h18',
   arrow:'M4 12h16m-7-7 7 7-7 7',
-  aim:'M12 1v6m0 10v6M1 12h6m10 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+  aim:'M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9',
   pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z',
   back:'M20 12H4m7-7-7 7 7 7'
  };
@@ -40,7 +40,9 @@ const orbitPalettes={
    </div>
    <div class="flight-track">
     <svg class="crescent-rim" viewBox="0 0 100 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
-     <defs><linearGradient id="crescent-light" x1="0" x2="0" y1="0" y2="1">
+     <defs><radialGradient id="lunar-stone" cx="32%" cy="24%" r="82%">
+       <stop stop-color="#fffdf5"/><stop offset=".52" stop-color="#d2cec5"/><stop offset="1" stop-color="#888681"/>
+      </radialGradient><linearGradient id="crescent-light" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".2" stop-color="currentColor" stop-opacity=".65"/>
       <stop offset=".5" stop-color="currentColor"/><stop offset=".8" stop-color="currentColor" stop-opacity=".65"/>
       <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
@@ -68,7 +70,7 @@ const orbitPalettes={
    <button data-act="hud" aria-label="Hide map controls" aria-controls="map-hud" aria-expanded="true">${svg('hud')}</button>
   </div>
   <div class="map-hud" id="map-hud">
-   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Recenter" aria-label="Recenter">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button></div>
+   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Home" aria-label="Home">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div><button data-act="back" class="map-back-btn is-hidden" aria-hidden="true" tabindex="-1" inert title="Back to previous layer" aria-label="Back to previous layer">${svg('back')}</button></div>
    <div class="telemetrics"></div>
    <div class="time-lens" id="time-lens" hidden inert role="region" aria-label="Time Lens history playback">
     <div class="lens-head">
@@ -92,6 +94,7 @@ const orbitPalettes={
   </div>`;
  body.append(panel);
  const ui=s=>panel.querySelector(s);
+ installGlassLenses(panel,signal);
  const canvas=get('#star-field');
  const flat=[];
  const systems=[firstSemesterSubjects,secondSemesterSubjects,[['Daily Integrals · Daily',['easy','medium']]]].map((subjects,i)=>{
@@ -200,7 +203,13 @@ const orbitPalettes={
  });
  const curved=()=>options.sidebar==='crescent';
  function setNav(open){
+  const main=reading&&curved()&&!narrow.matches?get('main'):null;
+  const before=main?.getBoundingClientRect?.().left;
   body.classList.toggle('orbit-nav',open);
+  if(main?.animate&&before!=null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const dx=before-main.getBoundingClientRect().left;
+   if(dx)main.animate([{translate:dx+'px 0'},{translate:'0 0'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
   ui('.nav-control').setAttribute('aria-expanded',String(open));
   ui('.flight-nav').inert=!open;
   if(curved()&&open){crescent.layout();requestAnimationFrame(()=>crescent.layout())}
@@ -749,7 +758,7 @@ const orbitPalettes={
  if(hero)hero.append(heroSide);
  const tools=get('#practice-tools');
  const fold=document.createElement('div');fold.className='orbit-tools';
- fold.innerHTML='<button type="button" class="orbit-tools-summary" aria-expanded="false">Session settings</button><div class="orbit-tools-panel" inert><div class="orbit-tools-inner"></div></div>';
+ fold.innerHTML='<button type="button" class="orbit-tools-summary" aria-expanded="false">Practice Round</button><div class="orbit-tools-panel" inert><div class="orbit-tools-inner"></div></div>';
  if(hero)hero.append(fold);else tools.before(fold);
  const foldSummary=fold.querySelector('.orbit-tools-summary');
  const foldPanel=fold.querySelector('.orbit-tools-panel');
@@ -1124,4 +1133,59 @@ function orbitConstellation(month){
    <g class="primary-stars">${lights}</g></g>
   </svg><span>${name}</span>
  </div>`;
+}
+
+// Encode a rounded pane's inward surface normals in the red and green
+// channels. Only the bevel bends the sky. Text stays on the foreground.
+function installGlassLenses(panel,signal){
+ if(typeof ResizeObserver==='undefined'||!document.createElementNS||!globalThis.CSS?.supports?.('backdrop-filter','url(#lens)'))return;
+ const svg=(tag,attrs={})=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [name,value] of Object.entries(attrs))el.setAttribute(name,value);
+  return el;
+ };
+ const defs=svg('svg',{width:0,height:0,'aria-hidden':true});
+ defs.style.position='absolute';panel.append(defs);
+ const filters=new Map();
+ function refresh(el){
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const item=filters.get(el);
+  if(!w||!h||!item||document.documentElement.dataset.orbitFinish!=='liquid')return;
+  const r=Math.min(w/2,h/2,parseFloat(getComputedStyle(el).borderRadius)||14);
+  const key=[w,h,r].join('/');
+  if(item.key===key)return;
+  item.key=key;
+  const canvas=document.createElement('canvas');
+  canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext('2d'),map=ctx.createImageData(w,h);
+  const rim=Math.min(14,r);
+  for(let y=0,i=0;y<h;y++){
+   for(let x=0;x<w;x++,i+=4){
+    const dx=x+.5-w/2,dy=y+.5-h/2;
+    const ax=Math.abs(dx)-w/2+r,ay=Math.abs(dy)-h/2+r;
+    const d=Math.sqrt(Math.max(0,ax)**2+Math.max(0,ay)**2);
+    const depth=r-d-Math.min(0,Math.max(ax,ay));
+    const bend=depth<rim?Math.sin(Math.PI*Math.max(0,depth/rim))**2*108:0;
+    map.data[i]=128-bend*Math.sign(dx)*Math.max(0,ax)/(d||1);
+    map.data[i+1]=128-bend*Math.sign(dy)*Math.max(0,ay)/(d||1);
+    map.data[i+3]=255;
+   }
+  }
+  ctx.putImageData(map,0,0);
+  item.image.setAttribute('href',canvas.toDataURL());
+  el.classList.add('refracting');
+ }
+ const resize=new ResizeObserver(entries=>entries.forEach(entry=>refresh(entry.target)));
+ for(const el of panel.querySelectorAll('.map-actions,.telemetrics,.flight-head,.time-lens,.jump-resume')){
+  const id='orbit-lens-'+filters.size;
+  const filter=svg('filter',{id,x:0,y:0,width:'100%',height:'100%','color-interpolation-filters':'sRGB'});
+  const image=svg('feImage',{result:'normals',width:'100%',height:'100%',preserveAspectRatio:'none'});
+  filter.append(image,svg('feDisplacementMap',{in:'SourceGraphic',in2:'normals',scale:17,xChannelSelector:'R',yChannelSelector:'G'}));
+  defs.append(filter);filters.set(el,{image});
+  el.style.setProperty('--lens','url(#'+id+')');
+  resize.observe(el);
+ }
+ const mode=new MutationObserver(()=>filters.forEach((_,el)=>refresh(el)));
+ mode.observe(document.documentElement,{attributes:true,attributeFilter:['data-orbit-finish']});
+ signal.addEventListener('abort',()=>{resize.disconnect();mode.disconnect()},{once:true});
 }

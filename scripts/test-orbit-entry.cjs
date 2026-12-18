@@ -115,10 +115,10 @@ assert.ok(app.tick(.92*ms).ring>1);
 app.tick(ms);assert.equal(app.dialog.style.opacity,'0');app.tick(ms+16);app.clean();
 app.open('easy');app.clean();
 app.open('notes');app.clean();
-app.clickTab();assert.ok(app.dialog.open);
-app.dialog.dispatchEvent(new Event('cancel'));app.clean();
 app.clickTab();app.clean();
-app.open('chapter15');app.dialog.dispatchEvent(new Event('click'));app.clean();
+assert.equal(app.env.window.orbitEnter('chapter15',()=>{}),false);
+app.clickTab();app.clean();
+app.open('chapter15');app.clean();
 app.home();app.open('chapter15');app.home();app.tick(0);app.clean();
 for(const layout of ['classic','shanshui']){
  app.dataset.layout=layout;app.home();app.open('easy');app.clean();

@@ -86,16 +86,51 @@ html body #settings-dialog {
  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 30%,transparent) transparent;
  scroll-padding-top:76px
 }
-html body #settings-dialog .settings-heading {
- position:sticky;top:0;z-index:6;padding:10px 0;margin-top:-10px;
- background:var(--paper);box-shadow:0 6px 9px -6px #0003
-}
-html[data-layout=orbit] body #settings-dialog .settings-heading {
- background:var(--panel-solid);border-radius:12px;padding-inline:10px;backdrop-filter:blur(20px)
-}
 html:has(#settings-dialog[open]) {overflow:hidden}
 html body #settings-dialog #skin-options button[aria-pressed=true] {position:relative}
 html body #settings-dialog #skin-options button[aria-pressed=true]::after {
  content:"\2713";position:absolute;right:9px;top:9px;display:grid;place-items:center;
  width:17px;height:17px;border-radius:50%;font:700 12px system-ui;background:#163956;color:white;box-shadow:0 0 0 1px #fffa
 }
+
+/* Practice Round. Both menus expand in flow, leaving the actions reachable. */
+html body #practice-tools:not([hidden]) {display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-sizing:border-box;container-type:inline-size}
+html body #practice-tools .test-mode-toggle {
+ order:-2;display:flex;align-items:center;flex:1 0 100%;gap:10px;min-height:44px;
+ padding:8px 12px;box-sizing:border-box;border-radius:13px;cursor:pointer;
+ background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--line);color:var(--ink)
+}
+#practice-tools .test-mode-toggle:has(:checked) {border-color:var(--ice,var(--accent));background:color-mix(in srgb,var(--ice,var(--accent)) 11%,transparent)}
+#practice-tools .test-mode-toggle input {width:18px;height:18px;accent-color:var(--ice,var(--accent))}
+#practice-tools .test-mode-toggle span {font-size:16px;font-weight:650}
+#practice-tools .test-mode-toggle small {margin-left:auto;font:12px/1.4 system-ui;color:var(--muted)}
+.round-pickers {order:-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;flex:1 1 100%;width:100%}
+#practice-tools .round-picker label {display:block;font-size:12px;color:var(--muted);margin:0 0 6px;cursor:pointer}
+#practice-tools .round-picker select[hidden] {display:none!important}
+html body #practice-tools .round-picker button {
+ display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;
+ padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:500 14px system-ui;
+ background:var(--field,var(--surface));color:var(--ink);cursor:pointer;margin:0;box-shadow:none
+}
+.round-trigger::after {content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+.expanded .round-trigger::after {transform:rotate(225deg)}
+.round-options {display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-4px);visibility:hidden;transition:grid-template-rows .21s ease,opacity .16s,transform .2s,visibility 0s .21s}
+.expanded .round-options {grid-template-rows:1fr;opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.round-options>div {display:flex;min-height:0;overflow:hidden;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.round-presets {flex:1;min-width:0;padding:5px}
+html body #practice-tools .round-presets button {background:none;border:0;font-size:13px;min-height:34px;padding:7px 10px}
+html body #practice-tools .round-picker button:is(:hover,[aria-pressed=true],:focus-visible) {background:color-mix(in srgb,var(--ice,var(--accent)) 16%,transparent)}
+.round-presets button[aria-pressed=true]::after {content:'\2713'}
+.round-fine {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-left:1px solid var(--line)}
+.round-fine output {font:12px monospace}
+html body #practice-tools .round-fine input {writing-mode:vertical-lr;direction:rtl;height:138px;width:22px;padding:0;cursor:ns-resize;accent-color:var(--ice,var(--accent))}
+#round-clock {position:fixed;top:12px;left:50%;translate:-50% 0;z-index:30;background:var(--panel-solid,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:600 16px monospace;box-shadow:0 4px 16px #0002;cursor:pointer}
+#round-clock[data-warning] {background:#842936;color:white}
+@container (max-width:420px){
+ #practice-tools .test-mode-toggle small {display:none}
+ .round-pickers {gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+ html body #practice-tools .round-picker button {padding-inline:6px;font-size:12px}
+ .round-fine {padding-inline:4px}
+ .round-presets {padding-inline:1px}
+}
+@media(prefers-reduced-motion:reduce){.round-options,.round-trigger::after {transition:none}}

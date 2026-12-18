@@ -377,11 +377,12 @@ function createOrbitEntryRenderer(canvas,source,colors){
   frame=requestAnimationFrame(paint);
   timeout=setTimeout(finish,ms+1200);
  }
+ const fromUniverse=()=>document.body.classList.contains('home-view')&&!document.body.classList.contains('orbit-plan');
  window.orbitEnter=(id,navigate)=>{
   if(!allowed()||opening||stop)return false;
-  if(!document.body.classList.contains('home-view')&&review===id)return false;
+  if(!fromUniverse())return false;
   const destination=typeof data!=='undefined'&&data?.reviews?.find(r=>r.id===id);
-  if(destination?.guidesOnly||destination?.defaultTab==='guides')return false;
+  if(destination?.guidesOnly||(destination?.defaultTab==='guides'&&id!=='chem-117-lab'))return false;
   ++request;
   let source;
   try{source=snapshot()}catch{return false}
@@ -404,16 +405,8 @@ function createOrbitEntryRenderer(canvas,source,colors){
  }
  const openReview=setReview;
  setReview=function(id){
-  if(document.body.classList.contains('home-view')||id!==review)schedule();
+  if(fromUniverse())schedule();
   return openReview.apply(this,arguments);
  };
- // In-page filters, grading, and repeated clicks on the current tab are silent.
- document.addEventListener('click',event=>{
-  const target=event.target.closest?.('[data-tab="questions"]');
-  // Native clicks can flush microtasks between capture and the tab's onclick.
-  // Attach after the study engine's handler so we see the new tab.
-  if(target&&tab!=='questions'&&!target.disabled&&allowed()){
-   target.addEventListener('click',schedule,{once:true});
-  }
- },true);
+
 })();

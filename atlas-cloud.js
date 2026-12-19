@@ -42,7 +42,7 @@ async function orbitConnectAtlas(db, update, load=loadOrbitSession) {
       if(pending.size)schedule(40);
     }catch(e){
       if(active!==generation)return;
-      status(e.code==='permission-denied'?'Sync denied · local copy':'Offline · saved locally');
+      status(!navigator.onLine?'Offline · saved locally':'Local copy · '+(e.code||'retrying sync'));
       if(e.code!=='permission-denied')schedule(12000);
     }finally{if(active===generation)sending=false}
   }
@@ -67,14 +67,15 @@ async function orbitConnectAtlas(db, update, load=loadOrbitSession) {
       if(!uid){status('This device');return}
       const col=api.collection(store,'studyProgress',uid,'questions');
       client={col,store,api};
-      const query=api.query(col,api.orderBy(api.documentId()),api.startAt(PREFIX),api.endAt(PREFIX+'\uf8ff'));
+      // Share the bank's collection listener. Never pass a bare reserved prefix as a document ID.
       let invalid=false;
-      unsubscribe=api.onSnapshot(query,{includeMetadataChanges:true},snap=>{
+      unsubscribe=api.onSnapshot(col,{includeMetadataChanges:true},snap=>{
         if(active!==generation)return;
         let dirty=false;
         const initial=!ready&&!snap.metadata.fromCache;
         const remote=initial?new Map():null;
         for(const item of initial?snap.docs:snap.docChanges().map(c=>c.doc)){
+          if(!item.id.startsWith(PREFIX))continue;
           try{
             const v=normalize(JSON.parse(item.data().draft));
             if(!valid(v.id)||PREFIX+v.id!==item.id)throw Error('ID mismatch');
@@ -90,7 +91,7 @@ async function orbitConnectAtlas(db, update, load=loadOrbitSession) {
         }
         status(invalid?'Check storage / record':snap.metadata.fromCache?'Offline · saved locally':pending.size?'Saving…':'Synced',dirty||initial);
         if(ready&&pending.size)schedule();
-      },()=>{if(active===generation){ready=false;status('Sync unavailable · local copy')}});
+      },error=>{if(active===generation){ready=false;status('Local copy · '+(error.code||'sync unavailable'))}});
     });
   }catch{status(sign?.onclick?'Local only · retry':'Local only · offline')}
 }

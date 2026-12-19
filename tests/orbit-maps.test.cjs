@@ -50,11 +50,11 @@ test('Atomic staging and bounded JPEG previews',()=>{
  assert.equal(db.storage.size,2);
 });
 test('Two browser sessions exchange maps, theme, links, edits and previews via the signed-in collection',async()=>{
- const docs=new Map(),listeners=[],accounts=[];
+ const docs=new Map([['studyProgress/student/questions/existing-question',{reviewed:true}]]),listeners=[],accounts=[];
  const api={
    getFirestore:()=>({}),collection:(db,root,uid,leaf)=>[root,uid,leaf].join('/'),
    orderBy(){},documentId(){},startAt(){},endAt(){},query:c=>c,
-   doc:(c,k)=>{assert.ok(k.startsWith(PREFIX));return c+'/'+k},
+   doc:(c,k)=>{assert.ok(k.startsWith(PREFIX));assert.doesNotMatch(k,/^__.*__$/);return c+'/'+k},
    onSnapshot(c,options,fn){
     function emit(){
      const result=[...docs.entries()].filter(([k])=>k.startsWith(c+'/')).map(([path,value])=>({id:path.split('/').pop(),data:()=>value}));
@@ -83,7 +83,7 @@ test('Two browser sessions exchange maps, theme, links, edits and previews via t
  assert.deepEqual(b.find(topic.id).questions,['review']);
  b.apply([{...unit,name:'renamed on Android'}]);await wait();assert.equal(a.find(unit.id).name,'renamed on Android');
  accounts[1](null);assert.equal(b.find(unit.id),null);
- b.apply([item('guest')]);await wait();assert.equal(docs.size,5);
+ b.apply([item('guest')]);await wait();assert.equal(docs.size,6);assert.equal(docs.get('studyProgress/student/questions/existing-question').reviewed,true);
 });
 test('Bank progress can still save when older rules reject the optional review date',async()=>{
  const source=read('progress-sync.mjs');
@@ -97,4 +97,8 @@ test('Bank progress can still save when older rules reject the optional review d
  });
  assert.equal(attempts,2);
  await assert.rejects(compat(current,[['Q',{reviewed:true}]],async()=>{throw Object.assign(new Error('denied'),{code:'permission-denied'})}),/denied/);
+});
+test('The planner uses a permitted Firestore document ID',()=>{
+ const key=read('library.js').match(/const PLANNER_SYNC_ID='([^']+)'/)[1];
+ assert.doesNotMatch(key,/^__.*__$/);
 });

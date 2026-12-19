@@ -48,17 +48,33 @@ export function connect(config, ui, progress) {
   let session;
   const show = message => { ui.status.textContent = message; };
 
+  // Older deployments validate a smaller question schema. Keep the review date
+  // on this device if the optional field is rejected by those rules.
+  const withoutDate = ({reviewedOn, ...rest}) => rest;
+  async function writeQuestions(current, rows, write) {
+    try { await write(rows); }
+    catch (error) {
+      if (session !== current || error.code !== 'permission-denied' ||
+          !rows.some(([,p]) => 'reviewedOn' in p)) throw error;
+      const compatible = rows.map(([key, p]) => [key, withoutDate(p)])
+        .filter(([,p]) => Object.keys(p).length);
+      if (compatible.length) await write(compatible);
+    }
+  }
+
   function flush(current) {
     if (session !== current || !current.ready) return;
     clearTimeout(current.timer);
     const pending = current.pending;
     current.pending = new Map();
     for (let start = 0, entries = [...pending]; start < entries.length; start += 400) {
-      const batch = writeBatch(db);
-      for (const [id, patch] of entries.slice(start, start + 400)) {
-        batch.set(doc(current.items, id), patch, {merge: true});
-      }
-      batch.commit().catch(() => {
+      writeQuestions(current, entries.slice(start, start + 400), rows => {
+        const batch = writeBatch(db);
+        for (const [id, patch] of rows) {
+          batch.set(doc(current.items, id), patch, {merge: true});
+        }
+        return batch.commit();
+      }).catch(() => {
         if (session === current) show('Sync write failed. Progress is saved on this device.');
       });
     }
@@ -130,14 +146,13 @@ export function connect(config, ui, progress) {
             seeds.push([doc(items, id), seed]);
           }
           for (let start = 0; start < seeds.length; start += 150) {
-            const group = seeds.slice(start, start + 150);
-            runTransaction(db, async transaction => {
+            writeQuestions(current, seeds.slice(start, start + 150), group => runTransaction(db, async transaction => {
               const existing = await Promise.all(group.map(([ref]) => transaction.get(ref)));
               if (session !== current) return;
               group.forEach(([ref, seed], index) => {
                 if (!existing[index].exists()) transaction.set(ref, seed);
               });
-            }).catch(() => {
+            })).catch(() => {
               if (session === current) show('Some existing progress could not be uploaded.');
             });
           }

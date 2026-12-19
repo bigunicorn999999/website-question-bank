@@ -139,3 +139,15 @@ html body #practice-tools .round-fine input {writing-mode:vertical-lr;direction:
 #sidebar .bank-folder>summary:hover {background:color-mix(in srgb,currentColor 9%,transparent)}
 #sidebar .bank-folder>.subject-folder {margin:5px 0 5px 6px}
 #sidebar .bank-folder {min-width:0}
+
+/* Keep real heights once measured. Avoid laying out offscreen math while
+   scrolling. Guides with jump links and print keep their full layout. */
+@media screen and (any-pointer:coarse), screen and (max-aspect-ratio:3/5) {
+ body:not(.home-view) #list>article.card[data-id]:not(.guide) {
+  content-visibility:auto;contain-intrinsic-block-size:auto 490px
+ }
+ #list>article.card.integral[data-id] {contain-intrinsic-block-size:auto 320px}
+ #list :is(.card,.chapter-body,.integral-body,.answer,.choice,.image-wrap) {min-width:0;max-width:100%}
+ #list :is(.katex-display,pre) {max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+ #list .card :is(img,svg:not(.katex *)) {max-width:100%}
+}

@@ -31,7 +31,11 @@ function orbitHistoryTimeline(questions,records,todayKey,weekKeysForDate){
   }
   return out;
  };
- const weekKeyOf=d=>[...weekSet(d)].sort()[0];
+ const starts=new Map();
+ const weekKeyOf=d=>{
+  if(!starts.has(d))starts.set(d,[...weekSet(d)].sort()[0]);
+  return starts.get(d);
+ };
  const live=orbitReviewCounts(questions,records,weekSet(todayKey));
  let legacy=0;
  const dated=[],seen=new Set();
@@ -66,7 +70,8 @@ function orbitHistoryTimeline(questions,records,todayKey,weekKeysForDate){
   for(let k=1;k<=maxEvents;k+=stride)pick.add(k);
   for(const k of [...pick].sort((a,b)=>a-b))indices.push(k);
  }
- const frames=[],weekMap=new Map();
+ const frames=[],weekMap=new Map(),byDay=new Map();
+ let processed=0;
  const todayWeekStart=weekKeyOf(todayKey);
  const endsInPastWeek=weekKeyOf(dated[maxEvents-1].date)!==todayWeekStart;
  for(let s=0;s<indices.length;s++){
@@ -78,8 +83,12 @@ function orbitHistoryTimeline(questions,records,todayKey,weekKeysForDate){
   }
   const activeDate=dated[count-1].date;
   const wkSet=weekSet(activeDate),wkStart=weekKeyOf(activeDate);
+  while(processed<count){
+   const date=dated[processed++].date;
+   byDay.set(date,(byDay.get(date)||0)+1);
+  }
   let weekCount=0;
-  for(let j=0;j<count;j++)if(wkSet.has(dated[j].date))weekCount++;
+  for(const date of wkSet)weekCount+=byDay.get(date)||0;
   weekMap.set(wkStart,s);
   const isLive=!endsInPastWeek&&s===indices.length-1;
   frames.push({
@@ -466,11 +475,13 @@ function createOrbitHistory(ctx){
   }
   // Split each disk along its line of nodes. A moving filament and its
   // particles disappear behind the horizon and emerge again on the near side.
+  // The thumbnail needs fewer samples than the zoomed-in lens.
+  const small=r<92,streams=small?18:30;
   function disk(lane,near){
    const {angle,dir,tilt}=rings[lane];
    const start=near?0:PI,end=start+PI,light=near?1:.55;
    function filament(f,from,to,alpha,width,color='#e2efff'){
-    const radius=f*r,steps=Math.max(3,Math.ceil((to-from)*(r>150?30:19)));
+    const radius=f*r,steps=Math.max(3,Math.ceil((to-from)*(r>150?30:small?10:19)));
     ctx.beginPath();
     for(let j=0;j<=steps;j++){
      const a=from+(to-from)*j/steps,x=radius*cos(a),y=radius*tilt*sin(a);
@@ -484,11 +495,11 @@ function createOrbitHistory(ctx){
    if(!near){
     ctx.save();ctx.scale(1,tilt);glow(0,0,r*1.12,'#accfff',.23);ctx.restore();
    }
-   for(let i=0;i<30;i++){
-    const p=stars[i+lane*30],f=.4+.57*i/29;
+   for(let i=0;i<streams;i++){
+    const p=stars[i+lane*30],f=.4+.57*i/(streams-1);
     const a=(p.phase+dir*t*(.35+.65/f))%tau;
     const phase=a<0?a+tau:a;
-    const width=Math.max(.48,r*.0032);
+    const width=Math.max(small?.73:.48,r*.0032);
     // Broader, uneven streams sit under the fine moving filaments.
     const band=.5+.5*cos(19*f+.8*sin(9*f+t*.55)+lane);
     filament(f,start,end,light*(.036+.103*band),width*(1+band*.7));
@@ -500,11 +511,11 @@ function createOrbitHistory(ctx){
     }
    }
    ctx.fillStyle='#eff7ff';
-   for(let i=0;i<320;i++){
+   for(let i=0;i<(small?180:320);i++){
     const p=stars[i+lane*480],f=.41+.58*p.r,a=p.a+t*dir*(.35+.65/f);
     const depth=sin(a);
     if((depth>=0)!==near)continue;
-    const grain=Math.max(.55,r*.0044)*(1+1.6*p.w);
+    const grain=Math.max(small?.72:.55,r*.0044)*(1+1.6*p.w);
     ctx.globalAlpha=light*(.13+p.w*.78);
     const x=r*f*cos(a),y=r*(f*depth*tilt+p.h*.22);
     const ray=orbitLens(x,y,hole,t,angle);

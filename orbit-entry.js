@@ -322,7 +322,7 @@ function createOrbitEntryRenderer(canvas,source,colors){
   canvas.height=Math.max(1,Math.round(innerHeight*ratio));
   const render=createOrbitEntryRenderer(canvas,source,colors());
   const ms=Math.max(1600,Number(duration.value)*1000||3000);
-  let start,frame,timeout,zoom,loadTimer;
+  let start,frame,timeout,zoom,loadTimer,lastPaint=-Infinity;
   function commit(){
    if(!navigate)return;
    const open=navigate;navigate=null;
@@ -359,6 +359,8 @@ function createOrbitEntryRenderer(canvas,source,colors){
    if(document.body.classList.contains('home-view')||!['questions','saved'].includes(tab))return finish();
    if(zoom){zoom.cancel();zoom=null;start=Math.max(start,now-ms*.10)}
    if(start===undefined)start=now;
+   if(now-lastPaint<12.5){frame=requestAnimationFrame(paint);return}
+   lastPaint=now;
    const t=(now-start)/ms;
    try{
     render(Math.min(1,t));

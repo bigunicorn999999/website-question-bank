@@ -191,7 +191,7 @@ const orbitPalettes={
   crescent.invalidate?.();
   return true;
  }
- const narrow=matchMedia('(max-width: 820px)');
+ const narrow=matchMedia('(max-width: 820px), (max-aspect-ratio: 3/5)');
  let plan=options.inPlanner,reading=!body.classList.contains('home-view');
  const originalSidebar=body.classList.contains('sidebar-collapsed');
  const esc=escapeHtml;
@@ -376,8 +376,18 @@ const orbitPalettes={
  }
  function activeHistoryFrame(){
   const todayKey=localDateKey();
-  const weekFn=d=>computeStreakStats(d).week.map(day=>day.key);
-  timeline=typeof orbitHistoryTimeline==='function'
+  // Use the planner's Sunday boundary without rebuilding streak statistics.
+  const weekFn=d=>{
+   const start=addDaysKey(d,-parseLocalDate(d).getDay());
+   return Array.from({length:7},(_,i)=>addDaysKey(start,i));
+  };
+  // Live totals don't require the historical frames. Scrubbing reuses the
+  // timeline until progress or the local date changes.
+  if(!lensOpen){
+   timeline=null;
+   return orbitReviewCounts(data.questions,state,new Set(weekFn(todayKey)));
+  }
+  if(!timeline||timeline.todayKey!==todayKey)timeline=typeof orbitHistoryTimeline==='function'
    ?orbitHistoryTimeline(data.questions,state,todayKey,weekFn)
    :{frames:[{step:0,date:todayKey,...orbitReviewCounts(data.questions,state,new Set(weekFn(todayKey))),questionNum:0,isLive:true,isStart:true,weekStart:todayKey}],weekIndices:[0],hasHistory:false,todayKey};
   const maxStep=Math.max(0,timeline.frames.length-1);
@@ -389,8 +399,8 @@ const orbitPalettes={
   return timeline.frames[lensStep];
  }
  function syncLensControls(activeFrame){
-  if(!lensEl||!timeline)return;
-  const maxStep=Math.max(0,timeline.frames.length-1);
+  if(!lensEl)return;
+  const maxStep=timeline?Math.max(0,timeline.frames.length-1):0;
   const hudVisible=!ui('.map-hud').hidden;
   const open=lensOpen&&!reading&&!plan;
   lensEl.hidden=!open;
@@ -775,9 +785,10 @@ const orbitPalettes={
   if(active!==reading){if(active)setSidebar(narrow.matches,false);sync()}
  });
  changes.observe(body,{attributes:true,attributeFilter:['class']});
- const refresh=new MutationObserver(()=>{if(!reading){displayCounts();directory(universe.current)}});
+ const refresh=new MutationObserver(()=>{timeline=null;if(!reading){displayCounts();directory(universe.current)}});
  refresh.observe(home,{childList:true});
  listen(document,'practice:progress-changed',()=>{
+  timeline=null;
   if(!data)return;
   if(!reading){displayCounts();directory(universe.current);}
  });
@@ -1188,7 +1199,11 @@ function installGlassLenses(panel,signal){
  const defs=svg('svg',{width:0,height:0,'aria-hidden':true});
  defs.style.position='absolute';panel.append(defs);
  const filters=new Map();
+ const portable=matchMedia('(any-pointer: coarse), (max-aspect-ratio: 3/5)');
+ portable.addEventListener?.('change',()=>filters.forEach((_,el)=>refresh(el)),{signal});
  function refresh(el){
+  // Keep the CSS glass highlights without generating full-panel SVG maps.
+  if(portable.matches)return;
   const w=el.offsetWidth,h=el.offsetHeight;
   const item=filters.get(el);
   if(!w||!h||!item||document.documentElement.dataset.orbitFinish!=='liquid')return;

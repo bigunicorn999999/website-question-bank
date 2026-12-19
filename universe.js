@@ -215,6 +215,13 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  let focus=null,width=1,height=1,scale=1,time=0,frame=0,last=0;
  let hits=[],hover=null,cursor=null,mode='map',paused=false,backdrop='plain-stars',dirty=true,visible=true;
  let skyWidth=1,skyHeight=1,left=0,top=0;
+ const touch=matchMedia('(any-pointer: coarse)');
+ let compact=false,skyMotion='',covered=false,scrolling=false,scrollTimer;
+ let slowFrames=0,lightweight=false;
+ function setLoadLimit(on){
+  lightweight=on;slowFrames=0;
+  canvas.parentElement?.classList?.toggle('limited-effects',on);
+ }
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const pointers=new Map();
  let gesture=null;
@@ -256,7 +263,10 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
    if(scale&&previousScale)camera.zoom*=fitScale()/previousScale;
    cursor=hover=null;
   }
-  const dpr=Math.min(devicePixelRatio||1,1.35);
+  compact=touch.matches||skyWidth/skyHeight<=.62;
+  if(!compact&&lightweight)setLoadLimit(false);
+  // Bound raster memory in a high-DPI split pane. DOM text stays native.
+  const dpr=compact?Math.min(devicePixelRatio||1,lightweight?1:1.35,Math.sqrt((lightweight?1200000:2100000)/(skyWidth*skyHeight))):Math.min(devicePixelRatio||1,1.35);
   // The sidebar animates the camera bounds, not the full sky buffer.
   const w=Math.round(skyWidth*dpr),h=Math.round(skyHeight*dpr);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -433,32 +443,43 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   }
   ctx.lineWidth=weight;ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.stroke();ctx.globalAlpha=1;
  }
+ const fadeStops=Array.from({length:27},(_,n)=>Array.from({length:n+1},(_,k)=>
+  Math.round(255*(1-k/(n||1))**1.75).toString(16).padStart(2,'0')));
  function orbit(n,alpha){
   const path=[],sign=Math.sign(n.speed);
   for(let k=0;k<=72;k++)path.push(project(point(n.parent,n.orbit,n.angle-sign*tau*k/72,n.tilt,n.turn)));
   const moon=n.level===2;
   stroke(path,n.color,.85,alpha*(moon ? .12 : .055));
   const length=moon?11:Math.round(12+14*n.rate);
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-  // Interpolate opacity along each chord, sharing stops at the vertices.
-  ctx.lineCap='butt';
-  const fade=t=>Math.round(255*Math.max(0,1-t)**1.75).toString(16).padStart(2,'0');
-  for(let k=0;k<length;k++){
-   const a=path[k],b=path[k+1];
-   if(a.f<=0||b.f<=0)continue;
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='butt';
+  // Share a ramp across a short arc. Split at projected reversals so that
+  // even an edge-on orbit fades in the direction the planet travelled.
+  for(let k=0;k<length;){
+   const a=path[k],v=path[k+1];
+   if(a.f<=0||a.f>6||v.f<=0||v.f>6){k++;continue}
+   let end=k+1;
+   const limit=Math.min(length,k+5,k<6?6:length);
+   while(end<limit){
+    const b=path[end],c=path[end+1];
+    if(c.f<=0||c.f>6||(c.x-b.x)*(v.x-a.x)+(c.y-b.y)*(v.y-a.y)<=0)break;
+    end++;
+   }
+   const b=path[end];
    const ramp=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-   ramp.addColorStop(0,n.color+fade(k/length));
-   ramp.addColorStop(1,n.color+fade((k+1)/length));
-   const strength=1-(k+.5)/length;
-   const segment=[a,b];
-   stroke(segment,ramp,3+6*strength,alpha*.14);
-   stroke(segment,ramp,.65+2*strength,alpha*.88);
+   ramp.addColorStop(0,n.color+fadeStops[length][k]);
+   ramp.addColorStop(1,n.color+fadeStops[length][end]);
+   const strength=1-(k+end)*.5/length;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);
+   for(let j=k+1;j<=end;j++)ctx.lineTo(path[j].x,path[j].y);
+   ctx.strokeStyle=ramp;ctx.lineWidth=3+6*strength;ctx.globalAlpha=alpha*.14;ctx.stroke();
+   ctx.lineWidth=.65+2*strength;ctx.globalAlpha=alpha*.88;ctx.stroke();
    if(k<6){
     const core=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-    core.addColorStop(0,'#ffffff'+fade(k/6));
-    core.addColorStop(1,'#ffffff'+fade((k+1)/6));
-    stroke(segment,core,1,alpha*.68);
+    core.addColorStop(0,'#ffffff'+fadeStops[6][k]);
+    core.addColorStop(1,'#ffffff'+fadeStops[6][end]);
+    ctx.strokeStyle=core;ctx.lineWidth=1;ctx.globalAlpha=alpha*.68;ctx.stroke();
    }
+   k=end;
   }
   ctx.restore();
  }
@@ -531,13 +552,16 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
    const dx=-.093*Math.tanh(camera.yaw*.68+camera.x*.00135);
    const dy=-.087*Math.tanh(camera.pitch*.9+camera.y*.0017);
    const zoom=1.22+.07*Math.tanh(Math.log(Math.max(.01,camera.zoom/homeScale())));
-   canvas.parentElement.style.setProperty('--sky-motion','translate3d('+(dx*width).toFixed(2)+'px,'+(dy*height).toFixed(2)+'px,0) scale('+zoom.toFixed(4)+')');
+   const transform='translate3d('+(dx*width).toFixed(2)+'px,'+(dy*height).toFixed(2)+'px,0) scale('+zoom.toFixed(4)+')';
+   if(transform!==skyMotion){
+    skyMotion=transform;canvas.parentElement.style.setProperty('--sky-motion',transform);
+   }
   }
   if(!plain&&!sparse){
    // Keep nebula dust dark enough that buttons, cards, and math stay crisp.
    for(let pass=0;pass<2;pass++){
     ctx.fillStyle=mono?'#676767':pass?'#4b6194':'#5a457c';
-    for(let i=pass;i<dust.length;i+=2){
+    for(let i=pass;i<(compact?Math.min(dust.length,Math.ceil(width*height/510)):dust.length);i+=2){
      const [u,v,z,phase]=dust[i];
      if(!mono&&(z>.48)!==Boolean(pass))continue;
      const a=u+.008*sin(time*.036+phase);
@@ -602,8 +626,24 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   }
   ctx.restore();
  }
+ // The miniature moons share one luminous sprite. Full-size moons still
+ // use their own terrain, edge light and shadow.
+ let miniSprite;
+ function smallMoon(){
+  const tile=document.createElement?.('canvas');
+  if(!tile)return null;
+  tile.width=tile.height=48;
+  const g=tile.getContext('2d'),light=g.createRadialGradient(24,24,0,24,24,24);
+  for(const [offset,color] of [[0,'#ffffff'],[.24,'#eef6ffed'],[.28,'#ffffff66'],[.52,'#ffffff20'],[1,'#ffffff00']])light.addColorStop(offset,color);
+  g.fillStyle=light;g.fillRect(0,0,48,48);return tile;
+ }
  function drawBody(n,p,r,alpha,miniMoon=false){
   if(miniMoon){
+   if(compact&&(miniSprite??=smallMoon())){
+    const size=r*3.8;
+    ctx.globalAlpha=alpha;ctx.drawImage(miniSprite,p.x-size,p.y-size,2*size,2*size);ctx.globalAlpha=1;
+    return;
+   }
    ctx.save();ctx.translate(p.x,p.y);
    ctx.globalCompositeOperation='lighter';
    halo(0,0,r*3.8,'#ffffff',alpha*.46);
@@ -679,7 +719,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   ctx.globalAlpha=clickedPlanet?Math.max(surfaceAlpha*.92,.84):surfaceAlpha*(star?.78:moon?.88:.74);
   ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.strokeStyle=planet||moon?orbitInk(n.color):n.color;
   ctx.lineWidth=star?1.45:clickedPlanet?1.85:planet?1.35:1.2;
-  if(planet||moon){ctx.shadowColor=n.color;ctx.shadowBlur=moon?13:clickedPlanet?19:10}
+  if((planet||moon)&&(!compact||r>=10||hot)){ctx.shadowColor=n.color;ctx.shadowBlur=moon?13:clickedPlanet?19:10}
   ctx.stroke();
   if(hot&&!star){
    ctx.strokeStyle='#fff';ctx.globalAlpha=.9;ctx.lineWidth=1.3;
@@ -908,7 +948,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   for(const {n,p,r,alpha,miniMoon} of draw){
    drawBody(n,p,r,alpha,miniMoon);
    if(miniMoon)continue;
-   const d=Math.max(15,r+4);
+   const d=Math.max(compact?21:15,r+4);
    if(!focus||focus===n||focus===n.parent)hits.push({n,x:p.x-d,y:p.y-d,w:2*d,h:2*d});
    area.push({x:p.x-r,y:p.y-r,w:2*r,h:2*r});
   }
@@ -930,8 +970,17 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   ctx.restore();
  }
  function step(stamp){
+  if(!visible||covered||scrolling||mode==='off'||signal.aborted){frame=0;return}
   const dt=Math.min(.06,(stamp-last)/1000||.016);
-  if(dt<.014&&!dirty){frame=requestAnimationFrame(step);return}
+  // 12.5ms admits every other refresh on 144Hz; 14ms dropped to 48fps.
+  const interval=compact&&mode==='full' ? .026 : .0125;
+  if(dt<interval&&!dirty){frame=requestAnimationFrame(step);return}
+  // Sustained missed frames: shed live blur and extra device pixels before
+  // removing any interactive objects. Ignore cold start and single long tasks.
+  if(compact&&!lightweight&&mode==='map'&&!paused&&!reduce.matches&&last){
+   slowFrames=dt>.027?slowFrames+1:Math.max(0,slowFrames-2);
+   if(slowFrames>=18){setLoadLimit(true);resize()}
+  }
   last=stamp;
   const motion=!paused&&!reduce.matches&&mode!=='subtle';
   const delta=motion?dt:0;
@@ -970,7 +1019,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   frame=0;
   if(visible&&mode!=='off'&&(motion||moving))frame=requestAnimationFrame(step);
  }
- function wake(){dirty=true;if(!frame&&visible&&mode!=='off'&&!signal.aborted)frame=requestAnimationFrame(step)}
+ function wake(){dirty=true;if(!frame&&!covered&&!scrolling&&visible&&mode!=='off'&&!signal.aborted)frame=requestAnimationFrame(step)}
  function at(x,y){return hits.slice().reverse().find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)?.n}
  function coords(e){const b=canvas.getBoundingClientRect();return [e.clientX-b.left-left,e.clientY-b.top-top]}
  function zoom(factor,x=width/2,y=height/2){
@@ -1100,9 +1149,31 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  listen(canvas,'pointerleave',()=>{cursor=hover=null;wake()});
  listen(canvas,'contextmenu',e=>e.preventDefault());
  listen(canvas,'dblclick',e=>{if(!googleMenuActive()&&!at(...coords(e)))fly(focus?.parent);wake()});
- listen(document,'visibilitychange',()=>{visible=!document.hidden;wake()});
+ function refreshVisibility(){
+  visible=!document.hidden;
+  covered=!!document.querySelector?.('#orbit-entry[open],#settings-dialog[open]');
+  if(!visible||covered){cancelAnimationFrame(frame);frame=0;slowFrames=0}
+  else wake();
+ }
+ listen(document,'visibilitychange',refreshVisibility);
+ listen(touch,'change',resize);
+ // Pause the non-interactive sky while the user flings a long review.
+ listen(document,'scroll',()=>{
+  if(!compact||mode!=='full')return;
+  scrolling=true;
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{scrolling=false;wake()},140);
+ },{passive:true});
+ if(typeof MutationObserver!=='undefined'&&document.body){
+  const dialogs=new MutationObserver(refreshVisibility);
+  dialogs.observe(document.body,{childList:true});
+  const settings=document.querySelector('#settings-dialog');
+  if(settings)dialogs.observe(settings,{attributes:true,attributeFilter:['open']});
+  signal.addEventListener('abort',()=>dialogs.disconnect(),{once:true});
+  refreshVisibility();
+ }
  listen(reduce,'change',wake);
- signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame)},{once:true});
+ signal.addEventListener('abort',()=>{observer.disconnect();cancelAnimationFrame(frame);if(scrollTimer)clearTimeout(scrollTimer)},{once:true});
  wake();
  return {
   fly(n){fly(n);wake()},back,zoom,
@@ -1130,6 +1201,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
   visit,
   get historyTarget(){return historyTarget},
   update(next,stop,bg){
+   if(scrolling&&next!=='full'){clearTimeout(scrollTimer);scrolling=false}
    mode=next;paused=stop;if(bg)backdrop=bg;cursor=hover=null;
    if(canvas.clientWidth!==skyWidth||canvas.clientHeight!==skyHeight||viewport&&
     (viewport.clientWidth!==width||viewport.clientHeight!==height||viewport.offsetLeft!==left||viewport.offsetTop!==top))resize();

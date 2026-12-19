@@ -928,15 +928,15 @@ html[data-layout=orbit][data-mode=light] body select option {background:#fff;col
  body.orbit-crescent.orbit-nav:not(.home-view) #mission {pointer-events:auto}
 }
 
-/* Fit the question tools to the available column when Crescent crops main. */
-body.orbit-crescent:not(.home-view) main :is(.controls,.hero,.card,.card-body,.chapter-body,.integral-body,.answer,.image-wrap,pre,table) {min-width:0;max-width:100%}
-body.orbit-crescent:not(.home-view) main .controls {container-type:inline-size;position:relative;z-index:2}
-body.orbit-crescent:not(.home-view) main .multi-filter {min-width:0;max-width:100%}
-body.orbit-crescent:not(.home-view) main .multi-menu {max-width:min(330px,100cqi)}
+/* Fit the question tools to the available column inside a split pane. */
+body:not(.home-view) main :is(.controls,.hero,.card,.card-body,.chapter-body,.integral-body,.answer,.image-wrap,pre,table) {min-width:0;max-width:100%}
+body:not(.home-view) main .controls {container-type:inline-size;position:relative;z-index:2}
+body:not(.home-view) main .multi-filter {min-width:0;max-width:100%}
+body:not(.home-view) main .multi-menu {max-width:min(330px,100cqi)}
 @container (max-width:670px) {
- body.orbit-crescent main .controls .search {flex:1 1 100%;max-width:none;min-width:0}
- body.orbit-crescent main .controls .multi-filter {position:static}
- body.orbit-crescent main .controls .multi-menu {left:0;right:auto}
+ body main .controls .search {flex:1 1 100%;max-width:none;min-width:0}
+ body main .controls .multi-filter {position:static}
+ body main .controls .multi-menu {left:0;right:auto}
 }
 @media(min-width:680px) and (max-width:1520px){
  body.orbit-crescent.orbit-nav.periodic-open:has(#periodic-container:not([hidden])) main {margin-right:0!important}
@@ -1315,7 +1315,6 @@ body.orbit-crescent #mission .arc-item::before {
  opacity:0;transition:opacity .16s ease
 }
 body.orbit-crescent #mission .arc-item:is(:hover,:focus-visible)::before {opacity:1}
-html body.orbit-crescent:not(.home-view) #list>article.card {content-visibility:auto;contain-intrinsic-block-size:auto 530px}
 html body:not(.home-view) main .hero .orbit-tools {justify-self:start;grid-column:1/-1;width:100%;margin-top:0}
 html body:not(.home-view) main .hero .orbit-tools-summary {margin-left:0}
 html[data-orbit-finish=liquid] #mission .refracting {
@@ -1373,3 +1372,92 @@ html body:not(.home-view) main>header :is(#sidebar-toggle,.bank-back) {position:
 html[data-mode=light] body .bank-back {background:var(--surface);color:var(--ink);border-color:var(--line)}
 html[data-orbit-finish=minimal] body .bank-back {background:none;border-color:transparent;backdrop-filter:none}
 body .bank-back:enabled:hover {color:var(--ice);border-color:currentColor}
+
+/* The narrow tablet pane can resize independently of the physical display. */
+@media (any-pointer:coarse), (max-aspect-ratio:3/5) {
+ :root[data-orbit-finish=liquid] {--optics:blur(calc(1px + 3px * var(--glass-k))) saturate(140%)}
+ :root[data-orbit-finish=glass] {--optics:blur(calc(2px + 4px * var(--glass-k))) saturate(120%)}
+ html[data-orbit-finish=liquid] #mission .refracting {backdrop-filter:var(--optics)}
+ body.orbit-plan .planner-card :is(button,input,select),
+ body:not(.home-view) :is(.controls,.orbit-card-nav) :is(button,.search,summary,#strike-control) {
+  backdrop-filter:none;-webkit-backdrop-filter:none
+ }
+ #mission .map-actions>button {height:41px}
+ #mission .map-pan {padding:3px 0}
+ #mission .map-pan-axis .map-pan-step {height:35px;padding:0;justify-content:center}
+ #mission .map-pan-slider {height:25px;touch-action:none}
+ #mission .map-pan-slider::-webkit-slider-thumb {width:16px;height:16px}
+ #mission :is(.sys-title,.planet-row,.moons button,.arc-item),#sidebar :is(summary,.course) {min-height:42px}
+ #mission .nav-control {width:40px;height:40px}
+ #mission .scroll-map,#sidebar {overscroll-behavior:contain}
+ body:not(.home-view) main :is(.controls button,.multi-filter>summary,.orbit-tools-summary,#reset-page-progress,.copy-problem,.bookmark,.open-guide) {min-height:40px}
+ html body #list .card-top-toggles label {min-height:32px;font-size:12px}
+ html body #list .card-top {flex-wrap:wrap;row-gap:8px}
+ html body #list .card-top>* {min-width:0;max-width:100%}
+ html body #list .choice-strike {min-width:38px}
+ body.orbit-nav #mission .scroll-map {touch-action:pan-y}
+}
+@media (max-aspect-ratio:3/5) {
+ body.home-view:not(.orbit-plan) #mission .route-path {display:none}
+ body.home-view:not(.orbit-plan):has(#map-hud:not([hidden])) #map-bounds {right:66px}
+ body.home-view:not(.orbit-plan) #mission .map-actions {right:6px;width:62px}
+ html body:not(.home-view) main {padding-inline:clamp(10px,2.7vw,24px)!important}
+ html body:not(.home-view) main .controls .search {flex-basis:100%;min-width:0}
+ html body:not(.home-view) main .controls .multi-filter {min-width:0;flex:1 1 42%}
+ html body:not(.home-view) main .controls :is(.multi-filter>summary,button,#strike-control) {min-height:40px;font-size:13px}
+ .orbit-review-route {flex-wrap:wrap;row-gap:3px}
+ html body main .orbit-review-route button {white-space:normal;overflow-wrap:anywhere}
+}
+@media (max-width:540px) {
+ html body:not(.home-view) main nav[aria-label="Library views"]:not([hidden]) {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible
+ }
+ html[data-layout=orbit] body:not(.home-view) main nav[aria-label="Library views"] button {
+  padding:6px 3px;min-height:39px;min-width:0;white-space:normal;line-height:1.3;
+  font-size:13px;justify-content:center
+ }
+ html body:not(.home-view) main nav[aria-label="Library views"]:has([data-tab=answers][hidden]) [data-tab=questions] {grid-column:1/-1}
+ html body:not(.home-view) main .hero .orbit-hero-side {align-self:start}
+ html body main .hero .orbit-tools-summary, html body main .hero #reset-page-progress {min-height:38px}
+ html body #list article.card {padding:clamp(10px,3vw,15px)}
+}
+@media(max-width:380px){
+ html body:not(.home-view) main nav[aria-label="Library views"] button {font-size:12px}
+ html body main nav button :is(#question-count,#guide-count,#saved-count) {padding-inline:4px}
+ html body #mission .sky-tools {right:101px;gap:5px}
+ html body #mission .telemetrics>* {padding-inline:5px}
+ html body #mission .telemetrics small {font-size:9px;letter-spacing:0}
+ html body #mission .telemetrics strong {font-size:14px}
+ html body #mission .telemetrics button strong {font-size:12px}
+}
+
+@media(max-width:679px) {
+ /* Reserve the top row for navigation while the drawer covers the map. */
+ body.home-view.orbit-nav #mission :is(.telemetrics,.map-actions,.time-lens),
+ body.home-view.orbit-nav main>header .header-right-actions {display:none!important}
+ body.home-view.orbit-nav.orbit-crescent #mission .nav-control {
+  left:min(calc(100vw - 62px),322px);top:16px;transition:background .16s
+ }
+ body.home-view.orbit-nav.orbit-crescent #mission .flight-head {padding-right:50px}
+ body.home-view.orbit-nav.orbit-crescent #mission .pilot svg {display:none}
+ body.home-view.orbit-nav #mission .universal-back {translate:0 48px}
+ body.home-view.orbit-nav:not(.orbit-crescent) #mission .flight-nav {width:min(320px,calc(100vw - 72px))}
+ body.home-view.orbit-nav:not(.orbit-crescent) #mission .nav-control {left:min(338px,calc(100vw - 54px));top:16px}
+ html body #list .card-top .tag {white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:440px) {
+ html body #list .card-top .tag {flex-basis:100%}
+ html body #list .card-actions {margin-left:0;flex-wrap:wrap;gap:6px}
+ html body #list .card-top-toggles {justify-content:flex-start}
+}
+
+/* Fallback for a sustained slow canvas. Preserve edges and tint. */
+body:has(>#cosmos.limited-effects) #mission {
+ --optics:none;
+}
+html[data-orbit-finish=liquid] body:has(>#cosmos.limited-effects) #mission .refracting {
+ backdrop-filter:none;-webkit-backdrop-filter:none
+}
+body:has(>#cosmos.limited-effects) #mission :is(.map-actions,.telemetrics,.time-lens,.flight-head,.jump-resume) {
+ background-color:rgb(7 13 26 / .38)
+}

@@ -121,3 +121,10 @@ body.orbit-nav.home-view:has(#mission .pilot [data-atlas]) #atlas-launch{display
 }
 @media(max-height:550px){:host nav{bottom:6px;padding:2px}:host header{top:6px}:host .horizon small{display:none}:host .course-name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:host *{transition:none!important;animation:none!important}}
+:host .peek{max-height:calc(100dvh - 178px);overflow:hidden}
+:host [data-motion=on] .node{animation:atlas-node .24s ease-out}
+:host [data-motion=on] .topic{animation-duration:.34s}
+:host [data-motion=on] .edges{animation:atlas-edge .24s ease-out}
+@keyframes atlas-node{from{opacity:0;scale:.97}}
+@keyframes atlas-edge{from{opacity:0}}
+@media (max-width:420px){:host header .row:first-child{padding-right:4px}:host header button{padding:0 8px}:host nav button{padding:0 8px}:host .horizon small{max-width:200px;margin:auto}}

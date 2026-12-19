@@ -274,6 +274,7 @@ const orbitPalettes={
   ui('.jump-resume').innerHTML=`<small>${res?.review?'Continue studying':'Start practice'} ${svg('arrow')}</small><span>${esc(reviewDisplayTitle(res?.review||'easy'))}</span>`;
  }
  function directory(focus){
+  if(window.orbitAtlasBoot)window.orbitAtlasCourse=focus?.code||focus?.parent?.code||'';
   if(!data)return;
   updateBack();
   for(const n of flat)if(n.id)n.name=data.reviews.find(r=>r.id===n.id)?.title||n.id;

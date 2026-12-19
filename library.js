@@ -23,7 +23,8 @@ document.body.classList.toggle('hide-question-labels',hideQuestionLabels);
 let showStrikeControls=true;try{showStrikeControls=localStorage.getItem('practice-strike-controls-v1')!=='false'}catch{}
 let data,tab='questions',order=null,review='easy',finalQuestionSet='';const guestProgressKey='practice-library-progress-v1';
 let progressKey=guestProgressKey;
-const PLANNER_SYNC_ID='__study_planner__';
+// Double-underscore wrappers are reserved by Firestore. Local planner keys are unchanged.
+const PLANNER_SYNC_ID='orbit-study-planner-v1';
 const guestPlannerKey='practice-study-planner-v1';
 let plannerKey=guestPlannerKey;
 let plannerState={updatedAt:0,examsUpdatedAt:0,resume:null,exams:[],activity:{}};

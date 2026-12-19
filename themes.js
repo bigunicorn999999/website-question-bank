@@ -141,7 +141,7 @@
  finish.value=load('orbit-finish','instrument');
  finish.onchange=()=>{
   applyFinish();
-  save('orbit-finish',finish.value);
+  save('orbit-finish',finish.value);notify();
  };
  if(glassRange){
   glassRange.oninput=()=>{
@@ -209,6 +209,7 @@
   if(readingGroup)readingGroup.hidden=next!=='orbit';
   if(isHome&&layout&&data)showHome();
   layout=next;save('layout',next);
+  if(window.orbitAtlasBoot)document.dispatchEvent(new Event('atlas-bank-layout'));
   remove=layouts[next]({...settings(),inPlanner});
   if(inPlanner&&next==='classic')requestAnimationFrame(()=>document.querySelector('.home-planner-col')?.scrollIntoView({block:'start'}));
   if(anchor)requestAnimationFrame(()=>window.scrollBy(0,anchor.getBoundingClientRect().top-offset));
@@ -350,6 +351,20 @@
   });
   dlg?.addEventListener?.('close',()=>closeAll(null));
  }
+ // Apply shared Orbit preferences through the normal theme controls in the opt-in workspace.
+ if(window.orbitAtlasBoot)document.addEventListener('atlas-appearance',({detail:p})=>{
+   const choice=[...backdrop.options].some(o=>o.value===p.sky);
+   if(choice){backdrop.value=p.sky;save('space-backdrop',p.sky)}
+   if([...finish.options].some(o=>o.value===p.finish)){finish.value=p.finish;save('orbit-finish',p.finish);applyFinish()}
+   for(const field of ['accent','nebula','planet','star'])if(/^#[0-9a-f]{6}$/i.test(p[field]))customColors[field]=p[field];
+   saveColors();
+   for(const input of customChart.querySelectorAll('[data-custom-key]'))input.value=customColors[input.dataset.customKey];
+   pausedState=!p.motion;
+   if(pause)pause.checked=pausedState;
+   save('pause',String(pausedState));
+   activate(p.palette==='custom'||Object.hasOwn(orbitPalettes,p.palette)?p.palette:'default');
+   if(Object.hasOwn(layouts,p.layout)&&layout!==p.layout)change(p.layout)
+ });
  const preferred=load('layout',document.documentElement.dataset.preview||'classic');
  change(Object.hasOwn(layouts,preferred)?preferred:'classic');
  enhanceSettingsDropdowns();

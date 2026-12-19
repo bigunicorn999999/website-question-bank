@@ -1151,7 +1151,7 @@ function createUniverse(canvas, systems, onSelect, onLevel, signal, viewport) {
  listen(canvas,'dblclick',e=>{if(!googleMenuActive()&&!at(...coords(e)))fly(focus?.parent);wake()});
  function refreshVisibility(){
   visible=!document.hidden;
-  covered=!!document.querySelector?.('#orbit-entry[open],#settings-dialog[open]');
+  covered=!!document.querySelector?.('#orbit-entry[open],#settings-dialog[open],#orbit-atlas[open]');
   if(!visible||covered){cancelAnimationFrame(frame);frame=0;slowFrames=0}
   else wake();
  }

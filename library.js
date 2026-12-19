@@ -1177,7 +1177,7 @@ async function startProgressSync(){
    if(!config?.projectId||!config.authDomain||!config.apiKey||!config.appId)return;
    const ui={signIn:$('#sync-sign-in'),signOut:$('#sync-sign-out'),status:$('#sync-status')};
    $('#cloud-sync').hidden=false;
-   const {connect}=await import('./progress-sync.mjs?v=2');
+   const {connect}=await import('./progress-sync.mjs?v=3');
    const redraw=()=>{
     if(!data)return;
     if(document.body.classList.contains('home-view')){showHome();return}

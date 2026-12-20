@@ -20,19 +20,7 @@ const orbitPalettes={
  layer.innerHTML='<div id="map-bounds" aria-hidden="true"></div><canvas id="star-field" aria-label="Interactive universe. Choose a semester, course or review using the navigator."></canvas>';
  body.prepend(layer);
  const panel=document.createElement('div');panel.id='mission';
- const icons={
-  hud:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 16h8m1-8v5',
-  show:'M8 3v5H3m13-5v5h5m-5 13v-5h5M8 21v-5H3',
-  lens:'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l3.5 2',
-  globe:'<circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="3.7" transform="rotate(-28 12 12)"/><path d="M18.2 4.3v2.6M16.9 5.6h2.6M6 16.8v2.2M4.9 17.9h2.2"/>',
-  date:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',
-  list:'M3 5h18M3 12h18M3 19h18',
-  arrow:'M4 12h16m-7-7 7 7-7 7',
-  aim:'M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9',
-  pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z',
-  back:'M20 12H4m7-7-7 7 7 7'
- };
- const svg=name=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]?.startsWith('<')?icons[name]:`<path d="${icons[name]}"/>`}</svg>`;
+ const svg=orbitIcon;
  panel.innerHTML=`<div class="flight-nav" id="orbit-navigation" role="navigation" aria-label="Orbit">
    <div class="flight-head">
    <button class="orbit-brand" data-act="overview"><svg class="bh-logo" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><defs><radialGradient id="bh-halo" cx="50%" cy="50%" r="50%"><stop offset="35%" stop-color="currentColor" stop-opacity=".42"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="16" fill="url(#bh-halo)"/><ellipse class="bh-disk bh-disk-outer" cx="20" cy="20" rx="18" ry="5.5" transform="rotate(-24 20 20)" stroke="currentColor" stroke-width="1.35" stroke-dasharray="16 6 24 6"/><circle cx="20" cy="20" r="7.5" fill="#03060f" stroke="#eef6ff" stroke-width="1.4"/><ellipse class="bh-disk bh-disk-inner" cx="20" cy="20" rx="13.5" ry="4" transform="rotate(-24 20 20)" stroke="#fff" stroke-width="1.15" stroke-dasharray="12 10 14 10" opacity=".88"/></svg>ORBIT</button>
@@ -71,7 +59,7 @@ const orbitPalettes={
    <button data-act="hud" aria-label="Hide map controls" aria-controls="map-hud" aria-expanded="true">${svg('hud')}</button>
   </div>
   <div class="map-hud" id="map-hud">
-   <div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Home" aria-label="Home">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div></div>
+   ${orbitCameraTools()}
    <div class="telemetrics"></div>
    <div class="time-lens" id="time-lens" hidden inert role="region" aria-label="Time Lens history playback">
     <div class="lens-head">
@@ -1245,4 +1233,26 @@ function installGlassLenses(panel,signal){
  const mode=new MutationObserver(()=>filters.forEach((_,el)=>refresh(el)));
  mode.observe(document.documentElement,{attributes:true,attributeFilter:['data-orbit-finish']});
  signal.addEventListener('abort',()=>{resize.disconnect();mode.disconnect()},{once:true});
+}
+
+// The bank and Maps use the same controls, icon paths and styles.
+function orbitIcon(name){
+ const icons={
+  hud:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 16h8m1-8v5',
+  show:'M8 3v5H3m13-5v5h5m-5 13v-5h5M8 21v-5H3',
+  lens:'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l3.5 2',
+  globe:'<circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="3.7" transform="rotate(-28 12 12)"/><path d="M18.2 4.3v2.6M16.9 5.6h2.6M6 16.8v2.2M4.9 17.9h2.2"/>',
+  date:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2',
+  list:'M3 5h18M3 12h18M3 19h18',
+  arrow:'M4 12h16m-7-7 7 7-7 7',
+  aim:'M3 10.5 12 3l9 7.5M5 9v12h5v-7h4v7h5V9',
+  pause:'M8 5v14m8-14v14',play:'M6 4v16l13-8Z',
+  back:'M20 12H4m7-7-7 7 7 7'
+ };
+ const svg=name=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]?.startsWith('<')?icons[name]:`<path d="${icons[name]}"/>`}</svg>`;
+ return svg(name)
+}
+function orbitCameraTools(){
+ const svg=orbitIcon;
+ return `<div class="map-actions"><button data-act="plus" title="Zoom in" aria-label="Zoom in">+</button><button data-act="minus" title="Zoom out" aria-label="Zoom out">−</button><button data-act="reset" title="Home" aria-label="Home">${svg('aim')}</button><button data-act="pause"></button><div class="map-pan" title="Move view left or right"><div class="map-pan-axis"><button type="button" class="map-pan-step" data-act="pan-left" title="Move view left" aria-label="Move view left"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H2.5M5.5 3 2.5 6l3 3"/></svg></button><button type="button" class="map-pan-step" data-act="pan-right" title="Move view right" aria-label="Move view right"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></button></div><input type="range" class="map-pan-slider" min="-100" max="100" value="0" step="0.5" aria-label="Move view left or right"></div></div>`;
 }

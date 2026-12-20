@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Connect Orbit</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;color:#eef4ff;background:#050912}
+body{margin:0;display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at 15% 0,#162741,transparent 65%)}
+main{max-width:24rem;padding:2rem}
+svg{height:64px;width:83px}
+h1{margin:12px 0;font-weight:500;letter-spacing:-.05em}
+p{color:#c3cede;min-height:3em}
+button,a{display:inline-block;background:#e5edf9;color:#0b111d;border:0;border-radius:12px;padding:13px 20px;font:inherit;text-decoration:none;cursor:pointer}
+[hidden]{display:none}button:disabled{opacity:.67}
+</style>
+<main>
+<svg viewBox="0 0 96 74" fill="none" stroke="#e4f1ff" stroke-width="2" aria-hidden="true">
+<g transform="rotate(-22 48 37)"><circle cx="48" cy="37" r="24" fill="#020306"/><path d="M25 32C-20 34 5 43 48 43S117 34 71 32M25 37H71"/></g></svg>
+<h1>Connect Orbit</h1>
+<p role="status" id="status">Preparing Google sign-in…</p>
+<button hidden id="start">Continue with Google</button>
+<a hidden id="finish">Return to Orbit</a>
+</main>
+<script type="module">
+const request=location.hash.slice(1);
+history.replaceState(null,'',location.pathname);
+const message=document.querySelector('#status'),button=document.querySelector('#start'),finish=document.querySelector('#finish');
+let expired=false;
+const expire=()=>{
+ expired=true;button.hidden=finish.hidden=true;finish.removeAttribute('href');
+ message.textContent='Open the Orbit app and choose Sign in again.'
+};
+setTimeout(expire,240000);
+try{
+ const {wellFormed,seal}=await import('./orbit-account.mjs?v=U1');
+ if(window.top!==window.self||!wellFormed(request)||location.protocol!=='https:')expire();
+ else{
+  const [{initializeApp},authSdk,config]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+    fetch('./firebase-web-config.json').then(r=>r.json())]);
+  const {getAuth,GoogleAuthProvider,signInWithPopup,inMemoryPersistence,setPersistence,signOut}=authSdk;
+  const auth=getAuth(initializeApp(config,'orbit-tablet-login'));
+  await setPersistence(auth,inMemoryPersistence);
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  provider.addScope('openid');
+  if(!expired){
+   button.hidden=false;
+   message.textContent='Use the same Google account as the Question Bank on your computer.'
+  }
+  button.onclick=async()=>{
+    button.disabled=true;
+    try{
+      const result=await signInWithPopup(auth,provider);
+      const c=GoogleAuthProvider.credentialFromResult(result);
+      if(!c?.idToken&&!c?.accessToken)throw Error('Incomplete sign-in');
+      const packet=await seal(request,JSON.stringify(c.idToken?{id:c.idToken}:{access:c.accessToken}));
+      if(expired)return;
+      finish.href='intent://signed/'+packet+'#Intent;scheme=orbit-study;package=com.xnotes.orbit.debug;end';
+      button.hidden=true;finish.hidden=false;finish.focus();
+      message.textContent='Google sign-in finished. Return to the app to start syncing.';
+      finish.onclick=()=>setTimeout(expire,500)
+    }catch{
+      if(!expired)message.textContent='Google sign-in did not finish. Allow pop-ups and try again.'
+    }finally{button.disabled=false;await signOut(auth).catch(()=>{})}
+  }
+ }
+}catch{message.textContent='Could not connect. Check your internet connection and reopen sign-in from Orbit.'}
+</script>
+</html>

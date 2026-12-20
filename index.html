@@ -1,7 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit</title><style>html.orbit-opening body{opacity:0}html.orbit-opening{background:#060911}</style><script>/* Shared Maps routes. Keep the normal bank on its existing screen. */
 (()=>{
  const params=new URLSearchParams(location.search);
- const route=params.get('atlas')||(!location.search&&!location.hash?'1':'');
+ const home=!location.search&&!location.hash;
+ const route=params.get('atlas')||(home?'bank':'');
+ if(home){
+  try{
+   if(!localStorage.getItem('study-ui-layout'))localStorage.setItem('study-ui-layout','orbit');
+   if(!localStorage.getItem('study-ui-space-backdrop'))localStorage.setItem('study-ui-space-backdrop','nebula');
+  }catch{}
+ }
  if(route&&route!=='bank'){
   document.documentElement.classList.add('orbit-opening');
   setTimeout(()=>document.documentElement.classList.remove('orbit-opening'),4500);

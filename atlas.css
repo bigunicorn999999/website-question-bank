@@ -1,20 +1,17 @@
-/* Outside the dialog only the two Maps entry points and the question action are styled. */
 body.atlas-cover {overflow:hidden!important}
 #orbit-atlas[open]{position:fixed!important;display:block!important;inset:0!important;box-sizing:border-box!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#040610!important;color:#f7fbff!important}
 #orbit-atlas::backdrop{background:#040610}
 #orbit-atlas>div{position:absolute;inset:0;display:block}
-#atlas-launch,.atlas-pin,[data-atlas]{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+#atlas-launch,[data-atlas]{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
 #atlas-launch{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:20px;z-index:45;color:white;background:#101624ee;border:1px solid #a4dfff44;border-radius:36px;padding:12px 17px;font:600 14px system-ui;box-shadow:0 5px 28px #0003}
-#atlas-launch svg,.atlas-pin svg,[data-atlas] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#atlas-launch svg,[data-atlas] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #mission .pilot [data-atlas]{grid-column:1/-1;color:inherit;background:transparent}
 body.orbit-nav.home-view:has(#mission .pilot [data-atlas]) #atlas-launch{display:none}
-.card-top .atlas-pin{padding:6px;min-height:30px;flex-shrink:0;color:inherit;background:none;border:0;opacity:.75}
-.card-top .atlas-pin:hover{opacity:1}
 :host{all:initial;display:block;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#eef2ff;color-scheme:dark;--dim:#a2aec6;--rim:#c9deff25;--panel:#11172ad4;--accent:#a5ddff;-webkit-tap-highlight-color:transparent}
 :host *{box-sizing:border-box}
 :host [hidden]{display:none!important}
 :host button,:host a,:host input,:host select,:host textarea{font:inherit;color:inherit;border:0;outline:none}
-:host button,:host a{background:transparent;cursor:pointer;padding:0 12px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:24px;transition:background .16s,color .16s,box-shadow .16s;text-decoration:none;touch-action:manipulation}
+:host button,:host a{background:transparent;cursor:pointer;padding:0 12px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;transition:background .16s,color .16s,box-shadow .16s;text-decoration:none;touch-action:manipulation}
 :host button:disabled{cursor:default;opacity:.5}
 :host button:hover,:host a:hover{background:#c9e2ff15;color:white}
 :host :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -28,49 +25,26 @@ body.orbit-nav.home-view:has(#mission .pilot [data-atlas]) #atlas-launch{display
 :host small{display:block;font-size:12px;line-height:1.5;font-weight:400;color:var(--dim)}
 :host #app,:host .stage,:host .sky,:host #sheet{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 :host .stage{user-select:none;touch-action:none}
-:host header{position:absolute;top:max(19px,env(safe-area-inset-top));left:24px;right:24px;justify-content:space-between;pointer-events:none}
-:host header .row,:host nav,:host .zoom{pointer-events:auto;border:1px solid var(--rim);background:var(--panel);border-radius:36px;padding:4px;box-shadow:inset 0 1px 0 #ffffff08,0 9px 35px #02040c44;backdrop-filter:blur(15px)}
 :host [data-finish=instrument]{--panel:#101729}
 :host [data-finish=liquid]{--panel:linear-gradient(155deg,#b9ceff25,#24304836 60%,#d1e9ff17);--rim:#e3f3ff48}
 :host [data-finish=minimal]{--panel:transparent;--rim:transparent}
-:host header .row:first-child{padding-right:10px}
-:host header .course{letter-spacing:.035em;white-space:nowrap;padding:0 8px}
-:host .course svg{width:14px}
-:host .crumb{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--dim);border-left:1px solid var(--rim);padding:0 10px;max-width:35vw}
 :host .sync{font-size:13px}
 :host .sync[data-state=signed] svg{color:#9ce2c4}
-:host nav,:host .zoom{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:6px;white-space:nowrap}
-:host nav button{min-height:45px}
-:host .zoom{left:auto;right:24px;transform:none}
-:host .horizon{position:absolute;left:50%;top:calc(47% + var(--radius)*1.6);transform:translateX(-50%);text-align:center;width:max-content;max-width:72vw}
-:host .course-name{font-size:clamp(16px,1.6vw,24px);letter-spacing:.17em;font-weight:550;line-height:1.23;min-height:32px;text-shadow:0 1px 15px #020208}
-:host .horizon small{font-size:clamp(11px,1.1vw,15px);letter-spacing:.055em}
-:host button.sun{position:absolute;left:0;top:0;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;padding:0;will-change:transform;background:none}
-:host .sun i{position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle at 44% 40%,white 1%,#fffffff0 14%,var(--tint) 68%,#fff 92%);box-shadow:0 0 7px 2px var(--tint),0 0 24px 1px var(--tint),inset -2px -2px 5px #fff7;transition:scale .2s}
-:host .sun i:before,:host .sun i:after{content:"";position:absolute;inset:-9px;border-radius:50%;background:repeating-conic-gradient(transparent 0deg 6deg,var(--tint) 9deg 10deg,transparent 12deg 14deg);filter:blur(2px);mask-image:radial-gradient(#000 45%,transparent 70%);opacity:.78}
-:host .sun i:after{rotate:49deg;inset:-14px}
-:host .sun span{position:absolute;top:101%;left:50%;transform:translateX(calc(-50% + var(--offset,0px)));width:143px;font-size:14px;font-weight:550;letter-spacing:.012em;text-shadow:0 1px 6px black,0 1px 10px black;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:opacity .2s}
-:host .sun.autohide:not(:hover,:focus) span{opacity:0}
-:host .sun:hover i,:host .sun:focus-visible i{scale:1.2}
-:host .sun:hover span{text-shadow:0 0 13px var(--tint)}
-:host .peek{position:absolute;z-index:2;pointer-events:none;width:230px;border-radius:18px;padding:17px;background:#10182bf5;border:1px solid var(--rim);box-shadow:0 14px 50px #03071088;animation:atlas-in .15s ease-out}
+:host .peek{position:absolute;z-index:8;pointer-events:none;width:230px;border-radius:18px;padding:17px;background:#10182bf5;border:1px solid var(--rim);box-shadow:0 14px 50px #03071088;animation:atlas-in .15s ease-out}
 :host .peek div{padding:4px 0 4px 12px;margin:5px 0 5px 4px;border-left:1px solid #85c7fd88;font-size:12px;color:#c9dbf1}
 :host .graph{position:absolute;transform-origin:0 0;cursor:grab}
 :host .edges{position:absolute;overflow:visible;pointer-events:none;width:1px;height:1px;opacity:.65;stroke-width:1.9}
-:host .node{position:absolute;transform:translate(-50%,-50%);display:flex;width:max-content;align-items:center;color:#f4f7ff;background:linear-gradient(110deg,color-mix(in srgb,var(--tint) 15%,#0b1120),#0c1323);border:1px solid color-mix(in srgb,var(--tint) 49%,transparent);padding:5px 7px;border-radius:19px;box-shadow:0 5px 23px #0005,0 0 21px color-mix(in srgb,var(--tint) 11%,transparent)}
+:host .node{position:absolute;transform:translate(-50%,-50%);display:flex;width:max-content;align-items:center;color:#f4f7ff;background:rgb(12 17 25/.97);border:1px solid #bccce536;padding:5px 7px;border-radius:12px;box-shadow:0 5px 23px #0005}
 :host .node:hover,:host .node.related{border-color:var(--tint);box-shadow:0 0 24px color-mix(in srgb,var(--tint) 32%,transparent);z-index:1}
 :host .node svg{color:var(--tint);width:17px}
 :host .node button{padding:0 8px;touch-action:none}
 :host .node .face{min-width:104px;max-width:194px;justify-content:flex-start;text-align:left;cursor:grab}
 :host .face b{font-size:15px;font-weight:550;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25;overflow-wrap:anywhere}
-:host .node.map{border-radius:32px;border-color:var(--tint);padding:11px 15px;box-shadow:0 0 46px color-mix(in srgb,var(--tint) 30%,transparent)}
-:host .node.map b{font-size:18px}
-:host .map .face svg{fill:var(--tint);width:24px;height:24px;filter:drop-shadow(0 0 5px var(--tint))}
 :host .node.unit .face{max-width:170px}
 :host .tags{display:inline-flex;gap:4px;float:right;padding-top:6px}
 :host .tags i,:host .entry i{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%}
 :host #sheet{display:grid;place-items:center;background:#0104138a;backdrop-filter:blur(5px);padding:16px;z-index:3}
-:host section{width:min(460px,100%);max-height:calc(100dvh - 38px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64708966 transparent;background:linear-gradient(145deg,#161f33fa,#0b1020fc);border:1px solid #deebff2e;box-shadow:0 20px 100px #0009;border-radius:26px;padding:23px;animation:atlas-in .19s ease-out;overflow-wrap:anywhere}
+:host section{width:min(460px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64708966 transparent;background:#0c1019fa;border:1px solid #deebff2e;box-shadow:0 20px 100px #0009;border-radius:18px;padding:23px;animation:atlas-in .19s ease-out;overflow-wrap:anywhere}
 :host section.wide{width:min(1000px,100%)}
 :host .heading{justify-content:space-between;margin-bottom:18px}
 :host .heading div{flex:1;padding-left:4px}
@@ -99,32 +73,130 @@ body.orbit-nav.home-view:has(#mission .pilot [data-atlas]) #atlas-launch{display
 :host output{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);padding:11px 16px;background:#1e273c;border:1px solid var(--rim);border-radius:24px;box-shadow:0 4px 25px #0005;pointer-events:none;z-index:5}
 :host output:empty{display:none}
 @keyframes atlas-in{from{transform:translateY(6px) scale(.988);opacity:0}}
-@media(max-width:920px){
- :host .zoom{bottom:89px;right:12px}
- :host .sync span{display:none}
- :host header{top:13px;left:12px;right:12px}
- :host .sync[data-state=signed]{color:#8bd2ba}
- :host nav{bottom:15px}
-}
-@media(max-width:610px){
- :host .crumb,:host nav button:not(.primary) span{display:none}
- :host .row,:host nav,:host .zoom{gap:0}
- :host button,:host nav button{padding:0 10px}
- :host header .row{padding:1px}
- :host .course{font-size:12px}
- :host button.sun span{font-size:12px;width:112px}
- :host section{padding:17px}
- :host .horizon{top:calc(47% + var(--radius)*1.83)}
- :host nav .primary{padding:0 12px}
- :host .sync{padding:0 7px}
- :host .zoom{padding:2px}
-}
-@media(max-height:550px){:host nav{bottom:6px;padding:2px}:host header{top:6px}:host .horizon small{display:none}:host .course-name{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:host *{transition:none!important;animation:none!important}}
-:host .peek{max-height:calc(100dvh - 178px);overflow:hidden}
+:host .peek{max-height:calc(100% - 178px);overflow:hidden}
 :host [data-motion=on] .node{animation:atlas-node .24s ease-out}
 :host [data-motion=on] .topic{animation-duration:.34s}
 :host [data-motion=on] .edges{animation:atlas-edge .24s ease-out}
 @keyframes atlas-node{from{opacity:0;scale:.97}}
 @keyframes atlas-edge{from{opacity:0}}
-@media (max-width:420px){:host header .row:first-child{padding-right:4px}:host header button{padding:0 8px}:host nav button{padding:0 8px}:host .horizon small{max-width:200px;margin:auto}}
+
+/* The real Question Bank control rail and metrics use orbit.css inside the shadow root.
+   The inherited theme properties are live, including liquid-glass strength. */
+:host #app{font-family:"Segoe UI",system-ui,sans-serif;background:#03050d}
+:host #mission{--side:0px;z-index:10;color:#edf4ff}
+:host #mission .map-actions,:host #mission .telemetrics,:host .sky-top{
+ background:var(--pane-fill,rgb(15 22 33/.85));border:1px solid var(--edge,#bacfe434);box-shadow:var(--pane-shadow,0 6px 25px #0005);
+ backdrop-filter:var(--optics,blur(14px));border-radius:var(--radius,14px)
+}
+:host #mission button{border:none;min-height:0;border-radius:var(--key-radius,7px);font-family:inherit}
+:host #mission button:hover{background:#d2ebff20;color:white}
+:host #mission .map-actions>button{padding:0}
+:host #mission .map-pan-axis button{min-width:20px;max-width:24px;height:21px;padding:0}
+:host #mission .map-pan-axis svg{width:13px;height:13px}
+:host #mission .telemetrics strong{display:block;overflow:hidden;text-overflow:ellipsis}
+:host #mission .telemetrics{grid-template-columns:minmax(0,1.7fr) .8fr .88fr 1.15fr}
+:host #mission .telemetrics button{padding:8px 9%;text-align:left}
+:host #mission .telemetrics small{font:11px/1.6 var(--mono,monospace)}
+:host #mission .telemetrics strong{font-size:15px}
+:host .sky-top{position:absolute;display:flex;gap:2px;align-items:center;pointer-events:auto;top:max(15px,env(safe-area-inset-top));left:20px;padding:3px}
+:host #mission .sky-top button{padding:0 11px;height:40px;min-width:40px;white-space:nowrap;font-size:13px}
+:host .accountbar{right:20px;left:auto}
+:host #mission .sky-top svg{width:18px;height:18px}
+:host .stage{cursor:grab;isolation:isolate}
+:host .stage:active{cursor:grabbing}
+:host .orbits{position:absolute;inset:0;pointer-events:none}
+:host .orbits button{position:absolute;left:0;top:0;display:block;min-height:0;padding:0;pointer-events:auto;background:none;border-radius:50%;will-change:transform;touch-action:none}
+:host .orbits span{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #000,0 0 10px #000,0 1px 2px #000;color:#e1eaf6;white-space:normal;line-height:1.22;width:150px;font-size:13px;font-weight:500}
+:host .world span{top:calc(100% + 15px);font-size:14px;letter-spacing:.06em}
+:host .world.active span{font-size:clamp(15px,1.23vw,18px);width:245px;color:#fff;top:calc(100% + 18px)}
+:host .world small{letter-spacing:0;color:#bfccdf;font-size:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px}
+:host .world.compact:not(:hover,:focus-visible) small{display:none}
+:host .orbits button:hover span,:host .orbits button:focus-visible span{color:white;text-shadow:0 0 15px var(--tint,#b8dbff),0 1px 6px #000}
+:host .sun span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+:host .sun.autohide:not(:hover,:focus-visible) span{opacity:0;pointer-events:none}
+:host .node.map{padding:9px 13px;background:#111b28;border-color:#d6e9ff54}
+:host .node.map b{font-size:17px}
+:host .node .face b{font-weight:500;letter-spacing:0}
+:host #sheet{z-index:12}
+:host output{z-index:13}
+:host .row.actions button{border-radius:9px}
+:host #sheet section{scrollbar-gutter:stable}
+:host .entry{min-width:0}
+:host .entry span{min-width:0;overflow-wrap:anywhere}
+:host [data-action^="move:"]{transform:rotate(90deg)}
+:host .map-actions input{min-height:0}
+@media(max-width:920px){
+ :host .sync span{display:none}
+ :host #mission .telemetrics{bottom:12px;left:12px;right:12px;min-height:66px}
+ :host #mission .map-actions{right:12px}
+ :host .sky-top{left:12px;top:12px}
+ :host .accountbar{left:auto;right:12px}
+}
+@media(max-width:630px),(max-height:510px){
+ :host #mission .map-actions{top:auto;bottom:84px;transform:none;left:50%;translate:-50% 0;right:auto;width:max-content;max-width:98%;flex-direction:row;gap:0;padding:2px}
+ :host #mission .map-pan{display:none}
+ :host #mission .map-actions>button{width:42px;height:39px}
+ :host #mission .sky-top button{padding:0 8px;min-width:36px;height:40px}
+ :host #mission .sky-top{gap:0}
+ :host #mission .sky-top .sync span,:host #mission .sky-top button[data-action=redo]{display:none}
+ :host #mission .telemetrics{grid-template-columns:1.25fr .82fr .82fr 1.15fr}
+ :host #mission .telemetrics button{padding:7px 7%}
+ :host #mission .telemetrics small{font-size:10px;letter-spacing:0}
+ :host #mission .telemetrics strong{font-size:13px}
+ :host .orbits span{width:106px;font-size:12px}
+ :host section{padding:15px}
+ :host .world.active span{width:160px;top:calc(100% + 13px)}
+ :host .world.active small{font-size:11px}
+ :host .row{gap:2px}
+ :host .node button{padding:0 6px}
+}
+@media(max-width:430px){
+ :host #mission .sky-top button[data-action^="edit:"],:host #mission .sky-top button[data-action=undo],:host #mission .sky-top button[data-action=back]{display:none}
+ :host #mission .sky-top button[data-action=back]{display:inline-flex}
+ :host #mission .sky-top button{padding:0 6px;min-width:32px}
+ :host #mission .telemetrics{left:5px;right:5px}
+ :host .sky-top{left:6px}
+ :host .accountbar{right:6px;left:auto}
+}
+@media(max-width:320px){:host #mission .sky-top button[data-action=courses] span{display:none}}
+@media(prefers-reduced-motion:reduce){:host *{transition:none!important;animation:none!important}}
+
+:host .world.unnamed:not(:hover,:focus-visible) span,:host .world.overlap:not(:hover,:focus-visible) small,:host .sun.crowded:not(:hover,:focus-visible) span{opacity:0;pointer-events:none}
+:host .sun.inside span{top:auto;bottom:calc(100% + 4px)}
+:host .sun.flush-left span{transform:translateX(-25%)}
+:host .sun.flush-right span{transform:translateX(-75%)}
+:host .orbits .world small{transition:opacity .25s}
+:host .orbits button:hover,:host .orbits button:focus-visible{z-index:6!important}
+:host .node button.face b{font-family:"Segoe UI",system-ui,sans-serif;font-weight:450}
+:host .node.map button.face b{font-weight:550}
+:host .sky-top button:focus-visible,:host #mission button:focus-visible,:host .node button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:570px){:host .world:not(.active) span{font-size:11px}}
+@media(max-width:385px){:host #mission .telemetrics strong{font-size:12px}}
+
+:host #mission .map-actions{max-height:calc(100% - 184px);overflow:auto;scrollbar-width:none}
+:host #sheet{padding:16px}
+html.orbit-native #settings-dialog{max-height:calc(100% - 84px)!important;box-sizing:border-box;overscroll-behavior:contain}
+html.orbit-native body #mission .map-actions{max-height:calc(100% - 175px);overflow:auto;scrollbar-width:none}
+@media(max-width:800px),(max-height:510px){
+ :host #mission .sky-top button[data-action=bank] span{display:none}
+ :host #mission .map-actions{max-height:calc(100% - 130px)}
+}
+@media(max-width:380px){
+ :host #mission .sky-top button[data-action=overview]{display:none}
+}
+
+/* The question reading surface may be light while Maps is open above it. */
+html[data-mode=light] #orbit-atlas{color-scheme:dark;--ice:#c9e4ff;--edge:#ffffff32;--tint:180 210 244;--pane-fill:linear-gradient(#17212e,#0d1520);--pane-shadow:inset 0 1px #ffffff12}
+:host .symbols{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:6px}
+:host .symbols button{width:39px;min-height:39px;background:#ffffff09;font:19px system-ui}
+:host .symbols button[aria-pressed=true]{background:#b2deff19;outline:1px solid var(--accent)}
+:host .symbols button:hover{background:#ffffff14}
+:host .node.topic .face{min-height:46px}
+:host .node.topic button:focus-visible,:host .node.unit button:focus-visible{outline:2px solid var(--accent)}
+:host .sky-top [data-action=courses] span{max-width:125px;overflow:hidden;text-overflow:ellipsis}
+:host .accountbar #sync span{max-width:139px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){:host .sky-top [data-action=courses] span{max-width:81px}}
+@media(max-width:395px){:host .sky-top [data-action=courses] span{max-width:64px}}
+@media(max-width:310px){:host #mission .sky-top button[data-action=search]{display:none}}
+@media(prefers-reduced-motion:reduce){:host .orbits .world small{transition:none}}

@@ -17,7 +17,7 @@
         glow:Math.max(0,Math.min(100,Number(r.glow)||0)),speed:Math.max(0,Math.min(100,Number(r.speed)||0)),
         star:hex(r.star)?r.star:'#80d5ff',accent:hex(r.accent)?r.accent:'#9be7d8',
         nebula:hex(r.nebula)?r.nebula:'#6551b4',planet:hex(r.planet)?r.planet:'#c6a8ff',
-        finish:clean(r.finish,32),layout:clean(r.layout,20), labels:r.labels!==false};
+        finish:clean(r.finish,32),layout:clean(r.layout,20), labels:r.labels!==false,order:Array.isArray(r.order)?[...new Set(r.order.filter(x=>typeof x==='string'&&x.length<55))].slice(0,80):[]};
     }
     if(!item.course || r.id===prefsID)throw Error('Invalid course');
     if(r.kind==='preview' && valid(r.parent) && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.src) && r.src.length<47000)

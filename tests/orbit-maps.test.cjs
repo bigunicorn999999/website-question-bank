@@ -77,9 +77,9 @@ test('Two browser sessions exchange maps, theme, links, edits and previews via t
  for(const db of [a,b])await context.orbitConnectAtlas(db,()=>{},async()=>[auth,api]);
  const map=item(),unit=item('Unit','unit',map.id),topic=item('Practice','topic',unit.id);
  const wait=()=>new Promise(resolve=>setTimeout(resolve,320));
- a.apply([map,unit,{...topic,questions:['review']},{id:prefsID,course:'*',kind:'prefs',palette:'mono',sky:'nebula'},
+ a.apply([map,unit,{...topic,questions:['review']},{id:prefsID,course:'*',kind:'prefs',palette:'mono',sky:'nebula',order:['MATH 304','PHYS 206','MATH 304']},
     {course:topic.course,kind:'preview',parent:topic.id,src:'data:image/jpeg;base64,/9j/2Q=='}]);
- await wait();assert.equal(b.find(prefsID).palette,'mono');assert.equal(b.children(topic.id)[0].kind,'preview');
+ await wait();assert.equal(b.find(prefsID).palette,'mono');assert.deepEqual(b.find(prefsID).order,['MATH 304','PHYS 206']);assert.equal(b.children(topic.id)[0].kind,'preview');
  assert.deepEqual(b.find(topic.id).questions,['review']);
  b.apply([{...unit,name:'renamed on Android'}]);await wait();assert.equal(a.find(unit.id).name,'renamed on Android');
  accounts[1](null);assert.equal(b.find(unit.id),null);
@@ -101,4 +101,25 @@ test('Bank progress can still save when older rules reject the optional review d
 test('The planner uses a permitted Firestore document ID',()=>{
  const key=read('library.js').match(/const PLANNER_SYNC_ID='([^']+)'/)[1];
  assert.doesNotMatch(key,/^__.*__$/);
+});
+
+test('Android account return requires the initiating session, one handoff and a matching payload',async()=>{
+ const {challenge,seal,wellFormed}=await import('../orbit-account.mjs');
+ const first=await challenge(),second=await challenge();
+ assert.ok(wellFormed(first.request));
+ assert.equal(wellFormed(first.request+'#next'),false);
+ const message='local simulation only 123456789';
+ const reply=await seal(first.request,message);
+ assert.ok(!reply.includes(message));
+ assert.match(reply,/^[\w-]{32}\.[\w-]{342}\.[\w-]{16}\.[\w-]{40,9600}$/);
+ await assert.rejects(second.open(reply));
+ assert.equal(await first.open(reply),message);
+ await assert.rejects(first.open(reply));
+});
+test('The map view uses the bank controls and does not attach new question records',()=>{
+ const code=read('atlas.js');
+ assert.ok(code.includes('orbitCameraTools()'));
+ assert.equal(code.includes("case 'attempt':"),false);
+ assert.equal(code.includes('questions:set.map'),false);
+ assert.ok(code.includes("'orbit-study://waypoint/'"));
 });

@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithCredential, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { collection, doc, initializeFirestore, onSnapshot, persistentLocalCache, persistentMultipleTabManager, runTransaction, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const fields = ['answer', 'reviewed', 'reviewedOn', 'bookmarked', 'result', 'draft'];
@@ -83,11 +83,18 @@ export function connect(config, ui, progress) {
   ui.signIn.onclick = async () => {
     ui.signIn.disabled = true;
     try {
+      if(window.orbitNative){
+        show('Continue in Google, then tap Return to Orbit.');
+        const {authorize}=await import('./orbit-account.mjs?v=U1');
+        const token=JSON.parse(await authorize());
+        await signInWithCredential(auth,GoogleAuthProvider.credential(token.id||null,token.access||null));
+        return;
+      }
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({prompt: 'select_account'});
       await signInWithPopup(auth, provider);
     } catch {
-      show('Google sign-in did not finish. Try again and allow pop-ups.');
+      show(window.orbitNative ? 'Sign-in was cancelled or expired. Tap Sign in to retry.' : 'Google sign-in did not finish. Try again and allow pop-ups.');
     } finally {
       ui.signIn.disabled = false;
     }
